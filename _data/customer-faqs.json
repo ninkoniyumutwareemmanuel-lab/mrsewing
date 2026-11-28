@@ -420,11 +420,11 @@
   "questions": {
     "start-order": {
       "question": "How do I place a suit order?",
-      "answer": "Choose <a href=\"/services/custom-tailoring/\">Custom Tailoring &amp; Suits</a>, then Men’s or Women’s Suits. Select one or more approved designs, review quantities and choose one fabric preference for the enquiry. Provide your requested completion date and time; the ordinary-suit form provisionally assesses Standard or Express rather than asking you to choose a priority. Use Special Tailoring for your own garment idea and human deadline assessment. Review your details before submitting; an enquiry does not confirm an order.",
+      "answer": "Start with <a href=\"/suits/\">Suits</a> for suit tailoring information, then explore Men’s or Women’s Suits if you want a website reference. Selected designs, quantities and fabric preferences continue through the existing quotation journey. You may also <a href=\"/request/custom-tailoring/?suit=1\">request a suit quotation directly</a>, describe your own reference or ask for help choosing. For other custom garments, use <a href=\"/services/custom-tailoring/\">Custom Tailoring</a>. Provide the requested date and requirements, review your details and submit for assessment. An enquiry does not confirm an order or a completion date.",
       "keywords": [],
       "approvalSource": "Owner Final Custom Tailoring Completion & Production Release,13November2026",
       "approvalDate": "2026-11-13",
-      "source": "/terms-and-conditions/current/#6"
+      "source": "/suits/#suit-categories"
     },
     "garment-options": {
       "question": "What clothing can I discuss with Mr Sewing?",
@@ -746,7 +746,7 @@
       "question": "What is included in every custom suit?",
       "answer": "{{policyAllSuitBenefits}} See the <a href=\"/benefits/#6\">included suit benefits</a>.",
       "keywords": [],
-      "source": "/services/custom-tailoring/#tailoring-hub-final-title",
+      "source": "/suits/#suit-pricing",
       "approvalSource": "Owner final pricing/benefits/Fabric Guide instruction,12November2026",
       "approvalDate": "2026-11-12"
     },
@@ -843,7 +843,7 @@
       ],
       "approvalSource": "Owner Complete Customer Information & Policy Correction,7November2026",
       "approvalDate": "2026-11-07",
-      "source": "/services/custom-tailoring/#tailoring-hub-essentials-title"
+      "source": "/suits/#suit-production"
     },
     "delivery-arrangements": {
       "question": "How do delivery and collection work?",
@@ -1067,7 +1067,7 @@
     "suit-starting-cost": {
       "question": "How much does a suit cost?",
       "answer": "{{policyMensStarting}} {{policyWomensStarting}} <a href=\"/faq/prices-packages-payments/#suit-tier-differences\">Understand tiers and included benefits</a>.",
-      "source": "/services/custom-tailoring/#tailoring-hub-final-title",
+      "source": "/suits/#suit-pricing",
       "approvalSource": "Owner final pricing/benefits/Fabric Guide instruction,12November2026",
       "approvalDate": "2026-11-12",
       "keywords": [
@@ -1079,7 +1079,7 @@
     "double-breasted-cost": {
       "question": "How much does a double-breasted suit cost?",
       "answer": "A double-breasted design is quoted according to the quality tier, number of pieces and requested details. {{policyMensStarting}} These are not fixed prices for every double-breasted design; feasibility and the final quotation are confirmed.",
-      "source": "/services/custom-tailoring/#tailoring-hub-final-title",
+      "source": "/suits/#suit-pricing",
       "approvalSource": "Owner collected staging adjustments,11November2026",
       "approvalDate": "2026-11-11",
       "keywords": [
@@ -1091,7 +1091,7 @@
     "tuxedo-cost": {
       "question": "How much does a tuxedo cost?",
       "answer": "Men’s tuxedos are individually quoted under their separate package conditions, rather than ordinary-suit prices. Confirm the design, accessories, fabric and final quotation.",
-      "source": "/services/custom-tailoring/#tailoring-hub-final-title",
+      "source": "/suits/#suit-pricing",
       "approvalSource": "Owner final pricing/benefits/Fabric Guide instruction,12November2026",
       "approvalDate": "2026-11-12",
       "keywords": [
@@ -1221,7 +1221,7 @@
     "mens-suit-cost": {
       "question": "How much is a men’s two-piece or three-piece suit?",
       "answer": "{{policyMensStarting}} <a href=\"/faq/prices-packages-payments/#suit-tier-differences\">Read about men’s tiers and benefits</a>. Men’s tuxedos use a separate schedule.",
-      "source": "/services/custom-tailoring/#tailoring-hub-final-title",
+      "source": "/suits/#suit-pricing",
       "keywords": [
         "how much",
         "men",
@@ -1234,7 +1234,7 @@
     "womens-suit-cost": {
       "question": "How much is a women’s two-piece or three-piece suit?",
       "answer": "{{policyWomensStarting}} <a href=\"/faq/prices-packages-payments/#suit-tier-differences\">Read about women’s tiers and benefits</a>.",
-      "source": "/services/custom-tailoring/#tailoring-hub-final-title",
+      "source": "/suits/#suit-pricing",
       "keywords": [
         "how much",
         "women",

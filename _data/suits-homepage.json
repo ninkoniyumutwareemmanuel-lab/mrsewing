@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "pageId": "I01",
+  "hero": {
+    "title": "Suits in Kigali, Rwanda",
+    "description": "Custom-made men's and women's suits, planned around your style, measurements and occasion. Explore suit options or request a quotation directly, with help choosing your design and fabric."
+  },
+  "scope": {
+    "title": "Our Suit Tailoring Services",
+    "description": "Discuss a suit for work, a wedding, graduation or another formal occasion. We assess your design, fabric, measurements and requested date before confirming the garment and quotation.",
+    "items": [
+      {"title": "Business & formal suits", "description": "Plan a suit for everyday professional dressing or a formal event, with the cut, garment composition and finishing agreed for your requirements."},
+      {"title": "Wedding & groom suits", "description": "Discuss the occasion, styling preferences and any coordinated garments. Group requirements and each person's measurements are assessed; no automatic group service or discount is implied."},
+      {"title": "Graduation & occasion suits", "description": "Tell us the event date and preferred style. We confirm feasibility and the fitting schedule before accepting a completion deadline."}
+    ]
+  },
+  "types": {
+    "title": "Types of Suits We Make",
+    "description": "Explore single-breasted and double-breasted styles, two-piece and three-piece suits, and supported formalwear references. Men's tuxedos have their own package conditions; we confirm the exact garments and inclusions in your quotation."
+  },
+  "pricing": {
+    "title": "Suit Pricing & Quotations",
+    "description": "Request a personalised quotation for the design, fabric, garment quantity, inclusions and service arrangements you need. A reference photograph is not a fixed-price product or a promise of available fabric.",
+    "policyKeys": ["policySuitPrices", "policyAllSuitBenefits"],
+    "benefitsLabel": "Read suit-package benefits & eligibility"
+  },
+  "preparation": {
+    "title": "Fabrics & Customisation",
+    "description": "Choose a fabric preference, ask us to help, or discuss material you supply. Colours and reference styles guide the conversation; suitability and availability are confirmed before acceptance.",
+    "measurementsTitle": "Measurements & Fittings",
+    "measurementsPolicyKey": "policyMeasurementAppointments",
+    "onlinePolicyKey": "policyOnlineMeasurements"
+  },
+  "production": {
+    "title": "Suit Production & Turnaround",
+    "policyKeys": ["policyTailoringTime", "policyProductionStart"]
+  },
+  "payment": {
+    "title": "Payment & Order Confirmation",
+    "description": "Quotation acceptance, verified payment, order confirmation and the official production-start notice are separate steps. Your accepted quotation records the applicable requirements.",
+    "policyKeys": ["policyDomesticPayment"],
+    "details": [
+      {"title": "International suit orders", "policyKeys": ["policyInternationalPayment"]},
+      {"title": "Express payment & individually approved Standard exceptions", "policyKeys": ["policyExpressAdvance", "policyFlexibleAdvance", "policyOverdueAdvance"]}
+    ]
+  },
+  "categories": {
+    "title": "Explore Men's & Women's Suits",
+    "description": "Browse a category, choose a style and select the design you want to discuss. Your selected designs, quantities and fabric preferences continue into the existing quotation journey. You can also enquire without choosing a website design."
+  },
+  "related": [
+    {"destinationId": "custom-tailoring", "description": "Discuss shirts, dresses, trousers, jackets or another custom garment, including your own fabric and design."},
+    {"destinationId": "alterations", "description": "Request suit alterations, fitting adjustments or repairs to an existing garment, subject to assessment."},
+    {"destinationId": "garment-care", "description": "Discuss suitable suit cleaning, care and finishing. The garment and care requirements are assessed before acceptance."}
+  ],
+  "faqIds": ["tailoring-timing", "own-fabric", "suit-package", "production-start"],
+  "final": {
+    "title": "Plan Your Suit with Mr Sewing",
+    "description": "Have your own reference photograph or sketch, or need help choosing? Describe it in your enquiry and share pictures manually with the team on WhatsApp. You do not need to take screenshots of website designs. A request is for assessment, not a confirmed order."
+  }
+}

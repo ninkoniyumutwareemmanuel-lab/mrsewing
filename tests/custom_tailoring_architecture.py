@@ -56,21 +56,14 @@ class CustomTailoringTests(unittest.TestCase):
         self.assertIn('Fixture estimate', rendered)
         self.assertIn('<strong>71%</strong>', rendered)
 
-    def test_categories_come_from_existing_gated_catalogue(self):
-        from build_collections import load
-        from clothing_categories import active
-        rows = active(load()[0])
-        self.assertEqual([r['landingRoute'] for r in rows], ['/mensuits/', '/womensuits/'])
-        with patch('clothing_categories.active', return_value=[]):
-            markup = landing.render(service_map()['custom-tailoring'], hero)
+    def test_custom_clothing_routes_suits_to_its_independent_information_page(self):
+        markup = landing.render(service_map()['custom-tailoring'], hero)
         self.assertNotIn('class="tailoring-hub-category"', markup)
-        fixture = copy.deepcopy(rows[0])
-        fixture.update(id='future', name='Future approved category', url='/collections/?garment=future')
-        fixture.pop('landingRoute')
-        with patch('clothing_categories.active', return_value=[fixture]):
-            markup = landing.render(service_map()['custom-tailoring'], hero)
-        self.assertIn('href="/collections/?garment=future"', markup)
-        self.assertIn('Future approved category', markup)
+        self.assertIn('id="tailoring-hub-categories"', markup)
+        for route in ['/suits/', '/services/alterations/', '/services/garment-care/']:
+            self.assertIn('href="' + route + '"', markup)
+        self.assertIn('Customer-Supplied Fabric &amp; Design', markup)
+        self.assertIn('Service Options &amp; Convenience', markup)
 
     def test_editorial_destinations_reject_external_or_script_urls(self):
         for target in ['javascript:alert(1)', 'https://foreign.invalid/', '//foreign.invalid/', '/\\foreign', '/bad\npath']:
@@ -86,7 +79,7 @@ class CustomTailoringTests(unittest.TestCase):
         self.assertIn('id="tailoring-hub-categories"', markup)
         for old in ['tailoring-hub-fabric-title', 'tailoring-hub-essentials-title', 'tailoring-hub-final-title']:
             self.assertIn('id="' + old + '"', markup)
-        self.assertNotIn('href="/suits/"', markup)
+        self.assertIn('href="/suits/"', markup)
         image = json.loads((ROOT / '_data/service-hero-images.json').read_text())['images']['custom-tailoring']
         self.assertIn('src="' + image['src'] + '"', markup)
         self.assertNotRegex(markup, r'\b\d[\d,]*\s+RWF\b')
@@ -97,9 +90,9 @@ class CustomTailoringTests(unittest.TestCase):
         self.assertTrue(any(n.get('@type') == 'Service' and n.get('name') == 'Custom Tailoring' for g in graph for n in g.get('@graph', [g])))
 
     def test_no_protected_business_or_form_contract_changed(self):
-        paths = ['index.html', '_data/homepage-content.json', '_data/customer-policy-facts.json', '_data/suit-package-prices.json', '_data/tuxedo-package-prices.json', '_data/customer-request-backend.json', '_data/policy-documents.json', '_data/advertising-measurement.json', '_data/meta-pixel.json', '_templates/design-selections.js', '_templates/request-draft.js', 'functions/_lib/selected-design-handler.js']
-        # These immutable baseline bytes protect the explicitly approved Phase1
-        # Home and contracts; fixtures above exercise changed presentation.
+        paths = ['_data/customer-policy-facts.json', '_data/suit-package-prices.json', '_data/tuxedo-package-prices.json', '_data/customer-request-backend.json', '_data/policy-documents.json', '_data/meta-pixel.json']
+        # Phase2B expressly extends direct suit forms and service navigation;
+        # commercial authorities and disabled private/Terms gates stay intact.
         for path in paths:
             with self.subTest(path=path):
                 before = subprocess.check_output(['git', 'show', '9b8f4439ebae4310badc74a9a8a28094e4e651e6:' + path], cwd=ROOT)

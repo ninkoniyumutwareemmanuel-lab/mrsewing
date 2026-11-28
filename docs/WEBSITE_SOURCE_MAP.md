@@ -1,5 +1,27 @@
 # Website source map
 
+## Current architecture — Phase 2B, 28 November 2026
+
+The owner's Service Page Architecture directive supplements the four V1 masters. Four service homepages are Custom Tailoring, Suits, Alterations & Repairs and Garment Care. Combined Repair & Care is an option within the latter two. Shop is included in the development/review schedule; public release and purchasing remain separate decisions. Current authorization ends after the protected Phase 2B review, not Main publication. The Phase 2A notes below are historical where this clarification supersedes them.
+
+| Responsibility | Actual source and consumers |
+|---|---|
+| Independent Suits information page | `_data/suits-homepage.json`, `scripts/service_homepages.py`, `_templates/service-homepages.css`; `customer_site.outputs()` generates `suits.html`, then `build_clean_urls.py` generates `/suits/index.html`. Suits is removed from the legacy holding-page loop. One approved hero, no gallery |
+| Service navigation | `_data/site-shell.json` owns the four destinations. `site_shell.py`, Home service cards and the About service picker reuse them. `/suits/` replaces the temporary Custom Tailoring anchor; old S01 anchors remain compatible |
+| Custom Tailoring corrections | Existing `_data/custom-tailoring-content.json` and `custom_tailoring_landing.py`; own fabric/design/both/Special distinctions, direct existing enquiry, shared options, contextual Suits/Alterations/Care cards and published FAQ answers |
+| Universal options foundation | `_data/service-options.json`, `scripts/service_options.py`, `_templates/service-options.css`; six Service Options & Convenience summaries derive service-specific timing, transport and charges from `customer-policy-facts.json` through the public visibility adapter. Only S01/Suits are wired now; other service pages remain their own later phases |
+| Quotation calculations | `scripts/quotation_commercial.py` projects approved policy facts into `quotationPolicyFacts` JSON and generated `functions/_lib/quotation-commercial-data.js`. The existing browser `quotation-arrangements.js` and server `quotation-details.js` consume the same fees/deadline values. Accepted customer agreements are not rewritten |
+| Direct suit quotation | Existing `/request/custom-tailoring/?suit=1`, mode `direct-suit`; existing six-section form, request controller and `/api/selected-design-request`. `_templates/request-context.js` and `request-draft.js` keep its state separate from selected-design and Special enquiries. No second form provider or API |
+| Selected suit browsing | Existing `suit_references.py`, collection builder and selection/session/fabric/dialog controllers; parent and Add/Change Designs links now return to `/suits/`, while old routes remain valid. Original IDs/photos/quantities and quotation flow identities remain intact |
+| SEO and FAQ ownership | Effective titles/descriptions in `public-page-seo.json`; intent in `seo-search-intent.json`. S01 owns custom clothing, I01 broad suit information, men's/women's/style pages keep distinct intent. Published FAQ answers remain in `customer-faqs.json`, expanded at render time; source links now point to the right owner |
+| Offer layout stability | Existing `announcement-bar.css` reserves normal-motion row height before its initializer; reduced-motion/no-JS show all messages statically. No promotion or eligibility change |
+
+For approved shared-rule changes, inspect its source, scope and current quotation consumers, edit the authoritative record, regenerate, run propagation/validation tests and review the published projection. Do not change a copied number in generated HTML/JavaScript. Legacy consumers are migrated deliberately with their page phases; this foundation does not claim a complete CMS, scheduling dashboard or all-site commercial migration.
+
+Verification includes `tests/service_options.py`, `tests/suits_homepage.py`, `tests/direct-suit-validation.mjs`, `tests/direct-suit-form.spec.cjs`, `tests/announcement_layout.cjs`, existing selection/fabric/consent/Shop suites, SEO/sitemap and deterministic build checks. Use only synthetic provider interception on staging. Native uploads remain disabled until the existing private database/storage/staff/spam/privacy/email prerequisites pass; do not show an operational file control meanwhile. Protected preview denies real submissions and advertising traffic.
+
+Preserve the six existing Ads destinations and `/suits.html` → `/suits/` query/hash-compatible migration. Staging is authenticated and noindex; I01's production-source index eligibility is distinct from actual Google indexing. Post-production Search Console inspection and monitoring remain a separately authorized release procedure. Private masters, review credentials, permanent register, screenshots and internal reports remain outside deployed assets.
+
 ## 28 November 2026 — current rebuild, through Phase 2A
 
 The four owner-supplied Version 1 masters govern this isolated rebuild. Phase 1 homepage is owner-reviewed; Phase 2A changes only Custom Tailoring and necessary shared form compatibility. The next Suits hub (Phase 2B) is held for explicit approval. Historical recovery/release instructions below remain history and do not authorize Main publication.

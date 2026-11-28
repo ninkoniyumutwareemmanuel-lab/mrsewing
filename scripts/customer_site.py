@@ -33,7 +33,7 @@ def frame(route,title,description,content,kind='WebPage',service=None):
  from custom_tailoring import component
  import shared_components as shared
  from homepage_resources import CSS as ICON_CSS
- seo=json.loads((ROOT/'_data/page-seo.json').read_text()).get(route.strip('/')+'.html')
+ seo=(json.loads((ROOT/'_data/public-page-seo.json').read_text()).get(route) if route in {BASE,'/suits/'} else None) or json.loads((ROOT/'_data/page-seo.json').read_text()).get(route.strip('/')+'.html')
  if seo:title,description=seo['title'],seo['description']
  else:title=title+' | Mr Sewing Fashion, Kigali'
  if route!='/terms-and-conditions/' and 'aria-label="Breadcrumb"' not in content and 'service-hero' not in content:content=breadcrumb([('Home','/'),(title.split(' | ')[0],None)])+content
@@ -47,11 +47,18 @@ def frame(route,title,description,content,kind='WebPage',service=None):
  source=(ROOT/'_templates/custom-tailoring-page.html').read_text()
  values={'title':escape(title,quote=False),'title_attr':escape(title,quote=True),'description':escape(description,quote=True),'route':route,'content':'<div class="home-shell release-main">'+content+'</div>','header':component('header',route),'footer':component('footer')+'<script src="/assets/request-context.js" defer></script>','schema':json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c'),'styles':shared.site_css()+'\n'+(ROOT/'_templates/homepage-phase1.css').read_text()+'\n'+ICON_CSS}
  for key,value in values.items():source=source.replace('{{'+key+'}}',value)
+ if route in {BASE,'/suits/'}:
+  image=json.loads((ROOT/'_data/service-hero-images.json').read_text())['images']['custom-tailoring']
+  for key,value in {'og:image':DOMAIN+image['src'],'og:image:width':str(image['width']),'og:image:height':str(image['height']),'og:image:alt':image['alt'],'twitter:image':DOMAIN+image['src'],'twitter:image:alt':image['alt']}.items():
+   source=re.sub(r'(<meta\b[^>]*(?:property|name)="'+re.escape(key)+r'"[^>]*content=")[^"]*',lambda m:m[1]+escape(value,quote=True),source)
  source=source.replace('class="tailoring-page"','class="tailoring-page customer-site"').replace('/assets/custom-tailoring.js','/assets/customer-site.js').replace('</head>','<link rel="stylesheet" href="/assets/customer-site.css"></head>')
  if route=='/terms-and-conditions/':source=source.replace('</head>','<link rel="stylesheet" href="/assets/terms-reader.css?v=r55-20261121"></head>',1)
  if service and service['id']!='custom-tailoring':source=source.replace('</head>','<link rel="stylesheet" href="/assets/service-landings.css?v=20261126"></head>',1)
  assert not re.search(r'{{\w+}}',source)
+ if route in {BASE,'/suits/'}:
+  source=source.replace('</style>',__import__('service_options').styletext()+'\n'+__import__('service_homepages').styletext()+'</style>',1)
  if route==BASE:source=__import__('custom_tailoring_mobile').decorate(source)
+ if route=='/suits/':source=__import__('announcement_bar').decorate(source)
  return source
 
 def service_page(ident):
@@ -131,6 +138,7 @@ def request_form(kind='quotation',special=False,service_id=None):
  body+='<script id="portfolioRequestData" type="application/json">'+json.dumps(portfolio,ensure_ascii=False).replace('<','\\u003c')+'</script>'
  body+='<script id="requestSuitCategories" type="application/json">'+json.dumps({d['id']:{'id':assignment(d['id'])['id'],'gender':assignment(d['id'])['gender']} for d in designs if assignment(d['id'])}).replace('<','\\u003c')+'</script>'
  body+='<script id="requestBackendConfig" type="application/json">'+json.dumps(json.loads((ROOT/'_data/customer-request-backend.json').read_text())).replace('<','\\u003c')+'</script><script src="/assets/request-storage.js" defer></script><script src="/assets/customer-refinements.js" defer></script>'
+ if kind=='quotation':body+=__import__('quotation_commercial').script()
  return body+'<script src="/assets/request-draft.js" defer></script><script id="requestDesigns" type="application/json">'+json.dumps({d['id']:suit_model()['references'].get(d['id'],{}).get('label') or design_name(d) for d in designs},ensure_ascii=False).replace('<','\\u003c')+'</script>'+guides.script()
 
 def request_page(special=False):
@@ -227,10 +235,12 @@ def outputs():
  out[ROOT/'assets/request-draft.js']=(ROOT/'_templates/request-draft.js').read_text()
  out[ROOT/'assets/whatsapp-consent.js']=(ROOT/'_templates/whatsapp-consent.js').read_text()
  # Legacy references are retained without unverified imagery.
- for slug in ['m-classicsuits','m-doublebreasted','m-modernsuits','w-classicsuits','w-doublebreasted','w-modernsuits','reviews','happy-customers','suits']:
+ for slug in ['m-classicsuits','m-doublebreasted','m-modernsuits','w-classicsuits','w-doublebreasted','w-modernsuits','reviews','happy-customers']:
   route='/'+slug+'/'
   content=intro('Continue to Our Approved Designs','This earlier gallery is held while publication permission and reference details are verified. Browse the approved references or completed projects.')+'<nav class="release-related" aria-label="Approved galleries">'+link('/mensuits/','Men’s Suits')+link('/womensuits/','Women’s Suits')+link('/our-work/','Completed Mr Sewing Projects')+'</nav>'
   out[ROOT/(slug+'.html')]=frame(route,'Earlier Design Gallery','Browse approved references and evidenced Mr Sewing project photographs.',content).replace('<main ', '<main data-publication-hold ',1)
+ out[ROOT/'suits.html']=frame('/suits/','Suits in Kigali, Rwanda','Plan a custom-made suit in Kigali.',__import__('service_homepages').suits_content(),service={'id':'suits','title':'Suit Tailoring','route':'/suits/'})
+ out.update(__import__('quotation_commercial').outputs())
  out[ROOT/'why-choose.html']=frame('/why-choose/','Why Choose Mr Sewing','Personal attention, careful planning and clear communication for your garment needs.',intro('Why Choose Mr Sewing','Personal tailoring and garment assistance, planned around your requirements.')+section('Thoughtful details','Discuss your design, fit and finishing preferences with the team. Assessment, measurements and fittings help refine the agreed result.')+section('Clear arrangements','Your quotation identifies the scope, requirements and confirmed arrangements. Enquiries, official order confirmation and the separate production-start notice are distinct steps.')+section('Professional communication','Ask for clarification and confirmed updates. Customer Support operates Monday–Friday 09:00–17:00 Kigali time excluding Rwandan public holidays; the first-response target is within 24 support working hours.')+related())
  out[ROOT/'services/vip/index.html']=service_page('vip');out[ROOT/'services/vip/subscription/index.html']=__import__('route_recovery').alias('/services/vip/','VIP Services');out[ROOT/(BASE+'fabric/').strip('/')/'index.html']=fabric_page()
  for ident in ['custom-tailoring','alterations','garment-care','mobile-fitting','vip']:

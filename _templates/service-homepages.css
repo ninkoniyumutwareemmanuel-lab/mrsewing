@@ -1,0 +1,18 @@
+/* Shared service-homepage presentation over the accepted black/gold/ivory shell. */
+.service-information{padding:clamp(26px,4vw,46px) 0;border-top:1px solid #50442f;scroll-margin-top:170px}
+.service-information>h2{margin:0 0 18px;max-width:35ch;color:#f0d58e;font:500 clamp(27px,3.3vw,38px)/1.2 Georgia,serif}
+.service-information p{max-width:80ch;margin:12px 0;color:#e3ded3;font-size:15px;line-height:1.8}
+.service-information h3{font:500 24px/1.3 Georgia,serif;color:#efd492;margin:0 0 12px}
+.service-editorial-grid,.suit-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:26px 0 8px}
+.service-editorial-grid article,.suit-category-grid article{min-width:0}
+.suit-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.suit-category-grid article{padding:24px;background:#191714;border:1px solid #63512c;border-radius:6px}
+.service-information-detail{padding:6px 0;border-bottom:1px solid #645132}
+.service-information-detail summary{min-height:44px;padding:12px 3px;color:#efd492;font-size:15px;line-height:1.6;font-weight:600;cursor:pointer}
+.service-information a:not(.home-button){color:#f0d48f;text-underline-offset:4px}
+.service-information .home-button-gold{color:#17130b}
+.service-hero-actions .service-chat-button{background:#191714;color:#f0d48f;border:1px solid #a88a4b}
+.service-information a:focus-visible,.service-information summary:focus-visible,.service-hero-actions .service-chat-button:focus-visible{outline:3px solid #f0d48f;outline-offset:4px}
+.suits-homepage .service-hero{margin-bottom:28px}
+@media(max-width:850px){.service-editorial-grid{grid-template-columns:1fr;gap:18px}.service-information{scroll-margin-top:135px}}
+@media(max-width:540px){.suit-category-grid{grid-template-columns:1fr;gap:15px}.suit-category-grid article{padding:20px}.service-information .service-hero-actions .home-button{width:100%}}

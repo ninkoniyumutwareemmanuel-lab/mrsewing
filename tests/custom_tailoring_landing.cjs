@@ -18,8 +18,8 @@ let browser,page,accept=false,calls=0,payload,forwarded;
  page=await ctx.newPage();page.on('pageerror',e=>result.errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(BASE)&&r.status()>=400&&!r.url().includes('/api/'))result.missing.push({url:r.url(),status:r.status()})});
  for(const width of [320,390,768,1440]){
    await page.setViewportSize({width,height:900});const r=await page.goto(BASE+'/services/custom-tailoring/',{waitUntil:'load'});assert.equal(r.status(),200);
-   assert.equal(await page.locator('h1').innerText(),'Custom Tailoring & Clothing Services');assert.equal(await page.locator('.s01-steps li').count(),4);assert.equal(await page.locator('.tailoring-hub-category').count(),2);
-   assert.deepEqual(await page.locator('.tailoring-hub-category').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['/mensuits/','/womensuits/']);
+   assert.equal(await page.locator('h1').innerText(),'Custom Tailoring & Clothing Services');assert.equal(await page.locator('.s01-steps li').count(),4);assert.equal(await page.locator('.tailoring-hub-category').count(),0);
+   assert.deepEqual(await page.locator('.related-service a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['/suits/','/services/alterations/','/services/garment-care/']);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));result.views.push({width,status:'PASS'});
  }
  await page.setViewportSize({width:390,height:900});const trigger=page.locator('.service-hero-actions a').first();await trigger.click();await page.locator('#mrCustomerFormPopup').waitFor({state:'visible'});

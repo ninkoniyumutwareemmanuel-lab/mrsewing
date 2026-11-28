@@ -12,6 +12,7 @@ const out = process.env.REVIEW_ARTIFACTS || '/tmp/mrsewing-service-landings';
 const cfg = JSON.parse(fs.readFileSync(path.join(root, '_data/service-contact-actions.json')));
 const business = JSON.parse(fs.readFileSync(path.join(root, '_data/business.json')));
 const phone = business.telephone.replace(/\D/g, '');
+const whatsappLabel = require('../_data/customer-interface-labels.json').actions.whatsapp;
 const widths = [320, 390, 768, 1440];
 const result = {layer: 'local Chromium, external handoffs mocked', widths, pages: [], errors: [], missing: [], handoffs: [], accessibility: [], realMessages: false, realSubmissions: false};
 (async () => {
@@ -45,7 +46,7 @@ const result = {layer: 'local Chromium, external handoffs mocked', widths, pages
         assert.equal(await page.locator('main h1').count(), 1);
         assert.equal(await page.locator('.service-hero-actions a').count(), 1);
         const hero = page.locator('.service-hero-actions a');
-        assert.equal(await hero.innerText(), 'Contact Us on WhatsApp');
+        assert.equal(await hero.innerText(), whatsappLabel);
         assert.equal(await page.locator('.service-hero-photo img').evaluate(image => image.complete && image.naturalWidth > 0), true);
         assert(!/VIP Subscription|being developed/.test(await page.locator('.service-overview').innerText()));
         if (id === 'mobile-fitting') {
@@ -53,7 +54,7 @@ const result = {layer: 'local Chromium, external handoffs mocked', widths, pages
           for (const text of ['Order Measurement Visit', 'Consultation & Fitting', 'Independent Tailoring Assistance', 'five people and three hours']) assert((await page.locator('main').innerText()).includes(text), text);
         }
         if (id === 'alterations' || id === 'garment-care') {
-          assert.equal(await page.locator('.service-combined a').innerText(), 'Contact Us on WhatsApp');
+          assert.equal(await page.locator('.service-combined a').innerText(), whatsappLabel);
           assert((await page.locator('.service-combined').innerText()).includes('not charged twice'));
         }
         await page.screenshot({path:path.join(out, id + '-' + width + '.png'), fullPage:true});
@@ -87,12 +88,12 @@ const result = {layer: 'local Chromium, external handoffs mocked', widths, pages
         await overflow();
         result.pages.push({id, width, status:'PASS', exactMessage:true, officialDestination:true, retainedForm:true, overflowing:false});
       }
-      await visit('/services/custom-tailoring/');
-      const card = page.locator('.tailoring-hub-combined');
+      await visit('/services/alterations/');
+      const card = page.locator('.service-combined');
       await card.scrollIntoViewIfNeeded();
       await overflow();
       await page.screenshot({path:path.join(out, 'combined-' + width + '.png'), fullPage:false});
-      assert.equal(await card.locator('a').innerText(), 'Contact Us on WhatsApp');
+      assert.equal(await card.locator('a').innerText(), whatsappLabel);
       const openedCombined = context.waitForEvent('request', {predicate:r=>new URL(r.url()).hostname==='wa.me'});
       await card.locator('a').click();
       const combinedRequest = await openedCombined;

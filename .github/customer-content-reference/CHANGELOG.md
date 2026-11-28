@@ -175,3 +175,6 @@ Preservepriorprefixes;recordexactGoogleIDs,supportedminimaltracking,freshconsent
 
 ##2026-11-28-01 — V1 rebuild Phase1 acceptance and Phase2A
 Owner accepts private homepage foundation and authorizes only Custom Tailoring next. Preserve all older snapshots and approved commercial facts. Record independent S01/I01 ownership and permanent commit/deploy/link/report/review-stop requirement. No Main/live or advertising changes.
+
+##2026-11-28-02 — Service architecture clarification and Phase2B
+Newowner directive authorizes independentSuits and required sharedfoundations, removesCombined main-department role, schedulesShopdevelopment and preservescommercial/security gates. Previoussnapshots retained as prefixes; no new prices/legal policy or productionauthorization.

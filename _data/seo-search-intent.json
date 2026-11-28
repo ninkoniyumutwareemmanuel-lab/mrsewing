@@ -364,6 +364,17 @@
       "primaryTopic": "Blue Jacket, Dark Foundation",
       "secondaryTopics": [],
       "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
+    },
+    {
+      "route": "/suits/",
+      "primaryTopic": "suits in Kigali and Rwanda",
+      "secondaryTopics": [
+        "custom-made suits",
+        "wedding and groom suits",
+        "business and formal suits",
+        "suit fabrics and fittings"
+      ],
+      "basis": "V1 SEO master I01 and owner Service Page Architecture Directive28November2026; substantive information hub, independent from custom clothing and gender/style galleries. Candidate search intent, no invented demand/ranking data."
     }
   ],
   "temporarilyExcludedPages": {

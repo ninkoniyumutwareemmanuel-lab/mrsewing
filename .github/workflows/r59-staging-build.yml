@@ -46,6 +46,8 @@ jobs:
           python tests/homepage_metadata.py
           python tests/homepage_architecture.py
           python tests/custom_tailoring_architecture.py
+          python tests/service_options.py
+          python tests/suits_homepage.py
           python tests/business_settings_sync.py
           python tests/content_offers.py
           python tests/media_publication_order.py
@@ -84,7 +86,9 @@ jobs:
       - name: Verify shared fabric validation and portable evidence output
         run: node tests/shared-fabric-validation.mjs
       - name: Verify quotation deadline, measurement and delivery validation
-        run: node tests/quotation-completion-validation.mjs
+        run: |
+          node tests/quotation-completion-validation.mjs
+          node tests/direct-suit-validation.mjs
       - name: Verify the recovered fabric catalogue payload
         run: node tests/recovery_fabric_validation.mjs
       - name: Verify draft Shop request rejection
@@ -117,6 +121,8 @@ jobs:
           name: r59-staging-browser-screenshots
           path: |
             artifacts/r59-browser/*.png
+            artifacts/direct-suit/*.png
+            artifacts/announcement-layout/*.png
             artifacts/r55-terms/*.png
             artifacts/recovery-fabric/*.png
             artifacts/recovery-journeys/*.png

@@ -5,7 +5,7 @@
  if(window.parent!==window||!window.HTMLDialogElement)return;
  const reviewPath='/services/custom-tailoring/selected-designs/';
  const permitted=p=>[reviewPath,'/services/custom-tailoring/fabric/','/request/'].includes(p)||p.startsWith('/guides/fabrics/');
- const browsing=p=>p==='/services/custom-tailoring/'||p==='/collections/'||/^\/(men|women)suits\//.test(p)||/^\/collections\/designs\//.test(p);
+ const browsing=p=>p==='/suits/'||p==='/services/custom-tailoring/'||p==='/collections/'||/^\/(men|women)suits\//.test(p)||/^\/collections\/designs\//.test(p);
  if(!browsing(location.pathname))return;
  let dialog,frame,title,progress,opener,lastURL='',quoteStep=0,frameHistory=[],resumeButton;
  const resumeKey='mrsewing-tailoring-dialog-v1',resumeTTL=30*60*1000;

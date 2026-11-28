@@ -8,7 +8,7 @@ const base=process.env.REVIEW_BASE_URL||'http://127.0.0.1:8020';
 const dest=process.env.REVIEW_ARTIFACTS||'artifacts/r59-browser';
 const shell=require('../_data/site-shell.json'),labels=require('../_data/customer-interface-labels.json'),homepageContent=require('../_data/homepage-content.json');
 const serviceMessages=require('../_data/service-contact-actions.json').messages;
-assert.deepEqual(shell.serviceNavigation,['custom-tailoring','alterations','garment-care','combined'],'Phase1 primary services approved in central projection');
+assert.deepEqual(shell.serviceNavigation,['custom-tailoring','suits','alterations','garment-care'],'Phase1 primary services approved in central projection');
 (async()=>{
  fs.mkdirSync(dest,{recursive:true});
  const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_BINARY?{executablePath:process.env.CHROMIUM_BINARY}:{}),args:['--no-sandbox']});
@@ -114,10 +114,9 @@ assert.deepEqual(shell.serviceNavigation,['custom-tailoring','alterations','garm
    }
    await page.goto(base+'/services/custom-tailoring/',{waitUntil:'domcontentloaded'});
    assert.equal((await page.locator('h1').innerText()).trim(),'Custom Tailoring & Clothing Services');
-   const categories=page.locator('.tailoring-hub-category');
-   assert.equal(await categories.count(),2,'exactly two current clothing category cards');
-   assert.equal(await categories.nth(0).getAttribute('href'),'/mensuits/');
-   assert.equal(await categories.nth(1).getAttribute('href'),'/womensuits/');
+   assert.equal(await page.locator('.tailoring-hub-category').count(),0,'S01 delegates suit browsing to its independent hub');
+   assert.equal(await page.locator('.related-service').count(),3,'three contextual related services');
+   assert.equal(await page.locator('.related-service a[href="/suits/"]').count(),1);
    assert.equal(await page.locator('.tailoring-hub-service').count(),0,'S01 is custom clothing, not another service overview');
    assert.equal(await page.locator('.tailoring-hub-fact').count(),4,'four customer policy facts');
    assert.equal(await page.locator('.s01-steps li').count(),4,'four actual customer journey steps');

@@ -32,6 +32,12 @@
         "action": "Explore tailoring services"
       },
       {
+        "destinationId": "suits",
+        "kicker": "Made for your occasion",
+        "description": "Plan a custom-made suit, compare supported styles and discuss fabric, measurements, fittings and a quotation.",
+        "action": "Explore suit tailoring"
+      },
+      {
         "destinationId": "alterations",
         "kicker": "Improve the fit",
         "description": "Discuss adjustments, resizing and repairs for existing garments. The work and fitting requirements are confirmed after assessment.",
@@ -42,19 +48,8 @@
         "kicker": "Care for your garments",
         "description": "Discuss professional garment care and cleaning, with treatment and service arrangements confirmed after garment assessment.",
         "action": "Explore garment care"
-      },
-      {
-        "destinationId": "combined",
-        "kicker": "One coordinated enquiry",
-        "description": "Arrange garment repairs and cleaning together. Each service is assessed and quoted individually; additional work needs your approval.",
-        "action": "Contact Us on WhatsApp"
       }
     ]
-  },
-  "suits": {
-    "title": "Explore Suit Tailoring",
-    "description": "Discuss men's and women's suits, fabric options, measurements and fittings.",
-    "action": "Explore suit options"
   },
   "feature": {
     "title": "Made for your style",

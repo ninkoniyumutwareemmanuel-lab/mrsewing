@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOMAIN = "https://mrsewingfashion.com"
 CORE = [
     "/services/custom-tailoring/",
+    "/suits/",
     "/services/alterations/",
     "/services/garment-care/",
     "/mensuits/",
@@ -30,12 +31,13 @@ for route in CORE:
 
 # Crawlers must discover core service pages through normal text links,
 # not only JavaScript actions or a sitemap.
-for route in CORE[:3]:
+for route in CORE[:4]:
     assert 'href="' + route + '"' in home, ("homepage link", route)
 for route in ("/mensuits/", "/womensuits/"):
-    assert 'href="' + route + '"' in hub, ("tailoring hub category link", route)
+    assert 'href="' + route + '"' in (ROOT / 'suits/index.html').read_text(), ("independent suits category link", route)
+assert 'href="/suits/"' in hub, 'Custom Tailoring links to the independent suit information page'
 
 headers = (ROOT / "_headers").read_text()
 assert "https://mrsewing-staging.pages.dev/*" in headers
 assert "X-Robots-Tag: noindex, nofollow, noarchive" in headers
-print("PASS: 7 core service routes have sitemap, canonical, indexable production metadata, H1, and crawlable links; staging still noindex.")
+print("PASS: 8 core service routes have sitemap, canonical, indexable production metadata, H1, and crawlable links; staging still noindex.")

@@ -21,6 +21,7 @@ INDEXABLE_ROUTES = {
     *_public_shop_categories,
     '/',
     '/services/custom-tailoring/',
+    '/suits/',
     '/services/alterations/',
     '/services/garment-care/',
     '/services/mobile-fitting/',
@@ -66,7 +67,7 @@ def finalize(source,path):
     for asset in ['customer-site.js','request-draft.js','customer-refinements.js']:
         source=re.sub(r'src="/assets/'+re.escape(asset)+r'(?:\?v=[^"]*)?"','src="/assets/'+asset+'?v=staging-r49"',source)
     source=re.sub(r'<script id="designSelectionData".*?</script>|<script src="/assets/design-selections.js[^"]*" defer></script>|<link rel="stylesheet" href="/assets/design-selections.css[^\"]*">','',source,flags=re.S)
-    if route=='/collections/' or route.startswith(('/mensuits/','/womensuits/','/collections/designs/','/services/custom-tailoring/','/request/','/our-work/','/guides/fabrics/')):
+    if route in {'/collections/','/suits/'} or route.startswith(('/mensuits/','/womensuits/','/collections/designs/','/services/custom-tailoring/','/request/','/our-work/','/guides/fabrics/')):
         refs=json.loads((ROOT/'_data/request-reference-allowlist.json').read_text());slugs={d['id']:d['slug'] for d in json.loads((ROOT/'_data/collection-designs.json').read_text())['designs']}
         for id,d in refs.items():d['id']=id;d['route']='/collections/designs/'+slugs[id]+'/'
         from customer_policies import facts as _facts

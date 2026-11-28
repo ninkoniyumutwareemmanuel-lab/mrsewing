@@ -57,7 +57,7 @@ class SiteShellTests(unittest.TestCase):
         header = self.render('header')
         config = shell.configuration(self.fixture)
         self.assertEqual(config['primaryNavigation'], ['home', 'services', 'suits', 'showroom', 'our-work', 'about', 'contact'])
-        self.assertEqual(config['serviceNavigation'], ['custom-tailoring', 'alterations', 'garment-care', 'combined'])
+        self.assertEqual(config['serviceNavigation'], ['custom-tailoring', 'suits', 'alterations', 'garment-care'])
         self.assertIn('id="home-navigation"', header)
         self.assertIn('class="home-menu-toggle"', header)
         self.assertIn('aria-expanded="false" aria-controls="home-navigation"', header)
@@ -75,8 +75,10 @@ class SiteShellTests(unittest.TestCase):
         footer = self.render('footer')
         self.assertIn('href="tel:+250 700 000 123"', footer)
         self.assertIn('href="mailto:synthetic@example.invalid"', footer)
+        # Combined assistance is a contextual option, no longer a primary
+        # header/footer department. Its shared destination must still update.
+        self.assertIn('https://wa.me/250700000123?text=', shell.destination('combined', self.fixture)['href'])
         for name in ('header', 'footer'):
-            self.assertIn('https://wa.me/250700000123?text=', self.render(name))
             self.assertNotIn('https://wa.me/250787411501', self.render(name))
         combined = shell.destination('combined', self.fixture)
         self.assertEqual(parse_qs(urlsplit(combined['href']).query)['text'], [shell.read('service-contact-actions.json', self.fixture)['messages']['combined']])
@@ -106,7 +108,7 @@ class SiteShellTests(unittest.TestCase):
 
     def test_legacy_destinations_and_interim_routes_are_genuine(self):
         config = shell.configuration()
-        self.assertEqual(shell.destination('suits')['href'], '/services/custom-tailoring/#tailoring-hub-categories')
+        self.assertEqual(shell.destination('suits')['href'], '/suits/')
         self.assertIn('id="tailoring-hub-categories"', (ROOT / 'services/custom-tailoring/index.html').read_text())
         self.assertTrue(shell.destination('combined')['href'].startswith('https://wa.me/'))
         for key, entry in config['destinations'].items():
@@ -118,13 +120,11 @@ class SiteShellTests(unittest.TestCase):
         for route in ('/services/vip/', '/services/mobile-fitting/', '/measurements/', '/guides/fabrics/', '/faq/', '/terms-and-conditions/', '/privacy-policy/', '/refund-policy/', '/loyalty-program/', '/referral-program/'):
             self.assertIn('href="' + route + '"', footer)
 
-    def test_same_shell_adapter_and_preserved_five_service_about_picker(self):
+    def test_same_shell_adapter_and_central_four_service_about_picker(self):
         self.assertEqual(shared_components.header('/'), component('header', '/'))
         self.assertEqual(shared_components.footer(), component('footer') + '<script src="/assets/request-context.js" defer></script>')
         picker = shared_components.services_picker()
-        self.assertEqual(len(Navigation(picker).links), 5)
-        self.assertIn('/services/vip/', picker)
-        self.assertIn('/services/mobile-fitting/', picker)
+        self.assertEqual([x['href'] for x in Navigation(picker).links], [shell.destination(key)['href'] for key in shell.configuration()['serviceNavigation']])
         for name in ('header', 'footer'):
             self.assertNotIn('{{', component(name))
 

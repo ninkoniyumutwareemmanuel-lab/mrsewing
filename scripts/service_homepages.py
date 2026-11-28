@@ -1,0 +1,103 @@
+"""Shared presentation for service homepages; no second policy/form authority."""
+from html import escape
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def text(value):
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError('Service content must be non-empty text')
+    return escape(value, quote=True)
+
+
+def page_link(route, label, css='home-text-link'):
+    from service_options import _route
+    return '<a class="' + text(css) + '" href="' + text(_route(route)) + '">' + text(label) + '</a>'
+
+
+def actions(department):
+    from customer_interface import action
+    from service_landings import whatsapp_url
+    suit = department == 'suits'
+    quote_route = '/request/custom-tailoring/?suit=1' if suit else '/services/custom-tailoring/special-order/'
+    label = action('requestSuitQuote') if suit else action('requestQuote')
+    return page_link(quote_route, label, 'home-button home-button-gold') + '<a class="home-button service-chat-button" href="' + text(whatsapp_url('suits' if suit else 'special-order')) + '">' + text(action('whatsapp')) + '</a>'
+
+
+def hero(department, record):
+    from customer_site import hero as existing_hero, service_map
+    service = service_map()['custom-tailoring']
+    cover = existing_hero('custom-tailoring')
+    cover = cover.replace('<h1>' + escape(service['title']) + '</h1>', '<h1>' + text(record['title']) + '</h1>', 1)
+    cover = cover.replace(escape(service['intro']), text(record['description']), 1)
+    return re.sub(r'(<div class="service-hero-actions">).*?(</div>)', lambda m: m[1] + actions(department) + m[2], cover, count=1, flags=re.S)
+
+
+def section(ident, record, body):
+    return '<section class="service-information" aria-labelledby="' + text(ident) + '"><h2 id="' + text(ident) + '">' + text(record['title']) + '</h2>' + ('<p>' + text(record['description']) + '</p>' if record.get('description') else '') + body + '</section>'
+
+
+class Plain(HTMLParser):
+    def __init__(self, value):
+        super().__init__(); self.parts = []; self.feed(value)
+    def handle_data(self, value):
+        self.parts.append(value)
+
+
+def faq_section(ids, title, ident):
+    """Reuse published FAQ identities and expanded answers, never new copies."""
+    from customer_information import expand
+    source = json.loads((ROOT / '_data/customer-faqs.json').read_text())
+    rows = []
+    for key in ids:
+        row = source['questions'][key]
+        topic = next((t for t in source['topics'] if t.get('published', True) and key in t['questions']), None)
+        if not row.get('published', True) or not topic:
+            continue
+        answer = ' '.join(' '.join(Plain(expand(row['answer'])).parts).split())
+        rows.append('<details class="service-information-detail"><summary>' + text(row['question']) + '</summary><p>' + text(answer) + '</p>' + page_link('/faq/' + topic['slug'] + '/#' + key, 'Read the full answer') + '</details>')
+    return section(ident, {'title': title}, ''.join(rows)) if rows else ''
+
+
+def suits_content():
+    from customer_policies import facts
+    from public_content import public_texts
+    from service_options import render, related_cards
+    from build_collections import load
+    from clothing_categories import active
+    data = json.loads((ROOT / '_data/suits-homepage.json').read_text())
+    if data.get('schemaVersion') != 1 or data.get('pageId') != 'I01':
+        raise ValueError('Unsupported Suits homepage content')
+    rules = public_texts(facts()['texts'])
+    policy = lambda keys: ''.join('<p>' + text(rules[key]) + '</p>' for key in keys)
+    parts = [hero('suits', data['hero'])]
+    parts.append(section('suit-tailoring', data['scope'], '<div class="service-editorial-grid">' + ''.join('<article><h3>' + text(item['title']) + '</h3><p>' + text(item['description']) + '</p></article>' for item in data['scope']['items']) + '</div>'))
+    parts.append(section('suit-types', data['types'], '<p>' + page_link('/mensuits/', "Explore Men's Suits") + ' · ' + page_link('/womensuits/', "Explore Women's Suits") + '</p>'))
+    parts.append(section('suit-pricing', data['pricing'], policy(data['pricing']['policyKeys']) + page_link('/benefits/', data['pricing']['benefitsLabel'])))
+    prep = data['preparation']
+    parts.append(section('suit-fabrics', prep, page_link('/guides/fabrics/', 'Explore Fabrics & Customisation') + '<details class="service-information-detail"><summary>Customer-supplied fabric conditions</summary>' + policy(['policyOwnFabric']) + '</details>'))
+    parts.append(section('suit-measurements', {'title': prep['measurementsTitle']}, policy([prep['measurementsPolicyKey'], prep['onlinePolicyKey']]) + page_link('/measurements/', 'Read Measurements & Fittings')))
+    parts.append(section('suit-production', data['production'], policy(data['production']['policyKeys'])))
+    details = ''.join('<details class="service-information-detail"><summary>' + text(item['title']) + '</summary>' + policy(item['policyKeys']) + '</details>' for item in data['payment']['details'])
+    parts.append(section('suit-payment', data['payment'], policy(data['payment']['policyKeys']) + details + '<p>' + page_link('/terms-and-conditions/current/', 'Terms & Conditions') + ' · ' + page_link('/refund-policy/', 'Refunds & Cancellations') + '</p>'))
+    parts.append(render('suits'))
+    cards = []
+    for category in active(load()[0]):
+        if category['filterField'] != 'gender' or category['filterValue'] not in {'men', 'women'}:
+            continue
+        label = "Explore Men's Suits" if category['filterValue'] == 'men' else "Explore Women's Suits"
+        cards.append('<article><h3>' + text(category['name']) + '</h3><p>' + text(category['description']) + '</p>' + page_link(category['landingRoute'], label) + '</article>')
+    if cards:
+        parts.append(section('suit-categories', data['categories'], '<div class="suit-category-grid">' + ''.join(cards) + '</div><p>' + page_link('/request/custom-tailoring/?suit=1', 'Request a Suit Quotation', 'home-button home-button-gold') + '</p>'))
+    parts.append(related_cards(data['related'], 'Suit-Related Services', 'suit-related-services'))
+    parts.append(faq_section(data['faqIds'], 'Suit Tailoring FAQs', 'suit-faqs'))
+    parts.append(section('suit-enquiry', data['final'], '<div class="service-hero-actions">' + actions('suits') + '</div>'))
+    return '<div class="service-homepage suits-homepage">' + ''.join(parts) + '</div>'
+
+
+def styletext():
+    return (ROOT / '_templates/service-homepages.css').read_text()

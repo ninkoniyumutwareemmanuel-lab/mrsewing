@@ -46,19 +46,13 @@ class HomepageArchitectureTests(unittest.TestCase):
         self.assertNotIn('Fixture copy', render())
         self.assertNotIn(data['information']['cards'][0]['description'], (ROOT / '_templates/homepage-tailoring.html').read_text())
 
-    def test_four_primary_cards_and_safe_interim_suits(self):
+    def test_four_independent_service_cards_without_a_combined_department(self):
         sections = homepage_content.render_sections()
         doc = Elements(sections['services'])
         cards = [a for t, a in doc.elements if t == 'a' and 'tailoring-primary-card' in a.get('class', '').split()]
         self.assertEqual(len(cards), 4)
-        self.assertEqual([a['href'] for a in cards[:3]], ['/services/custom-tailoring/', '/services/alterations/', '/services/garment-care/'])
-        wa = urlsplit(cards[3]['href'])
-        self.assertEqual(wa.netloc, 'wa.me')
-        business = json.loads((ROOT / '_data/business.json').read_text())
-        self.assertEqual(wa.path, '/' + re.sub(r'\D', '', business['telephone']))
-        self.assertEqual(parse_qs(wa.query)['text'], [json.loads((ROOT / '_data/service-contact-actions.json').read_text())['messages']['combined']])
-        self.assertIn('/services/custom-tailoring/#tailoring-hub-categories', sections['services'])
-        self.assertNotIn('href="/suits/"', sections['services'])
+        self.assertEqual([a['href'] for a in cards], ['/services/custom-tailoring/', '/suits/', '/services/alterations/', '/services/garment-care/'])
+        self.assertNotIn('home-suits-entry', sections['services'])
         self.assertNotIn('href="/shop/', render())
 
     def test_feature_resolves_only_eligible_library_records_and_existing_image(self):
@@ -100,10 +94,16 @@ class HomepageArchitectureTests(unittest.TestCase):
         output = finalize(render(), ROOT / 'index.html')
         form = lambda s: re.search(r'<form\b[^>]*id="supportForm".*?</form>', s, re.S).group()
         self.assertEqual(form(output), form(old('index.html')))
-        for filename in ('_templates/homepage-corrective.js', '_templates/customer-tracking.js', '_templates/enquiry-measurement.js', '_templates/whatsapp-consent.js', '_templates/design-selections.js', '_data/customer-policy-facts.json', '_data/advertising-measurement.json', '_data/selected-design-request-config.json'):
+        # Selection navigation is intentionally moved to the real Suits parent;
+        # behavioral suites retain its payload/state/expiry protections.
+        for filename in ('_templates/homepage-corrective.js', '_templates/customer-tracking.js', '_templates/enquiry-measurement.js', '_templates/whatsapp-consent.js', '_data/customer-policy-facts.json', '_data/selected-design-request-config.json'):
             path = ROOT / filename
             if path.is_file():
                 self.assertEqual(path.read_text(), old(filename), filename)
+        tracking = json.loads((ROOT / '_data/advertising-measurement.json').read_text())
+        previous = json.loads(old('_data/advertising-measurement.json'))
+        self.assertEqual(tracking.pop('publicReferrerPaths'), previous.pop('publicReferrerPaths') + ['/suits/'])
+        self.assertEqual(tracking, previous, 'No tracking identifiers, consent, account or conversion changes')
         for name in ('Standard Order', 'Express Order', 'VIP Order', 'Loyalty Programme', 'Referral Programme', 'Payment Methods', 'Customer <em>Support</em>'):
             self.assertIn(name, output)
 

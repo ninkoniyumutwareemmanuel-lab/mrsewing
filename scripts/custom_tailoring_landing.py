@@ -1,7 +1,7 @@
 """S01 editorial projection; business rules, media and form contracts stay shared.
 
-Custom clothing owns this page. Suits information belongs to the queued I01 hub;
-until it is approved the existing category anchor keeps its useful destinations.
+Custom clothing owns this page. Suits information belongs to the independent
+I01 hub; old heading anchors remain compatible with shared links.
 """
 from html import escape
 import json
@@ -48,27 +48,19 @@ def section(ident, record, body):
 
 
 def actions():
-    from customer_interface import action
-    from service_landings import contact_link
-    # Existing Special Tailoring is the direct custom-clothing enquiry. No new
-    # form, selection storage, provider or WhatsApp implementation is introduced.
-    return page_link('/services/custom-tailoring/special-order/', action('requestQuote'), 'home-button home-button-gold') + contact_link('special-order', 'home-button s01-secondary')
+    return __import__('service_homepages').actions('custom-tailoring')
 
 
 def render(service, hero):
-    from build_collections import load, picture
-    from clothing_categories import active
     from customer_policies import facts
     from public_content import public_texts
-    from customer_interface import action
+    from service_options import render as options, related_cards
+    from service_homepages import hero as service_hero, faq_section
 
     data = content_data()
     policy = facts()
     texts = public_texts(policy['texts'])
-    cover = hero('custom-tailoring')
-    cover = cover.replace('<h1>' + escape(service['title']) + '</h1>', '<h1>' + text(data['hero']['title']) + '</h1>', 1)
-    cover = cover.replace(escape(service['intro']), text(data['hero']['description']), 1)
-    cover = re.sub(r'(<div class="service-hero-actions">).*?(</div>)', lambda match: match[1] + actions() + match[2], cover, count=1, flags=re.S)
+    cover = service_hero('custom-tailoring', data['hero'])
 
     scope = '<div class="s01-columns">' + ''.join('<article><h3>' + text(item['title']) + '</h3>' + paragraph(item['description']) + '</article>' for item in data['scope']['items']) + '</div>'
     prep = data['preparation']
@@ -89,14 +81,7 @@ def render(service, hero):
     conditions += paragraph('Full payment must be verified before garment release. Read the payment guidance and applicable Terms before confirming your order.')
     conditions += page_link('/customer-information/', 'Read order & payment guidance')
 
-    cards = []
-    # This uses the single gated category/design catalogue, never a second list
-    # of garment photographs. Keep category orientation before design selection.
-    for category in active(load()[0]):
-        route = category.get('landingRoute', category['url'])
-        page_link(route, category['name'])  # Validate centrally configured routes.
-        cards.append('<a class="tailoring-hub-category" href="' + text(route) + '">' + picture(category['cover']['images'][0]) + '<span><h3>' + text(category['name']) + '</h3><strong>' + text(action('browseDesigns')) + '<span aria-hidden="true"> →</span></strong></span></a>')
-    suits = '<div class="tailoring-hub-category-grid">' + ''.join(cards) + '</div>' + page_link('/collections/', 'Browse All Designs in the Showroom')
+    related = related_cards(data['related'], 'Related Services', 'tailoring-hub-categories')
     support = '<ul class="s01-guidance-links">' + ''.join('<li>' + page_link(item['href'], item['label']) + '</li>' for item in data['support']['links']) + '</ul>'
     final = '<div class="service-hero-actions">' + actions() + '</div><p class="s01-related">Need work on an existing garment? ' + page_link('/services/alterations/', 'Alterations & Repairs') + ' · ' + page_link('/services/garment-care/', 'Garment Care') + '</p>'
-    return cover + '<div class="s01-content">' + section('custom-clothing', data['scope'], scope) + section('fabric-and-fitting', prep, preparation) + section('tailoring-process', data['process'], process) + section('tailoring-conditions', data['conditions'], conditions) + section('tailoring-hub-categories', data['suits'], suits) + section('tailoring-guidance', data['support'], support) + section('tailoring-enquiry', data['final'], final) + '</div>'
+    return cover + '<div class="s01-content">' + section('custom-clothing', data['scope'], scope) + section('fabric-and-fitting', prep, preparation) + section('tailoring-pricing', data['pricing'], page_link('/customer-information/', 'Read quotation & order guidance')) + section('tailoring-process', data['process'], process) + section('tailoring-conditions', data['conditions'], conditions) + options('custom-tailoring') + related + section('tailoring-guidance', data['support'], support) + faq_section(data['faqIds'], 'Custom Tailoring FAQs', 'custom-tailoring-faqs') + section('tailoring-enquiry', data['final'], final) + '</div>'

@@ -3,7 +3,7 @@
   "source": "Owner website experience instruction, 26 November 2026; interface terminology only, not commercial policy.",
   "actions": {
     "contact": "Contact Us",
-    "whatsapp": "Contact Us on WhatsApp",
+    "whatsapp": "Chat on WhatsApp",
     "selectDesign": "Select This Design",
     "browseDesigns": "Browse Designs",
     "continue": "Continue",
@@ -14,7 +14,8 @@
     "shareDesigns": "Share Designs",
     "removeDesign": "Remove Design",
     "loadMore": "Load More",
-    "exploreCollection": "Explore Collection"
+    "exploreCollection": "Explore Collection",
+    "requestSuitQuote": "Request a Suit Quotation"
   },
   "services": {
     "custom-tailoring": "Custom Tailoring",

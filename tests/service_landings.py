@@ -21,7 +21,7 @@ for ident in ['alterations', 'garment-care', 'mobile-fitting', 'vip']:
     assert url.path == '/' + phone
     assert parse_qs(url.query)['text'] == [actions['messages'][ident]]
     header = hero(ident)
-    assert 'Contact Us on WhatsApp' in header
+    assert actions['label'] in header
     assert unescape(whatsapp_url(ident)) in unescape(header)
     page = service_page(ident)
     assert '<h1>' + service_map()[ident]['title'].replace('&', '&amp;') + '</h1>' in page

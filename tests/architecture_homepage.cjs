@@ -26,13 +26,12 @@ let browser,page;
   assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('h1').innerText(),'Professional Tailoring & Custom-Made Clothing');
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://mrsewingfashion.com/');
   assert.equal(await page.locator('.tailoring-primary-card').count(),4);
-  assert.deepEqual(await page.locator('.tailoring-primary-card h3').allTextContents(),['Custom Tailoring','Alterations & Repairs','Garment Care','Garment Repair & Care']);
+  assert.deepEqual(await page.locator('.tailoring-primary-card h3').allTextContents(),['Custom Tailoring','Suits','Alterations & Repairs','Garment Care']);
   const cards=await page.locator('.tailoring-primary-card').evaluateAll(a=>a.map(x=>x.href));
-  assert.deepEqual(cards.slice(0,3).map(u=>new URL(u).pathname),['/services/custom-tailoring/','/services/alterations/','/services/garment-care/']);
-  for(const href of cards.slice(0,3)){const response=await ctx.request.get(href);assert.equal(response.status(),200);}
-  const combined=new URL(cards[3]);assert.equal(combined.origin,BASE);assert.equal(combined.pathname,'/whatsapp/');assert.equal(combined.searchParams.get('text'),'Hello Mr Sewing Fashion, I need both garment repairs and professional cleaning.');
-  assert.equal(await page.locator('.home-suits-entry').getAttribute('href'),'/services/custom-tailoring/#tailoring-hub-categories');
-  const suitLanding=await ctx.request.get(BASE+'/services/custom-tailoring/');assert((await suitLanding.text()).includes('id="tailoring-hub-categories"'));
+  assert.deepEqual(cards.map(u=>new URL(u).pathname),['/services/custom-tailoring/','/suits/','/services/alterations/','/services/garment-care/']);
+  for(const href of cards){const response=await ctx.request.get(href);assert.equal(response.status(),200);}
+  assert.equal(await page.locator('.home-suits-entry').count(),0,'no duplicate suit entry');
+  const suitLanding=await ctx.request.get(BASE+'/suits/');assert((await suitLanding.text()).includes('id="suit-categories"'));
   const primary=page.locator('#home-navigation>ul>li');
   assert.equal(await primary.count(),7);assert.deepEqual(await primary.evaluateAll(li=>li.map(x=>x.querySelector(':scope>a,:scope>details>summary').textContent.trim().replace(/\s*⌄$/,''))),['Home','Services','Suits','Showroom','Our Work','About Us','Contact Us']);
   assert.equal(await page.locator('#home-navigation .services-dropdown a').count(),4);
@@ -68,7 +67,7 @@ let browser,page;
  await page.locator('#tailoring-final a[href="/request/?general=1"]').click();await page.locator('#mrCustomerFormPopup').waitFor({state:'visible'});await page.frameLocator('#mrCustomerFormFrame').locator('#customerRequestForm').waitFor({state:'visible'});assert.equal(await page.frameLocator('#mrCustomerFormFrame').locator('#requestConsent').isChecked(),false);
  await page.screenshot({path:path.join(OUT,'homepage-quote-dialog-390.png')});await page.locator('#mrCustomerFormPopup button').first().click();assert(await page.locator('#mrCustomerFormPopup').isHidden());
  result.checks.push({name:'Homepage general quotation opens existing reusable dialog and closes',status:'PASS'});
- await page.locator('.tailoring-primary-card').nth(3).click();
+ await page.goto(BASE+'/services/alterations/',{waitUntil:'load'});await page.locator('.service-combined a').click();
  await page.waitForTimeout(100);assert.equal(handoffs.length,1);assert.equal(new URL(handoffs[0]).searchParams.get('text'),combinedMessage());
  result.checks.push({name:'Combined service deliberately opens one official WhatsApp contact URL; no message sent',status:'PASS'});
  await page.goto(BASE+'/',{waitUntil:'load'});

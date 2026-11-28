@@ -8,7 +8,7 @@ const shell=require('../_data/site-shell.json'),labels=require('../_data/custome
 const guides=require('../_data/homepage-guides.json').filter(item=>item.href);
 const messages=require('../_data/service-contact-actions.json').messages;
 const serviceNames=shell.serviceNavigation.map(key=>{const item=shell.destinations[key];return item.navLabel||labels.services[item.serviceId]||item.label;});
-assert.deepEqual(shell.serviceNavigation,['custom-tailoring','alterations','garment-care','combined'],'Phase1 approved primary service projection');
+assert.deepEqual(shell.serviceNavigation,['custom-tailoring','suits','alterations','garment-care'],'Phase1 approved primary service projection');
 const out = path.resolve(process.env.REVIEW_ARTIFACTS || 'artifacts/customer-navigation');
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
