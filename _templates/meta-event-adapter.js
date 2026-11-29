@@ -9,6 +9,12 @@
  window.__mrMetaEventAdapter=state;
  const seen=new Set(),pixelId=String(config.pixelId);
  const services=new Set(['custom-tailoring','alterations','garment-care','mobile-fitting','vip']);
+ const contactChannels={whatsapp_contact_click:'whatsapp',website_call_click:'telephone',email_contact_click:'email'};
+ const extendedMap={service_view:'ServiceView',design_selection:'DesignSelection',fabric_selection:'FabricSelection',request_started:'RequestStart',request_step_completed:'RequestProgress',email_contact_click:'Contact',directions_click:'DirectionsClick'};
+ const expanded=()=>window.MrCustomerTracking?.expandedConsentGranted?.()===true;
+ const publicPage=()=>window.MrCustomerTracking?.publicPageKey?.()||null;
+ const extendedSeen=new Set();let engagementTimer=null,engagementMs=0,lastTick=0,photoObserver=null;
+ const designRefs=new Set('MS-147 MS-148 MS-149 MS-150 MS-151 MS-117 MS-069 MS-139 MS-140 MS-141 MS-142 MS-096 MS-005 MS-006 MS-083 MS-143 MS-144 MS-145 MS-146 MS-007 MS-029 MS-030 MS-031 MS-032 MS-033 MS-034 MS-035 MS-036'.split(' '));
  const map={page_view:'PageView',design_view:'ViewContent',whatsapp_contact_click:'Contact',website_call_click:'Contact',quote_request_success:'Lead',lead_form_success:'Lead'};
  function eligible(){
   try{
@@ -39,30 +45,139 @@
   try{document.head.appendChild(script);}catch{state.scriptFailed=true;return false;}
   return true;
  }
+ // New activity events are Meta-only, limited to approved public routes and
+ // a fresh consent choice. Never read user text, raw hrefs, photo URLs or forms.
+ function publicParams(){
+  const path=publicPage();if(!path)return null;
+  const parts=path.split('/').filter(Boolean);
+  const group=parts[0]||'home';
+  const p={page_path:path,page_section:group};
+  if(group==='collections'&&parts[1]==='designs'&&parts[2])p.content_ids=[parts[2]];
+  if(group==='services'&&services.has(parts[1]))p.content_category=parts[1];
+  if(group==='mensuits'||group==='womensuits')p.collection=group;
+  if(group==='collections'&&parts.length===1){
+   const gender=new URLSearchParams(location.search).get('gender');
+   if(['men','women','all'].includes(gender))p.collection=gender;
+  }
+  return p;
+ }
+ function custom(name,identity,extra={}){
+  try{
+   if(!expanded()||!eligible()||!publicPage()||extendedSeen.size>=80)return;
+   const key=name+'|'+identity;if(extendedSeen.has(key)||!initialize())return;
+   const params=publicParams(),id=crypto.randomUUID();if(!params||!id)return;
+   extendedSeen.add(key);
+   window.fbq('trackCustom',name,{...params,...extra},{eventID:id});
+  }catch{}
+ }
+ function observePublicPhotos(){
+  if(photoObserver||typeof IntersectionObserver!=='function')return;
+  const path=publicPage(),selector=path==='/'?'.moving-gallery-card img':path==='/collections/'?'.show-card .design-preview img':/^\/collections\/designs\//.test(path||'')?'#open-photo img':'';
+  if(!selector)return;
+  photoObserver=new IntersectionObserver(entries=>{
+   for(const e of entries){
+    if(!expanded()||!eligible()||publicPage()!==path||document.visibilityState!=='visible'||!e.isIntersecting||e.intersectionRatio<0.5)continue;
+    const img=e.target;if(!img.complete||!img.naturalWidth)continue;
+    const card=img.closest('.moving-gallery-card,.show-card');
+    const id=card?.dataset.reference||card?.dataset.id;
+    if(designRefs.has(id)){
+     const group=card.closest('.collection-preview')?.getAttribute('aria-labelledby');
+     const section=['men-gallery-heading','women-gallery-heading'].includes(group)?group:'showroom';
+     custom('PhotoView',section+'|'+id,{content_ids:[id],gallery_section:section});
+    }else if(!card&&path.startsWith('/collections/designs/'))custom('PhotoView','primary',{photo_index:1});
+    photoObserver?.unobserve(img);
+   }
+  },{threshold:0.5});
+  document.querySelectorAll(selector).forEach(img=>{
+   photoObserver.observe(img);
+   if(!img.complete)img.addEventListener('load',()=>{if(photoObserver){photoObserver.unobserve(img);photoObserver.observe(img);}},{once:true});
+  });
+ }
+ function publicActivity(){
+  if(!expanded()||!eligible()||!publicPage())return;
+  const path=publicPage();
+  custom('PublicPageView',path);
+  if(path==='/collections/')custom('ShowroomView',path);
+  else if(/^\/(mensuits|womensuits)\//.test(path))custom('CollectionView',path);
+  else if(/^\/our-work\//.test(path))custom('PortfolioView',path);
+  else if(path.startsWith('/faq/'))custom('FAQView',path);
+  else if(path==='/guides/fabrics/')custom('FabricGuideView',path);
+  observePublicPhotos();
+  if(!engagementTimer&&engagementMs<30000){
+   lastTick=Date.now();
+   engagementTimer=setInterval(()=>{
+    const now=Date.now(),delta=Math.min(1000,Math.max(0,now-lastTick));lastTick=now;
+    if(!expanded()||!eligible()||!publicPage()||document.visibilityState!=='visible')return;
+    engagementMs+=delta;
+    if(engagementMs>=30000){custom('PageEngagement','30s',{visible_seconds:30});clearInterval(engagementTimer);engagementTimer=null;}
+   },1000);
+  }
+ }
+ document.addEventListener('scroll',()=>{
+  if(!expanded()||!eligible()||!publicPage())return;
+  const total=document.documentElement.scrollHeight-window.innerHeight;
+  if(total<100)return;
+  const percent=100*window.scrollY/total;
+  for(const n of [25,50,75,90])if(percent>=n)custom('ScrollDepth',String(n),{scroll_percent:n});
+ },{passive:true});
+ document.addEventListener('click',e=>{
+  if(!e.isTrusted||!expanded()||!eligible()||!publicPage())return;
+  const path=publicPage(),target=e.target.closest?.('button,a,summary');if(!target)return;
+  if(path==='/faq/'&&target.matches('#faq-common a,#faq-topics a')){
+   const candidates=[...document.querySelectorAll('#faq-common a,#faq-topics a')];
+   const n=candidates.indexOf(target);if(n>=0&&n<200)custom('FAQInteraction','topic-'+n,{item_index:n+1,faq_action:'topic_click'});
+  }else if(path.startsWith('/faq/')&&target.matches('details.faq-question > summary')&&!target.parentElement.open){
+   // Use the ordinal of a fixed public question, never question/search text.
+   const candidates=[...document.querySelectorAll('details.faq-question > summary')];
+   const n=candidates.indexOf(target);if(n>=0&&n<200)custom('FAQInteraction','answer-'+n,{item_index:n+1,faq_action:'answer_open'});
+  }
+  if(/^\/collections\/designs\//.test(path)&&target.matches('#open-photo,[data-photo]')){
+   const n=target.hasAttribute('data-photo')?Number(target.dataset.photo):0;
+   if(Number.isInteger(n)&&n>=0&&n<30)custom('PhotoOpen',String(n),{photo_index:n+1});
+  }
+  if(/^\/collections\/designs\//.test(path)&&target.matches('#photo-previous,#photo-next'))
+   custom('GalleryInteraction',target.id,{gallery_action:target.id==='photo-next'?'next':'previous'});
+  if(path==='/'&&target.matches('[data-gallery-motion-control]')){
+   const group=target.closest('.collection-preview')?.getAttribute('aria-labelledby');
+   if(['men-gallery-heading','women-gallery-heading'].includes(group))custom('GalleryInteraction',group,{gallery_section:group});
+  }
+ },true);
+ document.addEventListener('change',e=>{
+  if(publicPage()!=='/collections/'||!e.isTrusted)return;
+  const id=e.target?.id;
+  if(['style-filter','occasion-filter','color-filter','gender-filter'].includes(id))custom('FilterUse',id,{filter_type:id});
+ });
  window.addEventListener('mrsewing:tracking-consent',event=>{
   try{
    if(event.detail?.granted===false){
     if(state.initialized&&state.granted){window.fbq('consent','revoke');state.granted=false;}
+    if(engagementTimer){clearInterval(engagementTimer);engagementTimer=null;}engagementMs=0;
+    if(photoObserver){photoObserver.disconnect();photoObserver=null;}
     return;
    }
-   if(event.detail?.granted===true)initialize();
+   if(event.detail?.granted===true){initialize();publicActivity();}
   }catch{} // Advertising must never break a form or contact action.
  });
  window.addEventListener('mrsewing:customer-event',event=>{
   try{
    const value=event.detail;
-   if(!value||typeof value!=='object'||!Object.hasOwn(map,value.eventName)||
+   if(!value||typeof value!=='object'||(!Object.hasOwn(map,value.eventName)&&!(expanded()&&Object.hasOwn(extendedMap,value.eventName)))||
       typeof value.eventId!=='string'||!/^[A-Za-z0-9._:-]{1,128}$/.test(value.eventId)||!eligible())return;
-   const name=map[value.eventName],key=name+'|'+value.eventId;
+   const name=map[value.eventName]||extendedMap[value.eventName],key=name+'|'+value.eventId;
+   const isExtended=!Object.hasOwn(map,value.eventName);
+   if(isExtended&&!publicPage())return;
    if(seen.has(key)||!initialize())return;
-   const parameters={};
-   if(name==='Contact')parameters.intent_channel=value.eventName==='whatsapp_contact_click'?'whatsapp':'telephone';
+   const parameters=expanded()?(publicParams()||{}):{};
+   if(name==='Contact')parameters.intent_channel=contactChannels[value.eventName];
    if(name==='ViewContent')parameters.content_category='garment_design';
-   if(name==='Lead'&&services.has(value.service))parameters.content_category=value.service;
+   if((name==='Lead'||name==='ServiceView')&&services.has(value.service))parameters.content_category=value.service;
+   if(name==='FabricSelection'&&['choose','advice','own'].includes(value.fabricPreference))parameters.fabric_preference=value.fabricPreference;
+   if(name==='RequestProgress'&&Number.isInteger(value.step)&&value.step>=1&&value.step<=6)parameters.request_step=value.step;
    // Both quotation/general-lead inputs map to Lead and share this dedupe key;
    // root also chooses exactly one primary submission event.
    seen.add(key);
-   window.fbq('track',name,parameters,{eventID:value.eventId});
+   window.fbq(['PageView','ViewContent','Contact','Lead'].includes(name)?'track':'trackCustom',name,parameters,{eventID:value.eventId});
+   if(name==='PageView')publicActivity();
   }catch{}
  });
 })();
