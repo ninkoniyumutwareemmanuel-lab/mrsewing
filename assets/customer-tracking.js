@@ -21,7 +21,8 @@
  const remove=(storage,key)=>{try{storage.removeItem(key);}catch{}};
  function consentGranted(){const c=memoryChoice||read(localStore,consentKey);return c?.version===2&&c.choice==='accepted';}
  function expandedConsentGranted(){const c=memoryChoice||read(localStore,consentKey);return consentGranted()&&c?.scope==='public-activity-v2';}
- function publicPageKey(){return config.publicReferrerPaths.includes(location.pathname)&&!privateDocument()?location.pathname:null;}
+ const metaPublicRoutes=new Set([...config.publicReferrerPaths,...["/faq/prices-packages-payments/","/faq/express-tailoring/","/faq/booking-visiting/","/faq/custom-tailoring/","/faq/wedding-tailoring/","/faq/graduation-tailoring/","/faq/mobile-fitting/","/faq/alterations/","/faq/garment-care/","/faq/collections-designs/","/faq/measurements-fittings/","/faq/production-delivery/","/faq/cancellations-changes/","/faq/privacy-photographs/"]]);
+ function publicPageKey(){return metaPublicRoutes.has(location.pathname)&&!privateDocument()?location.pathname:null;}
  function campaignValue(key,value){
   if(typeof value!=='string'||!value)return false;
   if(/clid$|^gbraid$|^wbraid$/.test(key))return /^[A-Za-z0-9_-]{5,256}$/.test(value);
@@ -49,7 +50,7 @@
   // SDKs can read referrers independently; never rely only on custom URL fields.
   if(document.referrer){
    try{const r=new URL(document.referrer);if(r.hash)return false;
-    if(r.origin===location.origin){if(!config.publicReferrerPaths.includes(r.pathname))return false;for(const[k,v]of r.searchParams)if((k!=='gender'||!['men','women','all'].includes(v))&&!(googleDebugMarker(k,v,vendor)&&r.searchParams.getAll(k).length===1))return false;}
+    if(r.origin===location.origin){if(!(vendor==='meta'&&expandedConsentGranted()?metaPublicRoutes.has(r.pathname):config.publicReferrerPaths.includes(r.pathname)))return false;for(const[k,v]of r.searchParams)if((k!=='gender'||!['men','women','all'].includes(v))&&!(googleDebugMarker(k,v,vendor)&&r.searchParams.getAll(k).length===1))return false;}
     else if(r.pathname!=='/'||r.search)return false;
    }catch{return false;}
   }
@@ -157,7 +158,7 @@
   if(!firstPageId)firstPageId=uid();if(firstPageId)signal({eventName:'page_view',eventId:firstPageId});
   const service=location.pathname.match(/^\/services\/(custom-tailoring|alterations|garment-care|mobile-fitting|vip)\/$/)?.[1];
   if(service)signal({eventName:'service_view',eventId:pageIds.service||(pageIds.service=uid()),service});
-  if(/^\/collections\/designs\/[a-z0-9-]+\/$/.test(location.pathname)&&document.querySelector('[data-select-design]'))signal({eventName:'design_view',eventId:pageIds.design||(pageIds.design=uid())});
+  if(/^\/collections\/designs\/[a-z0-9-]+\/$/.test(location.pathname)&&(document.querySelector('[data-select-design]')||document.querySelector('#open-photo.design-photo-link')))signal({eventName:'design_view',eventId:pageIds.design||(pageIds.design=uid())});
  }
  function close(){banner?.remove();banner=null;}
  function choose(choice){
