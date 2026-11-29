@@ -7,33 +7,241 @@
     "title": "About Mr Sewing Fashion | Bespoke Tailoring in Kigali",
     "description": "Meet Mr Sewing Fashion, a Kigali tailoring and garment-assistance brand operated by NINKONIYUMUTWARE NEXUS LTD in Rwanda."
   },
+  "/collections/": {
+    "title": "Showroom — Suit & Clothing Designs | Mr Sewing Fashion",
+    "description": "Browse approved suit and clothing design references at Mr Sewing Fashion in Kigali. Explore styles and share a reference for a custom-tailoring quotation."
+  },
+  "/collections/designs/ivory-elegance-shawl-tuxedo-black-tie/": {
+    "title": "Ivory Elegance Shawl-Lapel Tuxedo – Black Tie Edition — Design | Mr Sewing Fashion",
+    "description": "Explore ivory elegance shawl-lapel tuxedo – black tie edition with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/midnight-black-double-breasted-gold/": {
+    "title": "Midnight Black Double-Breasted Suit – Gold Edition — Design | Mr Sewing Fashion",
+    "description": "Explore midnight black double-breasted suit – gold edition with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-005/": {
+    "title": "Off-White Graduation Suit — Front View — Design | Mr Sewing Fashion",
+    "description": "Explore off-white graduation suit — front view with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-006/": {
+    "title": "Off-White Graduation Suit — Side View — Design | Mr Sewing Fashion",
+    "description": "Explore off-white graduation suit — side view with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-029/": {
+    "title": "Kaunda Jacket Style Selection — Design | Mr Sewing Fashion",
+    "description": "Explore kaunda jacket style selection with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-030/": {
+    "title": "Black Short-Sleeved Kaunda Suit — Design | Mr Sewing Fashion",
+    "description": "Explore black short-sleeved kaunda suit with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-031/": {
+    "title": "Black Stand-Collar Kaunda Suit — Design | Mr Sewing Fashion",
+    "description": "Explore black stand-collar kaunda suit with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-032/": {
+    "title": "Burgundy Stand-Collar Kaunda Jacket — Design | Mr Sewing Fashion",
+    "description": "Explore burgundy stand-collar kaunda jacket with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-033/": {
+    "title": "Teal Stand-Collar Kaunda Jacket — Design | Mr Sewing Fashion",
+    "description": "Explore teal stand-collar kaunda jacket with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-034/": {
+    "title": "Light Blue Four-Pocket Kaunda Jacket — Design | Mr Sewing Fashion",
+    "description": "Explore light blue four-pocket kaunda jacket with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-035/": {
+    "title": "Navy Stand-Collar Kaunda Jacket — Design | Mr Sewing Fashion",
+    "description": "Explore navy stand-collar kaunda jacket with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-036/": {
+    "title": "Cream Four-Pocket Kaunda Jacket — Design | Mr Sewing Fashion",
+    "description": "Explore cream four-pocket kaunda jacket with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-069/": {
+    "title": "Cobalt Blue Suit — Design | Mr Sewing Fashion",
+    "description": "Explore cobalt blue suit with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-083/": {
+    "title": "Blue Jacket, Dark Foundation — Design | Mr Sewing Fashion",
+    "description": "Explore blue jacket, dark foundation with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-096/": {
+    "title": "Soft Ivory Tailoring — Design | Mr Sewing Fashion",
+    "description": "Explore soft ivory tailoring with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-117/": {
+    "title": "Light Grey & Navy Contrast — Design | Mr Sewing Fashion",
+    "description": "Explore light grey & navy contrast with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-139/": {
+    "title": "Ivory Elegance One-Button Suit — Design | Mr Sewing Fashion",
+    "description": "Explore ivory elegance one-button suit with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-140/": {
+    "title": "Skyline Double-Breasted Suit — Design | Mr Sewing Fashion",
+    "description": "Explore skyline double-breasted suit with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-141/": {
+    "title": "Royal Ivory Three-Piece Suit — Design | Mr Sewing Fashion",
+    "description": "Explore royal ivory three-piece suit with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-142/": {
+    "title": "Royal Ivory Tuxedo — Design | Mr Sewing Fashion",
+    "description": "Explore royal ivory tuxedo with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-143/": {
+    "title": "Burgundy Grace Women's Single-Breasted Suit — Design | Mr Sewing Fashion",
+    "description": "Explore burgundy grace women's single-breasted suit with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-144/": {
+    "title": "Midnight Elegance Women's Double-Breasted Suit — Design | Mr Sewing Fashion",
+    "description": "Explore midnight elegance women's double-breasted suit with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-145/": {
+    "title": "Burgundy Royale Women's Skirt Suit — Design | Mr Sewing Fashion",
+    "description": "Explore burgundy royale women's skirt suit with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/ms-146/": {
+    "title": "Camel Grace Women's Three-Piece Suit — Design | Mr Sewing Fashion",
+    "description": "Explore camel grace women's three-piece suit with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/rose-elegance-suit/": {
+    "title": "Rose Elegance Suit — Design | Mr Sewing Fashion",
+    "description": "Explore rose elegance suit with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/royal-blue-executive-womens-three-piece/": {
+    "title": "Royal Blue Executive Women's Three-Piece Pantsuit – Signature Collection — Design | Mr Sewing Fashion",
+    "description": "Explore royal blue executive women's three-piece pantsuit – signature collection with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/sky-blue-elegance-suit/": {
+    "title": "Sky Blue Elegance Suit — Design | Mr Sewing Fashion",
+    "description": "Explore sky blue elegance suit with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
   "/contact/": {
     "title": "Contact Mr Sewing Fashion | Tailoring in Kigali",
     "description": "Contact Mr Sewing Fashion for bespoke tailoring in Kigali, Rwanda. Book a consultation, share your design, or plan a visit to our workshop."
+  },
+  "/customer-information/": {
+    "title": "Service Information & Options | Mr Sewing Fashion, Kigali",
+    "description": "Understand service options, quotation and order requirements, payment, timing and collection arrangements for Mr Sewing Fashion services in Kigali, Rwanda."
+  },
+  "/delivery-and-collection/": {
+    "title": "Delivery, Collection & Storage | Mr Sewing Fashion, Kigali",
+    "description": "Read delivery, collection and garment storage guidance for Mr Sewing Fashion in Kigali, Rwanda. Confirm eligibility, charges and handover with your quotation."
   },
   "/faq/": {
     "title": "Tailoring FAQs for Kigali Clients | Mr Sewing Fashion",
     "description": "Answers about Mr Sewing Fashion services in Kigali, Rwanda: suit designs, fabrics, measurements, quotations, payments, delivery and customer support."
   },
-  "/mensuits/": {
-    "title": "Men's Suits in Kigali | Mr Sewing Fashion",
-    "description": "Explore men’s suit design references by style at Mr Sewing Fashion in Kigali. Choose a category, view a reference or send your own design for assessment."
+  "/guides/fabrics/": {
+    "title": "Fabric Guide | Premium & Standard Collections | Mr Sewing Fashion",
+    "description": "Compare tailoring fabric collections, materials, patterns and colours at Mr Sewing Fashion in Kigali. Discuss actual cloth, suitability and availability."
   },
-  "/womensuits/": {
-    "title": "Women's Suits in Kigali | Mr Sewing Fashion",
-    "description": "Explore women’s suit design references at Mr Sewing Fashion in Kigali. Browse tailoring categories or send your own inspiration for a quotation enquiry."
+  "/guides/fabrics/americano/": {
+    "title": "Americano Collection | Mr Sewing Fashion, Kigali",
+    "description": "Explore Bengaline, Ponte Roma and four-way stretch references for custom clothing in Kigali. Compare general characteristics, patterns and colours."
+  },
+  "/guides/fabrics/cotton/": {
+    "title": "Cotton Collection | Mr Sewing Fashion, Kigali",
+    "description": "Compare cotton twill, gabardine, stretch cotton and seersucker references for custom clothing in Kigali. Explore textures, pattern and colour preferences."
+  },
+  "/guides/fabrics/linen/": {
+    "title": "Linen Collection | Mr Sewing Fashion, Kigali",
+    "description": "Explore classic, textured, linen-cotton and striped linen references for custom clothing in Kigali. Compare characteristics and confirm the actual cloth."
+  },
+  "/guides/fabrics/polyester/": {
+    "title": "Polyester Collection | Mr Sewing Fashion, Kigali",
+    "description": "Explore polyester, polyester-viscose, gabardine and crepe fabric references for tailoring in Kigali. Compare characteristics and discuss your preferences."
+  },
+  "/guides/fabrics/star/": {
+    "title": "Star Collection | Mr Sewing Fashion, Kigali",
+    "description": "Compare stretch gabardine, twill and crepe references for custom clothing in Kigali. Explore general fabric characteristics, patterns and colour preferences."
+  },
+  "/guides/fabrics/super/": {
+    "title": "Super Collection | Mr Sewing Fashion, Kigali",
+    "description": "Compare Super 100s, 120s, 150s and 180s fabric references, general suiting characteristics, patterns and colours for custom tailoring in Kigali."
+  },
+  "/guides/fabrics/wool/": {
+    "title": "Wool Collection | Mr Sewing Fashion, Kigali",
+    "description": "Compare worsted wool, tweed, wool-blend and flannel references for tailored clothing in Kigali. Confirm the actual cloth, composition and care with our team."
+  },
+  "/loyalty-program/": {
+    "title": "Loyalty Program | Mr Sewing Fashion, Kigali",
+    "description": "Learn about the 3% loyalty discount for qualifying repeat suit purchases at Mr Sewing Fashion in Kigali, Rwanda."
   },
   "/measurements/": {
     "title": "Suit Measurement Guide, Kigali | Mr Sewing Fashion",
     "description": "Follow the suit measurement guide from Mr Sewing Fashion in Kigali, Rwanda. Learn which measurements to take, review sizing guidance or arrange a fitting."
   },
-  "/services/custom-tailoring/": {
-    "title": "Custom Tailoring & Clothing in Kigali, Rwanda | Mr Sewing Fashion",
-    "description": "Discuss custom clothing in Kigali: your design, fabric preferences, customer-supplied fabric, measurements and fittings. Request a personalised tailoring quote."
+  "/mensuits/": {
+    "title": "Men's Suits in Kigali | Mr Sewing Fashion",
+    "description": "Explore men’s suit design references by style at Mr Sewing Fashion in Kigali. Choose a category, view a reference or send your own design for assessment."
+  },
+  "/mensuits/double-breasted/": {
+    "title": "Men's Double-Breasted Suits | Mr Sewing Fashion, Kigali",
+    "description": "Explore overlapping-front tailoring references with two button columns. Browse design references for an individually assessed tailoring quotation."
+  },
+  "/mensuits/kaunda/": {
+    "title": "Men's Kaunda Suits | Mr Sewing Fashion, Kigali",
+    "description": "Explore Kaunda suit design references for your custom-tailored garment. Browse design references for an individually assessed tailoring quotation."
+  },
+  "/mensuits/single-breasted/": {
+    "title": "Men's Single-Breasted Suits | Mr Sewing Fashion, Kigali",
+    "description": "Explore single-breasted tailoring references with a single front button row. Browse design references for an individually assessed tailoring quotation."
+  },
+  "/mensuits/three-piece/": {
+    "title": "Men's Three-Piece Suits | Mr Sewing Fashion, Kigali",
+    "description": "Explore jacket, trousers and waistcoat references. Browse design references for an individually assessed tailoring quotation."
+  },
+  "/mensuits/tuxedos-formalwear/": {
+    "title": "Men's Tuxedos & Formalwear | Mr Sewing Fashion, Kigali",
+    "description": "Explore approved tuxedo and formalwear references. Browse design references for an individually assessed tailoring quotation."
+  },
+  "/our-work/": {
+    "title": "Tailoring Portfolio in Kigali | Mr Sewing Fashion",
+    "description": "Explore authorised photographs of completed Mr Sewing tailoring projects in Kigali, Rwanda, with garment details and a way to discuss your own design."
+  },
+  "/our-work/blue-jacket-black-trousers/": {
+    "title": "Blue Jacket, Dark Foundation | Mr Sewing Fashion",
+    "description": "A bright blue jacket is worn over a black top and dark trousers, creating a clear contrast between colour and neutral layers."
+  },
+  "/our-work/cobalt-blue-suit/": {
+    "title": "Cobalt Blue Suit | Mr Sewing Fashion",
+    "description": "A vivid blue jacket and matching trousers form a coordinated suit, finished with small lapel and pocket accents."
+  },
+  "/our-work/light-grey-and-navy/": {
+    "title": "Light Grey & Navy Contrast | Mr Sewing Fashion",
+    "description": "A light grey double-breasted jacket is paired with navy trousers, a dark tie and a coordinating pocket square."
+  },
+  "/our-work/off-white-graduation-suit/": {
+    "title": "Off-White Graduation Suit | Mr Sewing Fashion",
+    "description": "Off-white tailoring, photographed with a graduation cap, gown and diploma scroll. An asymmetric jacket and matching trousers create a composed silhouette."
+  },
+  "/our-work/soft-ivory-tailoring/": {
+    "title": "Soft Ivory Tailoring | Mr Sewing Fashion",
+    "description": "A light jacket and matching trousers create a tonal look, layered over a simple pale top."
+  },
+  "/privacy-policy/": {
+    "title": "Privacy & Personal Data Policy | Mr Sewing Fashion",
+    "description": "Read how Mr Sewing Fashion handles enquiry information, customer photographs, website cookies and advertising preferences, and how to raise a privacy request."
+  },
+  "/referral-program/": {
+    "title": "Referral Program | Mr Sewing Fashion, Kigali",
+    "description": "Refer eligible new suit customers to Mr Sewing Fashion. Learn about referral benefits and request participation in Kigali, Rwanda."
+  },
+  "/refund-policy/": {
+    "title": "Refund & Cancellation Policy | Mr Sewing Fashion",
+    "description": "Read cancellation, garment-concern and refund-review guidance for Mr Sewing Fashion in Kigali. Check the conditions and request an individual review."
   },
   "/services/alterations/": {
     "title": "Clothing Alterations & Repairs in Kigali | Mr Sewing Fashion",
-    "description": "Explore suit alterations in Kigali, Rwanda with Mr Sewing Fashion. Request fit adjustments, clothing repairs and a quotation after garment assessment."
+    "description": "Request clothing alterations and repairs in Kigali, Rwanda. Discuss suit, shirt, trouser, jacket or dress adjustments and a quote after garment assessment."
+  },
+  "/services/custom-tailoring/": {
+    "title": "Custom Tailoring & Clothing in Kigali, Rwanda | Mr Sewing Fashion",
+    "description": "Discuss custom clothing in Kigali: your design, fabric preferences, customer-supplied fabric, measurements and fittings. Request a personalised tailoring quote."
   },
   "/services/garment-care/": {
     "title": "Garment Care & Cleaning in Kigali | Mr Sewing Fashion",
@@ -47,16 +255,28 @@
     "title": "VIP Styling & Garment Assistance in Kigali | Mr Sewing Fashion",
     "description": "Discuss personalised VIP tailoring, styling and garment assistance in Kigali, Rwanda. Requirements and service arrangements are individually assessed and quoted."
   },
-  "/our-work/": {
-    "title": "Tailoring Portfolio in Kigali | Mr Sewing Fashion",
-    "description": "Explore authorised photographs of completed Mr Sewing tailoring projects in Kigali, Rwanda, with garment details and a way to discuss your own design."
-  },
-  "/guides/fabrics/": {
-    "title": "Fabric Guide | Premium & Standard Collections | Mr Sewing Fashion",
-    "description": "Explore premium and standard fabric collections, compare materials, patterns and colours, and request custom tailoring in Kigali."
-  },
   "/suits/": {
     "title": "Suits in Kigali, Rwanda | Mr Sewing Fashion",
     "description": "Plan a custom-made suit in Kigali. Explore men's and women's styles, fabric options, measurements, fittings and quotations with Mr Sewing Fashion."
+  },
+  "/womensuits/": {
+    "title": "Women's Suits in Kigali | Mr Sewing Fashion",
+    "description": "Explore women’s suit design references at Mr Sewing Fashion in Kigali. Browse tailoring categories or send your own inspiration for a quotation enquiry."
+  },
+  "/womensuits/double-breasted/": {
+    "title": "Women's Double-Breasted Suits | Mr Sewing Fashion, Kigali",
+    "description": "Explore overlapping-front tailoring with two button columns. Browse design references for an individually assessed tailoring quotation."
+  },
+  "/womensuits/single-breasted/": {
+    "title": "Women's Single-Breasted Suits | Mr Sewing Fashion, Kigali",
+    "description": "Explore single-breasted tailoring, including asymmetric fronts and coordinated separates. Browse design references for an individually assessed tailoring quotation."
+  },
+  "/womensuits/skirt-suits/": {
+    "title": "Women's Skirt Suits | Mr Sewing Fashion, Kigali",
+    "description": "Explore jacket-and-skirt design references. Browse design references for an individually assessed tailoring quotation."
+  },
+  "/womensuits/three-piece/": {
+    "title": "Women's Three-Piece Suits | Mr Sewing Fashion, Kigali",
+    "description": "Explore three-piece tailoring references. Browse design references for an individually assessed tailoring quotation."
   }
 }

@@ -83,6 +83,14 @@
     "referral": {
       "label": "Referral Program",
       "href": "/referral-program/"
+    },
+    "shop": {
+      "label": "Shop",
+      "href": "/shop/"
+    },
+    "service-information": {
+      "label": "Service Information & Options",
+      "href": "/customer-information/"
     }
   },
   "primaryNavigation": [
@@ -91,6 +99,7 @@
     "suits",
     "showroom",
     "our-work",
+    "shop",
     "about",
     "contact"
   ],
@@ -109,6 +118,7 @@
     "vip"
   ],
   "footerInformation": [
+    "service-information",
     "faq",
     "location",
     "hours",

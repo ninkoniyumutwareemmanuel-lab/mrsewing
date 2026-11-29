@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Private rebuild source contracts; render in memory without generating pages."""
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import sys
+from urllib.parse import parse_qs, urlsplit
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import build_collections
+import build_journey
+import customer_guides
+import fabric_collections
+import suit_references
+from build_about import leadership_section
+
+
+class Document(HTMLParser):
+    def __init__(self, source):
+        super().__init__()
+        self.links = []
+        self.cards = []
+        self.h1 = 0
+        self.feed(source)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'h1':
+            self.h1 += 1
+        if tag == 'a':
+            self.links.append(attrs.get('href', ''))
+        if tag == 'article' and attrs.get('class') == 'show-card':
+            self.cards.append(attrs['data-id'])
+
+
+class GalleryGuideContracts(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.designs = build_collections.load()[0]
+
+    def test_static_showroom_has_all_ordered_designs_and_direct_actions(self):
+        document = Document(build_collections.render('collections.html', 'all', 'Showroom', self.designs))
+        self.assertEqual(document.h1, 1)
+        self.assertEqual(document.cards, [d['id'] for d in self.designs])
+        self.assertEqual(len(set(document.cards)), 28)
+        for design in self.designs:
+            self.assertIn(build_collections.design_route(design), document.links)
+        self.assertIn('/request/custom-tailoring/?suit=1', document.links)
+        self.assertIn('/our-work/', document.links)
+
+    def test_design_fallback_keeps_exact_photo_and_category(self):
+        from selected_designs import image_url
+        for design in self.designs:
+            with self.subTest(design=design['id']):
+                document = Document(build_collections.render_design(design, self.designs))
+                self.assertEqual(document.h1, 1)
+                action = next(url for url in document.links if url.startswith('/services/custom-tailoring/fabric/?'))
+                query = parse_qs(urlsplit(action).query)
+                self.assertEqual(query['design'], [design['id']])
+                self.assertEqual(query['photo'], [image_url(design['images'][0]['src'])])
+                category = suit_references.assignment(design['id'])
+                if category:
+                    self.assertEqual(query['category'], [category['gender']])
+                    self.assertEqual(query['suitCategory'], [category['id']])
+                for image in design['images']:
+                    self.assertIn(image['src'], document.links)
+
+    def test_category_and_style_can_start_direct_or_own_design_requests(self):
+        pages = [suit_references.landing(gender, self.designs) for gender in ('men', 'women')]
+        pages += [suit_references.gallery(c, self.designs) for c in suit_references.categories()]
+        for source in pages:
+            document = Document(source)
+            self.assertEqual(document.h1, 1)
+            self.assertIn('/request/custom-tailoring/?suit=1', document.links)
+            self.assertTrue(any('/special-order/?category=' in url for url in document.links))
+            for route in ('/guides/fabrics/', '/measurements/', '/customer-information/',
+                          '/customer-information/#on-site', '/customer-information/#payments'):
+                self.assertIn(route, document.links)
+
+    def test_guides_preserve_catalogue_and_shared_information(self):
+        catalogue = fabric_collections.catalogue()
+        self.assertEqual(len(catalogue['collections']), 7)
+        self.assertEqual(sum(len(c['styles']) for c in catalogue['collections']), 26)
+        self.assertEqual(len(catalogue['patterns']), 17)
+        colours = json.loads((ROOT / '_data/fabric-colours.json').read_text())['colours']
+        self.assertEqual(len(colours), 50)
+        for source in [customer_guides.fabric_guide()] + [fabric_collections.detail_template(c['id']) for c in catalogue['collections']]:
+            self.assertIn('/customer-information/#payments', Document(source).links)
+            self.assertNotIn('<img ', source, 'No verified representative collection photograph has been recorded')
+        illustrations = customer_guides.measurements()
+        self.assertEqual(illustrations.count('class="measurement-photo"'), 11)
+        self.assertIn('/customer-information/#on-site', Document(illustrations).links)
+
+    def test_only_existing_projects_and_inactive_leadership(self):
+        projects = build_journey.projects()
+        self.assertEqual(len(projects), 5)
+        self.assertEqual(leadership_section(), '')
+        for project in projects:
+            document = Document(build_journey.project_page(project))
+            self.assertEqual(document.h1, 1)
+            for image in project['images']:
+                self.assertIn(image['src'], document.links)
+            self.assertIn('/customer-information/', document.links)
+
+    def test_express_routes_to_shared_conditions_and_four_services(self):
+        service = next(s for s in build_journey.services() if s['id'] == 'express')
+        document = Document(build_journey.service_page(service))
+        self.assertEqual(document.h1, 1)
+        for route in ('/customer-information/#express', '/customer-information/#after-hours',
+                      '/services/custom-tailoring/', '/suits/', '/services/alterations/', '/services/garment-care/'):
+            self.assertIn(route, document.links)
+
+
+if __name__ == '__main__':
+    unittest.main()

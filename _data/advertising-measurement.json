@@ -153,6 +153,15 @@
     "/womensuits/single-breasted/",
     "/womensuits/skirt-suits/",
     "/womensuits/three-piece/",
-    "/suits/"
+    "/suits/",
+    "/customer-information/",
+    "/delivery-and-collection/",
+    "/guides/fabrics/super/",
+    "/guides/fabrics/americano/",
+    "/guides/fabrics/wool/",
+    "/guides/fabrics/star/",
+    "/guides/fabrics/linen/",
+    "/guides/fabrics/polyester/",
+    "/guides/fabrics/cotton/"
   ]
 }

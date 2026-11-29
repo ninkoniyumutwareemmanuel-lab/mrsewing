@@ -1,4 +1,7 @@
 /* Shared, compact navigation. Native disclosures work without JavaScript. */
+/* Some approved pages mount the header directly under body. It must remain
+   above the menu backdrop even without the optional #site-header wrapper. */
+.homepage-header{position:relative;z-index:1000}
 .homepage-header #home-navigation>ul{align-items:stretch}
 .homepage-header #home-navigation summary{min-height:44px;line-height:1.45;cursor:pointer}
 .homepage-header #home-navigation summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}

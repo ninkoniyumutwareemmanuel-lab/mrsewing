@@ -47,6 +47,10 @@ jobs:
           python tests/homepage_architecture.py
           python tests/custom_tailoring_architecture.py
           python tests/service_options.py
+          python tests/service_information.py
+          python tests/seo_architecture_completion.py --rendered
+          python tests/rebuild_gallery_guides.py
+          python tests/shop_completion.py
           python tests/suits_homepage.py
           python tests/business_settings_sync.py
           python tests/content_offers.py
@@ -89,6 +93,7 @@ jobs:
         run: |
           node tests/quotation-completion-validation.mjs
           node tests/direct-suit-validation.mjs
+          node tests/service-request-validation.mjs
       - name: Verify the recovered fabric catalogue payload
         run: node tests/recovery_fabric_validation.mjs
       - name: Verify draft Shop request rejection
@@ -104,6 +109,7 @@ jobs:
           node tests/enquiry_measurement.cjs
           node tests/tracking_privacy.cjs
           node tests/meta_event_adapter.cjs
+          node tests/meta_public_activity.cjs
       - name: Install Chromium browser QA
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1 axe-core@4.14.0
@@ -133,6 +139,8 @@ jobs:
             artifacts/shop-customer/
             artifacts/home-about/
             artifacts/services/
+            artifacts/service-requests/
+            artifacts/rebuild-guides/
             artifacts/navigation/
             artifacts/browser-checks/
             artifacts/ads-sitelinks/

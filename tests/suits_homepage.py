@@ -12,6 +12,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import service_homepages as pages
+import service_information as information
 from customer_site import frame
 from customer_policies import facts
 from site_seo import finalize
@@ -39,15 +40,47 @@ class SuitHomepageTests(unittest.TestCase):
         self.assertNotRegex(markup, r'\b[\d,]+\s+RWF\b')
         self.assertNotIn('type="file"', markup)
 
-    def test_rule_changes_propagate_without_rewriting_editorial_data(self):
+    def test_scoped_preparation_rules_keep_authoritative_sources(self):
         data = facts()
-        for key in ['policySuitPrices', 'policyAllSuitBenefits', 'policyMeasurementAppointments', 'policyOnlineMeasurements', 'policyTailoringTime', 'policyDomesticPayment', 'policyInternationalPayment']:
+        for key in ['policyOwnFabric', 'policyMeasurementAppointments', 'policyOnlineMeasurements']:
             fixture = copy.deepcopy(data); fixture['texts'][key] = 'Changed authoritative ' + key
             with patch('customer_policies.facts', return_value=fixture):
                 markup = pages.suits_content()
-            # Public tariff projection deliberately replaces policySuitPrices.
-            if key != 'policySuitPrices':
-                self.assertIn('Changed authoritative ' + key, markup)
+            self.assertIn('Changed authoritative ' + key, markup)
+
+    def test_universal_rules_propagate_at_the_hub_and_suits_link_to_them(self):
+        data = facts()
+        for key in ['policyAllSuitBenefits', 'policyTailoringTime', 'policyProductionStart', 'policyDomesticPayment', 'policyInternationalPayment', 'policyExpressAdvance', 'policyFlexibleAdvance', 'policyOverdueAdvance']:
+            with self.subTest(key=key):
+                fixture = copy.deepcopy(data)
+                marker = 'Changed authoritative ' + key
+                fixture['texts'][key] = marker
+                # FAQs still reuse the current published answers; isolate
+                # the service body to reject duplicate universal rule copies.
+                with patch('customer_policies.facts', return_value=fixture), patch.object(information, 'facts', return_value=fixture), patch.object(pages, 'faq_section', return_value=''):
+                    markup = pages.suits_content()
+                    hub = information.render_hub()
+                self.assertIn(marker, hub)
+                self.assertNotIn(marker, markup)
+        markup = pages.suits_content()
+        hub = information.render_hub()
+        for topic in ['standard', 'express', 'vip', 'on-site', 'delivery', 'after-hours', 'payments', 'benefits']:
+            with self.subTest(topic=topic):
+                self.assertIn('href="/customer-information/#' + topic + '"', markup)
+                self.assertIn('id="' + topic + '"', hub)
+
+    def test_payment_and_production_essentials_follow_authoritative_values(self):
+        fixture = copy.deepcopy(facts())
+        fixture['services']['custom-tailoring']['standardTurnaround'] = 'Fixture standard estimate'
+        fixture['services']['custom-tailoring']['expressTurnaround'] = 'Fixture express estimate'
+        fixture['payments']['domesticCustomAdvancePercent'] = 71
+        fixture['payments']['domesticCustomBalancePercent'] = 29
+        fixture['payments']['internationalCustomAdvancePercent'] = 99
+        with patch('customer_policies.facts', return_value=fixture):
+            markup = pages.suits_content()
+        for value in ['Fixture standard estimate', 'Fixture express estimate', 'Normal domestic advance: 71%', 'remaining 29%', 'International custom orders require 99% before production', 'production starts with the official notice']:
+            self.assertIn(value, markup)
+        self.assertIn('before final cleaning and release', markup)
 
     def test_empty_unpublished_categories_cannot_create_cards(self):
         with patch('clothing_categories.active', return_value=[]):
@@ -90,9 +123,24 @@ class SuitHomepageTests(unittest.TestCase):
         shell = json.loads((ROOT / '_data/site-shell.json').read_text())
         self.assertEqual(shell['serviceNavigation'], ['custom-tailoring', 'suits', 'alterations', 'garment-care'])
         self.assertEqual(shell['destinations']['suits']['href'], '/suits/')
-        for path in ['_data/customer-policy-facts.json', '_data/suit-package-prices.json', '_data/tuxedo-package-prices.json', '_data/policy-documents.json', '_data/customer-request-backend.json', '_data/shop-products.json', '_data/meta-pixel.json', '_templates/customer-tracking.js', '_templates/enquiry-measurement.js', '_data/rebuild-preview.json']:
+        for path in ['_data/customer-policy-facts.json', '_data/suit-package-prices.json', '_data/tuxedo-package-prices.json', '_data/policy-documents.json', '_data/customer-request-backend.json', '_data/shop-products.json', '_data/meta-pixel.json', '_templates/customer-tracking.js', '_templates/enquiry-measurement.js']:
             with self.subTest(path=path):
-                self.assertEqual((ROOT / path).read_bytes(), subprocess.check_output(['git', 'show', '37834f86:' + path], cwd=ROOT))
+                # The independently reviewed tracking controller is retained
+                # exactly; this rebuild does not introduce tracking changes.
+                baseline = '21ae37f0c5592805c0652f4ad81bef2db1c16061' if path == '_templates/customer-tracking.js' else '37834f86'
+                self.assertEqual((ROOT / path).read_bytes(), subprocess.check_output(['git', 'show', baseline + ':' + path], cwd=ROOT))
+
+    def test_shop_review_opt_in_preserves_preview_auth_and_disabled_writes_tracking(self):
+        path = '_data/rebuild-preview.json'
+        baseline = json.loads(subprocess.check_output(['git', 'show', '37834f86:' + path], cwd=ROOT))
+        preview = json.loads((ROOT / path).read_text())
+        self.assertIs(preview.pop('shopReviewEnabled'), True)
+        self.assertEqual(preview, baseline)
+        self.assertIs(preview['enabled'], True)
+        self.assertEqual(preview['publication'], 'authenticated-preview')
+        self.assertEqual(preview['project'], 'mrsewing-staging')
+        self.assertIs(preview['submissionsEnabled'], False)
+        self.assertIs(preview['trackingEnabled'], False)
 
 
 if __name__ == '__main__':

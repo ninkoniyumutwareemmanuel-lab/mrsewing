@@ -6,8 +6,11 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+import sys
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'scripts'))
 spec = importlib.util.spec_from_file_location('rebuild_preview_builder', ROOT / 'scripts/build_rebuild_preview.py')
 tool = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tool)
@@ -33,7 +36,8 @@ class RebuildPreviewBuildTests(unittest.TestCase):
         (self.root / 'index.html').write_text('<h1>Home</h1>')
         (self.root / 'robots.txt').write_text('Allow: /')
         files = {'index.html': b'<h1>Home</h1>', 'terms-and-conditions/index.html': b'<h1>Effective terms</h1>', 'robots.txt': b'Allow: /', '_headers': b'host rules', '_redirects': b'alias rules', '.nojekyll': b''}
-        result = tool.outputs(self.root, branch='phase1/customer-journey-repairs', projection_fn=lambda **_: (files, []))
+        with patch('terms_reader.production_terms_html',return_value='<h1>Effective terms</h1>'):
+            result = tool.outputs(self.root, branch='phase1/customer-journey-repairs', projection_fn=lambda **_: (files, []))
         self.assertEqual(set(p.name for p in result), {'_worker.js', '_routes.json'})
         worker = result[self.root / '_worker.js']
         self.assertIn('Effective terms', worker)
@@ -41,6 +45,26 @@ class RebuildPreviewBuildTests(unittest.TestCase):
         self.assertNotIn('alias rules', worker)
         self.assertIn('"index.html":{"type":"text/html; charset=utf-8"}', worker)
         self.assertEqual(json.loads(result[self.root / '_routes.json']), {'version': 1, 'include': ['/*'], 'exclude': []})
+
+    def test_private_shop_uses_staging_but_preserves_effective_terms_and_document_hold(self):
+        files={'shop/index.html':b'<h1>Approved enquiry display</h1>',
+               'terms-and-conditions/index.html':b'Review PDF reader',
+               'assets/policy-documents/held/manifest.json':b'{}',
+               'held.pdf':b'held PDF bytes'}
+        modes=[]
+        def projection(**kwargs):
+            modes.append(kwargs['mode'])
+            return dict(files),[]
+        self.settings['shopReviewEnabled']=True
+        self.save()
+        with patch('terms_reader.production_terms_html',return_value='Effective HTML terms'):
+            worker=tool.outputs(self.root,branch='phase1/customer-journey-repairs',projection_fn=projection)[self.root/'_worker.js']
+        self.assertEqual(modes,['staging'])
+        self.assertIn('Approved enquiry display',worker)
+        self.assertIn('Effective HTML terms',worker)
+        self.assertNotIn('Review PDF reader',worker)
+        self.assertNotIn('held.pdf',worker)
+        self.assertNotIn('policy-documents/held',worker)
 
     def test_main_unrelated_project_and_enquiry_activation_rejected(self):
         for branch in ('main', 'release/unapproved', 'detached'):

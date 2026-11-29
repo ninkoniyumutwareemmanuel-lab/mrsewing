@@ -50,7 +50,7 @@ html=gallery.render('collections.html','all','Showroom',designs)
 assert '<h1 id="show-title">Showroom</h1>' in html
 assert '<details class="show-filter-panel">' in html
 assert all(x in html for x in ('id="design-search"','id="style-filter"','id="occasion-filter"','id="load-more"'))
-assert html.count('<article class="show-card"')==12
+assert html.count('<article class="show-card"')==len(designs),'Every approved photograph/name must be available in static HTML'
 assert len({d['id'] for d in designs})==28
 assert gallery.public_data(by_id['MS-142'])['name']=='Royal Ivory Tuxedo'
 assert gallery.public_data(by_id['MS-142'])['workmanship']=='Design Inspiration'

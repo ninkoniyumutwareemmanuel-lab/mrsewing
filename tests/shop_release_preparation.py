@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from shop_release_hold import settings, public_navigation, public_page_navigation, holding_page, http_headers
+from shop_release_hold import settings, public_navigation, public_page_navigation, holding_page, http_headers, private_review_navigation
 from custom_tailoring import component
 from prepare_release_candidate import projection
 from homepage_content import render_sections
@@ -23,9 +23,11 @@ from urllib.parse import parse_qs, urlsplit
 class ShopReleasePreparationTests(unittest.TestCase):
     def test_actual_navigation_is_removed_and_hero_is_preserved(self):
         self.assertFalse(settings()['publicNavigation'])
+        self.assertTrue(private_review_navigation())
+        self.assertIn('/shop/', component('header'))
         for source in [component('header'), component('footer'),
                        (ROOT / 'header.html').read_text(), (ROOT / 'footer.html').read_text()]:
-            self.assertNotRegex(source, r'''<a\b[^>]*href=["']/shop(?:/|["'])''')
+            self.assertNotRegex(public_page_navigation(source), r'''<a\b[^>]*href=["']/shop(?:/|["'])''')
         probe = '<header><ul><li><a href="/shop/">Shop <span>More</span></a></li><li><a href="/contact/">Contact Us</a></li></ul></header>'
         self.assertEqual(public_page_navigation(probe), '<header><ul><li><a href="/contact/">Contact Us</a></li></ul></header>')
         self.assertNotIn('/shop/', public_navigation('<a class="button" href="https://mrsewingfashion.com/shop/">Shop</a>'))
@@ -72,7 +74,12 @@ class ShopReleasePreparationTests(unittest.TestCase):
             if any(part.startswith('.') or part in excluded for part in relative.parts):
                 continue
             source = path.read_text()
-            self.assertEqual(public_page_navigation(source), source, 'Prominent Shop navigation remains: ' + str(relative))
+            if not private_review_navigation():
+                self.assertEqual(public_page_navigation(source), source, 'Prominent Shop navigation remains: ' + str(relative))
+        produced, _ = projection(mode='production')
+        for name, value in produced.items():
+            if name.endswith('.html'):
+                self.assertEqual(public_page_navigation(value.decode()), value.decode(), 'Production Shop navigation remains: '+name)
 
     def test_production_uses_only_holding_views_at_existing_urls(self):
         files, _ = projection()

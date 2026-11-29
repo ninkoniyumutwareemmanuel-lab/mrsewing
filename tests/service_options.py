@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import customer_policies
 import public_content
+import service_information as information
 import service_options as options
 
 
@@ -41,11 +42,11 @@ class ServiceOptionsTests(unittest.TestCase):
         for name in ('service-options.json', 'customer-policy-facts.json',
                      'public-content-policy.json', 'suit-package-prices.json',
                      'tuxedo-package-prices.json', 'site-shell.json',
-                     'customer-interface-labels.json'):
+                     'customer-interface-labels.json', 'service-information-hub.json'):
             shutil.copyfile(ROOT / '_data' / name, self.fixture / '_data' / name)
         shutil.copyfile(ROOT / '_templates/service-options.css', self.fixture / '_templates/service-options.css')
         self.patches = [patch.object(module, 'ROOT', self.fixture)
-                        for module in (options, customer_policies, public_content)]
+                        for module in (options, information, customer_policies, public_content)]
         for item in self.patches:
             item.start()
 
@@ -60,7 +61,8 @@ class ServiceOptionsTests(unittest.TestCase):
         change(data)
         path.write_text(json.dumps(data))
 
-    def test_six_complete_accessible_cards_use_existing_support_destinations(self):
+    def test_six_accessible_cards_link_to_the_single_shared_information_hub(self):
+        targets = {row['id'] for row in information.configuration()['sections']}
         for department in options.DEPARTMENTS:
             with self.subTest(department=department):
                 parsed = Markup(options.render(department))
@@ -72,60 +74,59 @@ class ServiceOptionsTests(unittest.TestCase):
                 self.assertFalse(parsed.attrs('form'))
                 for link in parsed.attrs('a'):
                     route = urlsplit(link['href'])
-                    path = ROOT / route.path.lstrip('/') / 'index.html'
-                    self.assertTrue(path.is_file(), link['href'])
-                    if route.fragment:
-                        target = Markup(path.read_text())
-                        self.assertIn(route.fragment, [a.get('id') for _, a in target.elements], link['href'])
+                    self.assertEqual(route.path, '/customer-information/')
+                    self.assertIn(route.fragment, targets, link['href'])
+                self.assertEqual([urlsplit(link['href']).fragment for link in parsed.attrs('a')],
+                                 ['standard', 'express', 'vip', 'on-site', 'delivery', 'after-hours'])
 
-    def test_single_source_edit_propagates_to_current_consumers_without_caching(self):
+    def test_one_editorial_source_edit_propagates_to_every_department_without_caching(self):
+        self.edit('service-options.json', lambda data: data['options'][0].update(description='Fixture shared Standard summary'))
+        for department in options.DEPARTMENTS:
+            self.assertIn('Fixture shared Standard summary', options.render(department))
+        self.edit('service-options.json', lambda data: data['options'][0].update(description='Second shared summary revision'))
+        for department in options.DEPARTMENTS:
+            self.assertIn('Second shared summary revision', options.render(department))
+            self.assertNotIn('Fixture shared Standard summary', options.render(department))
+
+    def test_authoritative_policy_texts_do_not_duplicate_hub_rules_in_option_cards(self):
         def change(data):
-            data['services']['custom-tailoring'].update(standardTurnaround='Fixture standard duration', expressTurnaround='Fixture express duration')
-            data['charges'].update(expressPercent=31, afterHoursPercent=19, combinedPercent=50,
-                                   afterHoursStart='18:15', afterHoursEnd='21:45')
+            data['texts'].update(policyTailoringTime='Fixture standard duration and express duration.',
+                                 policyCharges='Fixture charges: 31%, 19%, 50%, 18:15 to 21:45.')
         self.edit('customer-policy-facts.json', change)
-        for department in ('custom-tailoring', 'suits'):
+        for department in options.DEPARTMENTS:
             markup = options.render(department)
-            for value in ('Fixture standard duration', 'Fixture express duration', '31%', '19%', '50%', '18:15', '21:45'):
-                self.assertIn(value, markup)
-            for stale in ('35%', '25%', '60%', '17:00', '22:00'):
-                self.assertNotIn(stale, markup)
-        self.edit('customer-policy-facts.json', lambda data: data['services']['custom-tailoring'].update(standardTurnaround='Second source revision'))
-        for department in ('custom-tailoring', 'suits'):
-            self.assertIn('Second source revision', options.render(department))
+            for value in ('Fixture standard duration', 'express duration', '31%', '19%', '50%', '18:15', '21:45'):
+                self.assertNotIn(value, markup)
+            self.assertIn('/customer-information/#standard', markup)
+            self.assertIn('/customer-information/#after-hours', markup)
 
     def test_service_timings_and_delivery_entitlements_stay_scoped(self):
         def change(data):
-            for service in ('custom-tailoring', 'alterations', 'garment-care'):
-                data['services'][service].update(standardTurnaround=service + ' standard fixture',
-                                                  expressTurnaround=service + ' express fixture')
+            for service, key in [('custom-tailoring', 'policyTailoringTime'),
+                                 ('alterations', 'policyAlterationTime'), ('garment-care', 'policyCareTime')]:
+                data['texts'][key] = service + ' standard fixture; ' + service + ' express fixture.'
             data['texts']['policyCustomDelivery'] = 'Eligible custom-suit fixture delivery only. Full conditions remain required.'
             data['texts']['policyTransport'] = 'Alteration and care fixture transport only. Full conditions remain required.'
         self.edit('customer-policy-facts.json', change)
         for department in options.DEPARTMENTS:
             markup = options.render(department)
-            service = 'custom-tailoring' if department == 'suits' else department
             for other in ('custom-tailoring', 'alterations', 'garment-care'):
                 for priority in ('standard', 'express'):
                     marker = other + ' ' + priority + ' fixture'
-                    self.assertEqual(marker in markup, other == service)
-            custom = service == 'custom-tailoring'
-            self.assertEqual('Eligible custom-suit fixture delivery only.' in markup, custom)
-            self.assertEqual('Alteration and care fixture transport only.' in markup, not custom)
+                    self.assertNotIn(marker, markup)
+            self.assertNotIn('Eligible custom-suit fixture delivery only.', markup)
+            self.assertNotIn('Alteration and care fixture transport only.', markup)
+            self.assertIn('Professional visits and garment transport are different services.', markup)
+            self.assertIn('/customer-information/#delivery', markup)
         self.assertNotIn('combined', options.configuration()['departments'])
 
-    def test_public_projection_keeps_tariffs_hidden_and_obeys_surcharge_visibility(self):
-        markup = unescape(options.render('alterations'))
-        self.assertIn('separately quoted collection-and-return charge', markup)
-        self.assertNotRegex(markup, r'\b[\d,]+\s+RWF\b')
-        self.assertIn('35%', markup)
-        self.edit('public-content-policy.json', lambda data: data.update(servicePricesVisible=True))
-        self.assertIn('10,000 RWF total collection-and-return charge', options.render('alterations'))
-        self.edit('public-content-policy.json', lambda data: data.update(serviceSurchargeRatesVisible=False))
-        for department in options.DEPARTMENTS:
-            markup = options.render(department)
-            self.assertNotIn('%', markup)
-            self.assertIn('requires an agreed quotation', markup)
+    def test_cards_keep_numeric_rules_at_the_hub_under_every_public_projection(self):
+        for prices_visible, rates_visible in [(False, True), (True, True), (True, False)]:
+            self.edit('public-content-policy.json', lambda data: data.update(servicePricesVisible=prices_visible, serviceSurchargeRatesVisible=rates_visible))
+            for department in options.DEPARTMENTS:
+                markup = unescape(options.render(department))
+                self.assertNotRegex(markup, r'\b[\d,]+\s+RWF\b|\b\d+%')
+                self.assertIn('Read the shared conditions, charges, eligibility and exceptions', markup)
 
     def test_config_does_not_store_commercial_amounts_or_turnaround_values(self):
         data = options.configuration()
@@ -183,6 +184,8 @@ class ServiceOptionsTests(unittest.TestCase):
                     options.related_cards([{'destinationId': 'suits', 'description': 'Test'}], 'Related', 'related-safe')
 
     def test_cross_department_overrides_and_unsafe_identifiers_are_rejected(self):
+        with self.assertRaises(ValueError):
+            options.render('combined')
         self.edit('service-options.json', lambda data: data['departments']['suits'].update(policyService='alterations'))
         with self.assertRaises(ValueError):
             options.render('suits')
@@ -191,8 +194,26 @@ class ServiceOptionsTests(unittest.TestCase):
                 options.related_cards([{'destinationId': 'suits', 'description': 'Test'}], 'Related', ident)
         with self.assertRaises(ValueError):
             options.related_cards([{'destinationId': 'suits', 'description': 'Test'}] * 2, 'Related', 'related-safe')
-        with self.assertRaises(ValueError):
-            options.render('combined')
+
+    def test_invalid_or_incomplete_shared_configuration_is_rejected(self):
+        original = (self.fixture / '_data/service-options.json').read_text()
+        changes = [
+            lambda data: data.update(schemaVersion=2),
+            lambda data: data.update(title='Unapproved alternate title'),
+            lambda data: data['options'].reverse(),
+            lambda data: data['options'].pop(),
+            lambda data: data['options'][0].update(description=''),
+            lambda data: data['departments'].pop('garment-care'),
+            lambda data: data['departments'].update(combined={}),
+            lambda data: data['departments']['suits'].update(deliveryTextKey='policyTransport'),
+            lambda data: data['departments']['suits'].update(links={'unknown-option': '/customer-information/'}),
+            lambda data: data['departments']['suits'].update(links={'standard': '//example.invalid/'}),
+        ]
+        for change in changes:
+            (self.fixture / '_data/service-options.json').write_text(original)
+            self.edit('service-options.json', change)
+            with self.subTest(change=changes.index(change)), self.assertRaises(ValueError):
+                options.render('suits')
 
     def test_stylesheet_is_raw_scoped_css_with_responsive_and_focus_rules(self):
         css = options.styletext()

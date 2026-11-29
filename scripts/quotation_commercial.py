@@ -18,6 +18,7 @@ def data(facts=None):
         'delivery': {key: source['customTailoringDelivery'][key] for key in ('initialEligibleKigaliSuitDeliveryIncluded', 'outsideKigaliRwandaPerGarmentRwf')},
         'deadline': {key: source['ordinarySuitDeadlineScreening'][key] for key in ('planningAllowanceHours', 'standardMinimumPlanningDays')},
         'quotationTargets': {key: source['customTailoringQuotationTargets'][key] for key in ('expressHours', 'standardMinimumHours', 'standardMaximumHours')},
+        'serviceTransport': {'kigaliCollectionReturnRwf': source['transport']['eligibleKigaliRoundTripRwf']},
     }
     for group, values in result.items():
         if not isinstance(values, dict):

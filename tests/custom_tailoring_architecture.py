@@ -12,6 +12,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import custom_tailoring_landing as landing
+import service_information as information
 from customer_site import hero, service_map, service_page
 from customer_policies import facts
 
@@ -39,22 +40,47 @@ class CustomTailoringTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             landing.text('')
 
-    def test_shared_policy_keys_are_used_without_another_rule_copy(self):
+    def test_shared_rules_propagate_at_the_hub_and_services_link_to_them(self):
         policy = facts()
-        for key in ['policyOwnFabric', 'policyTailoringTime', 'policyProductionStart', 'policyDomesticPayment', 'policyCharges', 'policyExpressAdvance', 'policyInternationalPayment', 'policyFlexibleAdvance', 'policyOverdueAdvance', 'policyCustomDelivery']:
+        for key in ['policyTailoringTime', 'policyProductionStart', 'policyDomesticPayment', 'policyCharges', 'policyExpressAdvance', 'policyInternationalPayment', 'policyFlexibleAdvance', 'policyOverdueAdvance', 'policyCustomDelivery']:
             with self.subTest(key=key):
                 fixture = copy.deepcopy(policy)
-                fixture['texts'][key] = 'Authoritative fixture ' + key
-                with patch('customer_policies.facts', return_value=fixture):
+                marker = 'Authoritative fixture ' + key
+                fixture['texts'][key] = marker
+                # Published FAQs have their own source-projection contract;
+                # this check isolates the service's concise editorial body.
+                with patch('customer_policies.facts', return_value=fixture), patch.object(information, 'facts', return_value=fixture), patch('service_homepages.faq_section', return_value=''):
+                    hub = information.render_hub()
                     rendered = landing.render(service_map()['custom-tailoring'], hero)
-                self.assertIn('Authoritative fixture ' + key, rendered)
+                self.assertIn(marker, hub)
+                self.assertNotIn(marker, rendered)
+        hub = information.render_hub()
+        rendered = landing.render(service_map()['custom-tailoring'], hero)
+        self.assertIn('href="/customer-information/"', rendered)
+        for topic in ['standard', 'express', 'vip', 'on-site', 'payments', 'after-hours', 'delivery']:
+            with self.subTest(topic=topic):
+                self.assertIn('href="/customer-information/#' + topic + '"', rendered)
+                self.assertIn('id="' + topic + '"', hub)
+
+    def test_scoped_fabric_and_payment_timing_essentials_keep_authoritative_sources(self):
+        policy = facts()
+        fixture = copy.deepcopy(policy)
+        fixture['texts']['policyOwnFabric'] = 'Authoritative own-fabric fixture'
+        with patch('customer_policies.facts', return_value=fixture):
+            rendered = landing.render(service_map()['custom-tailoring'], hero)
+        self.assertIn('Authoritative own-fabric fixture', rendered)
         fixture = copy.deepcopy(policy)
         fixture['services']['custom-tailoring']['standardTurnaround'] = 'Fixture estimate'
+        fixture['services']['custom-tailoring']['expressTurnaround'] = 'Fixture express estimate'
         fixture['payments']['domesticCustomAdvancePercent'] = 71
+        fixture['payments']['domesticCustomBalancePercent'] = 29
         with patch('customer_policies.facts', return_value=fixture):
             rendered = landing.render(service_map()['custom-tailoring'], hero)
         self.assertIn('Fixture estimate', rendered)
+        self.assertIn('Fixture express estimate', rendered)
         self.assertIn('<strong>71%</strong>', rendered)
+        self.assertIn('<strong>29%</strong>', rendered)
+        self.assertIn('Full payment must be verified before garment release.', rendered)
 
     def test_custom_clothing_routes_suits_to_its_independent_information_page(self):
         markup = landing.render(service_map()['custom-tailoring'], hero)

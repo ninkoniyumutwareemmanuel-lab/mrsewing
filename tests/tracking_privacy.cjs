@@ -6,7 +6,7 @@ const source=fs.readFileSync('_templates/customer-tracking.js','utf8').replace('
 function scenario(options={}){
  const base=new URL('https://'+(options.host||'mrsewingfashion.com')+(options.path||'/')+(options.query||''));
  const local=new Map(),session=new Map(Object.entries(options.session||{})),nodes=[],listeners={},windowListeners={},meta=[];
- if(options.choice)local.set('mrsewing:measurement-consent:v2',JSON.stringify({version:2,choice:options.choice}));
+ if(options.choice)local.set('mrsewing:measurement-consent:v2',JSON.stringify({version:2,choice:options.choice,...(options.scope?{scope:options.scope}:{})}));
  if(options.oldChoice)local.set('mrsewing:meta-marketing-consent:v1',options.oldChoice);
  function storage(map){return{getItem:k=>map.get(k)??null,setItem(k,v){if(options.storageDenied)throw Error('Storage unavailable');map.set(k,v);},removeItem(k){map.delete(k);}};}
  const location={href:base.href,hostname:base.hostname,origin:base.origin,pathname:base.pathname,search:base.search,hash:base.hash,reloads:0,reload(){this.reloads++;}};
@@ -30,7 +30,10 @@ for(const host of['mrsewing-staging.pages.dev','test.mrsewing-staging.pages.dev'
 }
 for(const choice of[null,'declined']){const s=scenario({choice});assert.equal(s.head.children.filter(x=>x.src).length,0);assert.equal(s.events().length,0);}
 const old=scenario({oldChoice:'accepted'});assert.equal(old.head.children.filter(x=>x.src).length,0);assert(old.nodes.some(n=>n.textContent==='Accept'));
+const previousScope=scenario({choice:'accepted'});assert.equal(previousScope.window.MrCustomerTracking.expandedConsentGranted(),false);assert(previousScope.nodes.some(n=>n.textContent==='Accept'),'existing unified consent requests a fresh expanded choice');
+const currentScope=scenario({choice:'accepted',scope:'public-activity-v2'});assert.equal(currentScope.window.MrCustomerTracking.expandedConsentGranted(),true);assert(!currentScope.nodes.some(n=>n.textContent==='Accept'),'fresh expanded consent does not repeatedly prompt');
 const opted=scenario();opted.choose('Accept');assert.equal(opted.head.children.filter(x=>x.src).length,1);assert.equal(opted.head.children.find(x=>x.src).src,'https://www.googletagmanager.com/gtm.js?id=GTM-WHR49M4D');
+assert.equal(opted.window.MrCustomerTracking.expandedConsentGranted(),true);assert.equal(JSON.parse(opted.local.get('mrsewing:measurement-consent:v2')).scope,'public-activity-v2');
 const commands=opted.window.dataLayer.filter(x=>!x.event).map(x=>Array.from(x));assert.equal(commands[0][0],'consent');assert.equal(commands[0][1],'default');for(const v of Object.values(commands[0][2]))assert.equal(v,'denied');
 const update=commands.find(x=>x[1]==='update');assert.equal(update[2].ad_storage,'granted');assert.equal(update[2].ad_user_data,'granted');assert.equal(update[2].ad_personalization,'denied');assert.equal(update[2].analytics_storage,'denied');
 assert.equal(opted.events().filter(x=>x.event==='page_view').length,1);
@@ -55,6 +58,9 @@ const captured=JSON.parse(google.session.get('mrsewing:measurement-attribution:v
 const facebook=scenario({choice:'accepted',query:'?fbclid=SyntheticFacebookClick&utm_source=facebook'});assert.equal(facebook.head.children.filter(x=>x.src).length,0);assert(facebook.meta.some(x=>x.eventName==='page_view'));
 const filtered=scenario({choice:'accepted',path:'/collections/',query:'?gender=men'});assert.equal(filtered.head.children.filter(x=>x.src).length,1);const fromFilter=scenario({choice:'accepted',path:'/collections/designs/ms-031/',referrer:'https://mrsewingfashion.com/collections/?gender=women'});assert.equal(fromFilter.head.children.filter(x=>x.src).length,1);
 const unsafeRef=scenario({choice:'accepted',referrer:'https://mrsewingfashion.com/request/?email=private'});assert.equal(unsafeRef.events().length,0);assert.equal(unsafeRef.meta.length,0);
+const faqRef=scenario({choice:'accepted',scope:'public-activity-v2',referrer:'https://mrsewingfashion.com/faq/custom-tailoring/'});assert.equal(faqRef.window.MrCustomerTracking.canTrack('meta'),true);assert.equal(faqRef.window.MrCustomerTracking.canTrack('google'),false,'expanded Meta referrer eligibility must not expand Google');
+const privateExpanded=scenario({choice:'accepted',scope:'public-activity-v2',path:'/request/'});assert.equal(privateExpanded.window.MrCustomerTracking.publicPageKey(),null);assert.equal(privateExpanded.window.MrCustomerTracking.canTrack('meta'),false);
+const filteredExpanded=scenario({choice:'accepted',scope:'public-activity-v2',path:'/collections/',query:'?style=single-breasted'});assert.equal(filteredExpanded.window.MrCustomerTracking.canTrack('meta'),false,'unapproved query context stays suppressed despite expanded consent');
 const privatePage=scenario({choice:'accepted',path:'/request/'});privatePage.event('mrsewing:enquiry-accepted',{eventId:'synthetic-pending',kind:'quotation',service:'custom-tailoring',outcome:'provider_accepted'});assert.equal(privatePage.events().length,0);const queued=JSON.parse(privatePage.session.get('mrsewing:measurement-pending:v1'));assert.equal(queued.length,1);
 const recovered=scenario({choice:'accepted',session:Object.fromEntries(privatePage.session)});assert.equal(recovered.events().filter(x=>x.event==='quote_request_success').length,1);assert(!recovered.session.has('mrsewing:measurement-pending:v1'));
 const stale=JSON.parse(JSON.stringify(queued));stale[0].time=Date.now()-1800001;const expired=scenario({choice:'accepted',session:{'mrsewing:measurement-pending:v1':JSON.stringify(stale)}});assert.equal(expired.events().filter(x=>x.event==='quote_request_success').length,0);

@@ -1,380 +1,1359 @@
 {
-  "rule": "R41",
-  "date": "2026-11-12",
-  "scope": "Indexable canonical pages; no new indexing permission. Special Order enquiry remains noindex.",
+  "rule": "R41; V1 SEO Master; comprehensive staging completion",
+  "date": "2026-11-29",
+  "scope": "Production-eligible canonical pages only; entire protected staging remains noindex. Explicitly excludes transactional selections/forms, booking/private routes, held Shop, Terms/PDF transition, thin legacy pages and duplicate process helpers.",
   "pages": [
     {
       "route": "/",
-      "primaryTopic": "tailoring and alterations in Kigali",
+      "pageId": "H01",
+      "primaryTopic": "tailor in Kigali",
       "secondaryTopics": [
         "Mr Sewing Fashion",
         "Mr Sewing",
         "tailor shop in Kigali",
-        "custom tailoring in Rwanda"
+        "tailor for men and women",
+        "seamstress and dressmaker",
+        "tailor in Kigali for visitors"
       ],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
+      "keywordCandidates": {
+        "kigali": "tailor in Kigali",
+        "rwanda": "tailoring services in Rwanda",
+        "global": "professional tailoring"
+      },
+      "searchIntent": "local tailoring and garment service enquiry",
+      "canonical": "https://mrsewingfashion.com/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
     },
     {
       "route": "/about/",
-      "primaryTopic": "About Mr Sewing Fashion",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/mensuits/",
-      "primaryTopic": "men’s suits in Kigali",
+      "pageId": "I06",
+      "primaryTopic": "about Mr Sewing Fashion in Kigali",
       "secondaryTopics": [
-        "custom suits",
-        "men’s tailoring in Kigali"
+        "Mr Sewing tailoring workshop",
+        "Kigali tailoring business",
+        "NINKONIYUMUTWARE NEXUS LTD"
       ],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
+      "keywordCandidates": {
+        "kigali": "about Mr Sewing Fashion in Kigali",
+        "rwanda": "Mr Sewing Fashion in Rwanda",
+        "global": "about Mr Sewing Fashion"
+      },
+      "searchIntent": "brand identity and business information",
+      "canonical": "https://mrsewingfashion.com/about/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
     },
     {
-      "route": "/womensuits/",
-      "primaryTopic": "women’s suits in Kigali",
+      "route": "/collections/",
+      "pageId": "I02",
+      "primaryTopic": "suit design references in Kigali",
       "secondaryTopics": [
-        "women’s tailoring in Kigali"
+        "Showroom",
+        "tailoring design gallery",
+        "men's and women's suit styles",
+        "wedding suit inspiration",
+        "browse approved suit designs",
+        "custom garment reference photographs"
       ],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/services/custom-tailoring/",
-      "primaryTopic": "custom tailoring and custom clothing in Kigali",
-      "secondaryTopics": [
-        "customer-supplied fabric tailoring",
-        "personal design tailoring",
-        "made-to-measure clothing",
-        "fabric selection and fittings"
-      ],
-      "basis": "Owner-approved V1 SEO master S01,27November2026; Phase2A authorization28November2026. Broad suits intent reserved for queued I01; gender/style intent remains with existing category pages."
-    },
-    {
-      "route": "/services/mobile-fitting/",
-      "primaryTopic": "Mobile Tailoring & Styling in Kigali",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/measurements/",
-      "primaryTopic": "Suit Measurement Guide, Kigali",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/contact/",
-      "primaryTopic": "Contact Mr Sewing Fashion",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/faq/",
-      "primaryTopic": "Tailoring FAQs for Kigali Clients",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/loyalty-program/",
-      "primaryTopic": "Loyalty Program",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/referral-program/",
-      "primaryTopic": "Referral Program",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/services/vip/",
-      "primaryTopic": "VIP Styling & Garment Assistance in Kigali",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/guides/fabrics/",
-      "primaryTopic": "Suit Fabrics & Starting Prices in Kigali",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/mensuits/single-breasted/",
-      "primaryTopic": "Men's Single-Breasted Suits",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/mensuits/double-breasted/",
-      "primaryTopic": "Men's Double-Breasted Suits",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/mensuits/tuxedos-formalwear/",
-      "primaryTopic": "Men's Tuxedos & Formalwear",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/mensuits/three-piece/",
-      "primaryTopic": "Men's Three-Piece Suits",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/mensuits/kaunda/",
-      "primaryTopic": "Kaunda suits",
-      "secondaryTopics": [
-        "Kaunda suit tailoring in Kigali"
-      ],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/womensuits/single-breasted/",
-      "primaryTopic": "Women's Single-Breasted Suits",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/womensuits/double-breasted/",
-      "primaryTopic": "Women's Double-Breasted Suits",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/womensuits/skirt-suits/",
-      "primaryTopic": "Women's Skirt Suits",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/womensuits/three-piece/",
-      "primaryTopic": "Women's Three-Piece Suits",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/our-work/",
-      "primaryTopic": "Tailoring Portfolio in Kigali",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/services/alterations/",
-      "primaryTopic": "Clothing Alterations & Repairs in Kigali",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/services/garment-care/",
-      "primaryTopic": "garment care and cleaning in Kigali",
-      "secondaryTopics": [
-        "garment cleaning",
-        "garment care in Rwanda"
-      ],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-096/",
-      "primaryTopic": "Light single-breasted tailoring · MS-096",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-117/",
-      "primaryTopic": "Grey double-breasted tailoring · MS-117",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-005/",
-      "primaryTopic": "Off-white tailoring — front view · MS-005",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-006/",
-      "primaryTopic": "Off-white tailoring — side view · MS-006",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-029/",
-      "primaryTopic": "Kaunda suit — MS-029 · MS-029",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-030/",
-      "primaryTopic": "Kaunda suit — MS-030 · MS-030",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-031/",
-      "primaryTopic": "Kaunda suit — MS-031 · MS-031",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-032/",
-      "primaryTopic": "Kaunda suit — MS-032 · MS-032",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-033/",
-      "primaryTopic": "Kaunda suit — MS-033 · MS-033",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-034/",
-      "primaryTopic": "Kaunda suit — MS-034 · MS-034",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-035/",
-      "primaryTopic": "Kaunda suit — MS-035 · MS-035",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-036/",
-      "primaryTopic": "Kaunda suit — MS-036 · MS-036",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-069/",
-      "primaryTopic": "Blue single-breasted tailoring · MS-069",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-083/",
-      "primaryTopic": "Blue single-breasted separates · MS-083",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-139/",
-      "primaryTopic": "Ivory Elegance One-Button Suit · MS-139",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-140/",
-      "primaryTopic": "Skyline Double-Breasted Suit · MS-140",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-141/",
-      "primaryTopic": "Royal Ivory Three-Piece Suit · MS-141",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-142/",
-      "primaryTopic": "Royal Ivory Tuxedo · MS-142",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-143/",
-      "primaryTopic": "Burgundy Grace Women's Single-Breasted Suit · MS-143",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-144/",
-      "primaryTopic": "Midnight Elegance Women's Double-Breasted Suit · MS-144",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-145/",
-      "primaryTopic": "Burgundy Royale Women's Skirt Suit · MS-145",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/ms-146/",
-      "primaryTopic": "Camel Grace Women's Three-Piece Suit · MS-146",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
-    },
-    {
-      "route": "/collections/designs/midnight-black-double-breasted-gold/",
-      "primaryTopic": "Midnight Black Double-Breasted Suit – Gold Edition · MS-147",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
+      "keywordCandidates": {
+        "kigali": "suit design references in Kigali",
+        "rwanda": "clothing design references in Rwanda",
+        "global": "suit and clothing design inspiration"
+      },
+      "searchIntent": "reference design discovery and quotation context",
+      "canonical": "https://mrsewingfashion.com/collections/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
     },
     {
       "route": "/collections/designs/ivory-elegance-shawl-tuxedo-black-tie/",
-      "primaryTopic": "Ivory Elegance Shawl-Lapel Tuxedo – Black Tie Edition · MS-148",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
+      "pageId": "D-ivory-elegance-shawl-tuxedo-black-tie",
+      "primaryTopic": "Ivory Elegance Shawl-Lapel Tuxedo – Black Tie Edition design reference in Kigali",
+      "secondaryTopics": [
+        "Ivory Elegance Shawl-Lapel Tuxedo – Black Tie Edition",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Ivory Elegance Shawl-Lapel Tuxedo – Black Tie Edition"
+      ],
+      "keywordCandidates": {
+        "kigali": "Ivory Elegance Shawl-Lapel Tuxedo – Black Tie Edition design reference in Kigali",
+        "rwanda": "Ivory Elegance Shawl-Lapel Tuxedo – Black Tie Edition tailoring reference in Rwanda",
+        "global": "Ivory Elegance Shawl-Lapel Tuxedo – Black Tie Edition design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ivory-elegance-shawl-tuxedo-black-tie/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
     },
     {
-      "route": "/collections/designs/sky-blue-elegance-suit/",
-      "primaryTopic": "Sky Blue Elegance Suit · MS-149",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
+      "route": "/collections/designs/midnight-black-double-breasted-gold/",
+      "pageId": "D-midnight-black-double-breasted-gold",
+      "primaryTopic": "Midnight Black Double-Breasted Suit – Gold Edition design reference in Kigali",
+      "secondaryTopics": [
+        "Midnight Black Double-Breasted Suit – Gold Edition",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Midnight Black Double-Breasted Suit – Gold Edition"
+      ],
+      "keywordCandidates": {
+        "kigali": "Midnight Black Double-Breasted Suit – Gold Edition design reference in Kigali",
+        "rwanda": "Midnight Black Double-Breasted Suit – Gold Edition tailoring reference in Rwanda",
+        "global": "Midnight Black Double-Breasted Suit – Gold Edition design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/midnight-black-double-breasted-gold/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-005/",
+      "pageId": "D-ms-005",
+      "primaryTopic": "Off-White Graduation Suit — Front View design reference in Kigali",
+      "secondaryTopics": [
+        "Off-White Graduation Suit — Front View",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Off-White Graduation Suit — Front View"
+      ],
+      "keywordCandidates": {
+        "kigali": "Off-White Graduation Suit — Front View design reference in Kigali",
+        "rwanda": "Off-White Graduation Suit — Front View tailoring reference in Rwanda",
+        "global": "Off-White Graduation Suit — Front View design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-005/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-006/",
+      "pageId": "D-ms-006",
+      "primaryTopic": "Off-White Graduation Suit — Side View design reference in Kigali",
+      "secondaryTopics": [
+        "Off-White Graduation Suit — Side View",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Off-White Graduation Suit — Side View"
+      ],
+      "keywordCandidates": {
+        "kigali": "Off-White Graduation Suit — Side View design reference in Kigali",
+        "rwanda": "Off-White Graduation Suit — Side View tailoring reference in Rwanda",
+        "global": "Off-White Graduation Suit — Side View design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-006/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-029/",
+      "pageId": "D-ms-029",
+      "primaryTopic": "Kaunda Jacket Style Selection design reference in Kigali",
+      "secondaryTopics": [
+        "Kaunda Jacket Style Selection",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Kaunda Jacket Style Selection"
+      ],
+      "keywordCandidates": {
+        "kigali": "Kaunda Jacket Style Selection design reference in Kigali",
+        "rwanda": "Kaunda Jacket Style Selection tailoring reference in Rwanda",
+        "global": "Kaunda Jacket Style Selection design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-029/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-030/",
+      "pageId": "D-ms-030",
+      "primaryTopic": "Black Short-Sleeved Kaunda Suit design reference in Kigali",
+      "secondaryTopics": [
+        "Black Short-Sleeved Kaunda Suit",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Black Short-Sleeved Kaunda Suit"
+      ],
+      "keywordCandidates": {
+        "kigali": "Black Short-Sleeved Kaunda Suit design reference in Kigali",
+        "rwanda": "Black Short-Sleeved Kaunda Suit tailoring reference in Rwanda",
+        "global": "Black Short-Sleeved Kaunda Suit design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-030/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-031/",
+      "pageId": "D-ms-031",
+      "primaryTopic": "Black Stand-Collar Kaunda Suit design reference in Kigali",
+      "secondaryTopics": [
+        "Black Stand-Collar Kaunda Suit",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Black Stand-Collar Kaunda Suit"
+      ],
+      "keywordCandidates": {
+        "kigali": "Black Stand-Collar Kaunda Suit design reference in Kigali",
+        "rwanda": "Black Stand-Collar Kaunda Suit tailoring reference in Rwanda",
+        "global": "Black Stand-Collar Kaunda Suit design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-031/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-032/",
+      "pageId": "D-ms-032",
+      "primaryTopic": "Burgundy Stand-Collar Kaunda Jacket design reference in Kigali",
+      "secondaryTopics": [
+        "Burgundy Stand-Collar Kaunda Jacket",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Burgundy Stand-Collar Kaunda Jacket"
+      ],
+      "keywordCandidates": {
+        "kigali": "Burgundy Stand-Collar Kaunda Jacket design reference in Kigali",
+        "rwanda": "Burgundy Stand-Collar Kaunda Jacket tailoring reference in Rwanda",
+        "global": "Burgundy Stand-Collar Kaunda Jacket design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-032/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-033/",
+      "pageId": "D-ms-033",
+      "primaryTopic": "Teal Stand-Collar Kaunda Jacket design reference in Kigali",
+      "secondaryTopics": [
+        "Teal Stand-Collar Kaunda Jacket",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Teal Stand-Collar Kaunda Jacket"
+      ],
+      "keywordCandidates": {
+        "kigali": "Teal Stand-Collar Kaunda Jacket design reference in Kigali",
+        "rwanda": "Teal Stand-Collar Kaunda Jacket tailoring reference in Rwanda",
+        "global": "Teal Stand-Collar Kaunda Jacket design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-033/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-034/",
+      "pageId": "D-ms-034",
+      "primaryTopic": "Light Blue Four-Pocket Kaunda Jacket design reference in Kigali",
+      "secondaryTopics": [
+        "Light Blue Four-Pocket Kaunda Jacket",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Light Blue Four-Pocket Kaunda Jacket"
+      ],
+      "keywordCandidates": {
+        "kigali": "Light Blue Four-Pocket Kaunda Jacket design reference in Kigali",
+        "rwanda": "Light Blue Four-Pocket Kaunda Jacket tailoring reference in Rwanda",
+        "global": "Light Blue Four-Pocket Kaunda Jacket design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-034/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-035/",
+      "pageId": "D-ms-035",
+      "primaryTopic": "Navy Stand-Collar Kaunda Jacket design reference in Kigali",
+      "secondaryTopics": [
+        "Navy Stand-Collar Kaunda Jacket",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Navy Stand-Collar Kaunda Jacket"
+      ],
+      "keywordCandidates": {
+        "kigali": "Navy Stand-Collar Kaunda Jacket design reference in Kigali",
+        "rwanda": "Navy Stand-Collar Kaunda Jacket tailoring reference in Rwanda",
+        "global": "Navy Stand-Collar Kaunda Jacket design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-035/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-036/",
+      "pageId": "D-ms-036",
+      "primaryTopic": "Cream Four-Pocket Kaunda Jacket design reference in Kigali",
+      "secondaryTopics": [
+        "Cream Four-Pocket Kaunda Jacket",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Cream Four-Pocket Kaunda Jacket"
+      ],
+      "keywordCandidates": {
+        "kigali": "Cream Four-Pocket Kaunda Jacket design reference in Kigali",
+        "rwanda": "Cream Four-Pocket Kaunda Jacket tailoring reference in Rwanda",
+        "global": "Cream Four-Pocket Kaunda Jacket design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-036/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-069/",
+      "pageId": "D-ms-069",
+      "primaryTopic": "Cobalt Blue Suit design reference in Kigali",
+      "secondaryTopics": [
+        "Cobalt Blue Suit",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Cobalt Blue Suit"
+      ],
+      "keywordCandidates": {
+        "kigali": "Cobalt Blue Suit design reference in Kigali",
+        "rwanda": "Cobalt Blue Suit tailoring reference in Rwanda",
+        "global": "Cobalt Blue Suit design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-069/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-083/",
+      "pageId": "D-ms-083",
+      "primaryTopic": "Blue Jacket, Dark Foundation design reference in Kigali",
+      "secondaryTopics": [
+        "Blue Jacket, Dark Foundation",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Blue Jacket, Dark Foundation"
+      ],
+      "keywordCandidates": {
+        "kigali": "Blue Jacket, Dark Foundation design reference in Kigali",
+        "rwanda": "Blue Jacket, Dark Foundation tailoring reference in Rwanda",
+        "global": "Blue Jacket, Dark Foundation design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-083/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-096/",
+      "pageId": "D-ms-096",
+      "primaryTopic": "Soft Ivory Tailoring design reference in Kigali",
+      "secondaryTopics": [
+        "Soft Ivory Tailoring",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Soft Ivory Tailoring"
+      ],
+      "keywordCandidates": {
+        "kigali": "Soft Ivory Tailoring design reference in Kigali",
+        "rwanda": "Soft Ivory Tailoring tailoring reference in Rwanda",
+        "global": "Soft Ivory Tailoring design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-096/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-117/",
+      "pageId": "D-ms-117",
+      "primaryTopic": "Light Grey & Navy Contrast design reference in Kigali",
+      "secondaryTopics": [
+        "Light Grey & Navy Contrast",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Light Grey & Navy Contrast"
+      ],
+      "keywordCandidates": {
+        "kigali": "Light Grey & Navy Contrast design reference in Kigali",
+        "rwanda": "Light Grey & Navy Contrast tailoring reference in Rwanda",
+        "global": "Light Grey & Navy Contrast design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-117/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-139/",
+      "pageId": "D-ms-139",
+      "primaryTopic": "Ivory Elegance One-Button Suit design reference in Kigali",
+      "secondaryTopics": [
+        "Ivory Elegance One-Button Suit",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Ivory Elegance One-Button Suit"
+      ],
+      "keywordCandidates": {
+        "kigali": "Ivory Elegance One-Button Suit design reference in Kigali",
+        "rwanda": "Ivory Elegance One-Button Suit tailoring reference in Rwanda",
+        "global": "Ivory Elegance One-Button Suit design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-139/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-140/",
+      "pageId": "D-ms-140",
+      "primaryTopic": "Skyline Double-Breasted Suit design reference in Kigali",
+      "secondaryTopics": [
+        "Skyline Double-Breasted Suit",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Skyline Double-Breasted Suit"
+      ],
+      "keywordCandidates": {
+        "kigali": "Skyline Double-Breasted Suit design reference in Kigali",
+        "rwanda": "Skyline Double-Breasted Suit tailoring reference in Rwanda",
+        "global": "Skyline Double-Breasted Suit design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-140/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-141/",
+      "pageId": "D-ms-141",
+      "primaryTopic": "Royal Ivory Three-Piece Suit design reference in Kigali",
+      "secondaryTopics": [
+        "Royal Ivory Three-Piece Suit",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Royal Ivory Three-Piece Suit"
+      ],
+      "keywordCandidates": {
+        "kigali": "Royal Ivory Three-Piece Suit design reference in Kigali",
+        "rwanda": "Royal Ivory Three-Piece Suit tailoring reference in Rwanda",
+        "global": "Royal Ivory Three-Piece Suit design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-141/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-142/",
+      "pageId": "D-ms-142",
+      "primaryTopic": "Royal Ivory Tuxedo design reference in Kigali",
+      "secondaryTopics": [
+        "Royal Ivory Tuxedo",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Royal Ivory Tuxedo"
+      ],
+      "keywordCandidates": {
+        "kigali": "Royal Ivory Tuxedo design reference in Kigali",
+        "rwanda": "Royal Ivory Tuxedo tailoring reference in Rwanda",
+        "global": "Royal Ivory Tuxedo design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-142/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-143/",
+      "pageId": "D-ms-143",
+      "primaryTopic": "Burgundy Grace Women's Single-Breasted Suit design reference in Kigali",
+      "secondaryTopics": [
+        "Burgundy Grace Women's Single-Breasted Suit",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Burgundy Grace Women's Single-Breasted Suit"
+      ],
+      "keywordCandidates": {
+        "kigali": "Burgundy Grace Women's Single-Breasted Suit design reference in Kigali",
+        "rwanda": "Burgundy Grace Women's Single-Breasted Suit tailoring reference in Rwanda",
+        "global": "Burgundy Grace Women's Single-Breasted Suit design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-143/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-144/",
+      "pageId": "D-ms-144",
+      "primaryTopic": "Midnight Elegance Women's Double-Breasted Suit design reference in Kigali",
+      "secondaryTopics": [
+        "Midnight Elegance Women's Double-Breasted Suit",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Midnight Elegance Women's Double-Breasted Suit"
+      ],
+      "keywordCandidates": {
+        "kigali": "Midnight Elegance Women's Double-Breasted Suit design reference in Kigali",
+        "rwanda": "Midnight Elegance Women's Double-Breasted Suit tailoring reference in Rwanda",
+        "global": "Midnight Elegance Women's Double-Breasted Suit design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-144/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-145/",
+      "pageId": "D-ms-145",
+      "primaryTopic": "Burgundy Royale Women's Skirt Suit design reference in Kigali",
+      "secondaryTopics": [
+        "Burgundy Royale Women's Skirt Suit",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Burgundy Royale Women's Skirt Suit"
+      ],
+      "keywordCandidates": {
+        "kigali": "Burgundy Royale Women's Skirt Suit design reference in Kigali",
+        "rwanda": "Burgundy Royale Women's Skirt Suit tailoring reference in Rwanda",
+        "global": "Burgundy Royale Women's Skirt Suit design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-145/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/ms-146/",
+      "pageId": "D-ms-146",
+      "primaryTopic": "Camel Grace Women's Three-Piece Suit design reference in Kigali",
+      "secondaryTopics": [
+        "Camel Grace Women's Three-Piece Suit",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Camel Grace Women's Three-Piece Suit"
+      ],
+      "keywordCandidates": {
+        "kigali": "Camel Grace Women's Three-Piece Suit design reference in Kigali",
+        "rwanda": "Camel Grace Women's Three-Piece Suit tailoring reference in Rwanda",
+        "global": "Camel Grace Women's Three-Piece Suit design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/ms-146/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
     },
     {
       "route": "/collections/designs/rose-elegance-suit/",
-      "primaryTopic": "Rose Elegance Suit · MS-150",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
+      "pageId": "D-rose-elegance-suit",
+      "primaryTopic": "Rose Elegance Suit design reference in Kigali",
+      "secondaryTopics": [
+        "Rose Elegance Suit",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Rose Elegance Suit"
+      ],
+      "keywordCandidates": {
+        "kigali": "Rose Elegance Suit design reference in Kigali",
+        "rwanda": "Rose Elegance Suit tailoring reference in Rwanda",
+        "global": "Rose Elegance Suit design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/rose-elegance-suit/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
     },
     {
       "route": "/collections/designs/royal-blue-executive-womens-three-piece/",
-      "primaryTopic": "Royal Blue Executive Women's Three-Piece Pantsuit – Signature Collection · MS-151",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
+      "pageId": "D-royal-blue-executive-womens-three-piece",
+      "primaryTopic": "Royal Blue Executive Women's Three-Piece Pantsuit – Signature Collection design reference in Kigali",
+      "secondaryTopics": [
+        "Royal Blue Executive Women's Three-Piece Pantsuit – Signature Collection",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Royal Blue Executive Women's Three-Piece Pantsuit – Signature Collection"
+      ],
+      "keywordCandidates": {
+        "kigali": "Royal Blue Executive Women's Three-Piece Pantsuit – Signature Collection design reference in Kigali",
+        "rwanda": "Royal Blue Executive Women's Three-Piece Pantsuit – Signature Collection tailoring reference in Rwanda",
+        "global": "Royal Blue Executive Women's Three-Piece Pantsuit – Signature Collection design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/royal-blue-executive-womens-three-piece/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
     },
     {
-      "route": "/our-work/off-white-graduation-suit/",
-      "primaryTopic": "Off-White Graduation Suit",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
+      "route": "/collections/designs/sky-blue-elegance-suit/",
+      "pageId": "D-sky-blue-elegance-suit",
+      "primaryTopic": "Sky Blue Elegance Suit design reference in Kigali",
+      "secondaryTopics": [
+        "Sky Blue Elegance Suit",
+        "approved suit design reference",
+        "custom-tailoring design enquiry for Sky Blue Elegance Suit"
+      ],
+      "keywordCandidates": {
+        "kigali": "Sky Blue Elegance Suit design reference in Kigali",
+        "rwanda": "Sky Blue Elegance Suit tailoring reference in Rwanda",
+        "global": "Sky Blue Elegance Suit design inspiration"
+      },
+      "searchIntent": "exact named reference design and selection",
+      "canonical": "https://mrsewingfashion.com/collections/designs/sky-blue-elegance-suit/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
     },
     {
-      "route": "/our-work/light-grey-and-navy/",
-      "primaryTopic": "Light Grey & Navy Contrast",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
+      "route": "/contact/",
+      "pageId": "I07",
+      "primaryTopic": "Mr Sewing Fashion contact in Kigali",
+      "secondaryTopics": [
+        "Mr Sewing WhatsApp and telephone",
+        "workshop directions",
+        "opening hours and visit guidance",
+        "tailoring consultation contact"
+      ],
+      "keywordCandidates": {
+        "kigali": "Mr Sewing Fashion contact in Kigali",
+        "rwanda": "Mr Sewing Fashion contact in Rwanda",
+        "global": "contact Mr Sewing Fashion"
+      },
+      "searchIntent": "official contact and location navigation",
+      "canonical": "https://mrsewingfashion.com/contact/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
     },
     {
-      "route": "/our-work/soft-ivory-tailoring/",
-      "primaryTopic": "Soft Ivory Tailoring",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
+      "route": "/customer-information/",
+      "pageId": "I09",
+      "primaryTopic": "tailoring service options in Kigali",
+      "secondaryTopics": [
+        "quotation and order requirements",
+        "payment and confirmation steps",
+        "Express and after-hours requirements",
+        "on-site service eligibility",
+        "collection and delivery options",
+        "approved service-specific conditions"
+      ],
+      "keywordCandidates": {
+        "kigali": "tailoring service options in Kigali",
+        "rwanda": "garment service order requirements in Rwanda",
+        "global": "service information and options"
+      },
+      "searchIntent": "shared service options and order guidance",
+      "canonical": "https://mrsewingfashion.com/customer-information/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
     },
     {
-      "route": "/our-work/cobalt-blue-suit/",
-      "primaryTopic": "Cobalt Blue Suit",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
+      "route": "/delivery-and-collection/",
+      "pageId": "P04",
+      "primaryTopic": "garment delivery and collection in Kigali",
+      "secondaryTopics": [
+        "collection and return arrangements",
+        "delivery eligibility and quotations",
+        "ready notification and authorised collection",
+        "garment storage requirements"
+      ],
+      "keywordCandidates": {
+        "kigali": "garment delivery and collection in Kigali",
+        "rwanda": "tailoring handover guidance in Rwanda",
+        "global": "garment delivery, collection and storage guidance"
+      },
+      "searchIntent": "service handover and collection conditions",
+      "canonical": "https://mrsewingfashion.com/delivery-and-collection/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/faq/",
+      "pageId": "I08",
+      "primaryTopic": "tailoring FAQs in Kigali",
+      "secondaryTopics": [
+        "how to order custom clothing",
+        "quotation and payment questions",
+        "fabric and measurement guidance",
+        "service timing and collection questions",
+        "where to find applicable policies"
+      ],
+      "keywordCandidates": {
+        "kigali": "tailoring FAQs in Kigali",
+        "rwanda": "garment service questions in Rwanda",
+        "global": "tailoring and garment services FAQs"
+      },
+      "searchIntent": "customer question discovery",
+      "canonical": "https://mrsewingfashion.com/faq/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/guides/fabrics/",
+      "pageId": "I05",
+      "primaryTopic": "tailoring fabric guide in Kigali",
+      "secondaryTopics": [
+        "fabrics for custom suits",
+        "premium and standard reference collections",
+        "fabric textures and patterns",
+        "tailoring colour preferences",
+        "customer-supplied fabric assessment",
+        "actual cloth suitability and care"
+      ],
+      "keywordCandidates": {
+        "kigali": "tailoring fabric guide in Kigali",
+        "rwanda": "suit fabric references in Rwanda",
+        "global": "how to choose tailoring fabric"
+      },
+      "searchIntent": "fabric education and preference selection",
+      "canonical": "https://mrsewingfashion.com/guides/fabrics/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/guides/fabrics/americano/",
+      "pageId": "I05-americano",
+      "primaryTopic": "americano fabric references in Kigali",
+      "secondaryTopics": [
+        "Stretch Bengaline",
+        "Ponte Roma",
+        "Four-way Stretch",
+        "general textile characteristics",
+        "pattern and colour preferences",
+        "actual composition and care confirmation"
+      ],
+      "keywordCandidates": {
+        "kigali": "americano fabric references in Kigali",
+        "rwanda": "americano tailoring fabric guide in Rwanda",
+        "global": "americano stretch fabric guide"
+      },
+      "searchIntent": "collection-specific fabric education and preference selection",
+      "canonical": "https://mrsewingfashion.com/guides/fabrics/americano/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/guides/fabrics/cotton/",
+      "pageId": "I05-cotton",
+      "primaryTopic": "cotton fabric references in Kigali",
+      "secondaryTopics": [
+        "Cotton Twill / Dubai",
+        "Cotton Gabardine",
+        "Stretch Cotton",
+        "Cotton Seersucker",
+        "general textile characteristics",
+        "pattern and colour preferences",
+        "actual composition and care confirmation"
+      ],
+      "keywordCandidates": {
+        "kigali": "cotton fabric references in Kigali",
+        "rwanda": "cotton tailoring fabric guide in Rwanda",
+        "global": "cotton tailoring fabric guide"
+      },
+      "searchIntent": "collection-specific fabric education and preference selection",
+      "canonical": "https://mrsewingfashion.com/guides/fabrics/cotton/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/guides/fabrics/linen/",
+      "pageId": "I05-linen",
+      "primaryTopic": "linen fabric references in Kigali",
+      "secondaryTopics": [
+        "Classic Linen",
+        "Textured Linen",
+        "Linen-Cotton Blend",
+        "Striped Linen",
+        "general textile characteristics",
+        "pattern and colour preferences",
+        "actual composition and care confirmation"
+      ],
+      "keywordCandidates": {
+        "kigali": "linen fabric references in Kigali",
+        "rwanda": "linen tailoring fabric guide in Rwanda",
+        "global": "linen tailoring fabric guide"
+      },
+      "searchIntent": "collection-specific fabric education and preference selection",
+      "canonical": "https://mrsewingfashion.com/guides/fabrics/linen/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/guides/fabrics/polyester/",
+      "pageId": "I05-polyester",
+      "primaryTopic": "polyester fabric references in Kigali",
+      "secondaryTopics": [
+        "Classic Polyester",
+        "Polyester-Viscose",
+        "Polyester Gabardine",
+        "Polyester Crepe",
+        "general textile characteristics",
+        "pattern and colour preferences",
+        "actual composition and care confirmation"
+      ],
+      "keywordCandidates": {
+        "kigali": "polyester fabric references in Kigali",
+        "rwanda": "polyester tailoring fabric guide in Rwanda",
+        "global": "polyester tailoring fabric guide"
+      },
+      "searchIntent": "collection-specific fabric education and preference selection",
+      "canonical": "https://mrsewingfashion.com/guides/fabrics/polyester/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/guides/fabrics/star/",
+      "pageId": "I05-star",
+      "primaryTopic": "star fabric references in Kigali",
+      "secondaryTopics": [
+        "Stretch Gabardine",
+        "Stretch Twill",
+        "Stretch Crepe",
+        "general textile characteristics",
+        "pattern and colour preferences",
+        "actual composition and care confirmation"
+      ],
+      "keywordCandidates": {
+        "kigali": "star fabric references in Kigali",
+        "rwanda": "star tailoring fabric guide in Rwanda",
+        "global": "star stretch fabric guide"
+      },
+      "searchIntent": "collection-specific fabric education and preference selection",
+      "canonical": "https://mrsewingfashion.com/guides/fabrics/star/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/guides/fabrics/super/",
+      "pageId": "I05-super",
+      "primaryTopic": "super fabric references in Kigali",
+      "secondaryTopics": [
+        "Super 100s",
+        "Super 120s",
+        "Super 150s",
+        "Super 180s",
+        "general textile characteristics",
+        "pattern and colour preferences",
+        "actual composition and care confirmation"
+      ],
+      "keywordCandidates": {
+        "kigali": "super fabric references in Kigali",
+        "rwanda": "super tailoring fabric guide in Rwanda",
+        "global": "super suiting fabric guide"
+      },
+      "searchIntent": "collection-specific fabric education and preference selection",
+      "canonical": "https://mrsewingfashion.com/guides/fabrics/super/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/guides/fabrics/wool/",
+      "pageId": "I05-wool",
+      "primaryTopic": "wool fabric references in Kigali",
+      "secondaryTopics": [
+        "Worsted Wool",
+        "Tweed",
+        "Polyester-Wool Blend",
+        "Wool Flannel",
+        "general textile characteristics",
+        "pattern and colour preferences",
+        "actual composition and care confirmation"
+      ],
+      "keywordCandidates": {
+        "kigali": "wool fabric references in Kigali",
+        "rwanda": "wool tailoring fabric guide in Rwanda",
+        "global": "wool suiting fabric guide"
+      },
+      "searchIntent": "collection-specific fabric education and preference selection",
+      "canonical": "https://mrsewingfashion.com/guides/fabrics/wool/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/loyalty-program/",
+      "pageId": "B01",
+      "primaryTopic": "Mr Sewing suit loyalty programme in Kigali",
+      "secondaryTopics": [
+        "loyalty discount eligibility",
+        "separate qualifying suit purchases",
+        "highest eligible customer discount",
+        "loyalty participation enquiry"
+      ],
+      "keywordCandidates": {
+        "kigali": "Mr Sewing suit loyalty programme in Kigali",
+        "rwanda": "repeat suit customer benefits in Rwanda",
+        "global": "Mr Sewing Fashion loyalty programme"
+      },
+      "searchIntent": "qualifying repeat suit purchase benefit",
+      "canonical": "https://mrsewingfashion.com/loyalty-program/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/measurements/",
+      "pageId": "I04",
+      "primaryTopic": "suit measurement guide in Kigali",
+      "secondaryTopics": [
+        "how to measure for a suit",
+        "jacket and trouser measurements",
+        "chest, waist and hip measurements",
+        "sleeve and inseam guidance",
+        "self-measurement illustrations",
+        "professional fitting assistance"
+      ],
+      "keywordCandidates": {
+        "kigali": "suit measurement guide in Kigali",
+        "rwanda": "tailoring measurement guidance in Rwanda",
+        "global": "how to take clothing measurements"
+      },
+      "searchIntent": "measurement education and fitting preparation",
+      "canonical": "https://mrsewingfashion.com/measurements/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/mensuits/",
+      "pageId": "C01",
+      "primaryTopic": "men's suits in Kigali",
+      "secondaryTopics": [
+        "men's suit designs",
+        "men's bespoke tailoring",
+        "single-breasted and double-breasted suits",
+        "three-piece suit styles",
+        "tuxedos and formalwear",
+        "Kaunda suit references"
+      ],
+      "keywordCandidates": {
+        "kigali": "men's suits in Kigali",
+        "rwanda": "men's custom suits in Rwanda",
+        "global": "men's tailored suit styles"
+      },
+      "searchIntent": "men’s suit category and design selection",
+      "canonical": "https://mrsewingfashion.com/mensuits/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/mensuits/double-breasted/",
+      "pageId": "C01-double-breasted",
+      "primaryTopic": "men's double-breasted suits in Kigali",
+      "secondaryTopics": [
+        "men's double-breasted suits design references",
+        "custom men's double-breasted suits",
+        "made-to-measure men's double-breasted suits",
+        "style reference selection before a quotation"
+      ],
+      "keywordCandidates": {
+        "kigali": "men's double-breasted suits in Kigali",
+        "rwanda": "men's double-breasted suits in Rwanda",
+        "global": "men's double-breasted suits design references"
+      },
+      "searchIntent": "specific suit construction and style selection",
+      "canonical": "https://mrsewingfashion.com/mensuits/double-breasted/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/mensuits/kaunda/",
+      "pageId": "C01-kaunda",
+      "primaryTopic": "men's kaunda suits in Kigali",
+      "secondaryTopics": [
+        "men's kaunda suits design references",
+        "custom men's kaunda suits",
+        "made-to-measure men's kaunda suits",
+        "style reference selection before a quotation"
+      ],
+      "keywordCandidates": {
+        "kigali": "men's kaunda suits in Kigali",
+        "rwanda": "men's kaunda suits in Rwanda",
+        "global": "men's kaunda suits design references"
+      },
+      "searchIntent": "specific suit construction and style selection",
+      "canonical": "https://mrsewingfashion.com/mensuits/kaunda/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/mensuits/single-breasted/",
+      "pageId": "C01-single-breasted",
+      "primaryTopic": "men's single-breasted suits in Kigali",
+      "secondaryTopics": [
+        "men's single-breasted suits design references",
+        "custom men's single-breasted suits",
+        "made-to-measure men's single-breasted suits",
+        "style reference selection before a quotation"
+      ],
+      "keywordCandidates": {
+        "kigali": "men's single-breasted suits in Kigali",
+        "rwanda": "men's single-breasted suits in Rwanda",
+        "global": "men's single-breasted suits design references"
+      },
+      "searchIntent": "specific suit construction and style selection",
+      "canonical": "https://mrsewingfashion.com/mensuits/single-breasted/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/mensuits/three-piece/",
+      "pageId": "C01-three-piece",
+      "primaryTopic": "men's three-piece suits in Kigali",
+      "secondaryTopics": [
+        "men's three-piece suits design references",
+        "custom men's three-piece suits",
+        "made-to-measure men's three-piece suits",
+        "style reference selection before a quotation"
+      ],
+      "keywordCandidates": {
+        "kigali": "men's three-piece suits in Kigali",
+        "rwanda": "men's three-piece suits in Rwanda",
+        "global": "men's three-piece suits design references"
+      },
+      "searchIntent": "specific suit construction and style selection",
+      "canonical": "https://mrsewingfashion.com/mensuits/three-piece/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/mensuits/tuxedos-formalwear/",
+      "pageId": "C01-tuxedos-formalwear",
+      "primaryTopic": "men's tuxedos & formalwear in Kigali",
+      "secondaryTopics": [
+        "men's tuxedos & formalwear design references",
+        "custom men's tuxedos & formalwear",
+        "made-to-measure men's tuxedos & formalwear",
+        "style reference selection before a quotation"
+      ],
+      "keywordCandidates": {
+        "kigali": "men's tuxedos & formalwear in Kigali",
+        "rwanda": "men's tuxedos & formalwear in Rwanda",
+        "global": "men's tuxedos & formalwear design references"
+      },
+      "searchIntent": "specific suit construction and style selection",
+      "canonical": "https://mrsewingfashion.com/mensuits/tuxedos-formalwear/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/our-work/",
+      "pageId": "I03",
+      "primaryTopic": "tailoring portfolio in Kigali",
+      "secondaryTopics": [
+        "Mr Sewing Fashion work",
+        "examples of completed suits",
+        "authorised customer garment photographs",
+        "graduation suit project",
+        "tailored jacket and trouser projects"
+      ],
+      "keywordCandidates": {
+        "kigali": "tailoring portfolio in Kigali",
+        "rwanda": "completed tailoring projects in Rwanda",
+        "global": "custom tailoring portfolio"
+      },
+      "searchIntent": "evidence of approved completed work",
+      "canonical": "https://mrsewingfashion.com/our-work/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
     },
     {
       "route": "/our-work/blue-jacket-black-trousers/",
-      "primaryTopic": "Blue Jacket, Dark Foundation",
-      "secondaryTopics": [],
-      "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
+      "pageId": "W-blue-jacket-black-trousers",
+      "primaryTopic": "Blue Jacket, Dark Foundation completed project in Kigali",
+      "secondaryTopics": [
+        "Blue Jacket, Dark Foundation",
+        "Mr Sewing completed garment project",
+        "tailoring project photographs and design enquiry"
+      ],
+      "keywordCandidates": {
+        "kigali": "Blue Jacket, Dark Foundation completed project in Kigali",
+        "rwanda": "Blue Jacket, Dark Foundation tailoring project in Rwanda",
+        "global": "Blue Jacket, Dark Foundation tailoring portfolio"
+      },
+      "searchIntent": "specific authorised completed tailoring project",
+      "canonical": "https://mrsewingfashion.com/our-work/blue-jacket-black-trousers/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/our-work/cobalt-blue-suit/",
+      "pageId": "W-cobalt-blue-suit",
+      "primaryTopic": "Cobalt Blue Suit completed project in Kigali",
+      "secondaryTopics": [
+        "Cobalt Blue Suit",
+        "Mr Sewing completed garment project",
+        "tailoring project photographs and design enquiry"
+      ],
+      "keywordCandidates": {
+        "kigali": "Cobalt Blue Suit completed project in Kigali",
+        "rwanda": "Cobalt Blue Suit tailoring project in Rwanda",
+        "global": "Cobalt Blue Suit tailoring portfolio"
+      },
+      "searchIntent": "specific authorised completed tailoring project",
+      "canonical": "https://mrsewingfashion.com/our-work/cobalt-blue-suit/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/our-work/light-grey-and-navy/",
+      "pageId": "W-light-grey-and-navy",
+      "primaryTopic": "Light Grey & Navy Contrast completed project in Kigali",
+      "secondaryTopics": [
+        "Light Grey & Navy Contrast",
+        "Mr Sewing completed garment project",
+        "tailoring project photographs and design enquiry"
+      ],
+      "keywordCandidates": {
+        "kigali": "Light Grey & Navy Contrast completed project in Kigali",
+        "rwanda": "Light Grey & Navy Contrast tailoring project in Rwanda",
+        "global": "Light Grey & Navy Contrast tailoring portfolio"
+      },
+      "searchIntent": "specific authorised completed tailoring project",
+      "canonical": "https://mrsewingfashion.com/our-work/light-grey-and-navy/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/our-work/off-white-graduation-suit/",
+      "pageId": "W-off-white-graduation-suit",
+      "primaryTopic": "Off-White Graduation Suit completed project in Kigali",
+      "secondaryTopics": [
+        "Off-White Graduation Suit",
+        "Mr Sewing completed garment project",
+        "tailoring project photographs and design enquiry"
+      ],
+      "keywordCandidates": {
+        "kigali": "Off-White Graduation Suit completed project in Kigali",
+        "rwanda": "Off-White Graduation Suit tailoring project in Rwanda",
+        "global": "Off-White Graduation Suit tailoring portfolio"
+      },
+      "searchIntent": "specific authorised completed tailoring project",
+      "canonical": "https://mrsewingfashion.com/our-work/off-white-graduation-suit/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/our-work/soft-ivory-tailoring/",
+      "pageId": "W-soft-ivory-tailoring",
+      "primaryTopic": "Soft Ivory Tailoring completed project in Kigali",
+      "secondaryTopics": [
+        "Soft Ivory Tailoring",
+        "Mr Sewing completed garment project",
+        "tailoring project photographs and design enquiry"
+      ],
+      "keywordCandidates": {
+        "kigali": "Soft Ivory Tailoring completed project in Kigali",
+        "rwanda": "Soft Ivory Tailoring tailoring project in Rwanda",
+        "global": "Soft Ivory Tailoring tailoring portfolio"
+      },
+      "searchIntent": "specific authorised completed tailoring project",
+      "canonical": "https://mrsewingfashion.com/our-work/soft-ivory-tailoring/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/privacy-policy/",
+      "pageId": "P03",
+      "primaryTopic": "Mr Sewing privacy guidance in Kigali",
+      "secondaryTopics": [
+        "enquiry information and customer photographs",
+        "website cookies",
+        "advertising preferences and consent",
+        "privacy rights and contact"
+      ],
+      "keywordCandidates": {
+        "kigali": "Mr Sewing privacy guidance in Kigali",
+        "rwanda": "Mr Sewing personal data policy in Rwanda",
+        "global": "Mr Sewing Fashion privacy policy"
+      },
+      "searchIntent": "branded privacy and data handling guidance",
+      "canonical": "https://mrsewingfashion.com/privacy-policy/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/referral-program/",
+      "pageId": "B02",
+      "primaryTopic": "Mr Sewing suit referral programme in Kigali",
+      "secondaryTopics": [
+        "qualifying first suit order",
+        "referral attribution and eligibility",
+        "customer referral benefit",
+        "referral participation enquiry"
+      ],
+      "keywordCandidates": {
+        "kigali": "Mr Sewing suit referral programme in Kigali",
+        "rwanda": "suit referral benefits in Rwanda",
+        "global": "Mr Sewing Fashion referral programme"
+      },
+      "searchIntent": "eligible new suit customer referral",
+      "canonical": "https://mrsewingfashion.com/referral-program/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/refund-policy/",
+      "pageId": "P02",
+      "primaryTopic": "Mr Sewing refund review in Kigali",
+      "secondaryTopics": [
+        "cancellation and refund requests",
+        "garment-concern review",
+        "quotation and payment conditions",
+        "customer support and applicable rights"
+      ],
+      "keywordCandidates": {
+        "kigali": "Mr Sewing refund review in Kigali",
+        "rwanda": "Mr Sewing cancellation guidance in Rwanda",
+        "global": "Mr Sewing Fashion refund and cancellation policy"
+      },
+      "searchIntent": "branded cancellation and remedy guidance",
+      "canonical": "https://mrsewingfashion.com/refund-policy/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/services/alterations/",
+      "pageId": "S02",
+      "primaryTopic": "clothing alterations in Kigali",
+      "secondaryTopics": [
+        "suit alterations",
+        "shirt and sleeve adjustments",
+        "trouser hemming and waist adjustment",
+        "pants alterations",
+        "jacket fit adjustments",
+        "dress alterations",
+        "garment resizing",
+        "seam repair and garment mending",
+        "combined repair and care"
+      ],
+      "keywordCandidates": {
+        "kigali": "clothing alterations in Kigali",
+        "rwanda": "clothing repairs in Rwanda",
+        "global": "clothing alterations and repairs"
+      },
+      "searchIntent": "garment adjustment and repair assessment",
+      "canonical": "https://mrsewingfashion.com/services/alterations/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/services/custom-tailoring/",
+      "pageId": "S01",
+      "primaryTopic": "custom tailoring in Kigali",
+      "secondaryTopics": [
+        "custom-made shirts",
+        "tailored trousers and pants",
+        "custom dresses, jackets and coats",
+        "customer-supplied fabric tailoring",
+        "tailoring from a photo or sketch",
+        "bespoke clothing",
+        "cut, make and trim requirements"
+      ],
+      "keywordCandidates": {
+        "kigali": "custom tailoring in Kigali",
+        "rwanda": "custom clothing in Rwanda",
+        "global": "made-to-measure clothing"
+      },
+      "searchIntent": "custom garment quotation",
+      "canonical": "https://mrsewingfashion.com/services/custom-tailoring/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/services/garment-care/",
+      "pageId": "S03",
+      "primaryTopic": "garment care in Kigali",
+      "secondaryTopics": [
+        "suit cleaning and care",
+        "clothing pressing and finishing",
+        "jacket and trouser care",
+        "formalwear care",
+        "garment condition and care labels",
+        "combined repair and care"
+      ],
+      "keywordCandidates": {
+        "kigali": "garment care in Kigali",
+        "rwanda": "clothing cleaning in Rwanda",
+        "global": "garment care and cleaning"
+      },
+      "searchIntent": "suitable garment care assessment",
+      "canonical": "https://mrsewingfashion.com/services/garment-care/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/services/mobile-fitting/",
+      "pageId": "S05",
+      "primaryTopic": "mobile tailoring and fitting in Kigali",
+      "secondaryTopics": [
+        "professional measurements and fittings",
+        "customer-location consultation",
+        "tailoring and event assistance",
+        "independent garment-selection consultation",
+        "visit eligibility and quotation"
+      ],
+      "keywordCandidates": {
+        "kigali": "mobile tailoring and fitting in Kigali",
+        "rwanda": "on-site tailoring assistance in Rwanda",
+        "global": "mobile fitting and styling assistance"
+      },
+      "searchIntent": "individually assessed location visit",
+      "canonical": "https://mrsewingfashion.com/services/mobile-fitting/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/services/vip/",
+      "pageId": "S06",
+      "primaryTopic": "VIP tailoring assistance in Kigali",
+      "secondaryTopics": [
+        "family and group garment assistance",
+        "event styling support",
+        "cross-service garment assistance",
+        "VIP scope and feasibility",
+        "individual service arrangements"
+      ],
+      "keywordCandidates": {
+        "kigali": "VIP tailoring assistance in Kigali",
+        "rwanda": "VIP garment assistance in Rwanda",
+        "global": "personal tailoring and styling assistance"
+      },
+      "searchIntent": "individually quoted VIP enquiry",
+      "canonical": "https://mrsewingfashion.com/services/vip/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
     },
     {
       "route": "/suits/",
-      "primaryTopic": "suits in Kigali and Rwanda",
+      "pageId": "I01",
+      "primaryTopic": "suits in Kigali",
       "secondaryTopics": [
-        "custom-made suits",
+        "suit",
+        "suits",
+        "suit in Kigali",
+        "suits in Kigali",
+        "suit in Rwanda",
+        "suits in Rwanda",
+        "bespoke suits",
+        "made-to-measure suits",
         "wedding and groom suits",
         "business and formal suits",
-        "suit fabrics and fittings"
+        "two-piece and three-piece suits",
+        "suit fabrics and fittings",
+        "suit quotation",
+        "custom suit for a visit to Kigali"
       ],
-      "basis": "V1 SEO master I01 and owner Service Page Architecture Directive28November2026; substantive information hub, independent from custom clothing and gender/style galleries. Candidate search intent, no invented demand/ranking data."
+      "keywordCandidates": {
+        "kigali": "suits in Kigali",
+        "rwanda": "suits in Rwanda",
+        "global": "custom-made suits"
+      },
+      "searchIntent": "independent suit tailoring information and quotation",
+      "canonical": "https://mrsewingfashion.com/suits/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/womensuits/",
+      "pageId": "C02",
+      "primaryTopic": "women's suits in Kigali",
+      "secondaryTopics": [
+        "women's business suits",
+        "pantsuit and skirt-suit designs",
+        "women's single-breasted and double-breasted styles",
+        "women's three-piece suit references"
+      ],
+      "keywordCandidates": {
+        "kigali": "women's suits in Kigali",
+        "rwanda": "women's custom suits in Rwanda",
+        "global": "women's tailored suit styles"
+      },
+      "searchIntent": "women’s suit category and design selection",
+      "canonical": "https://mrsewingfashion.com/womensuits/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/womensuits/double-breasted/",
+      "pageId": "C02-double-breasted",
+      "primaryTopic": "women's double-breasted suits in Kigali",
+      "secondaryTopics": [
+        "women's double-breasted suits design references",
+        "custom women's double-breasted suits",
+        "made-to-measure women's double-breasted suits",
+        "style reference selection before a quotation"
+      ],
+      "keywordCandidates": {
+        "kigali": "women's double-breasted suits in Kigali",
+        "rwanda": "women's double-breasted suits in Rwanda",
+        "global": "women's double-breasted suits design references"
+      },
+      "searchIntent": "specific suit construction and style selection",
+      "canonical": "https://mrsewingfashion.com/womensuits/double-breasted/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/womensuits/single-breasted/",
+      "pageId": "C02-single-breasted",
+      "primaryTopic": "women's single-breasted suits in Kigali",
+      "secondaryTopics": [
+        "women's single-breasted suits design references",
+        "custom women's single-breasted suits",
+        "made-to-measure women's single-breasted suits",
+        "style reference selection before a quotation"
+      ],
+      "keywordCandidates": {
+        "kigali": "women's single-breasted suits in Kigali",
+        "rwanda": "women's single-breasted suits in Rwanda",
+        "global": "women's single-breasted suits design references"
+      },
+      "searchIntent": "specific suit construction and style selection",
+      "canonical": "https://mrsewingfashion.com/womensuits/single-breasted/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/womensuits/skirt-suits/",
+      "pageId": "C02-skirt-suits",
+      "primaryTopic": "women's skirt suits in Kigali",
+      "secondaryTopics": [
+        "women's skirt suits design references",
+        "custom women's skirt suits",
+        "made-to-measure women's skirt suits",
+        "style reference selection before a quotation"
+      ],
+      "keywordCandidates": {
+        "kigali": "women's skirt suits in Kigali",
+        "rwanda": "women's skirt suits in Rwanda",
+        "global": "women's skirt suits design references"
+      },
+      "searchIntent": "specific suit construction and style selection",
+      "canonical": "https://mrsewingfashion.com/womensuits/skirt-suits/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/womensuits/three-piece/",
+      "pageId": "C02-three-piece",
+      "primaryTopic": "women's three-piece suits in Kigali",
+      "secondaryTopics": [
+        "women's three-piece suits design references",
+        "custom women's three-piece suits",
+        "made-to-measure women's three-piece suits",
+        "style reference selection before a quotation"
+      ],
+      "keywordCandidates": {
+        "kigali": "women's three-piece suits in Kigali",
+        "rwanda": "women's three-piece suits in Rwanda",
+        "global": "women's three-piece suits design references"
+      },
+      "searchIntent": "specific suit construction and style selection",
+      "canonical": "https://mrsewingfashion.com/womensuits/three-piece/",
+      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
     }
   ],
   "temporarilyExcludedPages": {
@@ -423,5 +1402,6 @@
         "basis": "Existing approved page title/content; R41 owner search-intent guidance. Editorial planning only; no metadata generated from this file."
       }
     ]
-  }
+  },
+  "evidenceStandard": "Local/implicit/international English candidates from the approved V1 register and actual page content. No fresh GSC, search volumes, CPC, ranking or Meta account results are claimed. No meta-keywords tags or unsupported translated/foreign-city landing pages."
 }

@@ -55,7 +55,8 @@ def search_data():
  data,topics,qs,_=catalogue()
  entries=[{'id':id,'question':qs[id]['question'],'topic':t['title'],'url':route(t)+'#'+id,'source':DOMAIN+qs[id].get('source',route(t)+'#'+id),'answer':plain(expand(qs[id]['answer'])),'keywords':t.get('keywords',[])+qs[id].get('keywords',[])} for t in topics for id in t['questions']]
  release=json.loads((ROOT/'_data/customer-release.json').read_text())
- for path in ['/terms-and-conditions/','/refund-policy/','/privacy-policy/','/customer-information/','/delivery-and-collection/']:
+ entries.extend(__import__('service_information').search_entries())
+ for path in ['/terms-and-conditions/','/refund-policy/','/privacy-policy/','/delivery-and-collection/']:
   page=release['pages'][path]
   for row in page['sections']:
    entries.append({'id':path.strip('/')+'-'+row['id'],'question':row['title'],'topic':page['title'],'url':path+'#'+row['id'],'source':DOMAIN+path+'#'+row['id'],'answer':plain(expand(' '.join(row['paragraphs']))),'keywords':[]})

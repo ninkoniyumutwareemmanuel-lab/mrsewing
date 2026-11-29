@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "route": "/customer-information/",
+  "title": "Service Information & Options",
+  "description": "One place to understand quotations, service options, payments and arrangements before confirming your garment work.",
+  "owners": {"commercialRules": "_data/customer-policy-facts.json via customer_policies.facts and public_content.public_texts", "benefits": "Existing suit and tuxedo package authorities via suit_pricing", "hours": "_data/business-hours.json and business.json", "contacts": "_data/business.json and contact-v2.json", "legacyOrderGuidance": "_data/customer-release.json"},
+  "sections": [
+    {"id":"standard","title":"Standard Service & Order Confirmation","policyKeys":["policyStandardTailoring","policyProductionStart"],"legacySections":["1","2"],"legacyAnchors":["1","2"]},
+    {"id":"service-estimates","title":"Service Completion Estimates","policyKeys":["policyTailoringTime","policyAlterationTime","policyCareTime"]},
+    {"id":"express","title":"Express Service","policyKeys":["policyExpressTailoring","policyCustomerDelays"],"legacyAnchors":["4"]},
+    {"id":"vip","title":"VIP Assistance","policyKeys":["policyVIP"],"links":[["/services/vip/","Explore VIP Services"]]},
+    {"id":"on-site","title":"On-Site Measurements, Fittings & Assistance","policyKeys":["policyMobileMeasurement","policyMobileConsultation","policyMobileAssistance","policyMeasurementAppointments","policyMeasurementLocations","policyOnlineMeasurements"],"links":[["/services/mobile-fitting/","Explore Mobile Assistance"],["/measurements/","Read the Measurements Guide"]]},
+    {"id":"delivery","title":"Collection & Delivery","policyKeys":["policyCustomDelivery","policyTransport","policyCustomerCollection"],"links":[["/delivery-and-collection/","Read Delivery & Collection Guidance"]]},
+    {"id":"after-hours","title":"Additional Charges & After-Hours Work","policyKeys":["policyCharges"]},
+    {"id":"payments","title":"Payment Stages & Verification","policyKeys":["policyDomesticPayment","policyInternationalPayment","policyPaymentVerification","policyExpressAdvance"],"details":[{"title":"Individually approved Standard tailoring exceptions","policyKeys":["policyFlexibleAdvance","policyOverdueAdvance","policyOverdueCancellation"]}],"legacyAnchors":["3"]},
+    {"id":"benefits","title":"Eligible Suit Benefits & Discounts","policyKeys":["policyAllSuitBenefits","policyCleaningBenefits","policyGiftBenefits","policyParentChild","policyBulk"],"links":[["/benefits/","Read Suit Benefits & Eligibility"]]},
+    {"id":"fabric","title":"Customer-Supplied Fabric","policyKeys":["policyOwnFabric"],"links":[["/guides/fabrics/","Explore the Fabric Guide"]]},
+    {"id":"cancellations","title":"Cancellations & Refund Assessment","policyKeys":["policyRefundBeforeProduction","policyRefundAfterProduction","policyRefundAssessment"],"links":[["/refund-policy/","Read Refund & Cancellation Policy"],["/terms-and-conditions/current/","Read Current Terms & Conditions"]]},
+    {"id":"hours","title":"Opening Hours & Appointments","policyKeys":[],"legacyAnchors":["5"]},
+    {"id":"contact","title":"Communication & Contact","policyKeys":["policyQuotationTargets","policySubmissionConfirmation"],"legacySections":["6"],"legacyAnchors":["6"],"links":[["/contact/","Contact Us"],["/faq/","Browse FAQs"]]}
+  ]
+}

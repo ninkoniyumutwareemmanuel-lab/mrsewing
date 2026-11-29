@@ -56,13 +56,15 @@ class SiteShellTests(unittest.TestCase):
     def test_navigation_contract_and_existing_controller_selectors(self):
         header = self.render('header')
         config = shell.configuration(self.fixture)
-        self.assertEqual(config['primaryNavigation'], ['home', 'services', 'suits', 'showroom', 'our-work', 'about', 'contact'])
+        self.assertEqual(config['primaryNavigation'], ['home', 'services', 'suits', 'showroom', 'our-work', 'shop', 'about', 'contact'])
         self.assertEqual(config['serviceNavigation'], ['custom-tailoring', 'suits', 'alterations', 'garment-care'])
         self.assertIn('id="home-navigation"', header)
         self.assertIn('class="home-menu-toggle"', header)
         self.assertIn('aria-expanded="false" aria-controls="home-navigation"', header)
         self.assertIn('class="services-dropdown"><details><summary>Services', header)
-        self.assertNotIn('/shop/', header)
+        self.assertIn('/shop/', header)
+        from shop_release_hold import public_page_navigation
+        self.assertNotIn('/shop/', public_page_navigation(header))
         self.assertNotIn('/services/vip/', header)
         self.assertNotIn('/services/mobile-fitting/', header)
         current = [a for a in Navigation(header).links if a.get('aria-current') == 'page']

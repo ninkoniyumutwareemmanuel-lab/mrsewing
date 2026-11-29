@@ -1,0 +1,79 @@
+/* Gallery/guide browser contracts; localhost fixtures or protected local build only. */
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+function library() {for (const name of ['playwright','playwright-core','/workspace/tools/phase1/node_modules/playwright-core']) {try {return require(name)} catch(error) {if(error.code!=='MODULE_NOT_FOUND')throw error}}throw Error('Playwright is unavailable');}
+const { chromium } = library();
+const BASE = process.env.REVIEW_BASE_URL || 'http://127.0.0.1:8020';
+const OUT = process.env.REVIEW_ARTIFACTS || path.resolve(__dirname, '../artifacts/rebuild-gallery-guides');
+const results = {layer:'Local Chromium; all external traffic blocked', views:[], errors:[], missing:[], realRequests:false};
+(async () => {
+  fs.mkdirSync(OUT, {recursive:true});
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_BINARY || (fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined), args:['--no-sandbox']});
+  try {
+    const nojs = await browser.newContext({javaScriptEnabled:false, viewport:{width:390,height:900}});
+    await nojs.route('**/*', route => new URL(route.request().url()).origin === BASE ? route.continue() : route.abort());
+    const staticPage = await nojs.newPage();
+    await staticPage.goto(BASE + '/collections/');
+    const data = await staticPage.locator('#showroom-data').textContent().then(JSON.parse);
+    assert.equal(data.designs.length, 28);
+    assert.deepEqual(await staticPage.locator('#design-grid article').evaluateAll(nodes => nodes.map(n => n.dataset.id)), data.designs.map(d => d.id));
+    assert.equal(await staticPage.locator('#design-grid img').count(), 28);
+    assert(await staticPage.locator('.show-controls').isHidden());
+    for (const design of [data.designs[0], data.designs.at(-1)]) {
+      await staticPage.goto(BASE + design.url);
+      const target = new URL(await staticPage.locator('.design-enquiry').getAttribute('href'), BASE);
+      assert.equal(target.pathname, '/services/custom-tailoring/fabric/');
+      assert.equal(target.searchParams.get('design'), design.id);
+      assert.equal(target.searchParams.get('photo'), new URL(design.images[0].src, 'https://mrsewingfashion.com').href);
+      const original = await staticPage.locator('#open-photo').getAttribute('href');
+      await staticPage.locator('#open-photo').click();
+      assert.equal(new URL(staticPage.url()).pathname, new URL(original, BASE).pathname);
+    }
+    results.noJavaScript = {status:'PASS', all28PhotographsAndNames:true, exactOriginalPhotoRequest:true, fullOriginalLink:true};
+    await nojs.close();
+    const context = await browser.newContext({reducedMotion:'reduce'});
+    await context.route('**/*', route => new URL(route.request().url()).origin === BASE ? route.continue() : route.abort());
+    const page = await context.newPage();
+    page.on('pageerror', error => results.errors.push(error.message));
+    page.on('response', response => {if(response.url().startsWith(BASE) && response.status()>=400)results.missing.push(response.url())});
+    const categoryRoutes = ['/mensuits/', '/womensuits/', '/mensuits/single-breasted/', '/mensuits/double-breasted/', '/mensuits/tuxedos-formalwear/', '/mensuits/three-piece/', '/mensuits/kaunda/', '/womensuits/single-breasted/', '/womensuits/double-breasted/', '/womensuits/skirt-suits/', '/womensuits/three-piece/'];
+    for (const width of [320,390,768,1440]) {
+      await page.setViewportSize({width,height:900});
+      for (const route of categoryRoutes) {
+        await page.goto(BASE + route);
+        assert.equal(await page.locator('main h1').count(), 1);
+        assert.equal(await page.locator('main a[href="/request/custom-tailoring/?suit=1"]').count(), 1);
+        assert(await page.locator('main a[href="/customer-information/"]').count());
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), route + ' at ' + width);
+      }
+      for (const route of ['/guides/fabrics/', '/guides/fabrics/wool/', '/measurements/', '/about/', '/services/express-tailoring/']) {
+        await page.goto(BASE + route);
+        assert.equal(await page.locator('main h1').count(), 1);
+        assert(await page.locator('main a[href="/customer-information/"]').count());
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), route + ' at ' + width);
+        if (route === '/guides/fabrics/wool/') {
+          assert.equal(await page.locator('[name="fg-type"]').count(), 4);
+          assert.equal(await page.locator('[name="fg-pattern"]').count(), 17);
+          assert.equal(await page.locator('[name="fg-colour"]').count(), 50);
+          assert.equal(await page.locator('.fg-showroom img').count(), 0);
+        }
+        if (route === '/measurements/') assert.equal(await page.locator('.measurement-photo').count(), 11);
+      }
+      await page.goto(BASE + '/mensuits/');
+      await page.locator('main img').evaluateAll(async images => {for(const image of images)image.loading='eager';await Promise.all(images.map(image=>image.decode()))});
+      await page.screenshot({path:path.join(OUT, 'mensuits-' + width + '.png'), fullPage:true});
+      results.views.push({width,status:'PASS',categoryRoutes:11,guidesAndSupport:5});
+    }
+    assert.deepEqual(results.errors, []);
+    assert.deepEqual(results.missing, []);
+    results.status='PASS';
+  } catch (error) {
+    results.status='FAIL';results.failure={message:error.message,stack:error.stack};process.exitCode=1;
+  } finally {
+    fs.writeFileSync(path.join(OUT,'results.json'),JSON.stringify(results,null,2));
+    console.log(JSON.stringify(results,null,2));
+    await browser.close();
+  }
+})();

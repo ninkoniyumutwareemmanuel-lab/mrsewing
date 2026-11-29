@@ -73,13 +73,17 @@ def render(service, hero):
         ('Standard tailoring estimate', tailoring['standardTurnaround'], 'Actual timing depends on the assessed garment and accepted order.'),
         ('Express estimate', tailoring['expressTurnaround'], 'Feasibility, capacity and the agreed surcharge apply.'),
         ('Normal domestic advance', str(payments['domesticCustomAdvancePercent']) + '%', 'Before official work begins; accepted order requirements still apply.'),
-        ('Domestic completion balance', str(payments['domesticCustomBalancePercent']) + '%', 'For standard suits: after tailoring completion, before final cleaning and release.')
+        ('Domestic completion balance', str(payments['domesticCustomBalancePercent']) + '%', 'For standard suits: after tailoring completion, before final cleaning and release.'),
+        ('International custom orders', str(payments['internationalCustomAdvancePercent']) + '%', 'Of the agreed quotation before production; shipping is confirmed separately.')
     ]
     conditions = '<div class="tailoring-hub-fact-grid">' + ''.join('<article class="tailoring-hub-fact"><h3>' + text(title) + '</h3><strong>' + text(value) + '</strong>' + paragraph(description) + '</article>' for title, value, description in facts_rows) + '</div>'
-    # Full shared rules are projected by key rather than independently rewritten.
-    conditions += '<div class="s01-conditions">' + ''.join('<details class="s01-detail" id="' + text(item['id']) + '"><summary>' + text(item['title']) + '</summary>' + ''.join(paragraph(texts[key]) for key in item['policyKeys']) + '</details>' for item in data['conditions']['details']) + '</div>'
-    conditions += paragraph('Full payment must be verified before garment release. Read the payment guidance and applicable Terms before confirming your order.')
-    conditions += page_link('/customer-information/', 'Read order & payment guidance')
+    # Preserve old section anchors while sharing the full rules from one hub.
+    targets = {'service-info-timing':'standard', 'payment-arrangements':'payments',
+               'service-info-charges':'after-hours', 'service-info-international':'payments',
+               'service-info-exception':'payments', 'service-info-transport':'delivery'}
+    conditions += '<div class="s01-conditions">' + ''.join('<div id="' + text(item['id']) + '">' + page_link('/customer-information/#' + targets[item['id']], item['title']) + '</div>' for item in data['conditions']['details']) + '</div>'
+    conditions += paragraph('Full payment must be verified before garment release. Read the shared service information and applicable Terms before confirming your order.')
+    conditions += page_link('/customer-information/', 'Read Service Information & Options')
 
     related = related_cards(data['related'], 'Related Services', 'tailoring-hub-categories')
     support = '<ul class="s01-guidance-links">' + ''.join('<li>' + page_link(item['href'], item['label']) + '</li>' for item in data['support']['links']) + '</ul>'

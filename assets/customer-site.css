@@ -13,3 +13,12 @@
 .customer-breadcrumb ol{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:1rem 0;color:#cfc7b8;font-size:.85rem}.customer-breadcrumb li+li:before{content:"/";margin-right:.5rem;color:#a99c85}.customer-breadcrumb a{color:#ddb956}.customer-breadcrumb [aria-current]{color:inherit}
 
 #selectedDesignPreview a,#reviewDetails dd,#reviewDetails a{overflow-wrap:anywhere;max-width:100%}.selected-suit-photo{display:block;width:min(280px,100%);height:auto;object-fit:contain}#fabricChoiceForm figure{margin:16px 0;max-width:100%}
+
+/* Adaptive garment rows retain compact, accessible fitting and care details. */
+#customerRequestForm [data-service-item]{border-top:1px solid #b9aa90;padding-top:24px;margin-top:24px;min-width:0}
+#customerRequestForm [data-service-item] legend{font-size:21px}
+#customerRequestForm [data-service-care]{grid-column:1/-1}
+#customerRequestForm [data-service-request] [hidden]{display:none!important}
+
+#customerRequestForm h2{color:#241f16;font-size:26px}
+#customerRequestForm [data-service-item] [data-service-care] legend{font-size:18px}

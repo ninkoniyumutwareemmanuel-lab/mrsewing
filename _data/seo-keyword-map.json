@@ -1,114 +1,562 @@
 [
   {
     "route": "/",
-    "intent": "local service enquiry",
-    "global": "tailoring",
-    "rwanda": "tailoring in Rwanda",
-    "kigali": "tailoring in Kigali",
-    "method": "Owner-provided keyword themes and repository content/intention review; no live search-volume or ranking data verified."
+    "intent": "local tailoring and garment service enquiry",
+    "kigali": "tailor in Kigali",
+    "rwanda": "tailoring services in Rwanda",
+    "global": "professional tailoring",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
   },
   {
     "route": "/about/",
-    "intent": "brand/portfolio",
-    "global": "Mr Sewing Fashion",
+    "intent": "brand identity and business information",
+    "kigali": "about Mr Sewing Fashion in Kigali",
     "rwanda": "Mr Sewing Fashion in Rwanda",
-    "kigali": "Mr Sewing Fashion in Kigali",
-    "method": "Owner-provided keyword themes and repository content/intention review; no live search-volume or ranking data verified."
+    "global": "about Mr Sewing Fashion",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/",
+    "intent": "reference design discovery and quotation context",
+    "kigali": "suit design references in Kigali",
+    "rwanda": "clothing design references in Rwanda",
+    "global": "suit and clothing design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ivory-elegance-shawl-tuxedo-black-tie/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Ivory Elegance Shawl-Lapel Tuxedo – Black Tie Edition design reference in Kigali",
+    "rwanda": "Ivory Elegance Shawl-Lapel Tuxedo – Black Tie Edition tailoring reference in Rwanda",
+    "global": "Ivory Elegance Shawl-Lapel Tuxedo – Black Tie Edition design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/midnight-black-double-breasted-gold/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Midnight Black Double-Breasted Suit – Gold Edition design reference in Kigali",
+    "rwanda": "Midnight Black Double-Breasted Suit – Gold Edition tailoring reference in Rwanda",
+    "global": "Midnight Black Double-Breasted Suit – Gold Edition design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-005/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Off-White Graduation Suit — Front View design reference in Kigali",
+    "rwanda": "Off-White Graduation Suit — Front View tailoring reference in Rwanda",
+    "global": "Off-White Graduation Suit — Front View design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-006/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Off-White Graduation Suit — Side View design reference in Kigali",
+    "rwanda": "Off-White Graduation Suit — Side View tailoring reference in Rwanda",
+    "global": "Off-White Graduation Suit — Side View design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-029/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Kaunda Jacket Style Selection design reference in Kigali",
+    "rwanda": "Kaunda Jacket Style Selection tailoring reference in Rwanda",
+    "global": "Kaunda Jacket Style Selection design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-030/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Black Short-Sleeved Kaunda Suit design reference in Kigali",
+    "rwanda": "Black Short-Sleeved Kaunda Suit tailoring reference in Rwanda",
+    "global": "Black Short-Sleeved Kaunda Suit design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-031/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Black Stand-Collar Kaunda Suit design reference in Kigali",
+    "rwanda": "Black Stand-Collar Kaunda Suit tailoring reference in Rwanda",
+    "global": "Black Stand-Collar Kaunda Suit design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-032/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Burgundy Stand-Collar Kaunda Jacket design reference in Kigali",
+    "rwanda": "Burgundy Stand-Collar Kaunda Jacket tailoring reference in Rwanda",
+    "global": "Burgundy Stand-Collar Kaunda Jacket design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-033/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Teal Stand-Collar Kaunda Jacket design reference in Kigali",
+    "rwanda": "Teal Stand-Collar Kaunda Jacket tailoring reference in Rwanda",
+    "global": "Teal Stand-Collar Kaunda Jacket design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-034/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Light Blue Four-Pocket Kaunda Jacket design reference in Kigali",
+    "rwanda": "Light Blue Four-Pocket Kaunda Jacket tailoring reference in Rwanda",
+    "global": "Light Blue Four-Pocket Kaunda Jacket design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-035/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Navy Stand-Collar Kaunda Jacket design reference in Kigali",
+    "rwanda": "Navy Stand-Collar Kaunda Jacket tailoring reference in Rwanda",
+    "global": "Navy Stand-Collar Kaunda Jacket design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-036/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Cream Four-Pocket Kaunda Jacket design reference in Kigali",
+    "rwanda": "Cream Four-Pocket Kaunda Jacket tailoring reference in Rwanda",
+    "global": "Cream Four-Pocket Kaunda Jacket design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-069/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Cobalt Blue Suit design reference in Kigali",
+    "rwanda": "Cobalt Blue Suit tailoring reference in Rwanda",
+    "global": "Cobalt Blue Suit design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-083/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Blue Jacket, Dark Foundation design reference in Kigali",
+    "rwanda": "Blue Jacket, Dark Foundation tailoring reference in Rwanda",
+    "global": "Blue Jacket, Dark Foundation design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-096/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Soft Ivory Tailoring design reference in Kigali",
+    "rwanda": "Soft Ivory Tailoring tailoring reference in Rwanda",
+    "global": "Soft Ivory Tailoring design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-117/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Light Grey & Navy Contrast design reference in Kigali",
+    "rwanda": "Light Grey & Navy Contrast tailoring reference in Rwanda",
+    "global": "Light Grey & Navy Contrast design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-139/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Ivory Elegance One-Button Suit design reference in Kigali",
+    "rwanda": "Ivory Elegance One-Button Suit tailoring reference in Rwanda",
+    "global": "Ivory Elegance One-Button Suit design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-140/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Skyline Double-Breasted Suit design reference in Kigali",
+    "rwanda": "Skyline Double-Breasted Suit tailoring reference in Rwanda",
+    "global": "Skyline Double-Breasted Suit design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-141/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Royal Ivory Three-Piece Suit design reference in Kigali",
+    "rwanda": "Royal Ivory Three-Piece Suit tailoring reference in Rwanda",
+    "global": "Royal Ivory Three-Piece Suit design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-142/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Royal Ivory Tuxedo design reference in Kigali",
+    "rwanda": "Royal Ivory Tuxedo tailoring reference in Rwanda",
+    "global": "Royal Ivory Tuxedo design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-143/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Burgundy Grace Women's Single-Breasted Suit design reference in Kigali",
+    "rwanda": "Burgundy Grace Women's Single-Breasted Suit tailoring reference in Rwanda",
+    "global": "Burgundy Grace Women's Single-Breasted Suit design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-144/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Midnight Elegance Women's Double-Breasted Suit design reference in Kigali",
+    "rwanda": "Midnight Elegance Women's Double-Breasted Suit tailoring reference in Rwanda",
+    "global": "Midnight Elegance Women's Double-Breasted Suit design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-145/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Burgundy Royale Women's Skirt Suit design reference in Kigali",
+    "rwanda": "Burgundy Royale Women's Skirt Suit tailoring reference in Rwanda",
+    "global": "Burgundy Royale Women's Skirt Suit design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/ms-146/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Camel Grace Women's Three-Piece Suit design reference in Kigali",
+    "rwanda": "Camel Grace Women's Three-Piece Suit tailoring reference in Rwanda",
+    "global": "Camel Grace Women's Three-Piece Suit design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/rose-elegance-suit/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Rose Elegance Suit design reference in Kigali",
+    "rwanda": "Rose Elegance Suit tailoring reference in Rwanda",
+    "global": "Rose Elegance Suit design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/royal-blue-executive-womens-three-piece/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Royal Blue Executive Women's Three-Piece Pantsuit – Signature Collection design reference in Kigali",
+    "rwanda": "Royal Blue Executive Women's Three-Piece Pantsuit – Signature Collection tailoring reference in Rwanda",
+    "global": "Royal Blue Executive Women's Three-Piece Pantsuit – Signature Collection design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/sky-blue-elegance-suit/",
+    "intent": "exact named reference design and selection",
+    "kigali": "Sky Blue Elegance Suit design reference in Kigali",
+    "rwanda": "Sky Blue Elegance Suit tailoring reference in Rwanda",
+    "global": "Sky Blue Elegance Suit design inspiration",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
   },
   {
     "route": "/contact/",
-    "intent": "local service enquiry",
-    "global": "contact Mr Sewing",
-    "rwanda": "contact Mr Sewing in Rwanda",
-    "kigali": "contact Mr Sewing in Kigali",
-    "method": "Owner-provided keyword themes and repository content/intention review; no live search-volume or ranking data verified."
+    "intent": "official contact and location navigation",
+    "kigali": "Mr Sewing Fashion contact in Kigali",
+    "rwanda": "Mr Sewing Fashion contact in Rwanda",
+    "global": "contact Mr Sewing Fashion",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/customer-information/",
+    "intent": "shared service options and order guidance",
+    "kigali": "tailoring service options in Kigali",
+    "rwanda": "garment service order requirements in Rwanda",
+    "global": "service information and options",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/delivery-and-collection/",
+    "intent": "service handover and collection conditions",
+    "kigali": "garment delivery and collection in Kigali",
+    "rwanda": "tailoring handover guidance in Rwanda",
+    "global": "garment delivery, collection and storage guidance",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
   },
   {
     "route": "/faq/",
-    "intent": "educational",
-    "global": "tailoring questions",
-    "rwanda": "tailoring questions in Rwanda",
-    "kigali": "tailoring questions in Kigali",
-    "method": "Owner-provided keyword themes and repository content/intention review; no live search-volume or ranking data verified."
-  },
-  {
-    "route": "/mensuits/",
-    "intent": "local service enquiry",
-    "global": "men's suits",
-    "rwanda": "men's suits in Rwanda",
-    "kigali": "men's suits in Kigali",
-    "method": "Owner-provided keyword themes and repository content/intention review; no live search-volume or ranking data verified."
-  },
-  {
-    "route": "/womensuits/",
-    "intent": "local service enquiry",
-    "global": "women's suits",
-    "rwanda": "women's suits in Rwanda",
-    "kigali": "women's suits in Kigali",
-    "method": "Owner-provided keyword themes and repository content/intention review; no live search-volume or ranking data verified."
-  },
-  {
-    "route": "/measurements/",
-    "intent": "educational",
-    "global": "suit measurements guide",
-    "rwanda": "suit measurements guide in Rwanda",
-    "kigali": "suit measurements guide in Kigali",
-    "method": "Owner-provided keyword themes and repository content/intention review; no live search-volume or ranking data verified."
-  },
-  {
-    "route": "/services/custom-tailoring/",
-    "intent": "local service enquiry",
-    "global": "custom suits",
-    "rwanda": "custom suits in Rwanda",
-    "kigali": "custom suits in Kigali",
-    "method": "Owner-provided keyword themes and repository content/intention review; no live search-volume or ranking data verified."
-  },
-  {
-    "route": "/services/alterations/",
-    "intent": "local service enquiry",
-    "global": "clothing alterations",
-    "rwanda": "clothing alterations in Rwanda",
-    "kigali": "clothing alterations in Kigali",
-    "method": "Owner-provided keyword themes and repository content/intention review; no live search-volume or ranking data verified."
-  },
-  {
-    "route": "/services/garment-care/",
-    "intent": "local service enquiry",
-    "global": "garment care",
-    "rwanda": "garment care in Rwanda",
-    "kigali": "garment care in Kigali",
-    "method": "Owner-provided keyword themes and repository content/intention review; no live search-volume or ranking data verified."
-  },
-  {
-    "route": "/services/mobile-fitting/",
-    "intent": "local service enquiry",
-    "global": "mobile tailoring and suit fitting",
-    "rwanda": "mobile tailoring and suit fitting in Rwanda",
-    "kigali": "mobile tailoring and suit fitting in Kigali",
-    "method": "Owner-provided keyword themes and repository content/intention review; no live search-volume or ranking data verified."
-  },
-  {
-    "route": "/services/vip/",
-    "intent": "local service enquiry",
-    "global": "personal styling assistance",
-    "rwanda": "personal styling assistance in Rwanda",
-    "kigali": "personal styling assistance in Kigali",
-    "method": "Owner-provided keyword themes and repository content/intention review; no live search-volume or ranking data verified."
-  },
-  {
-    "route": "/our-work/",
-    "intent": "brand/portfolio",
-    "global": "tailoring portfolio",
-    "rwanda": "tailoring portfolio in Rwanda",
-    "kigali": "tailoring portfolio in Kigali",
-    "method": "Owner-provided keyword themes and repository content/intention review; no live search-volume or ranking data verified."
+    "intent": "customer question discovery",
+    "kigali": "tailoring FAQs in Kigali",
+    "rwanda": "garment service questions in Rwanda",
+    "global": "tailoring and garment services FAQs",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
   },
   {
     "route": "/guides/fabrics/",
-    "intent": "educational",
-    "global": "suit fabric guide",
-    "rwanda": "suit fabric guide in Rwanda",
-    "kigali": "suit fabric guide in Kigali",
-    "method": "Owner-provided keyword themes and repository content/intention review; no live search-volume or ranking data verified."
+    "intent": "fabric education and preference selection",
+    "kigali": "tailoring fabric guide in Kigali",
+    "rwanda": "suit fabric references in Rwanda",
+    "global": "how to choose tailoring fabric",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/guides/fabrics/americano/",
+    "intent": "collection-specific fabric education and preference selection",
+    "kigali": "americano fabric references in Kigali",
+    "rwanda": "americano tailoring fabric guide in Rwanda",
+    "global": "americano stretch fabric guide",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/guides/fabrics/cotton/",
+    "intent": "collection-specific fabric education and preference selection",
+    "kigali": "cotton fabric references in Kigali",
+    "rwanda": "cotton tailoring fabric guide in Rwanda",
+    "global": "cotton tailoring fabric guide",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/guides/fabrics/linen/",
+    "intent": "collection-specific fabric education and preference selection",
+    "kigali": "linen fabric references in Kigali",
+    "rwanda": "linen tailoring fabric guide in Rwanda",
+    "global": "linen tailoring fabric guide",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/guides/fabrics/polyester/",
+    "intent": "collection-specific fabric education and preference selection",
+    "kigali": "polyester fabric references in Kigali",
+    "rwanda": "polyester tailoring fabric guide in Rwanda",
+    "global": "polyester tailoring fabric guide",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/guides/fabrics/star/",
+    "intent": "collection-specific fabric education and preference selection",
+    "kigali": "star fabric references in Kigali",
+    "rwanda": "star tailoring fabric guide in Rwanda",
+    "global": "star stretch fabric guide",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/guides/fabrics/super/",
+    "intent": "collection-specific fabric education and preference selection",
+    "kigali": "super fabric references in Kigali",
+    "rwanda": "super tailoring fabric guide in Rwanda",
+    "global": "super suiting fabric guide",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/guides/fabrics/wool/",
+    "intent": "collection-specific fabric education and preference selection",
+    "kigali": "wool fabric references in Kigali",
+    "rwanda": "wool tailoring fabric guide in Rwanda",
+    "global": "wool suiting fabric guide",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/loyalty-program/",
+    "intent": "qualifying repeat suit purchase benefit",
+    "kigali": "Mr Sewing suit loyalty programme in Kigali",
+    "rwanda": "repeat suit customer benefits in Rwanda",
+    "global": "Mr Sewing Fashion loyalty programme",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/measurements/",
+    "intent": "measurement education and fitting preparation",
+    "kigali": "suit measurement guide in Kigali",
+    "rwanda": "tailoring measurement guidance in Rwanda",
+    "global": "how to take clothing measurements",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/mensuits/",
+    "intent": "men’s suit category and design selection",
+    "kigali": "men's suits in Kigali",
+    "rwanda": "men's custom suits in Rwanda",
+    "global": "men's tailored suit styles",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/mensuits/double-breasted/",
+    "intent": "specific suit construction and style selection",
+    "kigali": "men's double-breasted suits in Kigali",
+    "rwanda": "men's double-breasted suits in Rwanda",
+    "global": "men's double-breasted suits design references",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/mensuits/kaunda/",
+    "intent": "specific suit construction and style selection",
+    "kigali": "men's kaunda suits in Kigali",
+    "rwanda": "men's kaunda suits in Rwanda",
+    "global": "men's kaunda suits design references",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/mensuits/single-breasted/",
+    "intent": "specific suit construction and style selection",
+    "kigali": "men's single-breasted suits in Kigali",
+    "rwanda": "men's single-breasted suits in Rwanda",
+    "global": "men's single-breasted suits design references",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/mensuits/three-piece/",
+    "intent": "specific suit construction and style selection",
+    "kigali": "men's three-piece suits in Kigali",
+    "rwanda": "men's three-piece suits in Rwanda",
+    "global": "men's three-piece suits design references",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/mensuits/tuxedos-formalwear/",
+    "intent": "specific suit construction and style selection",
+    "kigali": "men's tuxedos & formalwear in Kigali",
+    "rwanda": "men's tuxedos & formalwear in Rwanda",
+    "global": "men's tuxedos & formalwear design references",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/our-work/",
+    "intent": "evidence of approved completed work",
+    "kigali": "tailoring portfolio in Kigali",
+    "rwanda": "completed tailoring projects in Rwanda",
+    "global": "custom tailoring portfolio",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/our-work/blue-jacket-black-trousers/",
+    "intent": "specific authorised completed tailoring project",
+    "kigali": "Blue Jacket, Dark Foundation completed project in Kigali",
+    "rwanda": "Blue Jacket, Dark Foundation tailoring project in Rwanda",
+    "global": "Blue Jacket, Dark Foundation tailoring portfolio",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/our-work/cobalt-blue-suit/",
+    "intent": "specific authorised completed tailoring project",
+    "kigali": "Cobalt Blue Suit completed project in Kigali",
+    "rwanda": "Cobalt Blue Suit tailoring project in Rwanda",
+    "global": "Cobalt Blue Suit tailoring portfolio",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/our-work/light-grey-and-navy/",
+    "intent": "specific authorised completed tailoring project",
+    "kigali": "Light Grey & Navy Contrast completed project in Kigali",
+    "rwanda": "Light Grey & Navy Contrast tailoring project in Rwanda",
+    "global": "Light Grey & Navy Contrast tailoring portfolio",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/our-work/off-white-graduation-suit/",
+    "intent": "specific authorised completed tailoring project",
+    "kigali": "Off-White Graduation Suit completed project in Kigali",
+    "rwanda": "Off-White Graduation Suit tailoring project in Rwanda",
+    "global": "Off-White Graduation Suit tailoring portfolio",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/our-work/soft-ivory-tailoring/",
+    "intent": "specific authorised completed tailoring project",
+    "kigali": "Soft Ivory Tailoring completed project in Kigali",
+    "rwanda": "Soft Ivory Tailoring tailoring project in Rwanda",
+    "global": "Soft Ivory Tailoring tailoring portfolio",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/privacy-policy/",
+    "intent": "branded privacy and data handling guidance",
+    "kigali": "Mr Sewing privacy guidance in Kigali",
+    "rwanda": "Mr Sewing personal data policy in Rwanda",
+    "global": "Mr Sewing Fashion privacy policy",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/referral-program/",
+    "intent": "eligible new suit customer referral",
+    "kigali": "Mr Sewing suit referral programme in Kigali",
+    "rwanda": "suit referral benefits in Rwanda",
+    "global": "Mr Sewing Fashion referral programme",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/refund-policy/",
+    "intent": "branded cancellation and remedy guidance",
+    "kigali": "Mr Sewing refund review in Kigali",
+    "rwanda": "Mr Sewing cancellation guidance in Rwanda",
+    "global": "Mr Sewing Fashion refund and cancellation policy",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/services/alterations/",
+    "intent": "garment adjustment and repair assessment",
+    "kigali": "clothing alterations in Kigali",
+    "rwanda": "clothing repairs in Rwanda",
+    "global": "clothing alterations and repairs",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/services/custom-tailoring/",
+    "intent": "custom garment quotation",
+    "kigali": "custom tailoring in Kigali",
+    "rwanda": "custom clothing in Rwanda",
+    "global": "made-to-measure clothing",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/services/garment-care/",
+    "intent": "suitable garment care assessment",
+    "kigali": "garment care in Kigali",
+    "rwanda": "clothing cleaning in Rwanda",
+    "global": "garment care and cleaning",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/services/mobile-fitting/",
+    "intent": "individually assessed location visit",
+    "kigali": "mobile tailoring and fitting in Kigali",
+    "rwanda": "on-site tailoring assistance in Rwanda",
+    "global": "mobile fitting and styling assistance",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/services/vip/",
+    "intent": "individually quoted VIP enquiry",
+    "kigali": "VIP tailoring assistance in Kigali",
+    "rwanda": "VIP garment assistance in Rwanda",
+    "global": "personal tailoring and styling assistance",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/suits/",
+    "intent": "independent suit tailoring information and quotation",
+    "kigali": "suits in Kigali",
+    "rwanda": "suits in Rwanda",
+    "global": "custom-made suits",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/womensuits/",
+    "intent": "women’s suit category and design selection",
+    "kigali": "women's suits in Kigali",
+    "rwanda": "women's custom suits in Rwanda",
+    "global": "women's tailored suit styles",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/womensuits/double-breasted/",
+    "intent": "specific suit construction and style selection",
+    "kigali": "women's double-breasted suits in Kigali",
+    "rwanda": "women's double-breasted suits in Rwanda",
+    "global": "women's double-breasted suits design references",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/womensuits/single-breasted/",
+    "intent": "specific suit construction and style selection",
+    "kigali": "women's single-breasted suits in Kigali",
+    "rwanda": "women's single-breasted suits in Rwanda",
+    "global": "women's single-breasted suits design references",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/womensuits/skirt-suits/",
+    "intent": "specific suit construction and style selection",
+    "kigali": "women's skirt suits in Kigali",
+    "rwanda": "women's skirt suits in Rwanda",
+    "global": "women's skirt suits design references",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/womensuits/three-piece/",
+    "intent": "specific suit construction and style selection",
+    "kigali": "women's three-piece suits in Kigali",
+    "rwanda": "women's three-piece suits in Rwanda",
+    "global": "women's three-piece suits design references",
+    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
   }
 ]

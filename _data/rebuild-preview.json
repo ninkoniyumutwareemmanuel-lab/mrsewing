@@ -10,5 +10,6 @@
   "expiresAt": "2026-12-28T23:59:59Z",
   "publication": "authenticated-preview",
   "submissionsEnabled": false,
-  "trackingEnabled": false
+  "trackingEnabled": false,
+  "shopReviewEnabled": true
 }

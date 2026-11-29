@@ -50,4 +50,5 @@ def detail_template(slug):
     payload={**original,'collectionId':slug,'styles':collection['styles']}
     source=source[:match.start(1)]+json.dumps(payload,ensure_ascii=False).replace('<','\\u003c')+source[match.end(1):]
     source=source.replace('</dl>','<dt>Care considerations</dt><dd>'+escape(catalogue()['careNotice'])+'</dd></dl>')
-    return source.replace('/assets/fabric-showroom.js','/assets/fabric-showroom.js?v=recovery-20261125')
+    from customer_guides import information_links
+    return source.replace('/assets/fabric-showroom.js','/assets/fabric-showroom.js?v=recovery-20261125')+information_links('fabric')

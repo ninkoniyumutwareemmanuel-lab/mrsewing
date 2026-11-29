@@ -54,6 +54,9 @@ def projection(root=ROOT, mode='production'):
         if any(part in INTERNAL or part.startswith('.') for part in rel.parts)or str(rel)in FRAGMENTS:continue
         out[str(rel)]=p.read_bytes()
     if mode=='production':
+        from shop_release_hold import public_page_navigation
+        for name in out:
+            out[name]=public_page_navigation(out[name].decode(),root=root).encode()
         from terms_reader import production_terms_html
         for name in ('terms-and-conditions/index.html','terms-and-conditions.html'):
             if name in out:out[name]=production_terms_html(root=root).encode()

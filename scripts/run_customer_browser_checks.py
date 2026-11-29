@@ -27,6 +27,8 @@ CHECKS = [
     ('home-about', 'tests/home_about_customer_experience.cjs', 'artifacts/home-about'),
     ('architecture-homepage', 'tests/architecture_homepage.cjs', 'artifacts/architecture-homepage'),
     ('services', 'tests/service_landings_browser.cjs', 'artifacts/services'),
+    ('service-requests', 'tests/service-request-browser.cjs', 'artifacts/service-requests'),
+    ('rebuild-guides', 'tests/rebuild-gallery-guides.cjs', 'artifacts/rebuild-guides'),
     ('navigation', 'tests/customer_navigation.spec.cjs', 'artifacts/navigation'),
     ('ads-sitelinks', 'tests/final_release_sitelinks.cjs', 'artifacts/ads-sitelinks'),
     ('tracking', 'tests/tracking_browser.cjs', 'artifacts/tracking'),
@@ -41,6 +43,7 @@ def main():
         env = dict(os.environ)
         env['REVIEW_ARTIFACTS'] = artifacts
         env['RECOVERY_EVIDENCE_DIR'] = artifacts
+        env['SERVICE_REQUEST_EVIDENCE'] = artifacts
         base_url = env.get('REVIEW_BASE_URL') or env.get('BASE_URL') or 'http://127.0.0.1:8020'
         env.setdefault('BASE_URL', base_url)
         env.setdefault('REVIEW_BASE_URL', base_url)

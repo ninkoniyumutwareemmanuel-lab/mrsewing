@@ -20,6 +20,15 @@
 .service-overview .service-comparison article{min-width:0;border-left:2px solid #b38e42;padding-left:18px}
 .service-overview h3{font:400 23px/1.3 Georgia,serif;color:var(--service-ink)}
 .service-overview .service-comparison p{margin-bottom:0}
+.service-overview .service-comparison h3{margin:0 0 10px}
+.service-overview .service-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 30px}
+.service-overview .service-category-grid article{padding:4px 0 4px 18px}
+.service-overview .service-information-links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.service-overview .service-information-button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #997c40;color:#f0d48f;background:#191714;line-height:1.4;white-space:normal;text-align:center}
+.service-overview .service-anchor{display:block;position:relative;scroll-margin-top:160px}
+.service-overview .service-hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.service-overview .service-hero-actions .home-button{min-height:46px;display:inline-flex;align-items:center;justify-content:center;white-space:normal;text-align:center}
+.service-overview .service-hero-actions .service-chat-button,.service-overview .service-contact-actions .service-chat-button{background:#191714;color:#f0d48f;border:1px solid #a88a4b}
 .service-overview .service-steps{list-style:decimal-leading-zero;display:grid;gap:18px 32px;padding-left:30px;margin:18px 0;color:#d8b96b}
 .service-overview .service-steps li{padding-left:4px;min-width:0}
 .service-overview .service-steps strong{display:block;color:var(--service-ink);font-size:16px;line-height:1.5}
@@ -29,7 +38,9 @@
 .service-overview .service-small{font-size:13px!important;line-height:1.7}
 .service-overview .service-policy-links{display:flex;flex-wrap:wrap;gap:8px 22px}
 .service-overview .service-policy-links a{min-height:44px;display:inline-flex;align-items:center}
-.service-overview .service-combined{border-left:3px solid #bd9447;padding:20px 24px;margin:20px 0;background:#211e18}
+.service-overview .service-combined{border:1px solid #63512c;border-left:3px solid #bd9447;border-radius:6px;padding:24px;margin:24px 0;background:#211e18}
+.service-overview .service-combined h2{font:400 clamp(25px,3vw,32px)/1.25 Georgia,serif;color:var(--service-ink);margin:0 0 12px}
 .service-overview :focus-visible{outline:3px solid #f1cb75;outline-offset:4px}
 @media(min-width:760px){.service-overview .service-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.service-overview .service-comparison,.service-overview .service-steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.service-overview .service-hero{min-height:450px}.service-overview .service-hero-copy{padding:28px 22px}.service-overview .service-hero h1{font-size:clamp(29px,7vw,40px)}.service-overview .service-hero-actions .home-button{width:auto;min-width:0;flex:none}.service-overview .service-features{gap:8px 16px}.service-overview .service-section{padding:22px 0}.service-overview .service-combined{padding:18px}.service-overview .service-contact-actions .home-button{width:100%}}
+@media(max-width:540px){.service-overview .service-category-grid{grid-template-columns:1fr;gap:20px}.service-overview .service-hero-actions .home-button,.service-overview .service-information-links .home-button{width:100%}.service-overview .service-hero-actions{align-items:stretch}.service-overview .service-anchor{scroll-margin-top:115px}}

@@ -35,5 +35,7 @@
   $('clear-filters').addEventListener('click',reset);$('empty-clear').addEventListener('click',()=>{reset();$('design-search').focus();});
   $('load-more').addEventListener('click',()=>{const count=$('design-grid').children.length;shown+=12;render(true);$('design-grid').children[count]?.querySelector('a').focus({preventScroll:true});});
   addEventListener('popstate',()=>{clearTimeout(timer);params=new URL(location.href).searchParams;garment=(params.get('garment')||'').slice(0,40);gender=payload.defaultGender==='all'&&['all','men','women'].includes(params.get('gender'))?params.get('gender'):payload.defaultGender;state={q:(params.get('q')||'').slice(0,160),style:params.get('style')||'',occasion:params.get('occasion')||''};$('design-search').value=state.q;for(const [key,id]of [['style','style-filter'],['occasion','occasion-filter']]){if(![...$(id).options].some(o=>o.value===state[key]))state[key]='';$(id).value=state[key];}render();});
-  document.querySelector('.show-controls').hidden=false;render(false,!garment&&!state.q&&!state.style&&!state.occasion&&gender===payload.defaultGender);
+  // Static HTML contains every approved card for no-JS access. Enhance it only
+  // after controls are ready, then use the same ordered source for every page.
+  document.querySelector('.show-controls').hidden=false;render();
 })();

@@ -1,12 +1,14 @@
 """Deterministic page metadata and staging indexing protection, shared by builders."""
 import json,re
 from pathlib import Path
-from html import escape
+from html import escape,unescape
+from html.parser import HTMLParser
+from urllib.parse import urlsplit,unquote
 from project_catalog import projects as approved_projects
 from shop_catalog import load as shop_products, route as shop_product_route, categories as shop_categories, category_route
 ROOT=Path(__file__).resolve().parents[1]
 DOMAIN='https://mrsewingfashion.com'
-NOINDEX={'collections.html','whatsapp.html','services/custom-tailoring/fabric.html','services/vip/subscription.html','request.html','services/custom-tailoring/design-choice.html','services/custom-tailoring/standard-order.html','services/custom-tailoring/special-order.html','booking.html','booking-adjustment.html','booking-housecall.html','booking-workplace.html','measurement-submission.html','reviews.html','w-doublebreasted.html','w-modernsuits.html','shop.html'}
+NOINDEX={'whatsapp.html','services/custom-tailoring/fabric.html','services/vip/subscription.html','request.html','services/custom-tailoring/design-choice.html','services/custom-tailoring/standard-order.html','services/custom-tailoring/special-order.html','booking.html','booking-adjustment.html','booking-housecall.html','booking-workplace.html','measurement-submission.html','reviews.html','w-doublebreasted.html','w-modernsuits.html','shop.html'}
 # Public browsing destinations explicitly requested for sitemap discovery,7Nov2026.
 # Use shared approved reference/category records; never include request or draft-product routes.
 _reference_model=json.loads((ROOT/'_data/suit-reference-categories.json').read_text())
@@ -32,6 +34,11 @@ INDEXABLE_ROUTES = {
     '/contact/',
     '/faq/',
     '/guides/fabrics/',
+    *['/guides/fabrics/'+c['id']+'/' for c in json.loads((ROOT/'_data/fabric-collections.json').read_text())['collections']],
+    '/customer-information/',
+    '/privacy-policy/',
+    '/refund-policy/',
+    '/delivery-and-collection/',
     '/mensuits/',
     '/womensuits/',
     '/measurements/',
@@ -39,6 +46,10 @@ INDEXABLE_ROUTES = {
     *[shop_product_route(p) for p in shop_products()],
     *[category_route(c) for c in shop_categories()],
 }
+# The completed Showroom exposes approved references as ordinary static links.
+# A cleared catalogue, never unpublished records, controls its eligibility.
+if _public_reference_routes:
+    INDEXABLE_ROUTES.add('/collections/')
 from shop_release_hold import public_indexing, public_page_navigation
 if not public_indexing():
     INDEXABLE_ROUTES = {route for route in INDEXABLE_ROUTES if not route.startswith('/shop/')}
@@ -50,13 +61,79 @@ def route_for(path):
     if key in aliases:return aliases[key]
     if str(rel)=='index.html':return '/'
     return '/'+(str(rel.parent) if rel.name=='index.html' else str(rel.with_suffix(''))) .strip('/')+'/'
+
+class _Metadata(HTMLParser):
+    def __init__(self,source):
+        super().__init__(convert_charrefs=True)
+        self.meta={};self.canonicals=[];self.images=[]
+        self.feed(source)
+    def handle_starttag(self,tag,attributes):
+        attrs=dict(attributes)
+        if tag=='meta':self.meta.setdefault((attrs.get('property') or attrs.get('name') or '').lower(),attrs.get('content',''))
+        if tag=='link' and attrs.get('rel')=='canonical':self.canonicals.append(attrs.get('href',''))
+        if tag=='img':self.images.append(attrs)
+
+def _replace_meta(source,key,value,property=False):
+    """Write exactly one escaped field, irrespective of attribute order/quotes."""
+    tag='<meta '+('property' if property else 'name')+'="'+key+'" content="'+escape(value,quote=True)+'">'
+    def replace(match):
+        attrs=_Metadata(match[0]).meta
+        if key not in attrs:return match[0]
+        return ''
+    source=re.sub(r'<meta\b[^>]*>',replace,source,flags=re.I)
+    return source.replace('</head>',tag+'</head>',1)
+
+def _page_schema(source,canonical,title,description):
+    """Keep page schema aligned; leave Service/LocalBusiness/legal facts alone."""
+    def replace(match):
+        value=json.loads(match[2]);changed=False
+        nodes=value.get('@graph',[value]) if isinstance(value,dict) else value if isinstance(value,list) else []
+        for node in nodes:
+            if not isinstance(node,dict):continue
+            types=node.get('@type',[]);types=[types] if isinstance(types,str) else types
+            if not set(types)&{'WebPage','CollectionPage','AboutPage','ContactPage'}:continue
+            if node.get('url')!=canonical and node.get('@id')!=canonical+'#page':continue
+            for key,new in [('name',title),('description',description)]:
+                if node.get(key)!=new:node[key]=new;changed=True
+        return match[1]+json.dumps(value,ensure_ascii=False).replace('<','\\u003c')+match[3] if changed else match[0]
+    return re.sub(r'(<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>)(.*?)(</script>)',replace,source,flags=re.I|re.S)
+
+def social_metadata(source,route,override=None):
+    """Use the document's canonical identity, including intentional alias targets."""
+    parsed=_Metadata(source)
+    title=unescape(re.search(r'<title>(.*?)</title>',source,re.I|re.S)[1])
+    description=parsed.meta.get('description','')
+    canonical=parsed.canonicals[0] if len(parsed.canonicals)==1 else DOMAIN+route
+    photo=parsed.meta.get('og:image') or DOMAIN+'/assets/images/mr-logo-480.webp'
+    if photo.startswith('/'):photo=DOMAIN+photo
+    photo_path=unquote(urlsplit(photo).path)
+    alt=parsed.meta.get('og:image:alt')
+    if not alt:
+        def image_matches(image):
+            candidates=[image.get(k,'') for k in ['src','data-original']]
+            candidates.extend(candidate.strip().rsplit(' ',1)[0] for candidate in image.get('srcset','').split(',') if candidate.strip())
+            return any(unquote(urlsplit(candidate).path)==photo_path for candidate in candidates)
+        alt=next((i['alt'] for i in parsed.images if i.get('alt') and image_matches(i)),'Mr Sewing Fashion')
+    fields={'og:type':parsed.meta.get('og:type','website'),'og:site_name':'Mr Sewing Fashion','og:title':title,'og:description':description,'og:url':canonical,'og:image':photo,'og:image:alt':alt,
+            'twitter:card':parsed.meta.get('twitter:card','summary'),'twitter:title':title,'twitter:description':description,'twitter:image':photo,'twitter:image:alt':alt}
+    for key,value in fields.items():source=_replace_meta(source,key,value,property=key.startswith('og:'))
+    return _page_schema(source,canonical,title,description) if override else source
+
 def finalize(source,path):
     route=route_for(path)
-    source=public_page_navigation(source)
+    # The authenticated rebuild may review Shop development. Production export
+    # still applies its own explicit navigation hold regardless of this opt-in.
+    from shop_release_hold import private_review_navigation
+    if not private_review_navigation():
+        source=public_page_navigation(source)
     # Use a square favicon while preserving the approved non-square logo asset.
     source=re.sub(r'<link\b[^>]*\brel=["\'](?:icon|shortcut icon)["\'][^>]*>',lambda m:re.sub(r'\btype=["\'][^"\']*["\']','type="image/png"',re.sub(r'\bhref=["\'][^"\']*["\']','href="/assets/images/favicon-192.png"',m[0])),source,flags=re.I)
     override=json.loads((ROOT/'_data/public-page-seo.json').read_text()).get(route)
+    metadata_changed=False
     if override:
+        previous=_Metadata(source)
+        previous_title=unescape(re.search(r'<title>(.*?)</title>',source,re.I|re.S)[1])
+        metadata_changed=previous_title!=override['title'] or previous.meta.get('description')!=override['description']
         from sync_page_seo import apply
         source=apply(source,override)
     name='index.html' if route=='/' else route.strip('/')+'.html'
@@ -83,13 +160,7 @@ def finalize(source,path):
     rel=Path(path).relative_to(ROOT);aliases=json.loads((ROOT/'_data/route-aliases.json').read_text())
     key=rel.parent.name+'.html' if rel.name=='index.html' and rel.parent!=Path('.') else str(rel)
     robots='index, follow' if route in INDEXABLE_ROUTES and key not in aliases and 'data-publication-hold' not in source else 'noindex, follow'
-    # Ensure basic Open Graph coverage on all canonical documents without new claims.
-    title=re.search(r'<title>(.*?)</title>',source,re.S)[1]
-    desc=re.search(r'<meta\b[^>]*name=["\']description["\'][^>]*content=["\'](.*?)["\']\s*/?>',source,re.I)
-    desc=desc[1] if desc else ''
-    tags={'og:type':'website','og:title':title,'og:description':desc,'og:url':DOMAIN+route,'og:image':DOMAIN+'/assets/images/mr-logo-480.webp'}
-    for key,value in tags.items():
-        if not re.search(r'<meta\b[^>]*(?:name|property)=["\']'+re.escape(key)+'["\']',source):source=source.replace('</head>','<meta property="'+key+'" content="'+value+'"></head>',1)
+    source=social_metadata(source,route,metadata_changed)
     source=source.replace('</head>','<meta name="robots" content="'+robots+'">'+STAGING+'</head>',1)
     from whatsapp_consent import protect
     source=protect(source)

@@ -1,20 +1,75 @@
 {
   "schemaVersion": 1,
-  "informationOwners": {"presentation": "Universal Service Management", "commercialFacts": "_data/customer-policy-facts.json", "priceVisibility": "_data/public-content-policy.json via scripts/public_content.py", "relatedDestinations": "_data/site-shell.json via scripts/site_shell.py"},
+  "informationOwners": {
+    "presentation": "Universal Service Management",
+    "commercialFacts": "_data/customer-policy-facts.json",
+    "priceVisibility": "_data/public-content-policy.json via scripts/public_content.py",
+    "relatedDestinations": "_data/site-shell.json via scripts/site_shell.py"
+  },
   "title": "Service Options & Convenience",
   "description": "Choose the assistance your garment needs. Availability, eligibility and any additional charges are confirmed before you agree to the work.",
   "options": [
-    {"id": "standard", "title": "Standard Service", "description": "Regular assessed service, with the actual completion date agreed for your order.", "href": "/customer-information/#service-estimates", "action": "Read Standard service information"},
-    {"id": "express", "title": "Express Service", "description": "Priority work is subject to garment assessment, feasibility, available capacity and an agreed quotation.", "href": "/services/express-tailoring/", "action": "Read Express service information"},
-    {"id": "vip", "title": "VIP Service", "description": "Personal, event, group or complex requirements are assessed individually. The agreed quotation defines the scope and arrangements.", "href": "/services/vip/", "action": "Explore VIP assistance"},
-    {"id": "on-site", "title": "On-Site Services", "href": "/services/mobile-fitting/", "action": "Discuss a professional visit"},
-    {"id": "collection-delivery", "title": "Collection & Delivery", "href": "/delivery-and-collection/", "action": "Read collection & delivery information"},
-    {"id": "after-hours", "title": "After-Hours Service", "description": "Assistance outside normal operating hours requires availability and agreement. Overnight work is individually quoted.", "href": "/customer-information/", "action": "Read hours & additional-charge conditions"}
+    {
+      "id": "standard",
+      "title": "Standard Service",
+      "description": "Regular assessed service, with the actual completion date agreed for your order.",
+      "href": "/customer-information/#standard",
+      "action": "Read Standard service information"
+    },
+    {
+      "id": "express",
+      "title": "Express Service",
+      "description": "Priority work is subject to garment assessment, feasibility, available capacity and an agreed quotation.",
+      "href": "/customer-information/#express",
+      "action": "Read Express service information"
+    },
+    {
+      "id": "vip",
+      "title": "VIP Service",
+      "description": "Personal, event, group or complex requirements are assessed individually. The agreed quotation defines the scope and arrangements.",
+      "href": "/customer-information/#vip",
+      "action": "Explore VIP assistance"
+    },
+    {
+      "id": "on-site",
+      "title": "On-Site Services",
+      "href": "/customer-information/#on-site",
+      "action": "Discuss a professional visit"
+    },
+    {
+      "id": "collection-delivery",
+      "title": "Collection & Delivery",
+      "href": "/customer-information/#delivery",
+      "action": "Read collection & delivery information"
+    },
+    {
+      "id": "after-hours",
+      "title": "After-Hours Service",
+      "description": "Assistance outside normal operating hours requires availability and agreement. Overnight work is individually quoted.",
+      "href": "/customer-information/#after-hours",
+      "action": "Read hours & additional-charge conditions"
+    }
   ],
   "departments": {
-    "custom-tailoring": {"policyService": "custom-tailoring", "deliveryTextKey": "policyCustomDelivery", "onSiteDescription": "Discuss a consultation, measurements or fittings at your location. Professional assistance and garment transport are separate arrangements."},
-    "suits": {"policyService": "custom-tailoring", "deliveryTextKey": "policyCustomDelivery", "onSiteDescription": "Discuss suit measurements, fittings or a consultation at your location. The appropriate visit and any fee are confirmed separately."},
-    "alterations": {"policyService": "alterations", "deliveryTextKey": "policyTransport", "onSiteDescription": "Discuss garment assessment, fitting or measurement assistance at your location. Collection alone is a transport service, not a professional fitting visit.", "links": {"standard": "/services/alterations/#service-info-timing", "express": "/services/alterations/#service-info-charges"}},
-    "garment-care": {"policyService": "garment-care", "deliveryTextKey": "policyTransport", "onSiteDescription": "Discuss garment assessment or collection arrangements. A professional visit is arranged only when relevant; collection and return are transport services.", "links": {"standard": "/services/garment-care/#service-info-timing", "express": "/services/garment-care/#service-info-charges"}}
+    "custom-tailoring": {
+      "policyService": "custom-tailoring",
+      "deliveryTextKey": "policyCustomDelivery",
+      "onSiteDescription": "Discuss a consultation, measurements or fittings at your location. Professional assistance and garment transport are separate arrangements."
+    },
+    "suits": {
+      "policyService": "custom-tailoring",
+      "deliveryTextKey": "policyCustomDelivery",
+      "onSiteDescription": "Discuss suit measurements, fittings or a consultation at your location. The appropriate visit and any fee are confirmed separately."
+    },
+    "alterations": {
+      "policyService": "alterations",
+      "deliveryTextKey": "policyTransport",
+      "onSiteDescription": "Discuss garment assessment, fitting or measurement assistance at your location. Collection alone is a transport service, not a professional fitting visit."
+    },
+    "garment-care": {
+      "policyService": "garment-care",
+      "deliveryTextKey": "policyTransport",
+      "onSiteDescription": "Discuss garment assessment or collection arrangements. A professional visit is arranged only when relevant; collection and return are transport services."
+    }
   }
 }

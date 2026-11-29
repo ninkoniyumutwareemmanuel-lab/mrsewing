@@ -17,13 +17,15 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import homepage_content
 from build_homepage import render, Section
 from homepage_resources import hero_preloads
+from shop_release_hold import private_review_navigation, public_page_navigation
 from site_seo import finalize
 
 BASELINE = '824ae5f1ca341440489876c7e3ce9239fc9bf2af'
+TRACKING_BASELINE = '21ae37f0c5592805c0652f4ad81bef2db1c16061'
 
 
-def old(name):
-    return subprocess.check_output(['git', 'show', BASELINE + ':' + name], cwd=ROOT, text=True)
+def old(name, revision=BASELINE):
+    return subprocess.check_output(['git', 'show', revision + ':' + name], cwd=ROOT, text=True)
 
 
 class Elements(HTMLParser):
@@ -53,7 +55,10 @@ class HomepageArchitectureTests(unittest.TestCase):
         self.assertEqual(len(cards), 4)
         self.assertEqual([a['href'] for a in cards], ['/services/custom-tailoring/', '/suits/', '/services/alterations/', '/services/garment-care/'])
         self.assertNotIn('home-suits-entry', sections['services'])
-        self.assertNotIn('href="/shop/', render())
+        self.assertNotIn('href="/shop/', sections['services'])
+        self.assertTrue(private_review_navigation())
+        self.assertIn('href="/shop/', render())
+        self.assertNotIn('href="/shop/', public_page_navigation(render()))
 
     def test_feature_resolves_only_eligible_library_records_and_existing_image(self):
         current = json.loads((ROOT / '_data/media-library-settings.json').read_text())
@@ -99,10 +104,11 @@ class HomepageArchitectureTests(unittest.TestCase):
         for filename in ('_templates/homepage-corrective.js', '_templates/customer-tracking.js', '_templates/enquiry-measurement.js', '_templates/whatsapp-consent.js', '_data/customer-policy-facts.json', '_data/selected-design-request-config.json'):
             path = ROOT / filename
             if path.is_file():
-                self.assertEqual(path.read_text(), old(filename), filename)
+                baseline = TRACKING_BASELINE if filename == '_templates/customer-tracking.js' else BASELINE
+                self.assertEqual(path.read_text(), old(filename, baseline), filename)
         tracking = json.loads((ROOT / '_data/advertising-measurement.json').read_text())
         previous = json.loads(old('_data/advertising-measurement.json'))
-        self.assertEqual(tracking.pop('publicReferrerPaths'), previous.pop('publicReferrerPaths') + ['/suits/'])
+        self.assertEqual(tracking.pop('publicReferrerPaths'), previous.pop('publicReferrerPaths') + ['/suits/', '/customer-information/', '/delivery-and-collection/'] + ['/guides/fabrics/'+slug+'/' for slug in ['super','americano','wool','star','linen','polyester','cotton']])
         self.assertEqual(tracking, previous, 'No tracking identifiers, consent, account or conversion changes')
         for name in ('Standard Order', 'Express Order', 'VIP Order', 'Loyalty Programme', 'Referral Programme', 'Payment Methods', 'Customer <em>Support</em>'):
             self.assertIn(name, output)

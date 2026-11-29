@@ -37,5 +37,6 @@ assert.equal(config.externalEventsEnabled,true);assert.equal(config.googleAds.co
 const request=fs.readFileSync('_templates/customer-site.js','utf8');
 assert(request.indexOf('result.success!==true')<request.indexOf('MrEnquiryMeasurement?.providerAccepted'));
 assert.equal((request.match(/MrEnquiryMeasurement\?\.providerAccepted/g)||[]).length,1);
-assert(request.includes('if(!window.MrRequestUploads?.configured)window.MrEnquiryMeasurement?.providerAccepted'),'disabled/private storage never masquerades as verified public provider acceptance');
+assert(request.includes('if(serviceQuotation||!window.MrRequestUploads?.configured)window.MrEnquiryMeasurement?.providerAccepted'),'only the public provider path emits verified public acceptance');
+assert(request.includes('if(window.MrRequestUploads?.configured&&!serviceQuotation){stored=await window.MrRequestUploads.submit(payload());}'),'adaptive service quotations always retain the validated public provider path');
 console.log('PASS first-party accepted-enquiry/secondary WhatsApp signals, in-memory deduplication, same-origin top-frame dispatch, allowlisted non-PII fields, no network/storage/vendor events, signal layer remains non-network; unified transport tested separately. Actual Ads receipt NOT TESTED.');

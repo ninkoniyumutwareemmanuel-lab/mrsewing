@@ -4,18 +4,19 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const template=fs.readFileSync('_templates/meta-event-adapter.js','utf8');
 const config={pixelId:'29683883327873735',productionEnabled:true};
 function scenario({host='mrsewingfashion.com',granted=true,safe=true,iframe=false,existing=false,existingAlias=false,enabled=true,gateThrows=false}={}){
- const listeners={},scripts=[];let choice=granted,contextSafe=safe;
- const window={addEventListener:(name,callback)=>{(listeners[name]??=[]).push(callback);},MrCustomerTracking:{consentGranted:()=>choice,canTrack:()=>{if(gateThrows)throw Error('Synthetic gate failure');return contextSafe;}}};
+ const listeners={},scripts=[],docListeners={};let choice=granted,contextSafe=safe,expanded=false,sequence=0;
+ const window={addEventListener:(name,callback)=>{(listeners[name]??=[]).push(callback);},MrCustomerTracking:{consentGranted:()=>choice,expandedConsentGranted:()=>expanded,publicPageKey:()=> '/',canTrack:()=>{if(gateThrows)throw Error('Synthetic gate failure');return contextSafe;}}};
  window.top=iframe?{}:window;
  if(existing)window.fbq=()=>{throw Error('Must not reuse unknown Pixel');};
  if(existingAlias)window._fbq=()=>{throw Error('Must not reuse unknown Pixel alias');};
- const document={head:{appendChild:node=>scripts.push(node)},createElement:tag=>({tag})};
- const context={window,location:{hostname:host},document};
+ const document={head:{appendChild:node=>scripts.push(node)},createElement:tag=>({tag}),addEventListener:(name,cb)=>{docListeners[name]=cb;},querySelectorAll:()=>[],visibilityState:'visible',documentElement:{scrollHeight:2000}};
+ window.innerHeight=1000;window.scrollY=950;
+ const context={window,location:{hostname:host,pathname:'/',search:''},document,crypto:{randomUUID:()=>`test-${++sequence}`},setInterval:()=>1,clearInterval:()=>{},URLSearchParams};
  const source=template.replace('/*meta-event-config*/null',JSON.stringify({...config,productionEnabled:enabled}));
  vm.runInNewContext(source,context);
  function emit(eventName,eventId='synthetic-event',extra={}){for(const listener of listeners['mrsewing:customer-event']||[])listener({detail:{eventName,eventId,...extra}});}
  function consent(value){choice=value;for(const listener of listeners['mrsewing:tracking-consent']||[])listener({detail:{granted:value}});}
- return{window,scripts,emit,consent,setSafe:value=>{contextSafe=value;},queue:()=>Array.from(window.fbq?.queue||[],row=>Array.from(row)),reinstall:()=>vm.runInNewContext(source,context)};
+ return{window,scripts,emit,consent,expand:()=>{expanded=true;consent(true);},scroll:()=>docListeners.scroll(),setSafe:value=>{contextSafe=value;},queue:()=>Array.from(window.fbq?.queue||[],row=>Array.from(row)),reinstall:()=>vm.runInNewContext(source,context)};
 }
 for(const options of[{host:'mrsewing-staging.pages.dev'},{host:'preview.mrsewing-staging.pages.dev'},{host:'localhost'},{host:'unfamiliar.example'},{iframe:true},{granted:false},{safe:false},{enabled:false},{gateThrows:true}]){
  const s=scenario(options);s.emit('quote_request_success');assert.equal(s.scripts.length,0,JSON.stringify(options));assert.equal(s.queue().length,0);
@@ -47,3 +48,9 @@ const unknown=scenario({existing:true});unknown.consent(true);unknown.emit('page
 const alias=scenario({existingAlias:true});alias.consent(true);assert.equal(alias.scripts.length,0);assert.equal(alias.window.__mrMetaEventAdapter.blockedExistingPixel,true);
 const malformed=scenario();malformed.emit('Lead','x');malformed.emit('quote_request_success','private@example.invalid');assert.equal(malformed.scripts.length,0);
 console.log('PASS Meta adapter: fresh unified consent/safe-context/official top gate, existing dataset, autoConfig off, no matching data, one SDK/init, supported PageView/ViewContent/Contact/Lead, eventID dedupe, revocation, malformed/unknown SDK failure handling. No actual Meta events or CAPI sent; platform receipt NOT TESTED.');
+
+const extended=scenario();extended.consent(true);extended.emit('page_view','baseline-one');extended.emit('directions_click','old-scope');assert.equal(extended.queue().filter(row=>row[0]==='trackCustom').length,0);
+extended.expand();extended.emit('directions_click','directions-one');extended.emit('directions_click','directions-one');extended.scroll();extended.scroll();
+const custom=extended.queue().filter(row=>row[0]==='trackCustom');assert.equal(custom.filter(row=>row[1]==='PublicPageView').length,1);assert.equal(custom.filter(row=>row[1]==='DirectionsClick').length,1);assert.equal(custom.filter(row=>row[1]==='ScrollDepth').length,4);
+extended.consent(false);extended.scroll();extended.emit('directions_click','revoked');assert.equal(extended.queue().filter(row=>row[0]==='trackCustom').length,custom.length);
+console.log('PASS expanded Meta activity: fresh consent gate, repeated event ID suppression, scroll milestone dedupe and withdrawal. No platform requests.');

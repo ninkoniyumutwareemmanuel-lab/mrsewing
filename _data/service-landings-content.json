@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "alterations": {
+      "scopeTitle": "Our Alteration Services",
+      "scopeIntro": "Refine the fit of clothing you already own. Each adjustment or repair starts with an assessment of the garment, its construction and the change you need.",
+      "categories": [
+        {"title": "Suit Alterations", "description": "Discuss the fit of your suit jacket and trousers together, including the changes you would like to their shape or proportions."},
+        {"title": "Shirt Alterations", "description": "Ask about shirt resizing, sleeve adjustments and fit concerns. The available fabric and construction determine what is possible."},
+        {"title": "Trouser Alterations", "description": "Request an assessment for trouser hemming, shortening, tapering or waist adjustments."},
+        {"title": "Jacket Alterations", "description": "Discuss jacket fit, sleeve length or lining concerns before agreeing feasible work."},
+        {"title": "Dress Alterations", "description": "Explain the fit or hem adjustment you need and any event date, so fitting and completion requirements can be assessed."},
+        {"title": "Garment Resizing", "description": "Bring the existing garment and explain your preferred fit. Resizing depends on its seams, available material and condition."},
+        {"title": "Clothing Repairs", "description": "Ask about seam mending, zipper or button repairs and lining work. Suitability and any required materials are checked before quotation."}
+      ],
+      "assessmentTitle": "Garment Assessment",
+      "assessment": "The team checks the garment's current fit, condition, construction and previous alterations before confirming the scope. Some changes cannot be made safely or achieve the requested result; not every garment can be accepted.",
+      "requirementsTitle": "Measurements & Fittings",
+      "requirementsIntro": "Describe the adjustment for each garment and arrange a fitting when needed. Existing measurements can help the discussion; the team confirms which measurements and appointments are relevant.",
+      "requirements": ["Garment types and quantities", "Current fit concerns and requested adjustments or repairs", "Condition, damage and any previous alterations", "Your preferred completion date and fitting availability"],
+      "pricingTitle": "Alteration Pricing & Quotations",
+      "pricing": "Alterations and repairs are quoted after assessment. The garment, work required, condition, complexity and any necessary materials determine the quotation. Review the agreed scope and price before work begins.",
+      "steps": [
+        {"title": "Describe the garments", "description": "Tell us what you own, what needs changing and when you need it."},
+        {"title": "Assess the fit and work", "description": "Agree feasible adjustments, any fitting needs and an itemized quotation."},
+        {"title": "Confirm the arrangements", "description": "Confirm the accepted work, completion date and handover arrangements with the team."}
+      ],
+      "faqIds": ["alter-existing", "alter-options", "alter-quote"],
+      "faqTitle": "Alterations & Repairs FAQs",
+      "related": [
+        {"destinationId": "garment-care", "description": "Discuss suitable cleaning, pressing or finishing for an existing garment."},
+        {"destinationId": "suits", "description": "Explore a custom-made suit when you need a new garment."},
+        {"destinationId": "custom-tailoring", "description": "Ask about other clothing made around your requirements."}
+      ]
+    },
+    "garment-care": {
+      "scopeTitle": "Our Garment Care Services",
+      "scopeIntro": "Discuss professional cleaning, maintenance and finishing for existing garments. The care label, material information and condition guide the assessment and suitable available service.",
+      "categories": [
+        {"title": "Suit Cleaning & Care", "description": "Request a care assessment for suit jackets and trousers, explaining any stains, damage or previous treatment."},
+        {"title": "Clothing Cleaning", "description": "Ask about suitable care for shirts, trousers, jackets, dresses and other clothing. The method is confirmed for the individual garment."},
+        {"title": "Pressing & Finishing", "description": "Discuss pressing or finishing needs and confirm the suitable available treatment before handover."},
+        {"title": "Special Garment Care", "description": "Share unusual materials, delicate details or condition concerns for assessment. A specific treatment or outcome is confirmed only when suitable."}
+      ],
+      "assessmentTitle": "Garment Assessment",
+      "assessment": "Share the care label, known material information, stains, damage and any previous treatment. The team confirms suitability, available methods and limitations before accepting the garment. Cleaning does not guarantee stain removal or a particular fabric outcome.",
+      "requirementsTitle": "Prepare Your Care Request",
+      "requirementsIntro": "Identify each garment and the care you need. Tell us about any preferred timing and collection or return requirements so the team can assess the complete request.",
+      "requirements": ["Garment types and quantities", "Care-label and known material information", "Condition, stains, damage and previous treatment", "Required treatment, preferred completion date and handover needs"],
+      "pricingTitle": "Garment Care Pricing & Quotations",
+      "pricing": "Separately requested cleaning, pressing or finishing is quoted after garment assessment. The requested treatment, condition and suitability determine the agreed scope and price. If your suit has an included cleaning benefit, identify the order so its eligibility can be checked.",
+      "steps": [
+        {"title": "Describe the garments", "description": "Tell us the garment types, care-label details, condition and treatment you need."},
+        {"title": "Agree suitable care", "description": "Review the available method, limitations, itemized quotation and proposed timing."},
+        {"title": "Confirm handover", "description": "Agree the accepted service and collection or return arrangements with the team."}
+      ],
+      "faqIds": ["care-enquiry", "care-preparation", "care-timing"],
+      "faqTitle": "Garment Care FAQs",
+      "related": [
+        {"destinationId": "alterations", "description": "Request fit adjustments, resizing or repair assessment for existing clothing."},
+        {"destinationId": "suits", "description": "Explore custom-made suit tailoring and suit-specific guidance."},
+        {"destinationId": "custom-tailoring", "description": "Discuss a new custom garment and its requirements."}
+      ]
+    },
+    "mobile-fitting": {
+      "scopeTitle": "Choose the Assistance You Need",
+      "scopeIntro": "Request professional assistance at your location. The purpose of the visit determines the appropriate service; location, staffing, timing and scope require confirmation.",
+      "categories": [
+        {"title": "Order Measurement Visit", "description": "An order-related visit for relevant measurements after the garment order requirements are met. Confirm eligibility and the appointment with the team."},
+        {"title": "Consultation & Fitting", "description": "Independent professional advice, measurement or fitting assistance when you do not have a confirmed garment order."},
+        {"title": "Independent Tailoring Assistance", "description": "Discuss tailoring, styling or event assistance for your setting and the people involved. Larger or more complex requests need individual VIP assessment."}
+      ],
+      "assessmentTitle": "Arrange the Right Visit",
+      "assessment": "Professional measurement, consultation and styling visits are separate from garment collection and delivery. Tell us the service you need and whether it relates to an existing order, so the team can assess the appropriate arrangements.",
+      "requirementsTitle": "Before the Visit",
+      "requirementsIntro": "Have the relevant garments, design references and any existing measurements ready. Describe fit concerns and follow-up needs when arranging the appointment.",
+      "requirements": ["Country, city, location type and access requirements", "Garment, measurement, fitting or styling needs", "Number of people and expected assistance required", "Preferred date, time and any event deadline"],
+      "pricingTitle": "Visit Assessment & Quotation",
+      "pricing": "The team confirms the appropriate visit category, scope and applicable quotation before you agree. Requesting a date or choosing a visit preference does not confirm an appointment or require payment.",
+      "steps": [
+        {"title": "Explain the visit", "description": "Share your location, assistance required, people involved and preferred timing."},
+        {"title": "Review the arrangements", "description": "The team assesses location eligibility, availability, scope and any travel requirements."},
+        {"title": "Wait for confirmation", "description": "Rely on the appointment only after the team confirms its location, time and agreed scope."}
+      ],
+      "faqIds": ["mobile-location", "mobile-prepare", "mobile-confirm"],
+      "faqTitle": "On-Site Assistance FAQs",
+      "related": [
+        {"destinationId": "custom-tailoring", "description": "Discuss custom clothing and the relevant measurements or fitting requirements."},
+        {"destinationId": "alterations", "description": "Arrange assessment of the fit and condition of an existing garment."},
+        {"destinationId": "garment-care", "description": "Discuss care suitability and the appropriate garment handover arrangements."}
+      ]
+    },
+    "vip": {
+      "scopeTitle": "Personalised Assistance for Your Occasion",
+      "scopeIntro": "Discuss the garment services, setting and level of assistance you need. VIP assistance is assessed around your request, with individually agreed scope and arrangements.",
+      "categories": [
+        {"title": "Tailoring & Fit Assistance", "description": "Discuss personalised tailoring or complex alteration requirements and the level of assistance needed."},
+        {"title": "Garment Care Assistance", "description": "Request an individual assessment of garment-care needs and appropriate coordination."},
+        {"title": "Event & Group Assistance", "description": "Share wedding, event, family or group needs, including the number of people, location and time involved."}
+      ],
+      "assessmentTitle": "An Individually Assessed Service",
+      "assessment": "The quotation considers group size, time, location, service complexity and operational requirements. Scope, feasibility and availability must be confirmed with the team before an arrangement is accepted.",
+      "requirementsTitle": "Tell Us What You Need",
+      "requirementsIntro": "Describe the services you need together and any existing order, so the team can review the complete request.",
+      "requirements": ["Garment services and level of assistance required", "Number of garments or people involved", "Country, city, setting and relevant location details", "Preferred date, time and event requirements"],
+      "pricingTitle": "VIP Assessment & Quotation",
+      "pricing": "VIP assistance uses an individual quotation. Review its scope and arrangements with the team before you agree; submitting an enquiry does not activate a package or confirm a booking.",
+      "steps": [
+        {"title": "Describe the occasion", "description": "Explain the garments, people, setting and assistance required."},
+        {"title": "Review a tailored proposal", "description": "The team assesses feasibility, staffing, timing and the individually quoted scope."},
+        {"title": "Confirm the arrangement", "description": "Agree the accepted services and proposed schedule directly with the team."}
+      ],
+      "faqIds": [],
+      "faqTitle": "VIP Assistance",
+      "related": [
+        {"destinationId": "suits", "description": "Explore suit tailoring and the suit-specific order process."},
+        {"destinationId": "alterations", "description": "Discuss adjustments or repairs to an existing garment."},
+        {"destinationId": "garment-care", "description": "Request assessment of suitable cleaning and finishing."}
+      ]
+    }
+  }
+}

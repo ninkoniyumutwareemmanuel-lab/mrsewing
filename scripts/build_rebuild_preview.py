@@ -64,7 +64,18 @@ def outputs(root=ROOT, *, branch=None, projection_fn=None):
     if projection_fn is None:
         from prepare_release_candidate import projection
         projection_fn = projection
-    files, _ = projection_fn(root=root, mode='production')
+    # Review the real approved-enquiry Shop inside authentication, while the
+    # separate production projection retains its temporary Shop holding pages.
+    shop_review = settings.get('shopReviewEnabled') is True
+    files, _ = projection_fn(root=root, mode='staging' if shop_review else 'production')
+    if shop_review:
+        from terms_reader import production_terms_html
+        for name in ('terms-and-conditions/index.html', 'terms-and-conditions.html'):
+            if name in files:
+                files[name] = production_terms_html(root=root).encode()
+        # Review media does not activate an unapproved contractual document.
+        files = {name: data for name, data in files.items()
+                 if not name.lower().endswith('.pdf') and not name.startswith('assets/policy-documents/')}
     assets, overrides = {}, {}
     for name, data in sorted(files.items()):
         if name.startswith('.') or name.startswith('_'):
@@ -82,7 +93,7 @@ def outputs(root=ROOT, *, branch=None, projection_fn=None):
                 raise ValueError('Unsupported inline preview replacement: ' + name)
             overrides[name] = data.decode('utf-8')
     marker = {
-        'preview': True, 'phase': '1', 'commit': os.environ.get('CF_PAGES_COMMIT_SHA'),
+        'preview': True, 'phase': 'completion', 'commit': os.environ.get('CF_PAGES_COMMIT_SHA'),
         'submissionsEnabled': False, 'trackingEnabled': False,
         'publication': 'authenticated-staging-review',
     }

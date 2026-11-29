@@ -31,8 +31,8 @@ if(!axePath){try{axePath=require.resolve('axe-core/axe.min.js')}catch{}}
   assert(text.includes('Mr Sewing Fashion')&&text.includes('NINKONIYUMUTWARE NEXUS LTD')&&text.includes('Kigali, Rwanda'));
   assert(!/CEO|Chief Executive|Founder|pending.owner|placeholder|test biography|2019|father/i.test(text),'no unsupported leadership/history/developer copy');
   assert.equal(await page.locator('.about-leadership').count(),0,'unapproved profile stays entirely absent');
-  assert.equal(await page.locator('.about-values li').count(),5);assert.equal(await page.locator('.about-services article').count(),5);
-  assert.deepEqual(await page.locator('.about-services a').evaluateAll(a=>a.map(x=>new URL(x.href).pathname)),['/services/custom-tailoring/','/services/alterations/','/services/garment-care/','/services/mobile-fitting/','/services/vip/']);
+  assert.equal(await page.locator('.about-values li').count(),5);assert.equal(await page.locator('.about-services article').count(),6);
+  assert.deepEqual(await page.locator('.about-services a').evaluateAll(a=>a.map(x=>{const u=new URL(x.href);return u.pathname+u.hash;})),['/services/custom-tailoring/','/suits/','/services/alterations/','/services/garment-care/','/customer-information/#on-site','/customer-information/#vip']);
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://mrsewingfashion.com/about/');
   const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());assert(!JSON.stringify(schema).match(/foundingDate|"founder"|aggregateRating/));
   const logo=page.locator('.about-company-mark img');await logo.scrollIntoViewIfNeeded();await logo.evaluate(i=>i.decode());assert((await logo.boundingBox()).width<=141,'operating-company logo is subordinate');

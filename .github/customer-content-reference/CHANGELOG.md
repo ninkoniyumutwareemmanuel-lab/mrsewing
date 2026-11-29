@@ -1,3 +1,7 @@
+#29November2026—complete protected rebuild
+
+Created2026-11-29-01; retained28-02 history. Latest owner approves all remaining pages/flows and dropdown repair for consolidated review, central shared-information room, private Shop and explicit per-page SEO. No changed prices/policies/legal activation or production/account authority.
+
 # Reference history
 
 ## 2026-11-05 — initial version-controlled baseline

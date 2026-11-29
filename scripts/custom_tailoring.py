@@ -12,11 +12,12 @@ SPECIAL=BASE+'special-order/'
 def component(name,current=None):
     from site_shell import render as render_shell
     markup=render_shell(name,current or BASE,root=ROOT)
-    from shop_release_hold import public_navigation
+    from shop_release_hold import public_navigation, private_review_navigation
     # Normalize contact links at the shared boundary as well as in final pages,
     # so source-rendered Contact/About and finalized FAQ consumers agree.
     from whatsapp_consent import protect
-    return delivery(public_navigation(protect(markup)),name)
+    markup=protect(markup)
+    return delivery(markup if private_review_navigation(ROOT) else public_navigation(markup),name)
 
 def render(kind='landing'):
     import customer_site as release

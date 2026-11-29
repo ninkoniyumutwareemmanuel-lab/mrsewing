@@ -9,8 +9,9 @@ from urllib.parse import parse_qs, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from customer_site import hero, service_map, service_page
-from service_landings import combined_card, contact_actions, whatsapp_url
-from customer_policies import sections
+from service_landings import combined_card, configuration, contact_actions, whatsapp_url
+from customer_policies import facts, sections
+from public_content import public_texts
 
 business = json.loads((ROOT / '_data/business.json').read_text())
 phone = ''.join(c for c in business['telephone'] if c.isdigit())
@@ -32,24 +33,60 @@ for ident in ['alterations', 'garment-care', 'mobile-fitting', 'vip']:
     assert '/terms-and-conditions/current/' in page
     assert 'Submit Request' not in header, 'a conversation is not a submission'
     assert not re.search(r'\b[\d,]+\s+RWF\b', page), 'quotation-first public tariff rule'
+    rendered_hero = re.search(r'<div class="service-hero-actions">(.*?)</div>', page, re.S)[1]
+    assert rendered_hero.count('<a ') == 2
+    assert 'href="/request/' + ident + '/"' in rendered_hero
+    assert 'Request a Quote' in rendered_hero and actions['label'] in rendered_hero
+    assert 'class="service-comparison service-category-grid"' in page
+    assert 'service-assessment' in page and 'service-requirements' in page
+    assert 'service-quotation' in page and 'service-process' in page
+    assert '/customer-information/#payments' in page
+    assert 'class="related-service"' in page
+    assert '/services/repair-and-care/' not in page
+    main = re.search(r'<main\b[^>]*>(.*?)</main>', page, re.S)[1]
+    assert not re.search(r'\b(?:35|25|60)%', main), 'full shared surcharge rules belong to the hub'
+    for key in ['policyMobileMeasurement', 'policyMobileConsultation', 'policyMobileAssistance', 'policyVIP', 'policyCharges', 'policyTransport']:
+        assert public_texts(facts()['texts'])[key] not in unescape(page), key + ' must not be repeated in full'
     for anchor, title, text in sections(ident):
         assert 'id="service-info-' + anchor + '"' in page
     if ident in {'alterations', 'garment-care'}:
-        assert '70% advance' in page and '30% before release or delivery' in page
+        assert '70% advance' not in page and '30% before release or delivery' not in page
         assert parse_qs(urlsplit(whatsapp_url('combined')).query)['text'] == [actions['messages']['combined']]
-        assert 'Need Both Repairs and Cleaning?' in page
+        assert 'Combined Repair &amp; Care' in page
+        assert '/request/' + ident + '/?combined=1' in page
+        assert len(re.findall(r'class="service-option"', page)) == 6
+        assert 'id="service-faqs-' + ident + '"' in page
+        assert public_texts(facts()['texts'])[facts()['services'][ident]['timingTextKey']] in unescape(page)
+    if ident == 'alterations':
+        for title in ['Suit Alterations', 'Shirt Alterations', 'Trouser Alterations', 'Jacket Alterations', 'Dress Alterations', 'Garment Resizing', 'Clothing Repairs']:
+            assert '<h3>' + title + '</h3>' in page
+    if ident == 'garment-care':
+        for title in ['Suit Cleaning &amp; Care', 'Clothing Cleaning', 'Pressing &amp; Finishing', 'Special Garment Care']:
+            assert '<h3>' + title + '</h3>' in page
+        assert 'Dry Cleaning' not in page and 'dry cleaning' not in page
+        assert 'An included initial standard cleaning is not charged twice.' in page
 
-card = combined_card()
-assert 'no automatic combined-service discount' in card
-assert 'Additional paid work needs your approval' in card
-assert 'not charged twice' in card
-assert '/request/' not in card
+for ident in ['alterations', 'garment-care']:
+    card = combined_card(ident)
+    assert 'no automatic combined-service discount' in card
+    assert 'Each service is assessed separately' in card and 'itemized quotation' in card
+    assert 'Additional paid work needs your approval' in card
+    assert 'not charged twice' in card
+    assert '/request/' + ident + '/?combined=1' in card
+    assert unescape(whatsapp_url('combined')) in unescape(card)
+try:
+    combined_card('vip')
+    raise AssertionError('Combined option must retain an Alterations/Care origin')
+except ValueError:
+    pass
 assert parse_qs(urlsplit(whatsapp_url('combined')).query)['text'] == [
     'Hello Mr Sewing Fashion, I need both garment repairs and professional cleaning.']
 facts = json.loads((ROOT / '_data/customer-policy-facts.json').read_text())
 assert '35,000 RWF' in facts['texts']['policyMobileConsultation']
 assert '10,000 RWF' in facts['texts']['policyMobileMeasurement']
 assert '50,000 RWF' in facts['texts']['policyMobileAssistance']
-assert 'five people and three hours' in service_page('mobile-fitting')
+assert 'Independent Tailoring Assistance' in service_page('mobile-fitting')
+assert 'service-info-mobile' in service_page('mobile-fitting')
+assert len(configuration()['mobile-fitting']['categories']) == 3
 assert '25,000 RWF' not in facts['texts']['policyMobileConsultation']
-print('PASS four service hero messages and official contact source, preserved forms/anchors, compact policy-backed landings, combined direct contact, no unfinished VIP offer, latest scoped internal fees and quotation-first publication')
+print('PASS four scoped service landings: two hero actions, official service messages, preserved forms/anchors/media, garment categories/assessment/turnaround, shared information links, coordinated Combined request from both departments, no duplicated universal rules or numeric tariffs')

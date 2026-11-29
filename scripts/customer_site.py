@@ -55,8 +55,8 @@ def frame(route,title,description,content,kind='WebPage',service=None):
  if route=='/terms-and-conditions/':source=source.replace('</head>','<link rel="stylesheet" href="/assets/terms-reader.css?v=r55-20261121"></head>',1)
  if service and service['id']!='custom-tailoring':source=source.replace('</head>','<link rel="stylesheet" href="/assets/service-landings.css?v=20261126"></head>',1)
  assert not re.search(r'{{\w+}}',source)
- if route in {BASE,'/suits/'}:
-  source=source.replace('</style>',__import__('service_options').styletext()+'\n'+__import__('service_homepages').styletext()+'</style>',1)
+ if route in {BASE,'/suits/','/services/alterations/','/services/garment-care/','/services/mobile-fitting/','/services/vip/','/customer-information/'}:
+  source=source.replace('</style>',__import__('service_options').styletext()+'\n'+__import__('service_homepages').styletext()+'\n'+__import__('service_information').styletext()+'</style>',1)
  if route==BASE:source=__import__('custom_tailoring_mobile').decorate(source)
  if route=='/suits/':source=__import__('announcement_bar').decorate(source)
  return source
@@ -92,6 +92,8 @@ def subscription():
  return frame('/services/vip/subscription/','VIP Subscription Enquiries','Request an individually assessed quotation for garment-care and alterations subscription needs.',breadcrumb([('Home','/'),('VIP Services','/services/vip/'),('VIP Subscription',None)])+intro('VIP Subscription','Tell us about your garment care and alterations needs. Our team will assess your request and prepare a personalised quotation. No subscription, contract, price or payment is confirmed by an enquiry.')+'<p>'+link('/request/vip-subscription/','VIP Subscription Enquiry','home-button home-button-gold')+'</p>')
 
 def fields(kind,service_id=None):
+ if kind=='quotation' and service_id in {'alterations','garment-care'}:
+  return __import__('service_request_fields').render_fields(service_id)
  if kind=='consultation':
   from consultation_form import fields as consultation_fields
   return consultation_fields()
@@ -148,6 +150,10 @@ def request_page(special=False):
  return frame(route,'Special Order Design Enquiry' if special else 'Your Service Quotation Request','Review design, fabric preferences, priority and contact details before sending a quotation enquiry.',body)
 
 def information(route):
+ if route=='/customer-information/':
+  from service_information import configuration,render_hub
+  info=configuration()
+  return frame(route,info['title'],info['description'],render_hub())
  if route=='/terms-and-conditions/':
   from terms_reader import render
   d=data()['pages'][route]

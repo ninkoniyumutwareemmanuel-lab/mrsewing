@@ -1,7 +1,7 @@
 """Scoped service-option summaries over the existing approved policy authority.
 
-Phase 2B consumes Custom Tailoring and Suits only. Alterations/Care configurations
-are prepared for later gated page integration, never automatically injected.
+All four departments use concise contextual links to the one shared information
+hub. Complete commercial rules belong there and remain projected from facts.
 No tariff, offer, eligibility or accepted-quotation data is owned here.
 """
 from html import escape
@@ -84,38 +84,18 @@ def render(department):
     if department not in config['departments']:
         raise ValueError('Unknown service-options department')
     scope = config['departments'][department]
-    policy = facts()
-    # Resolve the public rule projection once for every consumer of this section.
-    texts = public_texts(policy['texts'])
-    service = policy['services'][scope['policyService']]
-    charges = policy['charges']
-    rates_visible = public_policy()['serviceSurchargeRatesVisible']
     cards = []
     for item in config['options']:
         ident = item['id']
         description = scope['onSiteDescription'] if ident == 'on-site' else item.get('description')
         if ident == 'collection-delivery':
-            description = _first_sentence(texts[scope['deliveryTextKey']])
-        extra = ''
-        if ident == 'standard':
-            extra = 'Assessment estimate: ' + service['standardTurnaround'] + '. The confirmed date and official start requirements still apply.'
-        elif ident == 'express':
-            extra = 'Assessment estimate: ' + service['expressTurnaround'] + '.'
-            if rates_visible:
-                extra += (' Eligible Express work adds ' + _percentage(charges['expressPercent'])
-                          + ' to the agreed base service; it is not automatically selected.')
-        elif ident == 'after-hours':
-            extra = ('Necessary, agreed work from ' + charges['afterHoursStart'] + ' to ' + charges['afterHoursEnd']
-                     + ' Kigali time' + (' adds ' + _percentage(charges['afterHoursPercent'])
-                     + ' to the eligible base service.' if rates_visible else ' requires an agreed quotation.'))
-        target = _route(scope.get('links', {}).get(ident, item['href']))
+            description = ('Discuss the collection or delivery arrangements applicable to this service. Professional visits and garment transport are different services.')
+        target = _route(item['href'])
         cards.append('<article class="service-option"><h3>' + _text(item['title']) + '</h3><p>'
-                     + _text(description) + '</p>' + ('<p class="service-option-condition">' + _text(extra) + '</p>' if extra else '')
-                     + '<a href="' + _text(target) + '">' + _text(item['action']) + '<span aria-hidden="true"> →</span></a></article>')
-    note = (('When eligible Express and agreed after-hours work both apply, the additive surcharge is '
-             + _percentage(charges['combinedPercent']) + ', not compounded. ') if rates_visible else '')
-    note += ('Express and after-hours arrangements for VIP assistance are addressed within its individually agreed quotation. '
-             'Collection and return arrangements are confirmed separately; included transport is not charged again.')
+                     + _text(description) + '</p><a href="' + _text(target) + '">'
+                     + _text(item['action']) + '<span aria-hidden="true"> →</span></a></article>')
+    note = ('Read the shared conditions, charges, eligibility and exceptions in Service Information & Options. '
+            'Your garment assessment and agreed quotation determine the actual arrangements.')
     ident = 'service-options-' + department
     return ('<section class="service-options" aria-labelledby="' + ident + '"><h2 id="' + ident + '">'
             + _text(config['title']) + '</h2><p class="service-options-intro">' + _text(config['description'])

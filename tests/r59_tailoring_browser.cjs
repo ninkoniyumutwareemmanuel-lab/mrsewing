@@ -78,7 +78,7 @@ assert.deepEqual(shell.serviceNavigation,['custom-tailoring','suits','alteration
    await page.keyboard.press('Escape');assert(!(await serviceDisclosure.evaluate(e=>e.open)),'Escape closes Services');
    if(width<1100)await page.keyboard.press('Escape');
    assert.equal(await page.locator('.tailoring-primary-card[href="/services/custom-tailoring/"]').count(),1,'Tailoring & Clothing Services remains available from home');
-   assert.equal(await page.locator('.homepage-header a[href^="/shop"]').count(),0,'temporary Shop navigation removed, not CSS-hidden');
+   assert.equal(await page.locator('.homepage-header a[href^="/shop"]').count(),1,'approved private Shop navigation visible; production projection remains held');
    assert.equal(await page.locator('.homepage-footer a[href^="/shop"]').count(),0,'no prominent Shop footer entry');
    assert.equal(await page.locator('.homepage-footer a[href="/terms-and-conditions/"]').count(),1);
    assert.equal(await page.locator('.footer-bottom a[href="/terms-and-conditions/"]').count(),0,'no extra Terms after copyright');
@@ -118,13 +118,15 @@ assert.deepEqual(shell.serviceNavigation,['custom-tailoring','suits','alteration
    assert.equal(await page.locator('.related-service').count(),3,'three contextual related services');
    assert.equal(await page.locator('.related-service a[href="/suits/"]').count(),1);
    assert.equal(await page.locator('.tailoring-hub-service').count(),0,'S01 is custom clothing, not another service overview');
-   assert.equal(await page.locator('.tailoring-hub-fact').count(),4,'four customer policy facts');
+   assert.equal(await page.locator('.tailoring-hub-fact').count(),5,'scoped customer policy facts including international prepayment');
    assert.equal(await page.locator('.s01-steps li').count(),4,'four actual customer journey steps');
    assert.equal(await page.locator('#fabric-and-fitting').locator('..').locator('.s01-columns article').count(),2,'fabric and fitting guidance');
-   assert.equal(await page.locator('.s01-conditions details').count(),6,'scoped shared conditions');
+   assert.equal(await page.locator('.s01-conditions a').count(),6,'scoped shared conditions');
    assert(await page.locator('.tailoring-hub-fact-grid').innerText().then(t=>t.includes('1–3 weeks')&&t.includes('2–3 days')&&t.includes('70%')&&t.includes('30%')),'approved tailoring estimates and payments are visible');
-   await page.locator('#service-info-charges summary').click();
-   assert((await page.locator('#service-info-charges').innerText()).includes('35%'),'agreed surcharge remains available');
+   assert.equal(await page.locator('#service-info-charges a').getAttribute('href'),'/customer-information/#after-hours','shared charges have one home');
+   await page.locator('#service-info-charges a').click();
+   assert((await page.locator('#after-hours').locator('..').innerText()).includes('35%'),'approved surcharge available at shared destination');
+   await page.goBack();
    for(const href of ['/guides/fabrics/','/measurements/','/customer-information/','/services/custom-tailoring/special-order/','/services/alterations/','/services/garment-care/','/services/mobile-fitting/']){
     assert(await page.locator('a[href="'+href+'"]').count()>0,'missing customer guidance/service route '+href);
    }

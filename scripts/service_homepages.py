@@ -77,13 +77,14 @@ def suits_content():
     parts = [hero('suits', data['hero'])]
     parts.append(section('suit-tailoring', data['scope'], '<div class="service-editorial-grid">' + ''.join('<article><h3>' + text(item['title']) + '</h3><p>' + text(item['description']) + '</p></article>' for item in data['scope']['items']) + '</div>'))
     parts.append(section('suit-types', data['types'], '<p>' + page_link('/mensuits/', "Explore Men's Suits") + ' · ' + page_link('/womensuits/', "Explore Women's Suits") + '</p>'))
-    parts.append(section('suit-pricing', data['pricing'], policy(data['pricing']['policyKeys']) + page_link('/benefits/', data['pricing']['benefitsLabel'])))
+    parts.append(section('suit-pricing', data['pricing'], page_link('/customer-information/#benefits', data['pricing']['benefitsLabel'])))
     prep = data['preparation']
     parts.append(section('suit-fabrics', prep, page_link('/guides/fabrics/', 'Explore Fabrics & Customisation') + '<details class="service-information-detail"><summary>Customer-supplied fabric conditions</summary>' + policy(['policyOwnFabric']) + '</details>'))
     parts.append(section('suit-measurements', {'title': prep['measurementsTitle']}, policy([prep['measurementsPolicyKey'], prep['onlinePolicyKey']]) + page_link('/measurements/', 'Read Measurements & Fittings')))
-    parts.append(section('suit-production', data['production'], policy(data['production']['policyKeys'])))
-    details = ''.join('<details class="service-information-detail"><summary>' + text(item['title']) + '</summary>' + policy(item['policyKeys']) + '</details>' for item in data['payment']['details'])
-    parts.append(section('suit-payment', data['payment'], policy(data['payment']['policyKeys']) + details + '<p>' + page_link('/terms-and-conditions/current/', 'Terms & Conditions') + ' · ' + page_link('/refund-policy/', 'Refunds & Cancellations') + '</p>'))
+    parts.append(section('suit-production', data['production'], '<p>Standard estimate: ' + text(facts()['services']['custom-tailoring']['standardTurnaround']) + '. Express estimate: ' + text(facts()['services']['custom-tailoring']['expressTurnaround']) + '. Assessment, capacity and the agreed completion date apply; production starts with the official notice.</p>' + page_link('/customer-information/#standard', 'Read timing & order confirmation')))
+    pay = facts()['payments']
+    summary = '<p>Normal domestic advance: ' + str(pay['domesticCustomAdvancePercent']) + '% before official work begins. The remaining ' + str(pay['domesticCustomBalancePercent']) + '% is due after tailoring completion, before final cleaning and release. International custom orders require ' + str(pay['internationalCustomAdvancePercent']) + '% before production. Other approved arrangements retain their conditions.</p>'
+    parts.append(section('suit-payment', data['payment'], summary + page_link('/customer-information/#payments', 'Read payment verification & applicable exceptions') + '<p>' + page_link('/terms-and-conditions/current/', 'Terms & Conditions') + ' · ' + page_link('/refund-policy/', 'Refunds & Cancellations') + '</p>'))
     parts.append(render('suits'))
     cards = []
     for category in active(load()[0]):

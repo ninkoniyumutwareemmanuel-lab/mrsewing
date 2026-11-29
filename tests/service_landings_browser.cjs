@@ -44,18 +44,25 @@ const result = {layer: 'local Chromium, external handoffs mocked', widths, pages
         await page.locator('.service-overview').waitFor();
         await overflow();
         assert.equal(await page.locator('main h1').count(), 1);
-        assert.equal(await page.locator('.service-hero-actions a').count(), 1);
-        const hero = page.locator('.service-hero-actions a');
+        assert.equal(await page.locator('.service-hero-actions a').count(), 2);
+        const hero = page.locator('.service-hero-actions a.service-chat-button');
         assert.equal(await hero.innerText(), whatsappLabel);
+        assert.equal(await page.locator('.service-hero-actions a[href="/request/' + id + '/"]').innerText(), 'Request a Quote');
+        assert.equal(await page.locator('.related-services .related-service').count(), 3);
+        assert((await page.locator('.service-information-links a[href="/customer-information/#payments"]').count()) > 0);
+        assert(!/\b[\d,]+\s+RWF\b/.test(await page.locator('.service-overview').innerText()));
         assert.equal(await page.locator('.service-hero-photo img').evaluate(image => image.complete && image.naturalWidth > 0), true);
         assert(!/VIP Subscription|being developed/.test(await page.locator('.service-overview').innerText()));
         if (id === 'mobile-fitting') {
           assert.equal(await page.locator('.service-comparison article').count(), 3);
-          for (const text of ['Order Measurement Visit', 'Consultation & Fitting', 'Independent Tailoring Assistance', 'five people and three hours']) assert((await page.locator('main').innerText()).includes(text), text);
+          for (const text of ['Order Measurement Visit', 'Consultation & Fitting', 'Independent Tailoring Assistance']) assert((await page.locator('main').innerText()).includes(text), text);
         }
         if (id === 'alterations' || id === 'garment-care') {
-          assert.equal(await page.locator('.service-combined a').innerText(), whatsappLabel);
+          assert.equal(await page.locator('.service-combined a').count(), 2);
+          assert.equal(await page.locator('.service-combined a.service-chat-button').innerText(), whatsappLabel);
           assert((await page.locator('.service-combined').innerText()).includes('not charged twice'));
+          assert.equal(await page.locator('.service-options .service-option').count(), 6);
+          assert((await page.locator('.service-faqs, [id^="service-faqs-"] details, .service-information[aria-labelledby^="service-faqs-"] details').count()) > 0);
         }
         await page.screenshot({path:path.join(out, id + '-' + width + '.png'), fullPage:true});
         if (width === 390) {
@@ -77,7 +84,7 @@ const result = {layer: 'local Chromium, external handoffs mocked', widths, pages
         assert.equal(target.pathname, '/' + phone);
         assert.equal(target.searchParams.get('text'), cfg.messages[id]);
         await visit('/services/' + id + '/');
-        const form = page.locator('.service-contact-actions a[href="/request/' + id + '/"]');
+        const form = page.locator('.service-hero-actions a[href="/request/' + id + '/"]');
         await form.click();
         await page.locator('#mrCustomerFormPopup').waitFor({state:'visible'});
         const existingForm=page.frameLocator('#mrCustomerFormFrame');
@@ -88,18 +95,38 @@ const result = {layer: 'local Chromium, external handoffs mocked', widths, pages
         await overflow();
         result.pages.push({id, width, status:'PASS', exactMessage:true, officialDestination:true, retainedForm:true, overflowing:false});
       }
-      await visit('/services/alterations/');
-      const card = page.locator('.service-combined');
-      await card.scrollIntoViewIfNeeded();
-      await overflow();
-      await page.screenshot({path:path.join(out, 'combined-' + width + '.png'), fullPage:false});
-      assert.equal(await card.locator('a').innerText(), whatsappLabel);
-      const openedCombined = context.waitForEvent('request', {predicate:r=>new URL(r.url()).hostname==='wa.me'});
-      await card.locator('a').click();
-      const combinedRequest = await openedCombined;
-      await page.waitForURL(url => url.hostname === 'wa.me', {waitUntil:'domcontentloaded'});
-      assert.equal(new URL(combinedRequest.url()).searchParams.get('text'), cfg.messages.combined);
-      result.pages.push({id:'combined-hub', width, status:'PASS', exactMessage:true, officialDestination:true});
+      for (const id of ['alterations', 'garment-care']) {
+        await visit('/services/' + id + '/');
+        const card = page.locator('.service-combined');
+        await card.scrollIntoViewIfNeeded();
+        await overflow();
+        await page.screenshot({path:path.join(out, 'combined-' + id + '-' + width + '.png'), fullPage:false});
+        assert.equal(await card.locator('a.service-chat-button').innerText(), whatsappLabel);
+        const quote = card.locator('a[href="/request/' + id + '/?combined=1"]');
+        assert.equal(await quote.count(), 1);
+        await quote.click();
+        await page.locator('#mrCustomerFormPopup').waitFor({state:'visible'});
+        const combinedForm = page.frameLocator('#mrCustomerFormFrame');
+        await combinedForm.locator('#customerRequestForm').waitFor();
+        assert.equal(new URL(await page.locator('#mrCustomerFormFrame').getAttribute('src'), base).searchParams.get('combined'), '1');
+        await combinedForm.locator('#combinedRequestNote').waitFor({state:'visible'});
+        assert.equal(await combinedForm.locator('#serviceRequestFields').count(), 1);
+        if (id === 'alterations') {
+          assert.equal(await combinedForm.locator('[data-service-care-choice]:checked').count(), 0);
+          assert.equal(await combinedForm.locator('[data-service-care-choice="cleaning"]').count(), 1);
+        } else {
+          assert.equal(await combinedForm.locator('[data-service-field="repairs"]').inputValue(), '');
+        }
+        assert(await combinedForm.locator('body').evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1), 'combined request overflow');
+        await page.locator('.mr-customer-popup-close').click();
+        const openedCombined = context.waitForEvent('request', {predicate:r=>new URL(r.url()).hostname==='wa.me'});
+        await card.locator('a.service-chat-button').click();
+        const combinedRequest = await openedCombined;
+        await page.waitForURL(url => url.hostname === 'wa.me', {waitUntil:'domcontentloaded'});
+        assert.equal(new URL(combinedRequest.url()).pathname, '/' + phone);
+        assert.equal(new URL(combinedRequest.url()).searchParams.get('text'), cfg.messages.combined);
+        result.pages.push({id:'combined-' + id, width, status:'PASS', exactMessage:true, officialDestination:true, retainedQuery:true, coordinatedForm:true});
+      }
     }
     assert.equal(result.errors.length, 0, JSON.stringify(result.errors));
     assert.equal(result.missing.length, 0, JSON.stringify(result.missing));

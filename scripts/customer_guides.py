@@ -23,7 +23,15 @@ def legacy_fabric_guide():
  return '<section class="guide-collection" aria-labelledby="fabric-references-title"><h2 id="fabric-references-title">Compare Fabric References</h2><p>Compare fabric names and descriptions to find a suitable tailoring option.</p><p class="guide-notice">Exact material, suitability, colours and availability are confirmed with our team.</p><h2>Suit fabric references</h2>'+cards('men',show_images=False)+'<h2>Additional suit fabric references</h2>'+cards('women',show_images=False)+'</section>'
 
 def fabric_guide():
- return (ROOT/'_templates/fabric-showroom-home.html').read_text().replace('/assets/fabric-showroom.js','/assets/fabric-showroom.js?v=recovery-20261125')
+ return (ROOT/'_templates/fabric-showroom-home.html').read_text().replace('/assets/fabric-showroom.js','/assets/fabric-showroom.js?v=recovery-20261125')+information_links('fabric')
+
+def information_links(context):
+ """Link to shared conditions instead of repeating them in educational guides."""
+ choices={
+  'fabric':[('', 'Customer Information'),('payments','Payment Conditions'),('benefits','Customer Benefits'),('hours','Opening Hours'),('contact','Contact & Locations')],
+  'measurements':[('', 'Customer Information'),('on-site','On-Site Measurements & Fittings'),('hours','Opening Hours'),('contact','Contact & Locations')],
+ }
+ return '<nav class="release-related guide-information-links" aria-label="'+('Fabric request' if context=='fabric' else 'Measurement and fitting')+' information">'+''.join('<a class="home-text-link" href="/customer-information/'+('#'+anchor if anchor else '')+'">'+label+'</a>' for anchor,label in choices[context])+'</nav>'
 
 def request_fabrics():
  from fabric_collections import fabrics as collections
@@ -35,7 +43,7 @@ def showroom_routes():
 def measurements():
  d=json.loads((ROOT/'_data/measurement-guide-images.json').read_text());out='<section class="guide-collection" aria-labelledby="measurement-photos-title"><h2 id="measurement-photos-title">Measurement Illustrations</h2><p class="guide-notice">Use these pictures to identify measurement areas. Illustrated tape numbers are not your measurements or a calibrated scale. Follow the instructions confirmed for your garment and ask for assistance if the starting point, path or endpoint is unclear.</p><div class="measurement-photo-grid">'
  for m in d['measurements']:out+='<figure class="measurement-photo" id="measure-'+m['id']+'">'+'<a class="measurement-enlarge" data-enlarge href="'+quote(photos()[m['image']]['src'],safe='/')+'" aria-label="Enlarge '+escape(m['title'])+' measurement illustration">'+image(m['image'])+'</a><figcaption><h3>'+escape(m['title'])+'</h3><p>'+escape(m['caption'])+'</p></figcaption></figure>'
- return out+'</div></section>'
+ return out+'</div></section>'+information_links('measurements')
 def options():
  return ''.join('<optgroup label="'+('Men’s Suits' if category=='men' else 'Women’s Suits')+'">'+''.join('<option value="'+f['id']+'">'+escape(f['name'])+' — Tier '+str(f['tier'])+' (reference)</option>' for f in fabrics() if f['category']==category)+'</optgroup>' for category in ['men','women'])
 def script():return '<script id="fabricReferenceData" type="application/json">'+json.dumps({f['id']:{k:f[k] for k in ['id','name','category','tier']} for f in fabrics()},ensure_ascii=False).replace('<','\\u003c')+'</script>'

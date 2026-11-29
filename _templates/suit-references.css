@@ -10,3 +10,7 @@
 
 /* New category covers retain the whole approved garment, including composite views. */
 img[alt^="Midnight Black Double-Breasted Suit"],img[alt^="Ivory Elegance Shawl-Lapel Tuxedo"],img[alt^="Sky Blue Elegance Suit"],img[alt^="Rose Elegance Suit"],img[alt^="Royal Blue Executive Women's Three-Piece Pantsuit"]{object-fit:contain;background:#fff}
+
+/* Standalone category guidance and shared information use the existing shell. */
+.suit-category-card img{object-fit:contain;background:#f5f0e8}
+.suit-request-actions{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:22px}.suit-request-actions .home-button{white-space:normal;text-align:center}.suit-planning{margin-top:40px;padding-top:30px;border-top:1px solid #776644}.suit-planning ol{padding-left:22px;max-width:80ch;color:#cbc2b3;line-height:1.75}.suit-planning li{padding:0 0 12px 4px}.suit-planning>p{max-width:80ch;line-height:1.75;margin:14px 0}.suit-guide-links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:16px}.suit-guide-links a{display:inline-flex;align-items:center;min-height:44px;color:#e5c56c;text-underline-offset:5px;line-height:1.5}.suit-category-copy .suit-workmanship{font-size:12px;margin:8px 0 0;color:#635437}.suit-request-actions a:focus-visible,.suit-guide-links a:focus-visible{outline:3px solid #e5c56c;outline-offset:4px}@media(max-width:420px){.suit-request-actions{align-items:stretch;flex-direction:column}.suit-request-actions .home-button{width:100%}}
