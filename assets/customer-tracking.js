@@ -20,6 +20,8 @@
  const read=(storage,key)=>{try{return JSON.parse(storage.getItem(key)||'null');}catch{return null;}};
  const remove=(storage,key)=>{try{storage.removeItem(key);}catch{}};
  function consentGranted(){const c=memoryChoice||read(localStore,consentKey);return c?.version===2&&c.choice==='accepted';}
+ function expandedConsentGranted(){const c=memoryChoice||read(localStore,consentKey);return consentGranted()&&c?.scope==='public-activity-v2';}
+ function publicPageKey(){return config.publicReferrerPaths.includes(location.pathname)&&!privateDocument()?location.pathname:null;}
  function campaignValue(key,value){
   if(typeof value!=='string'||!value)return false;
   if(/clid$|^gbraid$|^wbraid$/.test(key))return /^[A-Za-z0-9_-]{5,256}$/.test(value);
@@ -137,7 +139,7 @@
   else if(u.protocol==='mailto:'&&u.pathname.toLowerCase()===config.contact.email.toLowerCase())interaction('email_contact_click',event);
   else if(config.contact.directionsURLs.includes(u.href))interaction('directions_click',event);
  },true);
- window.MrCustomerTracking=Object.freeze({consentGranted,canTrack,externalTracking:official(),signal});
+ window.MrCustomerTracking=Object.freeze({consentGranted,expandedConsentGranted,publicPageKey,canTrack,externalTracking:official(),signal});
  function localSignals(){
   document.addEventListener('mrsewing:designselected',()=>relay({eventName:'design_selection',eventId:uid()}));
   document.addEventListener('mrsewing:fabricpreference',e=>relay({eventName:'fabric_selection',eventId:uid(),fabricPreference:e.detail?.choice==='now'?'choose':e.detail?.choice}));
@@ -159,7 +161,7 @@
  }
  function close(){banner?.remove();banner=null;}
  function choose(choice){
-  const was=consentGranted();memoryChoice={version:2,choice};const persisted=store(localStore,consentKey,memoryChoice);if(!persisted&&choice==='declined')remove(localStore,consentKey);close();
+  const was=consentGranted();memoryChoice={version:2,choice,scope:'public-activity-v2'};const persisted=store(localStore,consentKey,memoryChoice);if(!persisted&&choice==='declined')remove(localStore,consentKey);close();
   consentCommand(choice==='accepted');
   window.dispatchEvent(new CustomEvent('mrsewing:tracking-consent',{detail:{granted:choice==='accepted'}}));
   if(choice==='accepted'){captureAttribution();startGoogle();pageEvents();flush();}
@@ -168,7 +170,7 @@
  function openPreferences(){
   close();banner=document.createElement('section');banner.className='mr-tracking-consent';banner.setAttribute('role','region');banner.setAttribute('aria-label','Advertising cookie preferences');
   const title=document.createElement('h2');title.textContent='We use cookies';
-  const p=document.createElement('p');p.textContent='Optional cookies help us measure our advertising. ';
+  const p=document.createElement('p');p.textContent='Optional cookies let Google measure advertising and Meta measure public website visits, designs, photographs, FAQ interactions, scrolling, engagement and contact or enquiry actions, including visits not from ads. ';
   const link=document.createElement('a');link.href='/privacy-policy/';link.textContent='Privacy Policy';p.append(link);
   const controls=document.createElement('div');controls.className='mr-tracking-controls';
   for(const[label,value]of[['Reject','declined'],['Accept','accepted']]){
@@ -182,7 +184,7 @@
   if(official()||preview||stage){
    const manage=document.createElement('button');manage.type='button';manage.className='mr-cookie-manage';manage.textContent='Cookie preferences';manage.addEventListener('click',openPreferences);
    (document.querySelector('#site-footer,footer,.homepage-footer')||document.body).append(manage);
-   if(!read(localStore,consentKey)&&!privateDocument()&&(official()||preview))openPreferences();
+   if((!read(localStore,consentKey)||(consentGranted()&&!expandedConsentGranted()))&&!privateDocument()&&(official()||preview))openPreferences();
   }
   captureAttribution();
   if(consentGranted()){consentCommand(true);window.dispatchEvent(new CustomEvent('mrsewing:tracking-consent',{detail:{granted:true}}));startGoogle();pageEvents();flush();}
