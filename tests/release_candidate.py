@@ -36,6 +36,8 @@ class ReleaseCandidateTests(unittest.TestCase):
         headers = self.files['_headers'].decode()
         self.assertIn('https://mrsewing-staging.pages.dev/*', headers)
         self.assertNotIn('https://mrsewingfashion.com/*', headers)
+        if (ROOT / 'CNAME').is_file():
+            self.assertEqual(self.files['CNAME'], (ROOT / 'CNAME').read_bytes(), 'Preserve the existing static-host domain file')
 
     def test_staging_projection_keeps_exact_review_reader(self):
         files, _ = projection(mode='staging')

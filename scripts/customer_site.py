@@ -199,6 +199,13 @@ def process_page(route):
  if route=='/our-process/':return frame(route,'How Your Order Works','Understand quotation, acceptance, payment, sourcing, confirmation, production and handover.',intro('How Your Order Works','From enquiry to an individually confirmed service.')+''.join(section(s['title'],s['paragraphs']) for s in data()['pages']['/customer-information/']['sections'])+related())
  return frame(route,'Made-to-Measure Tailoring','Plan your design, measurements, fittings and quotation with Mr Sewing Fashion.',intro('Made Around Your Measurements','Start with a design and preferences. Consultation and measurements are arranged where applicable; feasibility, fabric and the quotation are confirmed before production.')+related())
 
+def enquiry_receipt_page():
+ # Direct entry is not submission evidence. The consent-bound receipt controller
+ # replaces these hooks only after the existing provider-accepted handoff.
+ body='<section class="release-intro" aria-labelledby="receipt-title"><h1 id="receipt-title" data-enquiry-receipt-heading>Request Status</h1><p data-enquiry-receipt-message>Opening this page does not submit a request.</p><p data-enquiry-receipt-note>Return to your request to review or submit your enquiry.</p><p>'+link('/contact/','Contact Us')+'</p></section>'
+ source=frame('/enquiry-received/','Request Status','Review the acknowledgement of a Mr Sewing Fashion enquiry.',body)
+ return source.replace('</head>','<meta name="referrer" content="no-referrer"></head>',1)
+
 def extra_routes():return ['/request/vip-subscription/','/media-kit/','/services/vip/','/services/vip/subscription/',BASE+'fabric/','/guides/fabrics/','/customer-information/','/delivery-and-collection/','/benefits/','/customer-support/','/request/',BASE+'design-choice/']
 def outputs():
  from whatsapp_consent import page as whatsapp_page
@@ -210,6 +217,7 @@ def outputs():
   content=breadcrumb([('Home','/'),('Fabric Guide','/guides/fabrics/'),(title,None)])+intro(title,desc)+__import__('fabric_collections').detail_template(slug)
   out[ROOT/route.strip('/')/'index.html']=frame(route,title,desc,content)
  out[ROOT/'whatsapp/index.html']=whatsapp_page()
+ out[ROOT/'enquiry-received/index.html']=enquiry_receipt_page()
  from build_collections import load,design_route
  from suit_references import assignment,category_label,model
  from portfolio_requests import model as portfolio_model
@@ -230,6 +238,7 @@ def outputs():
  public_tracking['gtm']={k:tracking['gtm'][k] for k in ['containerId','productionEnabled']}
  public_tracking['googleAds']={'enabled':tracking['googleAds']['enabled']}
  public_tracking['conversions']=[{k:c[k] for k in ['event','enabled']} for c in tracking['conversions']]
+ public_tracking['reporting']=__import__('tracking_reporting').reporting_config()
  out[ROOT/'assets/customer-tracking.js']=(ROOT/'_templates/customer-tracking.js').read_text().replace('/*customer-tracking-config*/null',json.dumps(public_tracking,separators=(',',':')))
  out[ROOT/'assets/customer-tracking.css']=(ROOT/'_templates/customer-tracking.css').read_text()
  meta_source=json.loads((ROOT/'_data/meta-pixel.json').read_text())

@@ -7,6 +7,7 @@
  const official=()=>['mrsewingfashion.com','www.mrsewingfashion.com'].includes(location.hostname.toLowerCase());
  const topLevel=window.top===window;
  const consentKey='mrsewing:measurement-consent:v2',attrKey='mrsewing:measurement-attribution:v1',pendingKey='mrsewing:measurement-pending:v1';
+ const receiptKey='mrsewing:measurement-receipt:v1',deliveredKey='mrsewing:measurement-delivered:v1',receiptRoute='/enquiry-received/';
  const allowedServices=new Set(['custom-tailoring','alterations','garment-care','mobile-fitting','vip','shop']);
  const known=new Set(['page_view','service_view','design_view','design_selection','fabric_selection','request_started','request_step_completed','request_submission_failed','email_contact_click',...config.conversions.filter(c=>c.enabled).map(c=>c.event)]);
  const ttl=config.attribution.ttlMs,pendingTtl=config.attribution.pendingEventTtlMs;
@@ -14,7 +15,7 @@
  function initialContextSafe(vendor){try{const u=new URL(initialURL);if(u.hash)return false;for(const[k,v]of [...u.searchParams]){if(k.startsWith('utm_')){if(!config.attribution.keys.includes(k)||!campaignValue(k,v))return false;u.searchParams.delete(k);}}return safeURL(u.href,vendor);}catch{return false;}}
  const received=new Set(),sentGoogle=new Set(),sentMeta=new Set(),pageIds={};
  let localStore,sessionStore;try{localStore=window.localStorage;}catch{}try{sessionStore=window.sessionStorage;}catch{}
- let currentChoice=null,choiceSignature,consentEpoch=0,syncingConsent=false,localDenied=false,attributionRevoked=false,gtmStarted=false,googleLoaded=false,googleReady=false,banner=null,firstPageId=null;
+ let currentChoice=null,choiceSignature,consentEpoch=0,syncingConsent=false,localDenied=false,attributionRevoked=false,gtmStarted=false,googleLoaded=false,googleReady=false,banner=null,firstPageId=null,handoffScheduled=false;
  const uid=()=>{try{return crypto.randomUUID();}catch{return null;}};
  const store=(storage,key,value)=>{try{storage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
  const read=(storage,key)=>{try{return JSON.parse(storage.getItem(key)||'null');}catch{return null;}};
@@ -25,7 +26,7 @@
   return c;
  }
  function sameConsent(value){return(value?.consentRevision??null)===(currentChoice?.revision??null);}
- function clearMeasurementStores(){remove(sessionStore,attrKey);remove(sessionStore,pendingKey);}
+ function clearMeasurementStores(){remove(sessionStore,attrKey);remove(sessionStore,pendingKey);remove(sessionStore,receiptKey);remove(sessionStore,deliveredKey);handoffScheduled=false;}
  function notifyConsent(granted){
   if(!granted){
    // Before GTM consumes its queue, discard optional events accepted earlier.
@@ -91,6 +92,7 @@
  }
  function canTrack(vendor){
   if(!topLevel||!official()||!consentGranted()||privateDocument()||!initialContextSafe(vendor)||!safeURL(location.href,vendor))return false;
+  if(location.pathname===receiptRoute&&!receiptState())return false;
   // SDKs can read referrers independently; never rely only on custom URL fields.
   if(document.referrer){
    try{const r=new URL(document.referrer);if(r.hash)return false;
@@ -139,8 +141,53 @@
   if(Number.isInteger(raw.step)&&raw.step>=1&&raw.step<=6)value.step=raw.step;
   return value;
  }
+ const successEvents=new Set(['quote_request_success','lead_form_success']);
+ function deliveryRows(){
+  const rows=read(sessionStore,deliveredKey);
+  return Array.isArray(rows)?rows.filter(row=>row&&sameConsent(row)&&row.time<=Date.now()&&Date.now()-row.time<pendingTtl&&successEvents.has(row.eventName)&&typeof row.eventId==='string').slice(-40):[];
+ }
+ function restoreDelivery(value){
+  if(!successEvents.has(value.eventName))return;
+  const row=deliveryRows().find(row=>row.eventName===value.eventName&&row.eventId===value.eventId),key=value.eventName+':'+value.eventId;
+  if(row?.google)sentGoogle.add(key);if(row?.meta)sentMeta.add(key);
+ }
+ function rememberDelivery(value,vendor){
+  if(!successEvents.has(value.eventName)||!consentGranted())return;
+  const rows=deliveryRows(),old=rows.find(row=>row.eventName===value.eventName&&row.eventId===value.eventId);
+  const row=old||{eventName:value.eventName,eventId:value.eventId,time:Date.now(),consentRevision:currentChoice?.revision??null};
+  row[vendor]=true;if(!old)rows.push(row);store(sessionStore,deliveredKey,rows.slice(-40));
+ }
+ function reportingContext(value={}){
+  if(!official()||!consentGranted()||(!canTrack('google')&&!canTrack('meta')))return{};
+  const settings=config.reporting||{},page=settings.pages?.[location.pathname],params={};
+  if(page){
+   for(const[from,to]of[['id','public_page_id'],['label','public_page_name'],['section','page_section'],['garment_id','garment_id'],['garment_name','garment_name'],['faq_topic','faq_topic']]){
+    if(typeof page[from]==='string'&&page[from].length<=180)params[to]=page[from];
+   }
+  }
+  const service=allowedServices.has(value.service)?value.service:allowedServices.has(page?.service)?page.service:null;
+  if(service){params.service=service;if(typeof settings.services?.[service]==='string')params.service_name=settings.services[service];}
+  const channels={whatsapp_contact_click:'whatsapp',website_call_click:'telephone',email_contact_click:'email',directions_click:'directions'};
+  if(channels[value.eventName])params.contact_channel=channels[value.eventName];
+  const attr=read(sessionStore,attrKey);
+  if(attr&&sameConsent(attr)&&attr.time<=Date.now()&&Date.now()-attr.time<ttl){
+   const source={google:'google',facebook:'facebook',fb:'facebook',instagram:'instagram',ig:'instagram',youtube:'youtube'};
+   const medium={cpc:'paid_search',ppc:'paid_search',paid_search:'paid_search',paid_social:'paid_social',social:'social',organic:'organic',referral:'referral'};
+   const values=attr.values||{},src=String(values.utm_source||'').toLowerCase(),med=String(values.utm_medium||'').toLowerCase();
+   if(source[src])params.traffic_source=source[src];if(medium[med])params.traffic_medium=medium[med];
+   // Unknown campaign words can identify people. Report only identities that
+   // already exist in the approved public page/service taxonomy, never raw text.
+   if(values.utm_campaign){
+    const ids=new Set([...Object.values(settings.pages||{}).map(row=>row.id),...Object.keys(settings.services||{})]);
+    if(ids.has(values.utm_campaign))params.campaign_public_id=values.utm_campaign;
+    else params.campaign_label_status='unmapped';
+   }
+  }
+  return params;
+ }
  function deliver(value,onGoogleComplete){
-  const key=value.eventName+':'+value.eventId;let sent=false;
+  restoreDelivery(value);
+  const key=value.eventName+':'+value.eventId;let sent=sentGoogle.has(key)||sentMeta.has(key);
   if(config.gtm.productionEnabled&&config.googleAds.enabled&&canTrack('google')&&!sentGoogle.has(key)){
    startGoogle();
    // The shared choice may have changed before its storage event reaches us.
@@ -148,16 +195,17 @@
    window.dataLayer.push({event:value.eventName,event_id:value.eventId,mr_measurement_allowed:true,mr_consent_google:true,
     ...(value.eventName==='whatsapp_contact_click'&&typeof onGoogleComplete==='function'?{eventCallback:onGoogleComplete,eventTimeout:500}:{}),
     ...(value.service?{service:value.service}:{}),...(value.kind?{request_kind:value.kind}:{}),
-    ...(value.fabricPreference?{fabric_preference:value.fabricPreference}:{}),...(value.step?{request_step:value.step}:{})});
-   sent=true;}
+    ...(value.fabricPreference?{fabric_preference:value.fabricPreference}:{}),...(value.step?{request_step:value.step}:{}),...reportingContext(value)});
+   rememberDelivery(value,'google');sent=true;}
   }
   if(canTrack('meta')&&!sentMeta.has(key)){
-   sentMeta.add(key);window.dispatchEvent(new CustomEvent('mrsewing:customer-event',{detail:Object.freeze(value)}));sent=true;
+   sentMeta.add(key);window.dispatchEvent(new CustomEvent('mrsewing:customer-event',{detail:Object.freeze(value)}));rememberDelivery(value,'meta');sent=true;
   }
   return sent;
  }
  function flush(){
   if(!consentGranted())return;
+  renderReceipt();
   const epoch=consentEpoch;
   const queue=read(sessionStore,pendingKey);remove(sessionStore,pendingKey);
   if(!Array.isArray(queue))return;
@@ -197,7 +245,7 @@
   else if(u.protocol==='mailto:'&&u.pathname.toLowerCase()===config.contact.email.toLowerCase())interaction('email_contact_click',event);
   else if(config.contact.directionsURLs.includes(u.href))interaction('directions_click',event);
  },true);
- window.MrCustomerTracking=Object.freeze({consentGranted,expandedConsentGranted,publicPageKey,canTrack,externalTracking:official(),signal});
+ window.MrCustomerTracking=Object.freeze({consentGranted,expandedConsentGranted,publicPageKey,canTrack,reportingContext,externalTracking:official(),signal});
  function localSignals(){
   document.addEventListener('mrsewing:designselected',()=>relay({eventName:'design_selection',eventId:uid()}));
   document.addEventListener('mrsewing:fabricpreference',e=>relay({eventName:'fabric_selection',eventId:uid(),fabricPreference:e.detail?.choice==='now'?'choose':e.detail?.choice}));
@@ -209,9 +257,45 @@
  window.addEventListener('mrsewing:whatsapp-click',e=>signal({eventName:'whatsapp_contact_click',eventId:e.detail?.eventId},e.detail?.onGoogleComplete));
  window.addEventListener('mrsewing:enquiry-accepted',e=>{
   const d=e.detail;if(d?.outcome!=='provider_accepted'||!['quotation','consultation','product'].includes(d.kind)||!allowedServices.has(d.service))return;
-  signal({eventName:d.kind==='quotation'&&d.service==='custom-tailoring'?'quote_request_success':'lead_form_success',eventId:d.eventId,service:d.service,kind:d.kind});
+  const value={eventName:d.kind==='quotation'&&d.service==='custom-tailoring'?'quote_request_success':'lead_form_success',eventId:d.eventId,service:d.service,kind:d.kind};
+  if(signal(value)&&!d.embedded)handoffAccepted(value);
  });
+ function receiptState(){
+  const row=read(sessionStore,receiptKey),value=minimal(row?.value);
+  return row?.accepted===true&&sameConsent(row)&&row.time<=Date.now()&&Date.now()-row.time<pendingTtl&&value&&successEvents.has(value.eventName)?{...row,value}:null;
+ }
+ function renderReceipt(){
+  if(location.pathname!==receiptRoute||!official()||!consentGranted())return;
+  const row=receiptState();if(!row)return;
+  const heading=document.querySelector('[data-enquiry-receipt-heading]'),message=document.querySelector('[data-enquiry-receipt-message]'),note=document.querySelector('[data-enquiry-receipt-note]');
+  if(!heading||!message)return;
+  heading.textContent='Request Submitted for Review';
+  if(row.value.kind==='quotation'&&row.value.service==='custom-tailoring'){
+   message.textContent='Thank you. Mr Sewing Fashion will review your request and contact you through WhatsApp or by phone about your quotation.';
+   if(note)note.textContent='Your order and requested completion date are not yet confirmed.';
+  }else if(row.value.kind==='consultation'){
+   message.textContent='The submission service accepted your consultation request for review. This does not confirm an appointment, service, order or quotation. Our team will review your preferences.';
+   if(note)note.textContent='No appointment, service, order or quotation is confirmed by submitting.';
+  }else{
+   message.textContent='The submission service accepted your request. This is not confirmation of an order, appointment, production start, payment or refund approval. Our team will review the details.';
+   if(note)note.textContent='No order, appointment, payment or refund is confirmed by submitting.';
+  }
+ }
+ function handoffAccepted(value){
+  if(handoffScheduled||!topLevel||!official()||!consentGranted()||!privateDocument()||value.service==='shop')return;
+  if(!store(sessionStore,receiptKey,{accepted:true,time:Date.now(),value:minimal(value),consentRevision:currentChoice?.revision??null}))return;
+  const schedule=window.setTimeout;if(typeof schedule!=='function')return;
+  handoffScheduled=true;const epoch=consentEpoch;
+  schedule(()=>{
+   if(!consentGranted()||epoch!==consentEpoch||!receiptState())return;
+   // This is an actual neutral top-level document, never a hidden vendor frame.
+   // Referrer policy prevents SDKs learning the preceding private form URL.
+   const link=document.createElement('a');link.href=receiptRoute;link.referrerPolicy='no-referrer';link.rel='noreferrer';link.hidden=true;
+   document.body.appendChild(link);link.click();
+  },0);
+ }
  function pageEvents(){
+  if(location.pathname===receiptRoute)return; // Status views are not new leads/page visits.
   if(!firstPageId)firstPageId=uid();if(firstPageId)signal({eventName:'page_view',eventId:firstPageId});
   const service=location.pathname.match(/^\/services\/(custom-tailoring|alterations|garment-care|mobile-fitting|vip)\/$/)?.[1];
   if(service)signal({eventName:'service_view',eventId:pageIds.service||(pageIds.service=uid()),service});

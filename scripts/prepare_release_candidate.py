@@ -66,7 +66,9 @@ def projection(root=ROOT, mode='production'):
                 if name.startswith('shop/')and name.endswith('/index.html'):
                     out[name]=holding_page('/'+name.removesuffix('index.html'),root=root).encode()
     elif mode!='staging':raise ValueError('Unsupported candidate mode')
-    for name in ('robots.txt','sitemap.xml','favicon.ico','favicon-16x16.png','favicon-32x32.png','apple-touch-icon.png','site.webmanifest','build-info.json','_headers','_redirects'):
+    # Preserve the existing static-host custom-domain file byte-for-byte. This
+    # does not create a domain, edit DNS or configure the API Pages project.
+    for name in ('robots.txt','sitemap.xml','favicon.ico','favicon-16x16.png','favicon-32x32.png','apple-touch-icon.png','site.webmanifest','build-info.json','_headers','_redirects') + (('CNAME',) if mode=='production' else ()):
         p=root/name
         if p.is_file():out[name]=p.read_bytes()
     if mode=='production'and'_redirects'in out:

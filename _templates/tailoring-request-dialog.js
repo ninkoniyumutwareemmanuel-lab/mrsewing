@@ -12,13 +12,34 @@
  function remember(path){try{const u=new URL(path,location.origin);if(u.origin!==location.origin||!permitted(u.pathname))return;const allowed=new Set(['selection','selectionFlow','selectionEdit','selectionSession','sharedFabric','multiple','fabricSelect','fabricFor','design','photo','project','service','order','fabricChoice','fabricRef']);for(const key of [...u.searchParams.keys()])if(!allowed.has(key))u.searchParams.delete(key);sessionStorage.setItem(resumeKey,JSON.stringify({url:u.pathname+u.search,updated:Date.now()}));}catch{}}
  function resumePath(){try{const saved=JSON.parse(sessionStorage.getItem(resumeKey)||'null');if(!saved||Date.now()-saved.updated>=resumeTTL||saved.updated>Date.now()){sessionStorage.removeItem(resumeKey);return null;}const u=new URL(saved.url,location.origin),meta=JSON.parse(sessionStorage.getItem('mrsewing-design-session-v1')||'null');if(u.origin!==location.origin||!permitted(u.pathname)||(!u.searchParams.has('selectionFlow')&&meta?.status!=='active'))return null;return saved.url;}catch{return null;}}
  function offerResume(){if(!resumePath())return;if(!resumeButton){resumeButton=document.createElement('button');resumeButton.type='button';resumeButton.className='home-button tailoring-resume-request';resumeButton.textContent='Resume Request';resumeButton.addEventListener('click',()=>open(resumePath(),resumeButton));const main=document.querySelector('main');(main?.querySelector('.home-shell')||main)?.prepend(resumeButton);}if(resumeButton)resumeButton.hidden=false;}
- const labels=['Selected designs','Fabric preference','Fabric details','Your information','Review request'];
- function announce(index,text){title.textContent=text||labels[index];progress.textContent='Step '+(index+1)+' of '+labels.length+' · '+labels[index];}
+ const labels=['Selected designs','Fabric preference','Fabric details'];
+ function fabricChoice(doc,u){
+  try{const choice=doc.defaultView.MrDesignSelections?.fabricPreference()?.choice;if(['now','advice','own'].includes(choice))return choice;}catch{}
+  const choice=u.searchParams.get('fabricChoice');return ['now','advice','own'].includes(choice)?choice:null;
+ }
+ function quotationProgress(doc,u){
+  // The optional fabric-details phase counts once, even when several guide
+  // pages are browsed. Keep the original six form/event steps unchanged.
+  const introductory=fabricChoice(doc,u)==='now'?3:2;
+  const sections=doc.querySelectorAll('[data-quotation-section]').length;
+  // The final form section contains consent and the review action; its
+  // resulting request summary belongs to that same final review phase.
+  return{introductory,total:introductory+sections};
+ }
+ function announce(step,text,total){
+  title.textContent=text;
+  progress.textContent=step?'Step '+step+(total?' of '+total:'')+' · '+text:text;
+ }
+ function announceStage(stage){
+  // The form's actual sections are only available after it loads. Do not
+  // duplicate a hard-coded total that could drift from the adaptive form.
+  announce(stage+1,stage===0?'Your Selected Designs':labels[stage]);
+ }
  function close(){if(!dialog?.open)return;dialog.close();document.documentElement.classList.remove('tailoring-dialog-open');window.MrDesignSelections?.read();if(history.state?.tailoringRequest)history.replaceState(null,'',location.href);offerResume();opener?.focus();}
  function create(){
   dialog=document.createElement('dialog');dialog.className='tailoring-request-dialog';dialog.setAttribute('aria-labelledby','tailoring-dialog-title');
   const head=document.createElement('header');head.className='tailoring-dialog-header';
-  const names=document.createElement('div');progress=document.createElement('p');progress.className='tailoring-dialog-progress';progress.setAttribute('role','status');progress.setAttribute('aria-live','polite');
+  const names=document.createElement('div');progress=document.createElement('p');progress.className='tailoring-dialog-progress';progress.id='tailoring-dialog-progress';progress.setAttribute('role','status');progress.setAttribute('aria-live','polite');dialog.setAttribute('aria-describedby',progress.id);
   title=document.createElement('h2');title.id='tailoring-dialog-title';names.append(progress,title);
   const exit=document.createElement('button');exit.type='button';exit.className='tailoring-dialog-close';exit.textContent='Close';exit.setAttribute('aria-label','Close quotation request and keep selections');exit.addEventListener('click',close);head.append(names,exit);
   frame=document.createElement('iframe');frame.title='Tailoring request steps';frame.className='tailoring-dialog-frame';
@@ -31,7 +52,7 @@
   if(!dialog)create();opener=trigger||document.activeElement;
   if(!dialog.open){dialog.showModal();document.documentElement.classList.add('tailoring-dialog-open');history.pushState({tailoringRequest:true},'',location.href);}
   // Reopening on this page keeps the live, unfinished form rather than reloading it.
-  if(!lastURL||fresh){lastURL=u.href;frameHistory=[];frame.src=u.href;announce(0,'Your Selected Designs');}
+  if(!lastURL||fresh){lastURL=u.href;frameHistory=[];frame.src=u.href;announce(1,'Your Selected Designs');}
   if(resumeButton)resumeButton.hidden=true;
   dialog.querySelector('.tailoring-dialog-close').focus();return true;
  }
@@ -41,7 +62,7 @@
   lastURL=u.href;remember(u.href);if(!dialog.open)window.MrDesignSelections?.read();if(frameHistory.at(-1)!==u.href)frameHistory.push(u.href);
   doc.documentElement.classList.add('request-dialog-embedded');const sheet=doc.createElement('link');sheet.rel='stylesheet';sheet.href='/assets/tailoring-request-dialog.css?v=experience-20261126';doc.head.append(sheet);
   const stage=u.pathname===reviewPath?0:u.pathname==='/services/custom-tailoring/fabric/'?1:u.pathname.startsWith('/guides/fabrics/')?2:3;
-  announce(stage,stage===0?'Your Selected Designs':undefined);
+  if(stage<3)announceStage(stage);
   doc.addEventListener('keydown',event=>{const nested=[...doc.querySelectorAll('dialog[open],[role=dialog]')].some(node=>node.open||node.getClientRects().length&&win.getComputedStyle(node).visibility!=='hidden');if(event.key==='Escape'&&!nested){event.preventDefault();close();}});
   doc.addEventListener('click',event=>{
    const link=event.target.closest('a[href]');if(!link||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
@@ -57,7 +78,7 @@
   main?.focus({preventScroll:true});
  }
  function quoteSteps(doc,win){
-  const form=doc.getElementById('customerRequestForm'),parts=[...doc.querySelectorAll('[data-quotation-section]')];if(!form||!parts.length)return;
+  const form=doc.getElementById('customerRequestForm'),parts=[...doc.querySelectorAll('[data-quotation-section]')];if(!form||!parts.length){announce(null,'Your Request');return;}
   quoteStep=0;const nav=doc.createElement('nav');nav.className='request-dialog-step-actions';nav.setAttribute('aria-label','Quotation steps');
   const next=doc.createElement('button');next.type='button';next.className='home-button home-button-gold';next.textContent='Continue';next.dataset.dialogContinue='';nav.append(next);form.append(nav);
   next.addEventListener('click',()=>{
@@ -72,8 +93,8 @@
   form.addEventListener('invalid',event=>{const index=parts.findIndex(part=>part.contains(event.target));if(index>=0){quoteStep=index;showQuote(doc,false);}},true);
   const refresh=()=>{
    const success=doc.getElementById('requestSuccess'),review=doc.getElementById('requestReview');
-   if(success&&!success.hidden){announce(4,'Request Submitted for Review');try{sessionStorage.removeItem(resumeKey);}catch{}if(resumeButton)resumeButton.hidden=true;}
-   else if(review&&!review.hidden)announce(4,'Review Your Request');
+   if(success&&!success.hidden){announce(null,'Request Submitted for Review');try{sessionStorage.removeItem(resumeKey);}catch{}if(resumeButton)resumeButton.hidden=true;}
+   else if(review&&!review.hidden){const state=quotationProgress(doc,new URL(win.location.href));announce(state.total,'Review Your Request',state.total);}
    else showQuote(doc,false);
   };
   for(const id of['requestReview','requestSuccess']){const node=doc.getElementById(id);if(node)new MutationObserver(refresh).observe(node,{attributes:true,attributeFilter:['hidden']});}
@@ -84,7 +105,7 @@
  function showQuote(doc,focus=true){
   const parts=[...doc.querySelectorAll('[data-quotation-section]')];parts.forEach((part,index)=>part.hidden=index!==quoteStep);
   const next=doc.querySelector('[data-dialog-continue]');if(next)next.hidden=quoteStep===parts.length-1;
-  const caption=parts[quoteStep]?.querySelector('legend')?.textContent||'Your Request';announce(3,caption+' · '+(quoteStep+1)+' of '+parts.length);
+  const caption=parts[quoteStep]?.querySelector('legend')?.textContent||'Your Request',state=quotationProgress(doc,new URL(doc.defaultView.location.href));announce(state.introductory+quoteStep+1,caption,state.total);
   if(focus){const first=parts[quoteStep]?.querySelector('input:not([type=hidden]),select,textarea,button');first?.focus({preventScroll:true});frame.contentWindow.scrollTo(0,0);}
  }
  document.addEventListener('click',event=>{const link=event.target.closest('a.selected-design-bar');if(link&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey&&open(link.href,link))event.preventDefault();});

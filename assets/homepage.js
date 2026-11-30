@@ -124,6 +124,8 @@ setupEnquiry('support','supportForm');
  const videos=[...document.querySelectorAll('.tailoring-video-card video[data-tailoring-loop]')];
  if(!videos.length)return;
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ let automaticReady=false;
  const manualPause=new WeakSet(),visible=new WeakMap();
  function reflect(v){
    const playing=!v.paused;
@@ -133,7 +135,7 @@ setupEnquiry('support','supportForm');
  function stop(v){v.pause();reflect(v);}
  function play(v,manual=false){
    if(document.hidden||!visible.get(v))return;
-   if(!manual&&(reduce.matches||manualPause.has(v)))return;
+   if(!manual&&(!automaticReady||reduce.matches||connection?.saveData===true||manualPause.has(v)))return;
    v.muted=true;
    try{
      const task=v.play();
@@ -168,10 +170,25 @@ setupEnquiry('support','supportForm');
  if(observer)videos.forEach(v=>observer.observe(v));
  else videos.forEach(v=>{visible.set(v,true);play(v);});
  function reconcile(){videos.forEach(v=>{
-   if(document.hidden||reduce.matches)stop(v);else play(v);
+   if(document.hidden||reduce.matches||connection?.saveData===true)stop(v);else play(v);
  });}
+ // Posters remain usable immediately. Start background playback only after
+ // the critical portrait has decoded and had a paint opportunity, rather
+ // than competing with its download/render. Explicit tap/key play never waits.
+ function scheduleAutomatic(){
+   const portrait=document.querySelector('.hero-lcp');
+   const decoded=portrait?.decode?portrait.decode().catch(()=>{}):Promise.resolve();
+   decoded.then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     const ready=()=>{automaticReady=true;reconcile();};
+     if('requestIdleCallback' in window)window.requestIdleCallback(ready,{timeout:1800});
+     else setTimeout(ready,0);
+   })));
+ }
+ if(document.readyState==='complete')scheduleAutomatic();
+ else window.addEventListener('load',scheduleAutomatic,{once:true});
  document.addEventListener('visibilitychange',reconcile);
  reduce.addEventListener('change',reconcile);
+ connection?.addEventListener?.('change',reconcile);
  window.addEventListener('pagehide',()=>videos.forEach(stop));
 })();
 /* Three original text slides; four-second rotation with passive touch hold and transient focus/hover pause. */

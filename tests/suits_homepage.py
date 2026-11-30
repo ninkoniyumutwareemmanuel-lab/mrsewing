@@ -133,6 +133,12 @@ class SuitHomepageTests(unittest.TestCase):
                     current = json.loads((ROOT / path).read_text())
                     current.pop('programmes', None)  # Programme parity has its own focused regression.
                     self.assertEqual(current, json.loads(before))
+                elif path == '_templates/enquiry-measurement.js':
+                    # The approved standalone handoff adds only an embedded
+                    # flag, preserving the original accepted-event contract.
+                    expected=before.decode().replace("{eventId,kind,service,outcome:'provider_accepted'}", "{eventId,kind,service,outcome:'provider_accepted',...(window.top!==window?{embedded:true}:{})}")
+                    self.assertNotEqual(expected,before.decode())
+                    self.assertEqual((ROOT/path).read_text(),expected)
                 else:
                     self.assertEqual((ROOT / path).read_bytes(), before)
 

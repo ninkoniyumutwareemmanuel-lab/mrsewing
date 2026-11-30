@@ -61,13 +61,23 @@
   }
   return p;
  }
+ function readableParams(value={}){
+  if(!expanded())return{};
+  const source=window.MrCustomerTracking?.reportingContext?.(value)||{},params={};
+  // This projection comes only from the shared controller's generated public
+  // taxonomy. Never copy fields supplied by a form or arbitrary event detail.
+  for(const key of ['public_page_id','public_page_name','page_section','service_name','garment_id','garment_name','faq_topic','contact_channel','traffic_source','traffic_medium','campaign_public_id','campaign_label_status']){
+   if(typeof source[key]==='string'&&source[key].length<=180)params[key]=source[key];
+  }
+  return params;
+ }
  function custom(name,identity,extra={}){
   try{
    if(!expanded()||!eligible()||!publicPage()||extendedSeen.size>=80)return;
    const key=name+'|'+identity;if(extendedSeen.has(key)||!initialize())return;
    const params=publicParams(),id=crypto.randomUUID();if(!params||!id)return;
    extendedSeen.add(key);
-   window.fbq('trackCustom',name,{...params,...extra},{eventID:id});
+   window.fbq('trackCustom',name,{...params,...readableParams(),...extra},{eventID:id});
   }catch{}
  }
  function observePublicPhotos(){
@@ -193,7 +203,7 @@
    const isExtended=!Object.hasOwn(map,value.eventName);
    if(isExtended&&!publicPage())return;
    if(seen.has(key)||!initialize())return;
-   const parameters=expanded()?(publicParams()||{}):{};
+   const parameters=expanded()?{...(publicParams()||{}),...readableParams(value)}:{};
    if(name==='Contact')parameters.intent_channel=contactChannels[value.eventName];
    if(name==='ViewContent')parameters.content_category='garment_design';
    if((name==='Lead'||name==='ServiceView')&&services.has(value.service))parameters.content_category=value.service;

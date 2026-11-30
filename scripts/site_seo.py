@@ -121,6 +121,15 @@ def social_metadata(source,route,override=None):
 
 def finalize(source,path):
     route=route_for(path)
+    source=re.sub(r'<style data-shared-critical="[^"]+">.*?</style>','',source,flags=re.S)
+    # Install the bounded local-only health observer before deferred controllers.
+    # Repeated finalization must not duplicate it. No customer data is collected.
+    source=re.sub(r'<script data-mr-technical-health>.*?</script>','',source,flags=re.S)
+    health='<script data-mr-technical-health>'+(ROOT/'_templates/technical-health.js').read_text().strip()+'</script>'
+    if re.search(r'<meta\b[^>]*\bcharset\s*=',source,re.I):
+        source=re.sub(r'(<meta\b[^>]*\bcharset\s*=[^>]*>)',lambda match:match[1]+health,source,count=1,flags=re.I)
+    else:
+        source=source.replace('<head>','<head>'+health,1)
     # The authenticated rebuild may review Shop development. Production export
     # still applies its own explicit navigation hold regardless of this opt-in.
     from shop_release_hold import private_review_navigation
@@ -168,6 +177,14 @@ def finalize(source,path):
     source=re.sub(r'<script src="/assets/enquiry-measurement[.]js(?:\?[^"]*)?" defer></script>','',source)
     source=re.sub(r'<script src="/assets/(?:customer-tracking|meta-event-adapter)[.]js(?:\?[^"]*)?" defer></script>|<link rel="stylesheet" href="/assets/customer-tracking[.]css(?:\?[^"]*)?">','',source)
     source=source.replace('</head>','<link rel="stylesheet" href="/assets/customer-tracking.css?v=20261127"><script src="/assets/meta-event-adapter.js?v=20261127" defer></script><script src="/assets/customer-tracking.js?v=20261127" defer></script><script src="/assets/enquiry-measurement.js?v=release-20261126" defer></script><link rel="stylesheet" href="/assets/customer-interactions.css"><script src="/assets/customer-interactions.js?v=tracking-20261127" defer></script></head>',1)
+    # The two primary visual landings need these small shared styles at first
+    # paint. Inline the exact maintained CSS at its existing cascade position,
+    # avoiding two cold critical-path requests without changing presentation.
+    if route in {'/','/collections/'}:
+        for asset in ['customer-tracking','customer-interactions']:
+            css=(ROOT/'_templates'/(asset+'.css')).read_text()
+            pattern=r'<link rel="stylesheet" href="/assets/'+asset+r'[.]css(?:\?[^"]*)?">'
+            source=re.sub(pattern,lambda match:'<style data-shared-critical="'+asset+'">'+css+'</style>',source)
     # GitHub Pages serves legacy .html files without interpreting Cloudflare _redirects.
     # An instant HTML refresh is a crawler-readable canonical redirect fallback;
     # existing data-legacy-url JavaScript still preserves query strings and hashes.

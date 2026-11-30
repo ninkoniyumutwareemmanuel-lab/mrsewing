@@ -52,6 +52,11 @@ jobs:
           python tests/tracking_scope_preservation.py
           python tests/content_authority_corrections.py
           python tests/programme_policy_consistency.py
+          python tests/optimization_sources.py
+          python tests/progress_accessibility.py
+          python tests/gallery_loading_source.py
+          python tests/release_pair.py
+          python tests/release_health.py
           python tests/seo_architecture_completion.py --rendered
           python tests/rebuild_gallery_guides.py
           python tests/shop_completion.py
@@ -99,6 +104,12 @@ jobs:
           node tests/direct-suit-validation.mjs
           node tests/service-request-validation.mjs
           node tests/validation-consistency.mjs
+          node tests/release-pair-compatibility.mjs
+          node tests/gallery_render_priority.cjs
+          node tests/gallery_preload_priority.cjs
+          node tests/homepage_video_scheduling.cjs
+          node tests/tailoring_progress.cjs
+          node tests/technical_health.cjs
       - name: Verify the recovered fabric catalogue payload
         run: node tests/recovery_fabric_validation.mjs
       - name: Verify draft Shop request rejection
@@ -114,6 +125,7 @@ jobs:
           node tests/enquiry_measurement.cjs
           node tests/tracking_privacy.cjs
           node tests/tracking_consent.cjs
+          node tests/tracking_reliability.cjs
           node tests/meta_event_adapter.cjs
           node tests/meta_public_activity.cjs
       - name: Install Chromium browser QA
@@ -153,6 +165,7 @@ jobs:
             artifacts/browser-checks/
             artifacts/ads-sitelinks/
             artifacts/tracking/
+            artifacts/tracking-receipt/
             artifacts/consent-tabs/
             artifacts/validation-consistency/
             artifacts/shop-quantity-parity/

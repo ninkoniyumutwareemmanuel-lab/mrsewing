@@ -139,9 +139,10 @@ def design_route(d):
 def design_description(d):
     return d['description'] or 'A starting point for your personal tailoring consultation. Share the photograph with us to discuss your preferences and what is possible.'
 
-def card(design,eager=False):
+def card(design,eager=False,priority=False):
     photo=picture(design["images"][0])
     if eager:photo=photo.replace('loading="lazy"','loading="eager"')
+    if priority:photo=photo.replace('loading="eager"','loading="eager" fetchpriority="high"',1)
     return f'<article class="show-card" data-id="{design["id"]}"><a class="design-preview view-details-btn" href="{design_route(design)}">{photo}<span class="show-card-copy">{escape(design_name(design))}</span><span class="show-workmanship">{workmanship_label(design)}</span></a></article>'
 
 def chrome(route):
@@ -162,6 +163,27 @@ def public_data(d):
 def json_script(data):
     return json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 
+def gallery_preloads(designs):
+    """Discover one matching first photograph before the large gallery body.
+
+    Hints derive from the same ordered registry, including filtered gender
+    entry points. Advanced/search/legacy-design contexts retain normal image
+    discovery instead of preloading a potentially unrelated photograph.
+    """
+    hints={}
+    prepared=[public_data(d) for d in designs]
+    for gender in ('all','men','women'):
+        first=next((d for d in prepared if gender=='all' or d['gender']==gender),None)
+        if first is None:continue
+        image=first['images'][0]
+        hints[gender]={'imagesrcset':image['avif'] or image['srcset'],'imagesizes':SIZES,
+                       **({'type':'image/avif'} if image['avif'] else {})}
+    return ('<script data-gallery-priority>(()=>{const p=new URL(location.href).searchParams;'
+            'if(["q","style","occasion","garment","design"].some(k=>p.get(k))||/^#design-/.test(location.hash))return;'
+            'const hints='+json_script(hints)+';const key=p.get("gender");const hint=Object.hasOwn(hints,key)?hints[key]:hints.all;if(!hint)return;'
+            'const link=document.createElement("link");link.rel="preload";link.as="image";link.setAttribute("fetchpriority","high");'
+            'for(const[k,v]of Object.entries(hint))link.setAttribute(k,v);document.head.append(link);})();</script>')
+
 def render(name,gender,title,designs):
     if gender in ['men','women']:
         from suit_references import landing
@@ -174,9 +196,10 @@ def render(name,gender,title,designs):
     nav=clothing_nav(designs)
     # Every eligible design is a crawlable photograph/name card before JS runs.
     # The enhanced browser applies its existing filters and 12-card pagination.
-    values={'header':header,'footer':footer,'title':escape('Showroom' if gender=='all' else title),'page_title':escape(seo['title'],quote=True),'description':escape(seo['description'],quote=True),'route':route,'legacy_redirect':legacy_script(name),'styles':shared.component_css()+'\n'+ICON_CSS+'\n'+(ROOT/'_templates/collections.css').read_text(),'cards':''.join(card(d,i<4) for i,d in enumerate(selected)),'styles_options':options('styles'),'occasions_options':options('occasions'),'data':json_script({'designs':[public_data(d) for d in selected],'defaultGender':gender}),'fallback':''.join('<li><a href="'+design_route(d)+'">'+escape(design_name(d))+'</a></li>' for d in selected),'count':str(len(selected)),'collection_nav':nav}
+    values={'header':header,'footer':footer,'title':escape('Showroom' if gender=='all' else title),'page_title':escape(seo['title'],quote=True),'description':escape(seo['description'],quote=True),'route':route,'legacy_redirect':legacy_script(name),'styles':shared.component_css()+'\n'+ICON_CSS+'\n'+(ROOT/'_templates/collections.css').read_text(),'cards':''.join(card(d,i<4,i==0) for i,d in enumerate(selected)),'styles_options':options('styles'),'occasions_options':options('occasions'),'data':json_script({'designs':[public_data(d) for d in selected],'defaultGender':gender}),'fallback':''.join('<li><a href="'+design_route(d)+'">'+escape(design_name(d))+'</a></li>' for d in selected),'count':str(len(selected)),'collection_nav':nav}
     schema={'@context':'https://schema.org','@type':'CollectionPage','@id':'https://mrsewingfashion.com'+route+'#webpage','url':'https://mrsewingfashion.com'+route,'name':seo['title'],'description':seo['description'],'about':{'@id':'https://mrsewingfashion.com/#organization'},'mainEntity':{'@type':'ItemList','numberOfItems':len(selected),'itemListElement':[{'@type':'ListItem','position':i+1,'name':design_name(d),'url':'https://mrsewingfashion.com'+design_route(d)} for i,d in enumerate(selected)]}}
     values['schema']=json_script(schema)
+    values['gallery_preloads']=gallery_preloads(selected)
     html=fill('collections.html',values)
     if gender!='all':
         html=re.sub(r'<nav class="show-collection-links".*?</nav>', '<p class="gallery-special"><a href="/services/custom-tailoring/special-order/?category='+gender+'&amp;order=special">Special Order — Send Your Own Design</a></p>',html,flags=re.S)

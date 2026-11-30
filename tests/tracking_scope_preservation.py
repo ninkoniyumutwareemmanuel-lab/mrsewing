@@ -22,7 +22,7 @@ AUTHORITIES = (
     '_data/public-content-policy.json', '_data/public-page-seo.json',
     '_data/seo-search-intent.json', '_data/seo-keyword-map.json',
     '_data/business.json', '_data/business-hours.json',
-    '_templates/enquiry-measurement.js', '_templates/whatsapp-consent.js',
+    '_templates/whatsapp-consent.js',
 )
 
 
@@ -38,6 +38,13 @@ def block(source, start, end):
 def assert_tracking_authorities_preserved(case):
     for name in AUTHORITIES:
         case.assertEqual((ROOT / name).read_bytes(), original(name), name)
+    # The only integration-signal addition identifies embedded same-origin
+    # journeys, preventing the new standalone acknowledgement navigation there.
+    name='_templates/enquiry-measurement.js'
+    old=original(name).decode()
+    expected=old.replace("{eventId,kind,service,outcome:'provider_accepted'}", "{eventId,kind,service,outcome:'provider_accepted',...(window.top!==window?{embedded:true}:{})}")
+    case.assertNotEqual(expected,old)
+    case.assertEqual((ROOT/name).read_text(),expected,name)
     # CONTENT004–007 moves recorded programme values into the existing facts
     # authority. All pre-existing facts and effective Terms stay identical;
     # only the new, shared programme placeholders may replace release prose.
@@ -67,10 +74,12 @@ def assert_tracking_authorities_preserved(case):
         (' function privateDocument(', ' // Only a bounded'),
         (' function googleDebugMarker(', ' function safeURL('),
         (' function safeURL(', ' function canTrack('),
-        (' function minimal(', ' function deliver('),
-        (" window.addEventListener('mrsewing:enquiry-accepted'", ' function pageEvents('),
     ):
         case.assertEqual(block(source, start, end), block(before, start, end), start)
+    case.assertEqual(block(source,' function minimal(',' const successEvents='),block(before,' function minimal(',' function deliver('),'unchanged minimal event sanitizer')
+    validation="  const d=e.detail;if(d?.outcome!=='provider_accepted'||!['quotation','consultation','product'].includes(d.kind)||!allowedServices.has(d.service))return;"
+    case.assertIn(validation,source)
+    case.assertIn(validation,before)
     meta = (ROOT / '_templates/meta-event-adapter.js').read_text()
     old_meta = original('_templates/meta-event-adapter.js').decode()
     for prefix in (' const services=', ' const contactChannels=', ' const extendedMap=', ' const map='):

@@ -168,3 +168,15 @@ Work is now in a separate checkout on the actual protected branch `phase1/custom
 - CONTENT authority review records are decisions/evidence, not automatic public policy changes. A newer proposal or existing page is not proof of approval. Preserve existing explicit approved arrangements unless supersession is verified; owner decisions remain necessary for unresolved conflicts.
 
 Keep detailed private review links, account evidence, keys and technical audit material outside the deployed allowlist. All protected stage submissions/production tracking remain isolated; actual hosting/provider/account verification is a separate layer. Stop for owner review after the tested staging handoff.
+
+
+## Approved technical optimization — baseline9cb4a07b
+
+- `scripts/build_collections.py`, `_templates/collections.html`/`.css`, `assets/collections-v3.js`: source-derived first-image hints, SSR hydration/eager priorities, stable filter space and cached search processing. Existing photos/rights/order/families remain authoritative.
+- `_templates/homepage-corrective.js`: hero-aware idle automatic video scheduling and Save-Data behavior; original media/quality/manual controls are unchanged. `scripts/site_seo.py` inlines the exact small shared styles at the same cascade positions on Home/Showroom only; request style delivery is retained.
+- `_templates/tailoring-request-dialog.js`: one conditional progress display, separate from unchanged request payload and analytics step IDs. Shared footer/contact source wrappers use named group semantics.
+- `_templates/customer-tracking.js`, `enquiry-measurement.js`, `meta-event-adapter.js`: consent-bound minimal success handoff, receipt/reload deduplication and finite reporting. `scripts/tracking_reporting.py` derives labels from existing public sources; no new catalogue or destination registry. Existing tracking identifiers and privacy/safe-context guards remain protected.
+- `scripts/customer_site.py`: generated non-indexable/no-referrer `/enquiry-received/`, safe direct-entry state, no form/customer data. This page alone is never submission evidence. `scripts/site_seo.py` includes bounded local-only health counters from `_templates/technical-health.js`; no messages, stack, URLs, form values, storage or external telemetry.
+- `scripts/prepare_release_pair.py` wraps the existing public projection/runtime; `scripts/check_release_health.py` supplies opt-in GET-only checks with local results. See `docs/TECHNICAL_RELEASE_PAIR.md`. Original CNAME bytes pass through the production projection; no DNS or account settings change. Local verification/rollback is separate from actual hosting/provider/inbox/account verification.
+
+Only tested protected staging may be committed/pushed. Keep private credentials, performance reports, evidence and compiled release-pair directories outside public assets. Main/production, advertising accounts/budgets, native uploads and unapproved policies remain held. Stop for owner review after the final handoff.

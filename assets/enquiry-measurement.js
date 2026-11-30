@@ -22,7 +22,7 @@
   if(forms.has(form))return false;
   const eventId=id();if(!eventId)return false;
   forms.set(form,eventId);
-  return emit('mrsewing:enquiry-accepted',{eventId,kind,service,outcome:'provider_accepted'});
+  return emit('mrsewing:enquiry-accepted',{eventId,kind,service,outcome:'provider_accepted',...(window.top!==window?{embedded:true}:{})});
  }
  function whatsappClick(event,onGoogleComplete){
   if(event&&typeof event==='object'){

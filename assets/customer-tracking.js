@@ -2,11 +2,12 @@
  * No contact/form text, measurements, photos, money or arbitrary URLs in events. */
 (()=>{'use strict';
  if(window.MrCustomerTracking)return;
- const config={"externalEventsEnabled":true,"attribution":{"storage":"per-tab sessionStorage only after fresh measurement consent","ttlMs":86400000,"pendingEventTtlMs":1800000,"keys":["gclid","gbraid","wbraid","fbclid","utm_source","utm_medium","utm_campaign","utm_content","utm_term"]},"contact":{"telephone":"+250787411501","email":"mrsewingfashiondesigner@gmail.com","directionsURLs":["https://maps.app.goo.gl/qz1GzkBunkmzVKXQ6?g_st=ac"]},"publicReferrerPaths":["/","/about/","/collections/","/collections/designs/ivory-elegance-shawl-tuxedo-black-tie/","/collections/designs/midnight-black-double-breasted-gold/","/collections/designs/ms-005/","/collections/designs/ms-006/","/collections/designs/ms-029/","/collections/designs/ms-030/","/collections/designs/ms-031/","/collections/designs/ms-032/","/collections/designs/ms-033/","/collections/designs/ms-034/","/collections/designs/ms-035/","/collections/designs/ms-036/","/collections/designs/ms-069/","/collections/designs/ms-083/","/collections/designs/ms-096/","/collections/designs/ms-117/","/collections/designs/ms-139/","/collections/designs/ms-140/","/collections/designs/ms-141/","/collections/designs/ms-142/","/collections/designs/ms-143/","/collections/designs/ms-144/","/collections/designs/ms-145/","/collections/designs/ms-146/","/collections/designs/rose-elegance-suit/","/collections/designs/royal-blue-executive-womens-three-piece/","/collections/designs/sky-blue-elegance-suit/","/contact/","/faq/","/guides/fabrics/","/loyalty-program/","/measurements/","/mensuits/","/mensuits/double-breasted/","/mensuits/kaunda/","/mensuits/single-breasted/","/mensuits/three-piece/","/mensuits/tuxedos-formalwear/","/our-work/","/our-work/blue-jacket-black-trousers/","/our-work/cobalt-blue-suit/","/our-work/light-grey-and-navy/","/our-work/off-white-graduation-suit/","/our-work/soft-ivory-tailoring/","/referral-program/","/services/alterations/","/services/custom-tailoring/","/services/garment-care/","/services/mobile-fitting/","/services/vip/","/womensuits/","/womensuits/double-breasted/","/womensuits/single-breasted/","/womensuits/skirt-suits/","/womensuits/three-piece/","/suits/","/customer-information/","/delivery-and-collection/","/guides/fabrics/super/","/guides/fabrics/americano/","/guides/fabrics/wool/","/guides/fabrics/star/","/guides/fabrics/linen/","/guides/fabrics/polyester/","/guides/fabrics/cotton/"],"gtm":{"containerId":"GTM-WHR49M4D","productionEnabled":true},"googleAds":{"enabled":true},"conversions":[{"event":"whatsapp_contact_click","enabled":true},{"event":"website_call_click","enabled":true},{"event":"appointment_confirmed","enabled":false},{"event":"directions_click","enabled":true},{"event":"quote_request_success","enabled":true},{"event":"lead_form_success","enabled":true}]};
+ const config={"externalEventsEnabled":true,"attribution":{"storage":"per-tab sessionStorage only after fresh measurement consent","ttlMs":86400000,"pendingEventTtlMs":1800000,"keys":["gclid","gbraid","wbraid","fbclid","utm_source","utm_medium","utm_campaign","utm_content","utm_term"]},"contact":{"telephone":"+250787411501","email":"mrsewingfashiondesigner@gmail.com","directionsURLs":["https://maps.app.goo.gl/qz1GzkBunkmzVKXQ6?g_st=ac"]},"publicReferrerPaths":["/","/about/","/collections/","/collections/designs/ivory-elegance-shawl-tuxedo-black-tie/","/collections/designs/midnight-black-double-breasted-gold/","/collections/designs/ms-005/","/collections/designs/ms-006/","/collections/designs/ms-029/","/collections/designs/ms-030/","/collections/designs/ms-031/","/collections/designs/ms-032/","/collections/designs/ms-033/","/collections/designs/ms-034/","/collections/designs/ms-035/","/collections/designs/ms-036/","/collections/designs/ms-069/","/collections/designs/ms-083/","/collections/designs/ms-096/","/collections/designs/ms-117/","/collections/designs/ms-139/","/collections/designs/ms-140/","/collections/designs/ms-141/","/collections/designs/ms-142/","/collections/designs/ms-143/","/collections/designs/ms-144/","/collections/designs/ms-145/","/collections/designs/ms-146/","/collections/designs/rose-elegance-suit/","/collections/designs/royal-blue-executive-womens-three-piece/","/collections/designs/sky-blue-elegance-suit/","/contact/","/faq/","/guides/fabrics/","/loyalty-program/","/measurements/","/mensuits/","/mensuits/double-breasted/","/mensuits/kaunda/","/mensuits/single-breasted/","/mensuits/three-piece/","/mensuits/tuxedos-formalwear/","/our-work/","/our-work/blue-jacket-black-trousers/","/our-work/cobalt-blue-suit/","/our-work/light-grey-and-navy/","/our-work/off-white-graduation-suit/","/our-work/soft-ivory-tailoring/","/referral-program/","/services/alterations/","/services/custom-tailoring/","/services/garment-care/","/services/mobile-fitting/","/services/vip/","/womensuits/","/womensuits/double-breasted/","/womensuits/single-breasted/","/womensuits/skirt-suits/","/womensuits/three-piece/","/suits/","/customer-information/","/delivery-and-collection/","/guides/fabrics/super/","/guides/fabrics/americano/","/guides/fabrics/wool/","/guides/fabrics/star/","/guides/fabrics/linen/","/guides/fabrics/polyester/","/guides/fabrics/cotton/"],"gtm":{"containerId":"GTM-WHR49M4D","productionEnabled":true},"googleAds":{"enabled":true},"conversions":[{"event":"whatsapp_contact_click","enabled":true},{"event":"website_call_click","enabled":true},{"event":"appointment_confirmed","enabled":false},{"event":"directions_click","enabled":true},{"event":"quote_request_success","enabled":true},{"event":"lead_form_success","enabled":true}],"reporting":{"pages":{"/":{"id":"home","label":"Professional Tailor in Kigali","section":"home"},"/about/":{"id":"about","label":"About Mr Sewing Fashion","section":"about"},"/collections/":{"id":"collections","label":"Showroom \u2014 Suit & Clothing Designs","section":"collections"},"/collections/designs/ivory-elegance-shawl-tuxedo-black-tie/":{"id":"collections/designs/ivory-elegance-shawl-tuxedo-black-tie","label":"Ivory Elegance Shawl-Lapel Tuxedo \u2013 Black Tie Edition \u2014 Design","section":"collections","garment_id":"MS-148","garment_name":"Ivory Elegance Shawl-Lapel Tuxedo \u2013 Black Tie Edition"},"/collections/designs/midnight-black-double-breasted-gold/":{"id":"collections/designs/midnight-black-double-breasted-gold","label":"Midnight Black Double-Breasted Suit \u2013 Gold Edition \u2014 Design","section":"collections","garment_id":"MS-147","garment_name":"Midnight Black Double-Breasted Suit \u2013 Gold Edition"},"/collections/designs/ms-005/":{"id":"collections/designs/ms-005","label":"Off-White Graduation Suit \u2014 Front View \u2014 Design","section":"collections","garment_id":"MS-005","garment_name":"Off-White Graduation Suit \u2014 Front View"},"/collections/designs/ms-006/":{"id":"collections/designs/ms-006","label":"Off-White Graduation Suit \u2014 Side View \u2014 Design","section":"collections","garment_id":"MS-006","garment_name":"Off-White Graduation Suit \u2014 Side View"},"/collections/designs/ms-029/":{"id":"collections/designs/ms-029","label":"Kaunda Jacket Style Selection \u2014 Design","section":"collections","garment_id":"MS-029","garment_name":"Kaunda Jacket Style Selection"},"/collections/designs/ms-030/":{"id":"collections/designs/ms-030","label":"Black Short-Sleeved Kaunda Suit \u2014 Design","section":"collections","garment_id":"MS-030","garment_name":"Black Short-Sleeved Kaunda Suit"},"/collections/designs/ms-031/":{"id":"collections/designs/ms-031","label":"Black Stand-Collar Kaunda Suit \u2014 Design","section":"collections","garment_id":"MS-031","garment_name":"Black Stand-Collar Kaunda Suit"},"/collections/designs/ms-032/":{"id":"collections/designs/ms-032","label":"Burgundy Stand-Collar Kaunda Jacket \u2014 Design","section":"collections","garment_id":"MS-032","garment_name":"Burgundy Stand-Collar Kaunda Jacket"},"/collections/designs/ms-033/":{"id":"collections/designs/ms-033","label":"Teal Stand-Collar Kaunda Jacket \u2014 Design","section":"collections","garment_id":"MS-033","garment_name":"Teal Stand-Collar Kaunda Jacket"},"/collections/designs/ms-034/":{"id":"collections/designs/ms-034","label":"Light Blue Four-Pocket Kaunda Jacket \u2014 Design","section":"collections","garment_id":"MS-034","garment_name":"Light Blue Four-Pocket Kaunda Jacket"},"/collections/designs/ms-035/":{"id":"collections/designs/ms-035","label":"Navy Stand-Collar Kaunda Jacket \u2014 Design","section":"collections","garment_id":"MS-035","garment_name":"Navy Stand-Collar Kaunda Jacket"},"/collections/designs/ms-036/":{"id":"collections/designs/ms-036","label":"Cream Four-Pocket Kaunda Jacket \u2014 Design","section":"collections","garment_id":"MS-036","garment_name":"Cream Four-Pocket Kaunda Jacket"},"/collections/designs/ms-069/":{"id":"collections/designs/ms-069","label":"Cobalt Blue Suit \u2014 Design","section":"collections","garment_id":"MS-069","garment_name":"Cobalt Blue Suit"},"/collections/designs/ms-083/":{"id":"collections/designs/ms-083","label":"Blue Jacket, Dark Foundation \u2014 Design","section":"collections","garment_id":"MS-083","garment_name":"Blue Jacket, Dark Foundation"},"/collections/designs/ms-096/":{"id":"collections/designs/ms-096","label":"Soft Ivory Tailoring \u2014 Design","section":"collections","garment_id":"MS-096","garment_name":"Soft Ivory Tailoring"},"/collections/designs/ms-117/":{"id":"collections/designs/ms-117","label":"Light Grey & Navy Contrast \u2014 Design","section":"collections","garment_id":"MS-117","garment_name":"Light Grey & Navy Contrast"},"/collections/designs/ms-139/":{"id":"collections/designs/ms-139","label":"Ivory Elegance One-Button Suit \u2014 Design","section":"collections","garment_id":"MS-139","garment_name":"Ivory Elegance One-Button Suit"},"/collections/designs/ms-140/":{"id":"collections/designs/ms-140","label":"Skyline Double-Breasted Suit \u2014 Design","section":"collections","garment_id":"MS-140","garment_name":"Skyline Double-Breasted Suit"},"/collections/designs/ms-141/":{"id":"collections/designs/ms-141","label":"Royal Ivory Three-Piece Suit \u2014 Design","section":"collections","garment_id":"MS-141","garment_name":"Royal Ivory Three-Piece Suit"},"/collections/designs/ms-142/":{"id":"collections/designs/ms-142","label":"Royal Ivory Tuxedo \u2014 Design","section":"collections","garment_id":"MS-142","garment_name":"Royal Ivory Tuxedo"},"/collections/designs/ms-143/":{"id":"collections/designs/ms-143","label":"Burgundy Grace Women's Single-Breasted Suit \u2014 Design","section":"collections","garment_id":"MS-143","garment_name":"Burgundy Grace Women's Single-Breasted Suit"},"/collections/designs/ms-144/":{"id":"collections/designs/ms-144","label":"Midnight Elegance Women's Double-Breasted Suit \u2014 Design","section":"collections","garment_id":"MS-144","garment_name":"Midnight Elegance Women's Double-Breasted Suit"},"/collections/designs/ms-145/":{"id":"collections/designs/ms-145","label":"Burgundy Royale Women's Skirt Suit \u2014 Design","section":"collections","garment_id":"MS-145","garment_name":"Burgundy Royale Women's Skirt Suit"},"/collections/designs/ms-146/":{"id":"collections/designs/ms-146","label":"Camel Grace Women's Three-Piece Suit \u2014 Design","section":"collections","garment_id":"MS-146","garment_name":"Camel Grace Women's Three-Piece Suit"},"/collections/designs/rose-elegance-suit/":{"id":"collections/designs/rose-elegance-suit","label":"Rose Elegance Suit \u2014 Design","section":"collections","garment_id":"MS-150","garment_name":"Rose Elegance Suit"},"/collections/designs/royal-blue-executive-womens-three-piece/":{"id":"collections/designs/royal-blue-executive-womens-three-piece","label":"Royal Blue Executive Women's Three-Piece Pantsuit \u2013 Signature Collection \u2014 Design","section":"collections","garment_id":"MS-151","garment_name":"Royal Blue Executive Women's Three-Piece Pantsuit \u2013 Signature Collection"},"/collections/designs/sky-blue-elegance-suit/":{"id":"collections/designs/sky-blue-elegance-suit","label":"Sky Blue Elegance Suit \u2014 Design","section":"collections","garment_id":"MS-149","garment_name":"Sky Blue Elegance Suit"},"/contact/":{"id":"contact","label":"Contact Mr Sewing Fashion","section":"contact"},"/customer-information/":{"id":"customer-information","label":"Service Information & Options","section":"customer-information"},"/delivery-and-collection/":{"id":"delivery-and-collection","label":"Delivery, Collection & Storage","section":"delivery-and-collection"},"/faq/":{"id":"faq","label":"Tailoring FAQs for Kigali Clients","section":"faq"},"/guides/fabrics/":{"id":"guides/fabrics","label":"Fabric Guide","section":"guides"},"/guides/fabrics/americano/":{"id":"guides/fabrics/americano","label":"Americano Collection","section":"guides"},"/guides/fabrics/cotton/":{"id":"guides/fabrics/cotton","label":"Cotton Collection","section":"guides"},"/guides/fabrics/linen/":{"id":"guides/fabrics/linen","label":"Linen Collection","section":"guides"},"/guides/fabrics/polyester/":{"id":"guides/fabrics/polyester","label":"Polyester Collection","section":"guides"},"/guides/fabrics/star/":{"id":"guides/fabrics/star","label":"Star Collection","section":"guides"},"/guides/fabrics/super/":{"id":"guides/fabrics/super","label":"Super Collection","section":"guides"},"/guides/fabrics/wool/":{"id":"guides/fabrics/wool","label":"Wool Collection","section":"guides"},"/loyalty-program/":{"id":"loyalty-program","label":"Loyalty Program","section":"loyalty-program"},"/mensuits/":{"id":"mensuits","label":"Men's Suits in Kigali","section":"mensuits"},"/mensuits/double-breasted/":{"id":"mensuits/double-breasted","label":"Men's Double-Breasted Suits","section":"mensuits"},"/mensuits/kaunda/":{"id":"mensuits/kaunda","label":"Men's Kaunda Suits","section":"mensuits"},"/mensuits/single-breasted/":{"id":"mensuits/single-breasted","label":"Men's Single-Breasted Suits","section":"mensuits"},"/mensuits/three-piece/":{"id":"mensuits/three-piece","label":"Men's Three-Piece Suits","section":"mensuits"},"/mensuits/tuxedos-formalwear/":{"id":"mensuits/tuxedos-formalwear","label":"Men's Tuxedos & Formalwear","section":"mensuits"},"/our-work/":{"id":"our-work","label":"Tailoring Portfolio in Kigali","section":"our-work"},"/our-work/blue-jacket-black-trousers/":{"id":"our-work/blue-jacket-black-trousers","label":"Blue Jacket, Dark Foundation","section":"our-work"},"/our-work/cobalt-blue-suit/":{"id":"our-work/cobalt-blue-suit","label":"Cobalt Blue Suit","section":"our-work"},"/our-work/light-grey-and-navy/":{"id":"our-work/light-grey-and-navy","label":"Light Grey & Navy Contrast","section":"our-work"},"/our-work/off-white-graduation-suit/":{"id":"our-work/off-white-graduation-suit","label":"Off-White Graduation Suit","section":"our-work"},"/our-work/soft-ivory-tailoring/":{"id":"our-work/soft-ivory-tailoring","label":"Soft Ivory Tailoring","section":"our-work"},"/services/alterations/":{"id":"services/alterations","label":"Clothing Alterations & Repairs in Kigali","section":"services","service":"alterations"},"/services/custom-tailoring/":{"id":"services/custom-tailoring","label":"Custom Tailoring & Clothing in Kigali, Rwanda","section":"services","service":"custom-tailoring"},"/services/garment-care/":{"id":"services/garment-care","label":"Garment Care & Cleaning in Kigali","section":"services","service":"garment-care"},"/services/mobile-fitting/":{"id":"services/mobile-fitting","label":"Mobile Tailoring & Styling in Kigali","section":"services","service":"mobile-fitting"},"/services/vip/":{"id":"services/vip","label":"VIP Styling & Garment Assistance in Kigali","section":"services","service":"vip"},"/suits/":{"id":"suits","label":"Suits in Kigali, Rwanda","section":"suits"},"/womensuits/":{"id":"womensuits","label":"Women's Suits in Kigali","section":"womensuits"},"/womensuits/double-breasted/":{"id":"womensuits/double-breasted","label":"Women's Double-Breasted Suits","section":"womensuits"},"/womensuits/single-breasted/":{"id":"womensuits/single-breasted","label":"Women's Single-Breasted Suits","section":"womensuits"},"/womensuits/skirt-suits/":{"id":"womensuits/skirt-suits","label":"Women's Skirt Suits","section":"womensuits"},"/womensuits/three-piece/":{"id":"womensuits/three-piece","label":"Women's Three-Piece Suits","section":"womensuits"},"/faq/custom-tailoring/":{"id":"faq/custom-tailoring","label":"Custom Tailoring","section":"faq","faq_topic":"custom-tailoring"},"/faq/wedding-tailoring/":{"id":"faq/wedding-tailoring","label":"Wedding & Civil Wedding Tailoring","section":"faq","faq_topic":"wedding-tailoring"},"/faq/graduation-tailoring/":{"id":"faq/graduation-tailoring","label":"Graduation Tailoring","section":"faq","faq_topic":"graduation-tailoring"},"/faq/mobile-fitting/":{"id":"faq/mobile-fitting","label":"Mobile Fitting","section":"faq","faq_topic":"mobile-fitting"},"/faq/alterations/":{"id":"faq/alterations","label":"Alterations & Refinements","section":"faq","faq_topic":"alterations"},"/faq/express-tailoring/":{"id":"faq/express-tailoring","label":"Express Tailoring","section":"faq","faq_topic":"express-tailoring"},"/faq/garment-care/":{"id":"faq/garment-care","label":"Mr Sewing Garment Care","section":"faq","faq_topic":"garment-care"},"/faq/collections-designs/":{"id":"faq/collections-designs","label":"Collections & Design Requests","section":"faq","faq_topic":"collections-designs"},"/faq/measurements-fittings/":{"id":"faq/measurements-fittings","label":"Measurements & Fittings","section":"faq","faq_topic":"measurements-fittings"},"/faq/prices-packages-payments/":{"id":"faq/prices-packages-payments","label":"Prices, Suit Packages & Payments","section":"faq","faq_topic":"prices-packages-payments"},"/faq/booking-visiting/":{"id":"faq/booking-visiting","label":"Booking, Locations & Visiting","section":"faq","faq_topic":"booking-visiting"},"/faq/production-delivery/":{"id":"faq/production-delivery","label":"Production, Delivery & Collection","section":"faq","faq_topic":"production-delivery"},"/faq/cancellations-changes/":{"id":"faq/cancellations-changes","label":"Cancellations, Refunds & Order Changes","section":"faq","faq_topic":"cancellations-changes"},"/faq/privacy-photographs/":{"id":"faq/privacy-photographs","label":"Privacy & Customer Photographs","section":"faq","faq_topic":"privacy-photographs"},"/enquiry-received/":{"id":"enquiry-received","label":"Request Status","section":"enquiry-status"}},"services":{"custom-tailoring":"Custom Tailoring","alterations":"Clothing Alterations & Repairs","garment-care":"Garment Care & Cleaning","mobile-fitting":"Mobile Tailoring, Styling & Event Assistance","vip":"VIP Services"}}};
  if(!config)return;
  const official=()=>['mrsewingfashion.com','www.mrsewingfashion.com'].includes(location.hostname.toLowerCase());
  const topLevel=window.top===window;
  const consentKey='mrsewing:measurement-consent:v2',attrKey='mrsewing:measurement-attribution:v1',pendingKey='mrsewing:measurement-pending:v1';
+ const receiptKey='mrsewing:measurement-receipt:v1',deliveredKey='mrsewing:measurement-delivered:v1',receiptRoute='/enquiry-received/';
  const allowedServices=new Set(['custom-tailoring','alterations','garment-care','mobile-fitting','vip','shop']);
  const known=new Set(['page_view','service_view','design_view','design_selection','fabric_selection','request_started','request_step_completed','request_submission_failed','email_contact_click',...config.conversions.filter(c=>c.enabled).map(c=>c.event)]);
  const ttl=config.attribution.ttlMs,pendingTtl=config.attribution.pendingEventTtlMs;
@@ -14,7 +15,7 @@
  function initialContextSafe(vendor){try{const u=new URL(initialURL);if(u.hash)return false;for(const[k,v]of [...u.searchParams]){if(k.startsWith('utm_')){if(!config.attribution.keys.includes(k)||!campaignValue(k,v))return false;u.searchParams.delete(k);}}return safeURL(u.href,vendor);}catch{return false;}}
  const received=new Set(),sentGoogle=new Set(),sentMeta=new Set(),pageIds={};
  let localStore,sessionStore;try{localStore=window.localStorage;}catch{}try{sessionStore=window.sessionStorage;}catch{}
- let currentChoice=null,choiceSignature,consentEpoch=0,syncingConsent=false,localDenied=false,attributionRevoked=false,gtmStarted=false,googleLoaded=false,googleReady=false,banner=null,firstPageId=null;
+ let currentChoice=null,choiceSignature,consentEpoch=0,syncingConsent=false,localDenied=false,attributionRevoked=false,gtmStarted=false,googleLoaded=false,googleReady=false,banner=null,firstPageId=null,handoffScheduled=false;
  const uid=()=>{try{return crypto.randomUUID();}catch{return null;}};
  const store=(storage,key,value)=>{try{storage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
  const read=(storage,key)=>{try{return JSON.parse(storage.getItem(key)||'null');}catch{return null;}};
@@ -25,7 +26,7 @@
   return c;
  }
  function sameConsent(value){return(value?.consentRevision??null)===(currentChoice?.revision??null);}
- function clearMeasurementStores(){remove(sessionStore,attrKey);remove(sessionStore,pendingKey);}
+ function clearMeasurementStores(){remove(sessionStore,attrKey);remove(sessionStore,pendingKey);remove(sessionStore,receiptKey);remove(sessionStore,deliveredKey);handoffScheduled=false;}
  function notifyConsent(granted){
   if(!granted){
    // Before GTM consumes its queue, discard optional events accepted earlier.
@@ -91,6 +92,7 @@
  }
  function canTrack(vendor){
   if(!topLevel||!official()||!consentGranted()||privateDocument()||!initialContextSafe(vendor)||!safeURL(location.href,vendor))return false;
+  if(location.pathname===receiptRoute&&!receiptState())return false;
   // SDKs can read referrers independently; never rely only on custom URL fields.
   if(document.referrer){
    try{const r=new URL(document.referrer);if(r.hash)return false;
@@ -139,8 +141,53 @@
   if(Number.isInteger(raw.step)&&raw.step>=1&&raw.step<=6)value.step=raw.step;
   return value;
  }
+ const successEvents=new Set(['quote_request_success','lead_form_success']);
+ function deliveryRows(){
+  const rows=read(sessionStore,deliveredKey);
+  return Array.isArray(rows)?rows.filter(row=>row&&sameConsent(row)&&row.time<=Date.now()&&Date.now()-row.time<pendingTtl&&successEvents.has(row.eventName)&&typeof row.eventId==='string').slice(-40):[];
+ }
+ function restoreDelivery(value){
+  if(!successEvents.has(value.eventName))return;
+  const row=deliveryRows().find(row=>row.eventName===value.eventName&&row.eventId===value.eventId),key=value.eventName+':'+value.eventId;
+  if(row?.google)sentGoogle.add(key);if(row?.meta)sentMeta.add(key);
+ }
+ function rememberDelivery(value,vendor){
+  if(!successEvents.has(value.eventName)||!consentGranted())return;
+  const rows=deliveryRows(),old=rows.find(row=>row.eventName===value.eventName&&row.eventId===value.eventId);
+  const row=old||{eventName:value.eventName,eventId:value.eventId,time:Date.now(),consentRevision:currentChoice?.revision??null};
+  row[vendor]=true;if(!old)rows.push(row);store(sessionStore,deliveredKey,rows.slice(-40));
+ }
+ function reportingContext(value={}){
+  if(!official()||!consentGranted()||(!canTrack('google')&&!canTrack('meta')))return{};
+  const settings=config.reporting||{},page=settings.pages?.[location.pathname],params={};
+  if(page){
+   for(const[from,to]of[['id','public_page_id'],['label','public_page_name'],['section','page_section'],['garment_id','garment_id'],['garment_name','garment_name'],['faq_topic','faq_topic']]){
+    if(typeof page[from]==='string'&&page[from].length<=180)params[to]=page[from];
+   }
+  }
+  const service=allowedServices.has(value.service)?value.service:allowedServices.has(page?.service)?page.service:null;
+  if(service){params.service=service;if(typeof settings.services?.[service]==='string')params.service_name=settings.services[service];}
+  const channels={whatsapp_contact_click:'whatsapp',website_call_click:'telephone',email_contact_click:'email',directions_click:'directions'};
+  if(channels[value.eventName])params.contact_channel=channels[value.eventName];
+  const attr=read(sessionStore,attrKey);
+  if(attr&&sameConsent(attr)&&attr.time<=Date.now()&&Date.now()-attr.time<ttl){
+   const source={google:'google',facebook:'facebook',fb:'facebook',instagram:'instagram',ig:'instagram',youtube:'youtube'};
+   const medium={cpc:'paid_search',ppc:'paid_search',paid_search:'paid_search',paid_social:'paid_social',social:'social',organic:'organic',referral:'referral'};
+   const values=attr.values||{},src=String(values.utm_source||'').toLowerCase(),med=String(values.utm_medium||'').toLowerCase();
+   if(source[src])params.traffic_source=source[src];if(medium[med])params.traffic_medium=medium[med];
+   // Unknown campaign words can identify people. Report only identities that
+   // already exist in the approved public page/service taxonomy, never raw text.
+   if(values.utm_campaign){
+    const ids=new Set([...Object.values(settings.pages||{}).map(row=>row.id),...Object.keys(settings.services||{})]);
+    if(ids.has(values.utm_campaign))params.campaign_public_id=values.utm_campaign;
+    else params.campaign_label_status='unmapped';
+   }
+  }
+  return params;
+ }
  function deliver(value,onGoogleComplete){
-  const key=value.eventName+':'+value.eventId;let sent=false;
+  restoreDelivery(value);
+  const key=value.eventName+':'+value.eventId;let sent=sentGoogle.has(key)||sentMeta.has(key);
   if(config.gtm.productionEnabled&&config.googleAds.enabled&&canTrack('google')&&!sentGoogle.has(key)){
    startGoogle();
    // The shared choice may have changed before its storage event reaches us.
@@ -148,16 +195,17 @@
    window.dataLayer.push({event:value.eventName,event_id:value.eventId,mr_measurement_allowed:true,mr_consent_google:true,
     ...(value.eventName==='whatsapp_contact_click'&&typeof onGoogleComplete==='function'?{eventCallback:onGoogleComplete,eventTimeout:500}:{}),
     ...(value.service?{service:value.service}:{}),...(value.kind?{request_kind:value.kind}:{}),
-    ...(value.fabricPreference?{fabric_preference:value.fabricPreference}:{}),...(value.step?{request_step:value.step}:{})});
-   sent=true;}
+    ...(value.fabricPreference?{fabric_preference:value.fabricPreference}:{}),...(value.step?{request_step:value.step}:{}),...reportingContext(value)});
+   rememberDelivery(value,'google');sent=true;}
   }
   if(canTrack('meta')&&!sentMeta.has(key)){
-   sentMeta.add(key);window.dispatchEvent(new CustomEvent('mrsewing:customer-event',{detail:Object.freeze(value)}));sent=true;
+   sentMeta.add(key);window.dispatchEvent(new CustomEvent('mrsewing:customer-event',{detail:Object.freeze(value)}));rememberDelivery(value,'meta');sent=true;
   }
   return sent;
  }
  function flush(){
   if(!consentGranted())return;
+  renderReceipt();
   const epoch=consentEpoch;
   const queue=read(sessionStore,pendingKey);remove(sessionStore,pendingKey);
   if(!Array.isArray(queue))return;
@@ -197,7 +245,7 @@
   else if(u.protocol==='mailto:'&&u.pathname.toLowerCase()===config.contact.email.toLowerCase())interaction('email_contact_click',event);
   else if(config.contact.directionsURLs.includes(u.href))interaction('directions_click',event);
  },true);
- window.MrCustomerTracking=Object.freeze({consentGranted,expandedConsentGranted,publicPageKey,canTrack,externalTracking:official(),signal});
+ window.MrCustomerTracking=Object.freeze({consentGranted,expandedConsentGranted,publicPageKey,canTrack,reportingContext,externalTracking:official(),signal});
  function localSignals(){
   document.addEventListener('mrsewing:designselected',()=>relay({eventName:'design_selection',eventId:uid()}));
   document.addEventListener('mrsewing:fabricpreference',e=>relay({eventName:'fabric_selection',eventId:uid(),fabricPreference:e.detail?.choice==='now'?'choose':e.detail?.choice}));
@@ -209,9 +257,45 @@
  window.addEventListener('mrsewing:whatsapp-click',e=>signal({eventName:'whatsapp_contact_click',eventId:e.detail?.eventId},e.detail?.onGoogleComplete));
  window.addEventListener('mrsewing:enquiry-accepted',e=>{
   const d=e.detail;if(d?.outcome!=='provider_accepted'||!['quotation','consultation','product'].includes(d.kind)||!allowedServices.has(d.service))return;
-  signal({eventName:d.kind==='quotation'&&d.service==='custom-tailoring'?'quote_request_success':'lead_form_success',eventId:d.eventId,service:d.service,kind:d.kind});
+  const value={eventName:d.kind==='quotation'&&d.service==='custom-tailoring'?'quote_request_success':'lead_form_success',eventId:d.eventId,service:d.service,kind:d.kind};
+  if(signal(value)&&!d.embedded)handoffAccepted(value);
  });
+ function receiptState(){
+  const row=read(sessionStore,receiptKey),value=minimal(row?.value);
+  return row?.accepted===true&&sameConsent(row)&&row.time<=Date.now()&&Date.now()-row.time<pendingTtl&&value&&successEvents.has(value.eventName)?{...row,value}:null;
+ }
+ function renderReceipt(){
+  if(location.pathname!==receiptRoute||!official()||!consentGranted())return;
+  const row=receiptState();if(!row)return;
+  const heading=document.querySelector('[data-enquiry-receipt-heading]'),message=document.querySelector('[data-enquiry-receipt-message]'),note=document.querySelector('[data-enquiry-receipt-note]');
+  if(!heading||!message)return;
+  heading.textContent='Request Submitted for Review';
+  if(row.value.kind==='quotation'&&row.value.service==='custom-tailoring'){
+   message.textContent='Thank you. Mr Sewing Fashion will review your request and contact you through WhatsApp or by phone about your quotation.';
+   if(note)note.textContent='Your order and requested completion date are not yet confirmed.';
+  }else if(row.value.kind==='consultation'){
+   message.textContent='The submission service accepted your consultation request for review. This does not confirm an appointment, service, order or quotation. Our team will review your preferences.';
+   if(note)note.textContent='No appointment, service, order or quotation is confirmed by submitting.';
+  }else{
+   message.textContent='The submission service accepted your request. This is not confirmation of an order, appointment, production start, payment or refund approval. Our team will review the details.';
+   if(note)note.textContent='No order, appointment, payment or refund is confirmed by submitting.';
+  }
+ }
+ function handoffAccepted(value){
+  if(handoffScheduled||!topLevel||!official()||!consentGranted()||!privateDocument()||value.service==='shop')return;
+  if(!store(sessionStore,receiptKey,{accepted:true,time:Date.now(),value:minimal(value),consentRevision:currentChoice?.revision??null}))return;
+  const schedule=window.setTimeout;if(typeof schedule!=='function')return;
+  handoffScheduled=true;const epoch=consentEpoch;
+  schedule(()=>{
+   if(!consentGranted()||epoch!==consentEpoch||!receiptState())return;
+   // This is an actual neutral top-level document, never a hidden vendor frame.
+   // Referrer policy prevents SDKs learning the preceding private form URL.
+   const link=document.createElement('a');link.href=receiptRoute;link.referrerPolicy='no-referrer';link.rel='noreferrer';link.hidden=true;
+   document.body.appendChild(link);link.click();
+  },0);
+ }
  function pageEvents(){
+  if(location.pathname===receiptRoute)return; // Status views are not new leads/page visits.
   if(!firstPageId)firstPageId=uid();if(firstPageId)signal({eventName:'page_view',eventId:firstPageId});
   const service=location.pathname.match(/^\/services\/(custom-tailoring|alterations|garment-care|mobile-fitting|vip)\/$/)?.[1];
   if(service)signal({eventName:'service_view',eventId:pageIds.service||(pageIds.service=uid()),service});

@@ -18,3 +18,7 @@
 @media(min-width:768px){.showroom-v3 .show-introduction{padding-block:34px 14px}.showroom-v3 .show-grid{gap:28px 22px}.show-workmanship{font-size:11px}}
 
 .gallery-information-links,.design-information-links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:24px}.design-information-links{max-width:450px}.design-information-links .home-text-link{font-size:12px;color:#66501c}.design-thumbnails noscript nav{display:flex;flex-wrap:wrap;gap:10px}.design-thumbnails:has(noscript){flex-wrap:wrap}
+
+/* Reserve the enhanced controls before deferred JS runs. No-JS keeps the
+   original photograph-first fallback; invisible controls cannot take focus. */
+html.js .show-controls[hidden]{display:grid!important;visibility:hidden}
