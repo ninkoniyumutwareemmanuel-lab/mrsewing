@@ -210,21 +210,21 @@
           "id": "1",
           "title": "Loyalty",
           "paragraphs": [
-            "A 3% discount begins with the second separate qualifying suit purchase."
+            "{{policyProgrammeLoyalty}}"
           ]
         },
         {
           "id": "2",
           "title": "Referral customer discount",
           "paragraphs": [
-            "An eligible new referred customer receives 2% off qualifying suits in their first qualifying order. Referral attribution and edge-case procedures are not fully published; confirm participation and eligibility with the team before relying on a benefit."
+            "{{policyProgrammeReferralCustomer}}"
           ]
         },
         {
           "id": "3",
           "title": "Referrer commission",
           "paragraphs": [
-            "The approved rate is 6,000 RWF per qualifying suit in the referred customer’s first qualifying order, subject to the approved commission conditions. Attribution, verification and payment procedures require confirmation; this page does not promise automatic eligibility or a payout date."
+            "{{policyProgrammeReferrerCommission}}"
           ]
         },
         {
@@ -232,14 +232,14 @@
           "title": "Bulk and group",
           "paragraphs": [
             "{{policyBulk}}",
-            "Group: 3% for qualifying suit orders placed together by at least two customers, subject to the documented request conditions. Ask the team to confirm those request conditions before ordering."
+            "{{policyProgrammeGroup}}"
           ]
         },
         {
           "id": "5",
           "title": "How customer discounts combine",
           "paragraphs": [
-            "Customer discounts do not stack on the same suit. Use the single highest eligible customer discount. Referral commission is separate from the customer’s discount."
+            "{{policyProgrammeDiscountCombination}}"
           ]
         },
         {

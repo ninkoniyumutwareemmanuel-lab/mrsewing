@@ -122,7 +122,12 @@ class CustomTailoringTests(unittest.TestCase):
         for path in paths:
             with self.subTest(path=path):
                 before = subprocess.check_output(['git', 'show', '9b8f4439ebae4310badc74a9a8a28094e4e651e6:' + path], cwd=ROOT)
-                self.assertEqual((ROOT / path).read_bytes(), before)
+                if path == '_data/customer-policy-facts.json':
+                    current = json.loads((ROOT / path).read_text())
+                    current.pop('programmes', None)  # All previously approved facts remain exact.
+                    self.assertEqual(current, json.loads(before))
+                else:
+                    self.assertEqual((ROOT / path).read_bytes(), before)
 
 
 if __name__ == '__main__':

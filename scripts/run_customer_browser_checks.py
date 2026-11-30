@@ -32,6 +32,10 @@ CHECKS = [
     ('navigation', 'tests/customer_navigation.spec.cjs', 'artifacts/navigation'),
     ('ads-sitelinks', 'tests/final_release_sitelinks.cjs', 'artifacts/ads-sitelinks'),
     ('tracking', 'tests/tracking_browser.cjs', 'artifacts/tracking'),
+    ('consent-tabs', 'tests/tracking_consent_tabs.cjs', 'artifacts/consent-tabs'),
+    ('validation-consistency', 'tests/validation-consistency.spec.cjs', 'artifacts/validation-consistency'),
+    ('shop-quantity-parity', 'tests/shop-quantity-parity.spec.cjs', 'artifacts/shop-quantity-parity'),
+    ('shop-email-parity', 'tests/shop-email-parity.spec.cjs', 'artifacts/shop-email-parity'),
 ]
 
 

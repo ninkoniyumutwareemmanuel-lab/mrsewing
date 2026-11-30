@@ -14,13 +14,57 @@
  function initialContextSafe(vendor){try{const u=new URL(initialURL);if(u.hash)return false;for(const[k,v]of [...u.searchParams]){if(k.startsWith('utm_')){if(!config.attribution.keys.includes(k)||!campaignValue(k,v))return false;u.searchParams.delete(k);}}return safeURL(u.href,vendor);}catch{return false;}}
  const received=new Set(),sentGoogle=new Set(),sentMeta=new Set(),pageIds={};
  let localStore,sessionStore;try{localStore=window.localStorage;}catch{}try{sessionStore=window.sessionStorage;}catch{}
- let memoryChoice=null,gtmStarted=false,banner=null,firstPageId=null;
+ let currentChoice=null,choiceSignature,consentEpoch=0,syncingConsent=false,localDenied=false,attributionRevoked=false,gtmStarted=false,googleLoaded=false,googleReady=false,banner=null,firstPageId=null;
  const uid=()=>{try{return crypto.randomUUID();}catch{return null;}};
  const store=(storage,key,value)=>{try{storage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
  const read=(storage,key)=>{try{return JSON.parse(storage.getItem(key)||'null');}catch{return null;}};
  const remove=(storage,key)=>{try{storage.removeItem(key);}catch{}};
- function consentGranted(){const c=memoryChoice||read(localStore,consentKey);return c?.version===2&&c.choice==='accepted';}
- function expandedConsentGranted(){const c=memoryChoice||read(localStore,consentKey);return consentGranted()&&c?.scope==='public-activity-v2';}
+ function validChoice(c){
+  if(!c||c.version!==2||!['accepted','declined'].includes(c.choice)||(c.scope!==undefined&&typeof c.scope!=='string'))return null;
+  if(c.revision!==undefined&&(typeof c.revision!=='string'||!/^[A-Za-z0-9-]{1,80}$/.test(c.revision)))return null;
+  return c;
+ }
+ function sameConsent(value){return(value?.consentRevision??null)===(currentChoice?.revision??null);}
+ function clearMeasurementStores(){remove(sessionStore,attrKey);remove(sessionStore,pendingKey);}
+ function notifyConsent(granted){
+  if(!granted){
+   // Before GTM consumes its queue, discard optional events accepted earlier.
+   // Keep bootstrap/configuration and consent commands; keep sent IDs as well.
+   if(!googleLoaded&&Array.isArray(window.dataLayer)){
+    for(let n=window.dataLayer.length-1;n>=0;n--){
+     const row=window.dataLayer[n];
+     if(row?.event==='mr_measurement_ready'||(known.has(row?.event)&&row.mr_measurement_allowed===true&&row.mr_consent_google===true))window.dataLayer.splice(n,1);
+    }
+    googleReady=false;
+   }
+   window.dataLayer=window.dataLayer||[];window.dataLayer.push({mr_measurement_allowed:false,mr_consent_google:false});
+  }
+  consentCommand(granted);
+  window.dispatchEvent(new CustomEvent('mrsewing:tracking-consent',{detail:{granted}}));
+ }
+ function syncConsent(){
+  // Persistence is authoritative, including removal, malformed data and loss of
+  // storage access. A cached acceptance must never outlive a shared withdrawal.
+  const choice=localDenied?null:validChoice(read(localStore,consentKey));
+  const signature=choice?JSON.stringify([choice.choice,choice.scope||null,choice.revision||null]):'none';
+  if(syncingConsent||signature===choiceSignature)return choice;
+  const previous=currentChoice,initialized=choiceSignature!==undefined;
+  currentChoice=choice;choiceSignature=signature;consentEpoch++;syncingConsent=true;
+  try{
+   // A replaced acceptance may hide withdrawal/reacceptance while a page was
+   // suspended. Keep sent IDs, but never recover that page's old pending data.
+   if(initialized||choice?.choice!=='accepted'){
+    if(previous?.choice==='accepted')attributionRevoked=true;
+    clearMeasurementStores();if(initialized&&(previous?.choice==='accepted'||choice?.choice!=='accepted'))notifyConsent(false);
+   }
+   if(choice?.choice==='accepted'){
+    notifyConsent(true);captureAttribution();startGoogle();pageEvents();flush();
+   }
+  }finally{syncingConsent=false;}
+  return syncConsent(); // Reconcile a change made during a synchronous callback.
+ }
+ function consentGranted(){return syncConsent()?.choice==='accepted';}
+ function expandedConsentGranted(){const c=syncConsent();return c?.choice==='accepted'&&c.scope==='public-activity-v2';}
  const metaPublicRoutes=new Set([...config.publicReferrerPaths,...["/faq/prices-packages-payments/","/faq/express-tailoring/","/faq/booking-visiting/","/faq/custom-tailoring/","/faq/wedding-tailoring/","/faq/graduation-tailoring/","/faq/mobile-fitting/","/faq/alterations/","/faq/garment-care/","/faq/collections-designs/","/faq/measurements-fittings/","/faq/production-delivery/","/faq/cancellations-changes/","/faq/privacy-photographs/"]]);
  function publicPageKey(){return metaPublicRoutes.has(location.pathname)&&!privateDocument()?location.pathname:null;}
  function campaignValue(key,value){
@@ -57,9 +101,11 @@
   return true;
  }
  function captureAttribution(){
-  if(!topLevel||!official()||!consentGranted())return;
+  if(!topLevel||!official()||!consentGranted()||attributionRevoked)return;
   const previous=read(sessionStore,attrKey);
-  let values=previous&&previous.time<=Date.now()&&Date.now()-previous.time<ttl?previous.values:{};
+  if(previous&&!sameConsent(previous)){remove(sessionStore,attrKey);attributionRevoked=true;return;}
+  const retained=previous&&sameConsent(previous)&&previous.time<=Date.now()&&Date.now()-previous.time<ttl;
+  let values=retained?previous.values:{};
   if(!values||typeof values!=='object')values={};
   values=Object.fromEntries(Object.entries(values).filter(([k,v])=>config.attribution.keys.includes(k)&&campaignValue(k,v)));
   const url=new URL(location.href);let changed=false;
@@ -68,19 +114,21 @@
    // Campaign labels can contain customer-supplied words; keep them off SDK URLs.
    if(key.startsWith('utm_')&&url.searchParams.has(key)&&!privateDocument()){url.searchParams.delete(key);changed=true;}
   }
-  if(Object.keys(values).length)store(sessionStore,attrKey,{time:previous?.time&&Date.now()-previous.time<ttl?previous.time:Date.now(),values});
+  if(Object.keys(values).length)store(sessionStore,attrKey,{time:retained?previous.time:Date.now(),values,consentRevision:currentChoice?.revision??null});
   else remove(sessionStore,attrKey);
   if(changed)try{history.replaceState(history.state,'',url.pathname+url.search+url.hash);}catch{}
  }
  function command(){window.dataLayer=window.dataLayer||[];window.dataLayer.push(arguments);}
  function consentCommand(granted){granted=granted&&official();command('consent','update',{ad_storage:granted?'granted':'denied',ad_user_data:granted?'granted':'denied',ad_personalization:'denied',analytics_storage:'denied'});}
  function startGoogle(){
-  if(gtmStarted||!canTrack('google')||!config.gtm.productionEnabled)return;
-  gtmStarted=true;window.dataLayer=window.dataLayer||[];
-  window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
-  const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(config.gtm.containerId);
-  script.referrerPolicy='no-referrer';document.head.appendChild(script);
-  window.dataLayer.push({event:'mr_measurement_ready',mr_measurement_allowed:true,mr_consent_google:true});
+  if(!canTrack('google')||!config.gtm.productionEnabled)return;
+  window.dataLayer=window.dataLayer||[];
+  if(!gtmStarted){
+   gtmStarted=true;window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+   const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtm.js?id='+encodeURIComponent(config.gtm.containerId);
+   script.onload=()=>{googleLoaded=true;};script.referrerPolicy='no-referrer';document.head.appendChild(script);
+  }
+  if(!googleReady&&canTrack('google')){googleReady=true;window.dataLayer.push({event:'mr_measurement_ready',mr_measurement_allowed:true,mr_consent_google:true});}
  }
  function minimal(raw){
   if(!raw||!known.has(raw.eventName)||typeof raw.eventId!=='string'||!/^[A-Za-z0-9-]{5,80}$/.test(raw.eventId))return null;
@@ -94,12 +142,14 @@
  function deliver(value,onGoogleComplete){
   const key=value.eventName+':'+value.eventId;let sent=false;
   if(config.gtm.productionEnabled&&config.googleAds.enabled&&canTrack('google')&&!sentGoogle.has(key)){
-   startGoogle();sentGoogle.add(key);
+   startGoogle();
+   // The shared choice may have changed before its storage event reaches us.
+   if(canTrack('google')){sentGoogle.add(key);
    window.dataLayer.push({event:value.eventName,event_id:value.eventId,mr_measurement_allowed:true,mr_consent_google:true,
     ...(value.eventName==='whatsapp_contact_click'&&typeof onGoogleComplete==='function'?{eventCallback:onGoogleComplete,eventTimeout:500}:{}),
     ...(value.service?{service:value.service}:{}),...(value.kind?{request_kind:value.kind}:{}),
     ...(value.fabricPreference?{fabric_preference:value.fabricPreference}:{}),...(value.step?{request_step:value.step}:{})});
-   sent=true;
+   sent=true;}
   }
   if(canTrack('meta')&&!sentMeta.has(key)){
    sentMeta.add(key);window.dispatchEvent(new CustomEvent('mrsewing:customer-event',{detail:Object.freeze(value)}));sent=true;
@@ -107,21 +157,28 @@
   return sent;
  }
  function flush(){
+  if(!consentGranted())return;
+  const epoch=consentEpoch;
   const queue=read(sessionStore,pendingKey);remove(sessionStore,pendingKey);
-  if(!Array.isArray(queue)||!consentGranted())return;
+  if(!Array.isArray(queue))return;
   const remaining=[];
   for(const row of queue){
-   if(!row||row.time>Date.now()||Date.now()-row.time>pendingTtl)continue;
-   const value=minimal(row.value);if(value&&!deliver(value))remaining.push({time:row.time,value});
+   if(!consentGranted()||epoch!==consentEpoch)return;
+   if(!row||!sameConsent(row)||row.time>Date.now()||Date.now()-row.time>pendingTtl)continue;
+   const value=minimal(row.value);if(value){
+    if(deliver(value))received.add(value.eventName+':'+value.eventId);
+    else remaining.push({time:row.time,value,consentRevision:currentChoice?.revision??null});
+   }
   }
-  if(remaining.length)store(sessionStore,pendingKey,remaining.slice(-30));
+  if(remaining.length&&consentGranted()&&epoch===consentEpoch)store(sessionStore,pendingKey,remaining.slice(-30));
  }
  function signal(raw,onGoogleComplete){
   const value=minimal(raw);if(!value||!consentGranted()||!official()||!topLevel)return false;
+  const epoch=consentEpoch;
   const key=value.eventName+':'+value.eventId;if(received.has(key))return false;received.add(key);
-  if(!deliver(value,onGoogleComplete)&&['quote_request_success','lead_form_success','whatsapp_contact_click','website_call_click','directions_click'].includes(value.eventName)){
-   const old=read(sessionStore,pendingKey),queue=Array.isArray(old)?old.filter(x=>x&&x.time<=Date.now()&&Date.now()-x.time<pendingTtl):[];
-   queue.push({time:Date.now(),value});store(sessionStore,pendingKey,queue.slice(-30));
+  if(!deliver(value,onGoogleComplete)&&consentGranted()&&epoch===consentEpoch&&['quote_request_success','lead_form_success','whatsapp_contact_click','website_call_click','directions_click'].includes(value.eventName)){
+   const old=read(sessionStore,pendingKey),queue=Array.isArray(old)?old.filter(x=>x&&sameConsent(x)&&x.time<=Date.now()&&Date.now()-x.time<pendingTtl):[];
+   queue.push({time:Date.now(),value,consentRevision:currentChoice?.revision??null});store(sessionStore,pendingKey,queue.slice(-30));
   }
   return true;
  }
@@ -162,11 +219,10 @@
  }
  function close(){banner?.remove();banner=null;}
  function choose(choice){
-  const was=consentGranted();memoryChoice={version:2,choice,scope:'public-activity-v2'};const persisted=store(localStore,consentKey,memoryChoice);if(!persisted&&choice==='declined')remove(localStore,consentKey);close();
-  consentCommand(choice==='accepted');
-  window.dispatchEvent(new CustomEvent('mrsewing:tracking-consent',{detail:{granted:choice==='accepted'}}));
-  if(choice==='accepted'){captureAttribution();startGoogle();pageEvents();flush();}
-  else{remove(sessionStore,attrKey);remove(sessionStore,pendingKey);if(was&&(persisted||read(localStore,consentKey)?.choice!=='accepted'))location.reload();}
+  const persisted=store(localStore,consentKey,{version:2,choice,scope:'public-activity-v2',revision:uid()||String(Date.now())});
+  // If a browser refuses persistence, optional transports fail closed while
+  // essential forms, selections and contact links continue on the current page.
+  localDenied=!persisted;if(choice==='declined'){clearMeasurementStores();if(!persisted)remove(localStore,consentKey);}close();syncConsent();
  }
  function openPreferences(){
   close();banner=document.createElement('section');banner.className='mr-tracking-consent';banner.setAttribute('role','region');banner.setAttribute('aria-label','Advertising cookie preferences');
@@ -185,11 +241,25 @@
   if(official()||preview||stage){
    const manage=document.createElement('button');manage.type='button';manage.className='mr-cookie-manage';manage.textContent='Cookie preferences';manage.addEventListener('click',openPreferences);
    (document.querySelector('#site-footer,footer,.homepage-footer')||document.body).append(manage);
-   if((!read(localStore,consentKey)||(consentGranted()&&!expandedConsentGranted()))&&!privateDocument()&&(official()||preview))openPreferences();
+   if((!validChoice(read(localStore,consentKey))||(consentGranted()&&!expandedConsentGranted()))&&!privateDocument()&&(official()||preview))openPreferences();
   }
-  captureAttribution();
-  if(consentGranted()){consentCommand(true);window.dispatchEvent(new CustomEvent('mrsewing:tracking-consent',{detail:{granted:true}}));startGoogle();pageEvents();flush();}
+  syncConsent();
  }
+ window.addEventListener('storage',event=>{
+  if((event.storageArea&&event.storageArea!==localStore)||(event.key!==null&&event.key!==consentKey))return;
+  localDenied=false;
+  // Read the latest shared value, but do not miss an intervening withdrawal
+  // when several storage notifications were queued while this page was frozen.
+  let changed;try{changed=validChoice(JSON.parse(event.newValue||'null'));}catch{}
+  if(changed?.choice!=='accepted'){
+   if(currentChoice?.choice==='accepted')attributionRevoked=true;
+   clearMeasurementStores();notifyConsent(false);choiceSignature=undefined;
+  }
+  syncConsent();
+ });
+ window.addEventListener('focus',syncConsent);
+ window.addEventListener('pageshow',syncConsent);
+ document.addEventListener('visibilitychange',syncConsent);
  command('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
  command('set','allow_enhanced_conversions',false);command('set','allow_ad_personalization_signals',false);command('set','ads_data_redaction',true);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ready,{once:true});else ready();

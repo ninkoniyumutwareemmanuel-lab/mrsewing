@@ -255,7 +255,7 @@
     {
       "slug": "prices-packages-payments",
       "title": "Prices, Suit Packages & Payments",
-      "description": "Cotton base prices, standard contents, included items, quotations and payment stages.",
+      "description": "Suit quotations, Tier / Quality, standard contents, included items and payment stages.",
       "destination": "/services/custom-tailoring/",
       "icon": "receipt",
       "questions": [
@@ -454,7 +454,7 @@
     },
     "tailoring-next": {
       "question": "Where can I find payment and package information?",
-      "answer": "See <a href=\"/faq/prices-packages-payments/#suit-balance\">Prices, Suit Packages &amp; Payments</a> for the advance, balance before suit cleaning and delivery, standard contents and Cotton prices. Agree the quotation and arrangements directly before proceeding.",
+      "answer": "See <a href=\"/faq/prices-packages-payments/#suit-balance\">Prices, Suit Packages &amp; Payments</a> for the advance, balance before suit cleaning and delivery, standard contents and suit quotations by Tier / Quality. Agree the quotation and arrangements directly before proceeding.",
       "keywords": []
     },
     "wedding-options": {
@@ -727,7 +727,7 @@
     },
     "cotton-prices": {
       "question": "What are the starting prices for suits?",
-      "answer": "{{policySuitPrices}} See the <a href=\"/guides/fabrics/\">Fabric Guide</a> for the approved fabric tiers and photographs.",
+      "answer": "{{policySuitPrices}} See the <a href=\"/guides/fabrics/\">Fabric Guide</a> for fabric collections, materials, patterns and colours.",
       "keywords": [
         "prices",
         "tiers",

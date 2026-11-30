@@ -123,12 +123,22 @@ class SuitHomepageTests(unittest.TestCase):
         shell = json.loads((ROOT / '_data/site-shell.json').read_text())
         self.assertEqual(shell['serviceNavigation'], ['custom-tailoring', 'suits', 'alterations', 'garment-care'])
         self.assertEqual(shell['destinations']['suits']['href'], '/suits/')
-        for path in ['_data/customer-policy-facts.json', '_data/suit-package-prices.json', '_data/tuxedo-package-prices.json', '_data/policy-documents.json', '_data/customer-request-backend.json', '_data/shop-products.json', '_data/meta-pixel.json', '_templates/customer-tracking.js', '_templates/enquiry-measurement.js']:
+        for path in ['_data/customer-policy-facts.json', '_data/suit-package-prices.json', '_data/tuxedo-package-prices.json', '_data/policy-documents.json', '_data/customer-request-backend.json', '_data/shop-products.json', '_data/meta-pixel.json', '_templates/enquiry-measurement.js']:
             with self.subTest(path=path):
                 # The independently reviewed tracking controller is retained
                 # exactly; this rebuild does not introduce tracking changes.
                 baseline = '21ae37f0c5592805c0652f4ad81bef2db1c16061' if path == '_templates/customer-tracking.js' else '37834f86'
-                self.assertEqual((ROOT / path).read_bytes(), subprocess.check_output(['git', 'show', baseline + ':' + path], cwd=ROOT))
+                before = subprocess.check_output(['git', 'show', baseline + ':' + path], cwd=ROOT)
+                if path == '_data/customer-policy-facts.json':
+                    current = json.loads((ROOT / path).read_text())
+                    current.pop('programmes', None)  # Programme parity has its own focused regression.
+                    self.assertEqual(current, json.loads(before))
+                else:
+                    self.assertEqual((ROOT / path).read_bytes(), before)
+
+    def test_authorized_consent_repair_preserves_authorities_and_privacy_contracts(self):
+        from tracking_scope_preservation import assert_tracking_authorities_preserved
+        assert_tracking_authorities_preserved(self)
 
     def test_shop_review_opt_in_preserves_preview_auth_and_disabled_writes_tracking(self):
         path = '_data/rebuild-preview.json'

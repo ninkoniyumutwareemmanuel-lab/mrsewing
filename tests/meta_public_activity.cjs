@@ -7,15 +7,15 @@ function image(id){
  return{complete:true,naturalWidth:400,closest:()=>card,matches:()=>true,querySelectorAll:()=>[],get src(){throw Error('Image URLs must never be read');}};
 }
 function scenario({host='mrsewingfashion.com',expanded=true,safe=true,granted=true,path='/collections/',publicRoute=true,observers=true}={}){
- const listeners={},docListeners={},scripts=[],intervals=new Map(),grid={};let now=0,sequence=0,images=[image('MS-031')],intersection,mutation;
+ const listeners={},docListeners={},scripts=[],intervals=new Map(),grid={},consumed=[];let now=0,sequence=0,images=[image('MS-031')],intersection,mutation;
  const window={innerHeight:1000,scrollY:950,addEventListener(name,fn){(listeners[name]??=[]).push(fn);},MrCustomerTracking:{consentGranted:()=>granted,expandedConsentGranted:()=>expanded,canTrack:()=>safe,publicPageKey:()=>publicRoute?path:null}};window.top=window;
  const document={head:{appendChild:node=>scripts.push(node)},createElement:tag=>({tag}),addEventListener:(name,fn)=>{docListeners[name]=fn;},querySelectorAll:()=>images,getElementById:id=>id==='design-grid'?grid:null,visibilityState:'visible',documentElement:{scrollHeight:2000}};
  class Intersection{constructor(callback){this.callback=callback;this.targets=new Set();this.disconnected=false;intersection=this;}observe(img){this.targets.add(img);}unobserve(img){this.targets.delete(img);}disconnect(){this.disconnected=true;this.targets.clear();}}
  class Mutation{constructor(callback){this.callback=callback;this.disconnected=false;mutation=this;}observe(node,options){assert.equal(node,grid);assert.equal(options.childList,true);assert.equal(options.subtree,true);}disconnect(){this.disconnected=true;}}
  const context={window,document,location:{hostname:host,pathname:path,search:''},crypto:{randomUUID:()=>`activity-${++sequence}`},URLSearchParams,Date:{now:()=>now},setInterval:fn=>{intervals.set(++sequence,fn);return sequence;},clearInterval:id=>intervals.delete(id),...(observers?{IntersectionObserver:Intersection,MutationObserver:Mutation}:{})};
  vm.runInNewContext(source,context);
- function consent(value){granted=value;for(const fn of listeners['mrsewing:tracking-consent']||[])fn({detail:{granted:value}});}
- const tracks=()=>Array.from(window.fbq?.queue||[],row=>Array.from(row)).filter(row=>row[0]==='trackCustom');
+ function consent(value){granted=value;for(const fn of listeners['mrsewing:tracking-consent']||[])fn({detail:{granted:value}});if(window.fbq&&!window.fbq.callMethod){consumed.push(...Array.from(window.fbq.queue,row=>Array.from(row)));window.fbq.queue.length=0;window.fbq.callMethod=function(){consumed.push(Array.from(arguments));};}}
+ const tracks=()=>consumed.filter(row=>row[0]==='trackCustom');
  return{window,document,scripts,tracks,consent,get images(){return images;},get intersection(){return intersection;},get mutation(){return mutation;},setSafe:value=>{safe=value;},setExpanded:value=>{expanded=value;},tick(ms){now+=ms;for(const fn of [...intervals.values()])fn();},intersect(img,ratio=1){if(intersection?.targets.has(img)&&!intersection.disconnected)intersection.callback([{target:img,isIntersecting:ratio>0,intersectionRatio:ratio}]);},replace(next){const old=images;images=next;if(mutation&&!mutation.disconnected)mutation.callback([{removedNodes:old,addedNodes:next}]);}};
 }
 for(const options of[{expanded:false},{safe:false},{granted:false},{host:'mrsewing-staging.pages.dev'},{publicRoute:false}]){

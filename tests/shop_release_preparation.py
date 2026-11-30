@@ -99,9 +99,22 @@ class ShopReleasePreparationTests(unittest.TestCase):
         staged, _ = projection(mode='staging')
         self.assertIn('data-shop-whatsapp-form', staged['shop/sky-blue-elegance-suit/index.html'].decode())
 
+    def test_authorized_owned_email_fix_preserves_other_shop_receiving_rules(self):
+        # TECH-005 authorizes customer email parity, not publication/stock,
+        # prices, referral processing or provider changes. Protect those exact
+        # source regions alongside the behavioral invalid/valid email matrix.
+        current = (ROOT / 'functions/_lib/shop-handler.js').read_text()
+        previous = subprocess.check_output(['git', 'show', '7808a5a1:functions/_lib/shop-handler.js'], cwd=ROOT, text=True)
+        prefix = '  if (c.botcheck) throw Error("Request could not be confirmed.");'
+        self.assertEqual(current[:current.index(prefix)+len(prefix)], previous[:previous.index(prefix)+len(prefix)])
+        begin, end = '  const customer =', '  if (\n    customer["Email Address"]'
+        self.assertEqual(current[current.index(begin):current.index(end)], previous[previous.index(begin):previous.index(end)])
+        suffix = '  if (body.kind === "referral")'
+        self.assertEqual(current[current.index(suffix):], previous[previous.index(suffix):])
+
     def test_existing_shop_data_and_receiving_functions_remain(self):
         for name in ['_data/shop-products.json', '_data/shop-public-enquiries.json', 'functions/api/shop-request.js',
-                     'functions/_lib/shop-handler.js', 'functions/_lib/shop-runtime.js', 'functions/shop/[[path]].js']:
+                     'functions/_lib/shop-runtime.js', 'functions/shop/[[path]].js']:
             self.assertEqual((ROOT / name).read_bytes(), subprocess.check_output(['git', 'show', '7808a5a1:' + name], cwd=ROOT), name)
         terms = 'terms-and-conditions/current/index.html'
         legal_body = lambda source: re.search(r'<main\b[^>]*>(.*?)</main>', source, re.S)[1]

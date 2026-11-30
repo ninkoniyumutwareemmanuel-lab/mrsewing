@@ -41,9 +41,10 @@ def wrap(route,title,description,body,pending=False,gallery=False):
  return with_offer(html)
 def landing(gender,designs):
  from build_collections import picture,SIZES
+ from service_information import tailoring_payment_notice
  title=label(gender);route=landing_route(gender)
  description="Explore men's custom suit styles with Mr Sewing Fashion in Kigali. Compare single-breasted, double-breasted, three-piece, Kaunda and formalwear references for work, weddings and other occasions." if gender=='men' else "Explore women's tailored suits with Mr Sewing Fashion in Kigali. Compare single-breasted, double-breasted, skirt-suit and three-piece references for professional clothing, ceremonies and personal occasions."
- body='<header class="suit-intro">'+breadcrumb([('Suits',BASE),(title,None)])+'<h1>'+escape(title)+'</h1><p>'+escape(description)+'</p><p>Choose a style to browse designs, or start a quotation with your own requirements. Each garment is assessed individually.</p>'+request_actions(gender)+'</header><section aria-labelledby="suit-styles-heading"><h2 id="suit-styles-heading">Explore Suit Styles</h2><div class="suit-category-grid">'
+ body='<header class="suit-intro">'+breadcrumb([('Suits',BASE),(title,None)])+'<h1>'+escape(title)+'</h1><p>'+escape(description)+'</p><p>Choose a style to browse designs, or start a quotation with your own requirements. Each garment is assessed individually.</p>'+tailoring_payment_notice()+request_actions(gender)+'</header><section aria-labelledby="suit-styles-heading"><h2 id="suit-styles-heading">Explore Suit Styles</h2><div class="suit-category-grid">'
  for n,c in enumerate(c for c in categories() if c['gender']==gender):
   refs=references(c,designs);cover=refs[0] if refs else None
   photo=picture({**cover['images'][0],'position':'50% 0%'},eager=n==0).replace(SIZES,'(min-width: 700px) 560px, 100vw') if cover else '<div class="suit-photo-pending"><span>Reference photograph pending</span></div>'

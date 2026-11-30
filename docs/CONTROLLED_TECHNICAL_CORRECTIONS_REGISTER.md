@@ -1,0 +1,34 @@
+# Controlled technical correction register
+
+Reviewed baseline: `6936bbad5dd8275cb19ee42154b3dc3e80c7d806`.
+Authorized branch: `phase1/customer-journey-repairs`. Main, live hosting, advertising accounts/budgets and unrelated features are protected. Current reference: `2026-11-30-01`.
+
+This is a sanitized developer index. Detailed proofs, audit reports, source decisions and private preview credentials remain outside publicly deployed assets. Statuses below distinguish implementation, local test evidence and unavailable external verification.
+
+| ID | Authorized work | Current state |
+|---|---|---|
+| NAV-001 | Correct all13 shared-information topic links under root base URL; real authenticated mobile/desktop clicks | CORRECTED / local native Worker PASS: all13 mobile touch taps and13 desktop clicks through synthetic secure-cookie authentication; hosted origin unverified |
+| PAY-001 | Clear existing lower-advance summary on Custom Tailoring | CORRECTED / visible scoped summary PASS; full policy unchanged centrally |
+| PAY-002 | Matching concise summary on men's/women's advertising landings | CORRECTED / both generated landing notices visible before browsing/enquiry actions; mobile/desktop PASS |
+| PAY-003 | Preserve70/30, individual approval, domesticStandard eligibility, entirebalancewithin3calendardays, feasibility,Express exclusion and overdue/cancellation conditions | PRESERVED / all eligibility, feasibility, deadlines, Express exclusion and overdue/cancellation safeguards PASS; no new programme |
+| TS-CONSENT-001 | Across-tab withdrawal/lifecycle/queue privacy and reacceptance, preserving identifiers/events/dedup and essential controls | CORRECTED / source and actual Chromium lifecycle/tab/BFCache/mock-SDK queue proofs PASS; no actual platform traffic |
+| TECH-005 | Frontend/ownedAPI validation parity, current required/conditional/security/provider-failure handling | CORRECTED / owned frontend/API conditional/request-boundary matrix and rejection tests PASS; external provider/inbox and production API deployment separately unverified |
+| CONTENT-001 | Tier1–4 classifications | REVIEWED / three misleading FAQ descriptions corrected; numeric tier/fabric mapping not invented. R37 ordinary tiers retained; current Premium/Standard groups are distinct. |
+| CONTENT-002 | Complimentary cleaning entitlement/eligibility | REVIEWED / R37 cleaning entitlements retained; no newer approved count/window found. Redemption mechanics remain unprovided. |
+| CONTENT-003 | Collection gifts | REVIEWED / R37 gift types retained; no newer approved replacement found. Multi-suit quantities remain quotation-confirmed, not multiplied. |
+| CONTENT-004 | Loyalty discounts | REVIEWED / R13 recorded loyalty3% from second separate qualifying purchase retained; now shared-source programme data. |
+| CONTENT-005 | Referral discounts | REVIEWED / R13 recorded new-customer2% first-qualifying-order benefit retained; now shared-source programme data. |
+| CONTENT-006 | Referral commissions | REVIEWED / R13 recorded6,000RWF commission after completion/full-payment/handover retained; no new payout promise. Seven-day deadline remains unverified/withheld. |
+| CONTENT-007 | Bulk/group/family benefits and restrictions | REVIEWED / latest scoped bulk/group/under12 child conditions retained; old discretionary child wording superseded. Group data shared; mixed allocation procedures remain unprovided. |
+
+Unrelated audit findings remain outside this correction authorization. No visual redesign, new payment programme, native uploads, additional conversions or new business arrangements are activated. Current effective Terms/privacy/media/Shop publication controls remain intact.
+
+Remaining production gates: actual Cloudflare revision/CI, actual provider and authorized inbox receipt, external Google/Meta/GTM/GSC evidence, and separately reviewed production artifact/hosting/API compatibility. The new frontend requires its matching validated backend; do not blindly merge the authenticated private Worker into Main or the API host. Mocked acceptance is not actual delivery/receipt. No production release is authorized.
+
+Verification scope: final configured Python/Node checks plus22 browser groups, native authenticated NAV/PAY checks and protected-runtime/consent focused evidence are retained privately. Google/Meta transports and provider endpoints are mocked; no actual enquiries, conversions or account changes. Programme consolidation preserves all340 tracked HTML files exactly versus the already-corrected candidate; current effective Terms and every pre-existing fact remain semantically identical. Existing loyalty SEO copy is a separately reviewed, unchanged mirror with a source-drift guard, not automatically rewritten by changing a programme value.
+
+The original company handbook archive and referral operating reference remain unavailable. Recorded explicit R13/R35/R37 owner directives govern unchanged benefits; newer architecture masters supply no new rates. Source gaps are not silently treated as new approvals. Outstanding benefit decisions: any new fabric-tier mapping, cleaning redemption steps, multi-suit gift quantity rules, referral payout/attribution details, group procedures and mixed family/bulk allocation. No new programme is activated. Detailed authority matrix and route evidence remain private.
+
+The authorized handoff is protected staging only. A Git push requests the existing deployment workflow; actual Cloudflare revision/CI must not be marked PASS without origin/provider evidence. Do not merge this private Worker into Main or the production API host. Stop for consolidated owner review.
+
+Final local evidence:38 configured Python test programs plus5 generation/check commands PASS,17 configured Node programs PASS,22 configured browser groups PASS, native authenticated13touch/13desktop topic actions and6payment notices PASS, protected-runtime9groups PASS, focused consent16groups PASS,8modified JavaScript syntax checks PASS, Python compilation PASS, PDF page-image check PASS. Full build and --check PASS; six Ads routes,70eligible canonical sitemap routes, private noindex/security and generated-source consistency preserved. No real submissions or advertising events were generated. Historical missing command paths and superseded snapshot/harness failures are recorded privately with their actual dispositions.

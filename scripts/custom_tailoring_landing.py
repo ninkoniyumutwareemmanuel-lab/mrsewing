@@ -56,6 +56,7 @@ def render(service, hero):
     from public_content import public_texts
     from service_options import render as options, related_cards
     from service_homepages import hero as service_hero, faq_section
+    from service_information import tailoring_payment_notice
 
     data = content_data()
     policy = facts()
@@ -77,6 +78,7 @@ def render(service, hero):
         ('International custom orders', str(payments['internationalCustomAdvancePercent']) + '%', 'Of the agreed quotation before production; shipping is confirmed separately.')
     ]
     conditions = '<div class="tailoring-hub-fact-grid">' + ''.join('<article class="tailoring-hub-fact"><h3>' + text(title) + '</h3><strong>' + text(value) + '</strong>' + paragraph(description) + '</article>' for title, value, description in facts_rows) + '</div>'
+    conditions += tailoring_payment_notice(policy)
     # Preserve old section anchors while sharing the full rules from one hub.
     targets = {'service-info-timing':'standard', 'payment-arrangements':'payments',
                'service-info-charges':'after-hours', 'service-info-international':'payments',

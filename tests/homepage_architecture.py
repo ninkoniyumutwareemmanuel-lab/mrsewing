@@ -101,11 +101,20 @@ class HomepageArchitectureTests(unittest.TestCase):
         self.assertEqual(form(output), form(old('index.html')))
         # Selection navigation is intentionally moved to the real Suits parent;
         # behavioral suites retain its payload/state/expiry protections.
-        for filename in ('_templates/homepage-corrective.js', '_templates/customer-tracking.js', '_templates/enquiry-measurement.js', '_templates/whatsapp-consent.js', '_data/customer-policy-facts.json', '_data/selected-design-request-config.json'):
+        for filename in ('_templates/homepage-corrective.js', '_templates/enquiry-measurement.js', '_templates/whatsapp-consent.js', '_data/customer-policy-facts.json', '_data/selected-design-request-config.json'):
             path = ROOT / filename
             if path.is_file():
                 baseline = TRACKING_BASELINE if filename == '_templates/customer-tracking.js' else BASELINE
-                self.assertEqual(path.read_text(), old(filename, baseline), filename)
+                if filename == '_data/customer-policy-facts.json':
+                    current = json.loads(path.read_text())
+                    current.pop('programmes', None)  # Approved output-preserving CONTENT consolidation.
+                    self.assertEqual(current, json.loads(old(filename, baseline)), filename)
+                else:
+                    self.assertEqual(path.read_text(), old(filename, baseline), filename)
+        # TS-CONSENT-001 authorizes the controller fix; retain exact authority
+        # and unrelated privacy/event contracts plus behavioral regression suites.
+        from tracking_scope_preservation import assert_tracking_authorities_preserved
+        assert_tracking_authorities_preserved(self)
         tracking = json.loads((ROOT / '_data/advertising-measurement.json').read_text())
         previous = json.loads(old('_data/advertising-measurement.json'))
         self.assertEqual(tracking.pop('publicReferrerPaths'), previous.pop('publicReferrerPaths') + ['/suits/', '/customer-information/', '/delivery-and-collection/'] + ['/guides/fabrics/'+slug+'/' for slug in ['super','americano','wool','star','linen','polyester','cotton']])

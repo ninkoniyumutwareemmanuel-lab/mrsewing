@@ -49,8 +49,15 @@ const result={scope:'Actual browser with local pages under synthetic official ho
  assert.equal(vendor.length,beforeBooking);assert.equal(await page.evaluate(()=>dataLayer.filter(x=>['appointment_confirmed','quote_request_success','lead_form_success'].includes(x.event)).length),0);
  result.checks.push({name:'booking/date/time preferences are enquiries only; appointment conversion and SDKs remain inactive',status:'PASS'});
  await page.goto('https://mrsewingfashion.com/contact/',{waitUntil:'load'});
- await page.getByRole('button',{name:'Cookie preferences',exact:true}).click();const reloaded=page.waitForNavigation({waitUntil:'load'});await page.getByRole('button',{name:'Reject',exact:true}).click();await reloaded;const before=vendor.length;
- await page.reload({waitUntil:'load'});assert.equal(vendor.length,before);result.checks.push({name:'withdrawal and reload do not restart SDKs',status:'PASS'});
+ await page.evaluate(()=>{window.__qaWithdrawalKept=true;const input=document.createElement('input');input.id='qa-preserved-input';input.value='Synthetic draft';document.querySelector('main').append(input);});
+ await page.getByRole('button',{name:'Cookie preferences',exact:true}).click();await page.getByRole('button',{name:'Reject',exact:true}).click();
+ await page.waitForFunction(()=>window.MrCustomerTracking?.consentGranted()===false);
+ assert.equal(await page.evaluate(()=>window.__qaWithdrawalKept),true,'withdrawal keeps the current document');
+ assert.equal(await page.locator('#qa-preserved-input').inputValue(),'Synthetic draft','essential entries survive withdrawal');
+ const before=vendor.length,queued=await page.evaluate(()=>dataLayer.filter(x=>x.event==='quote_request_success').length);
+ assert.equal(await page.evaluate(()=>MrCustomerTracking.signal({eventName:'quote_request_success',eventId:'withdrawn-synthetic-success'})),false);
+ assert.equal(await page.evaluate(()=>dataLayer.filter(x=>x.event==='quote_request_success').length),queued);
+ await page.reload({waitUntil:'load'});assert.equal(vendor.length,before);result.checks.push({name:'withdrawal preserves entries, blocks later signals and reload does not restart SDKs',status:'PASS'});
  const content=await page.locator('main').innerText();assert(content.length>20);
  await ctx.close();
  const stage=await b.newContext();let stageVendors=0;await stage.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin===BASE)return r.continue();if(['www.googletagmanager.com','connect.facebook.net'].includes(u.hostname))stageVendors++;return r.abort();});const stagePage=await stage.newPage();await stagePage.goto(BASE+'/?tracking_preview=1');assert.equal(stageVendors,0);await stage.close();

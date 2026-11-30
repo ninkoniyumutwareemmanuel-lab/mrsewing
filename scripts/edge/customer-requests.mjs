@@ -11,10 +11,10 @@ function permittedHost(request,env){const h=new URL(request.url).hostname;return
 function fail(status,message){throw Object.assign(Error(message),{status});}
 export function validateFields(raw,{selectedSuit=false}={}){
  if(!raw||Array.isArray(raw)||typeof raw!=='object')fail(400,'Invalid request fields.');
- const data={};for(const k of selectedSuit?[...allowed,'Country','Delivery Location / Address','Requested Completion Date','Requested Completion Time','Requested Completion Time Zone']:allowed)if(raw[k]!==undefined){if(typeof raw[k]!=='string'||raw[k].length>4000||/\u0000/.test(raw[k]))fail(400,'Invalid field length or value.');data[k]=raw[k].trim();}
+ const data={};for(const k of selectedSuit?[...allowed,'Country','Delivery Location / Address','Requested Completion Date','Requested Completion Time','Requested Completion Time Zone']:allowed)if(raw[k]!==undefined){if(typeof raw[k]!=='string'||raw[k].length>4000||/\u0000/.test(raw[k])||k==='Email Address'&&/[\r\n]/.test(raw[k]))fail(400,'Invalid field length or value.');data[k]=raw[k].trim();}
  if(!data['Full Name']||data['Full Name'].length>160||(!selectedSuit&&!data['Customer Message'])||!data.Location||data.Location.length>(selectedSuit?500:160))fail(400,selectedSuit?'Complete your full name and delivery location.':'Complete name, location and message.');
  if(!/^[+\d\s().-]{7,40}$/.test(data['Phone Number']||'')||!/^\d{7,15}$/.test((data['Phone Number']||'').replace(/\D/g,'')))fail(400,'Enter a valid phone number.');
- if(data['Email Address']&&(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data['Email Address'])||data['Email Address'].length>254))fail(400,'Enter a valid email address.');
+ if(data['Email Address']&&(!/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/.test(data['Email Address'])||data['Email Address'].length>254))fail(400,'Enter a valid email address.');
  if(!services.includes(data.Service)||!selectedSuit&&!['Standard Priority','Express Priority'].includes(data['Order Priority']))fail(400,'Choose a valid service and priority.');
  if(selectedSuit&&(data.Service!=='Custom Tailoring & Suits'||data['Design Order Type']!=='Standard Order'||!data['Design Reference']))fail(400,'Selected suit validation applies only to approved website-design tailoring.');
  if(!/^\d{1,4}$/.test(data.Quantity||'')||+data.Quantity<1)fail(400,'Enter a valid garment quantity.');

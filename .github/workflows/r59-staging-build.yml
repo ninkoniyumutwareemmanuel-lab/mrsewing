@@ -48,6 +48,10 @@ jobs:
           python tests/custom_tailoring_architecture.py
           python tests/service_options.py
           python tests/service_information.py
+          python tests/nav_payment_corrections.py
+          python tests/tracking_scope_preservation.py
+          python tests/content_authority_corrections.py
+          python tests/programme_policy_consistency.py
           python tests/seo_architecture_completion.py --rendered
           python tests/rebuild_gallery_guides.py
           python tests/shop_completion.py
@@ -94,6 +98,7 @@ jobs:
           node tests/quotation-completion-validation.mjs
           node tests/direct-suit-validation.mjs
           node tests/service-request-validation.mjs
+          node tests/validation-consistency.mjs
       - name: Verify the recovered fabric catalogue payload
         run: node tests/recovery_fabric_validation.mjs
       - name: Verify draft Shop request rejection
@@ -108,11 +113,12 @@ jobs:
           node tests/prelaunch_tracking_contacts.cjs
           node tests/enquiry_measurement.cjs
           node tests/tracking_privacy.cjs
+          node tests/tracking_consent.cjs
           node tests/meta_event_adapter.cjs
           node tests/meta_public_activity.cjs
       - name: Install Chromium browser QA
         run: |
-          npm install --no-save --no-package-lock playwright@1.56.1 axe-core@4.14.0
+          npm install --no-save --no-package-lock playwright@1.56.1 axe-core@4.14.0 miniflare@5.20261104.0-beta
           npx playwright install --with-deps chromium
       - name: Test staging-designed local browser at four widths
         run: |
@@ -120,6 +126,8 @@ jobs:
           # Use the same loopback Pages simulation as local release QA.
           python tests/preview_server.py --port 8020 > /tmp/r59-http.log 2>&1 &
           python scripts/run_customer_browser_checks.py
+      - name: Verify authenticated topic navigation and payment notices
+        run: REVIEW_ARTIFACTS=artifacts/nav-pay-corrections node tests/nav_payment_corrections.cjs
       - name: Save browser review screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -145,6 +153,11 @@ jobs:
             artifacts/browser-checks/
             artifacts/ads-sitelinks/
             artifacts/tracking/
+            artifacts/consent-tabs/
+            artifacts/validation-consistency/
+            artifacts/shop-quantity-parity/
+            artifacts/shop-email-parity/
+            artifacts/nav-pay-corrections/
           if-no-files-found: ignore
       - name: Verify generated outputs are committed for this exact event
         run: |

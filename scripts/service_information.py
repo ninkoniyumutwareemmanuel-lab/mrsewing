@@ -41,6 +41,29 @@ def links(department=None, topics=None):
     return '<nav class="service-information-links" aria-label="Shared service information">' + ''.join(anchor_link(key, rows[key]['title']) for key in topics) + '</nav>'
 
 
+def tailoring_payment_notice(policy=None):
+    """Concise PAY-001/002 editorial projection, with full conditions at the hub.
+
+    Authority: customer-policy-facts.json policyDomesticPayment and the existing
+    policyFlexibleAdvance, owner-approved 25 November 2026 (latestPolicyApproval).
+    The latter legacy key does not activate the newer Flexible Advance proposal.
+    Its scope/deadline are unstructured approved prose: this single paraphrase
+    deliberately avoids parsing prose or creating another commercial schedule.
+    """
+    payments = (policy if policy is not None else facts())['payments']
+    advance = str(payments['domesticCustomAdvancePercent']) + '%'
+    balance = str(payments['domesticCustomBalancePercent']) + '%'
+    ordinary = ('Ordinary domestic tailoring normally requires a ' + advance + ' advance and the remaining '
+                + balance + ' at completion, before release or delivery. For standard suits, the balance is due after tailoring '
+                'completion, before final cleaning and release.')
+    exception = ('Eligible domestic Standard custom tailoring may request an individually approved advance below '
+                 + advance + ', subject to operational and financial feasibility and confirmed order conditions. '
+                 'The entire outstanding balance is due within three calendar days of the initial payment, even '
+                 'if the garment is unfinished. This exception is unavailable for Express orders.')
+    return ('<div class="tailoring-payment-notice"><p>' + escape(ordinary) + '</p><p>' + escape(exception)
+            + '</p><p>' + anchor_link('payments', 'Read full payment, exception & overdue conditions') + '</p></div>')
+
+
 def render_hub():
     config = configuration()
     texts = public_texts(facts()['texts'])
@@ -54,7 +77,8 @@ def render_hub():
         return ''.join('<p>' + escape(texts[key]) + '</p>' for key in keys)
 
     body = '<div class="service-information-hub"><section class="release-intro"><p class="home-eyebrow">Plan Your Service</p><h1>' + escape(config['title']) + '</h1><p>' + escape(config['description']) + '</p></section>'
-    body += '<nav class="service-hub-topics" aria-label="Service information topics">' + ''.join('<a href="#' + row['id'] + '">' + escape(row['title']) + '</a>' for row in config['sections']) + '</nav>'
+    # Clean pages retain a root base URL. A bare #topic would resolve to Home.
+    body += '<nav class="service-hub-topics" aria-label="Service information topics">' + ''.join('<a href="' + escape(config['route'] + '#' + row['id'], quote=True) + '">' + escape(row['title']) + '</a>' for row in config['sections']) + '</nav>'
     for row in config['sections']:
         body += '<section class="release-section service-hub-section" aria-labelledby="' + row['id'] + '">'
         body += ''.join('<span class="legacy-anchor" id="' + alias + '" aria-hidden="true"></span>' for alias in row.get('legacyAnchors', []))

@@ -43,6 +43,7 @@ function applySharedPreference(fields,value){
 function customerRequirements(raw,{city}={}){
  if(!raw||Array.isArray(raw)||typeof raw!=='object')throw Error('Invalid request fields.');
  const required=(key,max)=>{const value=raw[key];if(typeof value!=='string'||!value.trim()||value.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value))throw Error('Complete '+key.toLowerCase()+'.');return value.trim();};
+ for(const [key,max]of [['Full Name',160],['Phone Number',40],['Email Address',254]]){const value=raw[key];if(value!==undefined&&(typeof value!=='string'||value.length>max||/[\u0000-\u001f\u007f]/.test(value)))throw Error('Review '+key.toLowerCase()+'.');}
  const country=required('Country',160),delivery=city===undefined?required('Delivery Location / Address',500):'',date=required('Requested Completion Date',10),time=required('Requested Completion Time',5);
  const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
  if(!match)throw Error('Enter a valid requested completion date.');
@@ -68,10 +69,11 @@ export async function handleSelected(request,key,fetcher=fetch,now=Date.now()){
  }else{
  const v2=body.quotationDetails===undefined?null:validateQuotationDetails(body.quotationDetails,body.fields||{},now),special=v2?.mode==='special',direct=v2?.mode==='direct-suit';
  if(body.fields?.Service!=='Custom Tailoring & Suits'||body.fields?.['Design Order Type']!==(direct?'Direct Suit Enquiry':special?'Special Order':'Standard Order')||!special&&!direct&&(!body.fields?.['Design Reference']||!body.fields?.['Selected Photograph URL']))throw Error('Choose the tailoring order and complete its requirements.');
+ // Location components are validated separately; applyQuotationDetails rebuilds their full combined label.
  if(direct){
   if(body.selections!==undefined||body.files!==undefined||body.attachments!==undefined||['Design Reference','Selected Photograph URL','Selected Photograph URLs','Design Image','Design Link','Portfolio Reference','Selected Designs'].some(name=>body.fields[name]))throw Error('Direct suit enquiries use your requirements or design advice, not website selections or file attachments.');
   const order=directSuitOrderFields(body.fields),raw=customerRequirements(body.fields,{city:v2.city});
-  fields=validateFields({...raw,Location:v2.city+', '+v2.country,Quantity:order.quantity,'Customer Message':order.description||'Direct suit enquiry','Order Priority':'Standard Priority'});
+  fields=validateFields({...raw,Location:v2.city,Quantity:order.quantity,'Customer Message':order.description||'Direct suit enquiry','Order Priority':'Standard Priority'});
   for(const name of ['Order Priority','After-hours Request','Fabric Preferences','Preferred Date','Preferred Time','Design Reference','Design Name','Design Link','Design Image','Selected Photograph URL','Portfolio Reference','Garment Type','Other Garment','Suit Category','Suit Category Reference'])delete fields[name];
   fields.Country=raw.Country;fields['Requested Completion Date']=raw['Requested Completion Date'];fields['Requested Completion Time']=raw['Requested Completion Time'];fields['Requested Completion Time Zone']=TIME_ZONE;
   fields['Suit Audience']=order.audienceLabel;fields['Suit Type']=order.typeLabel;fields['Suit Style']=order.styleLabel;fields['Design Assistance']=order.referenceLabel;fields['Design Description']=order.description;fields['Additional Information']=order.additional;fields['Total Garments']=order.quantity;fields['Selected Design Count']='0';
@@ -83,7 +85,7 @@ export async function handleSelected(request,key,fetcher=fetch,now=Date.now()){
  }else if(special){
   if(body.selections!==undefined||body.fields?.['Design Reference']||body.fields?.['Selected Photograph URL']||body.fields?.['Portfolio Reference'])throw Error('Special Tailoring uses your garment description, not selected website photographs.');
   const order=specialOrderFields(body.fields),raw=customerRequirements(body.fields,{city:v2.city});
-  fields=validateFields({...raw,Location:v2.city+', '+v2.country,Quantity:order.quantity,'Customer Message':order.description,'Order Priority':'Standard Priority'});
+  fields=validateFields({...raw,Location:v2.city,Quantity:order.quantity,'Customer Message':order.description,'Order Priority':'Standard Priority'});
   for(const name of ['Order Priority','After-hours Request','Fabric Preferences','Preferred Date','Preferred Time','Design Reference','Design Name','Design Link','Design Image','Selected Photograph URL','Portfolio Reference','Garment Type','Other Garment'])delete fields[name];
   fields.Country=raw.Country;fields['Requested Completion Date']=raw['Requested Completion Date'];fields['Requested Completion Time']=raw['Requested Completion Time'];fields['Requested Completion Time Zone']=TIME_ZONE;
   fields['Garment Type']=order.label;if(order.other)fields['Other Garment']=order.other;fields['Design Description']=order.description;fields['Additional Information']=order.additional;fields['Total Garments']=order.quantity;fields['Selected Design Count']='0';

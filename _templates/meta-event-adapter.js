@@ -170,6 +170,11 @@
  window.addEventListener('mrsewing:tracking-consent',event=>{
   try{
    if(event.detail?.granted===false){
+    // A delayed SDK must never replay events queued before withdrawal. Keep
+    // configuration/consent calls and the seen IDs, so regrant cannot resend.
+    if(state.initialized&&typeof window.fbq?.callMethod!=='function'&&Array.isArray(window.fbq?.queue)){
+     for(let n=window.fbq.queue.length-1;n>=0;n--)if(['track','trackCustom'].includes(window.fbq.queue[n]?.[0]))window.fbq.queue.splice(n,1);
+    }
     if(state.initialized&&state.granted){window.fbq('consent','revoke');state.granted=false;}
     if(engagementTimer){clearInterval(engagementTimer);engagementTimer=null;}engagementMs=0;
     if(photoObserver){photoObserver.disconnect();photoObserver=null;}

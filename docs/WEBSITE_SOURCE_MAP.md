@@ -154,3 +154,17 @@ Latest scope/reference: `.github/customer-content-reference/versions/2026-11-29-
 | FAQ search | scripts/faq_help.py + service_information.search_entries |Shared hub section model supplies searchable approved answers; old FAQ IDs and deep links retained |
 
 Run complete build then --check; service_information/service_options +SEO/site-shell/Shop/media/legal/security/regression suites, service-request server validation and existing browser runner (now includes adaptive service requests and gallery/guide completion). CI verifies exact event output, never auto-commits or pushes. Business changes require source approval and new dated references. Future production needs separate owner authorization, real provider/hosting/account verification and rollback plan; do not copy the authenticated rebuild Worker/configuration into Main. Keep private keys, masters, reports and screenshots outside the deployed allowlist.
+
+## Controlled correction phase — reviewed6936bbad
+
+Work is now in a separate checkout on the actual protected branch `phase1/customer-journey-repairs`; the previous reviewed worktree and all earlier work remain preserved. The latest `2026-11-30-01` reference and `docs/CONTROLLED_TECHNICAL_CORRECTIONS_REGISTER.md` narrow implementation to NAV/PAY/consent/validation corrections plus evidence-first CONTENT001–007 review.
+
+- `scripts/service_information.py`: fully route-qualified topic links and one concise, source-attributed tailoring payment notice; full rules stay in the hub. S01 and men's/women's renderers reuse the notice.
+- `_templates/customer-tracking.js` and the narrow Meta adapter revocation handler: same-origin consent storage/lifecycle synchronization, revision-bound pending/attribution data, delayed-SDK queue withdrawal and existing identifier/event/dedup protections.
+- Existing customer/quotation/commerce controllers and owned API validators: active/inactive field and request-boundary consistency; no new API/provider/business rule or Shop publication.
+- Focused NAV/PAY, across-tab consent and frontend/API matrix regressions supplement the full established suite. Scope-preservation tests protect unchanged policies, identifiers, privacy/event definitions, metadata and publication settings.
+- `_data/customer-faqs.json`: three factual descriptions corrected; the existing FAQ builder regenerates cards, topic metadata, FAQ schema and search. Approved benefit numbers and existing IDs/links remain unchanged.
+- Existing `_data/customer-policy-facts.json.programmes` and `scripts/programme_policies.py` own recorded loyalty/referral/group values and summary conditions; commerce and benefits projections consume them without a calculation or payout engine. The separately reviewed loyalty SEO copy is retained with a source-drift regression guard.
+- CONTENT authority review records are decisions/evidence, not automatic public policy changes. A newer proposal or existing page is not proof of approval. Preserve existing explicit approved arrangements unless supersession is verified; owner decisions remain necessary for unresolved conflicts.
+
+Keep detailed private review links, account evidence, keys and technical audit material outside the deployed allowlist. All protected stage submissions/production tracking remain isolated; actual hosting/provider/account verification is a separate layer. Stop for owner review after the tested staging handoff.

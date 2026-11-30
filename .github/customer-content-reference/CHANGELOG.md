@@ -1,3 +1,9 @@
+Additional owner CONTENT-001–007 review appended to current scope; latest explicit dated commercial authority must be established before any benefit changes. No new arrangement inferred.
+
+## Controlled technical corrections —2026-11-30-01
+
+Latest owner approves only NAV001/PAY001-003/TS-CONSENT001/TECH005 against6936bbad. New dated reference preserves historical versions and unchanged business authorities. No Main/live/account/policy activation.
+
 #29November2026—complete protected rebuild
 
 Created2026-11-29-01; retained28-02 history. Latest owner approves all remaining pages/flows and dropdown repair for consolidated review, central shared-information room, private Shop and explicit per-page SEO. No changed prices/policies/legal activation or production/account authority.

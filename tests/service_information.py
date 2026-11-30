@@ -108,7 +108,8 @@ class ServiceInformationTests(unittest.TestCase):
         for attrs in parsed.attrs('section'):
             if 'aria-labelledby' in attrs:
                 self.assertIn(attrs['aria-labelledby'], ids)
-        topic_links = [attrs['href'][1:] for attrs in parsed.attrs('a') if attrs['href'].startswith('#')]
+        topic_links = [urlsplit(attrs['href']).fragment for attrs in parsed.attrs('a')
+                       if attrs['href'].startswith(information.configuration()['route'] + '#')]
         self.assertEqual(topic_links, topics)
 
     def test_every_complete_policy_is_projected_once_in_its_assigned_section(self):
