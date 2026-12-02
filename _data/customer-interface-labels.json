@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "source": "Owner website experience instruction, 26 November 2026; interface terminology only, not commercial policy.",
+  "source": "Owner website experience instruction, 26 November 2026; interface terminology only, not commercial policy. Service quotation label approved 1 December 2026.",
   "actions": {
     "contact": "Contact Us",
     "whatsapp": "Chat on WhatsApp",
@@ -8,14 +8,14 @@
     "browseDesigns": "Browse Designs",
     "continue": "Continue",
     "back": "Back",
-    "requestQuote": "Request a Quote",
+    "requestQuote": "Request a Quotation",
     "submitRequest": "Submit Request",
     "shareDesign": "Share Design",
     "shareDesigns": "Share Designs",
     "removeDesign": "Remove Design",
     "loadMore": "Load More",
     "exploreCollection": "Explore Collection",
-    "requestSuitQuote": "Request a Suit Quotation"
+    "requestSuitQuote": "Request a Quotation"
   },
   "services": {
     "custom-tailoring": "Custom Tailoring",

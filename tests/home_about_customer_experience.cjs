@@ -21,7 +21,7 @@ if(!axePath){try{axePath=require.resolve('axe-core/axe.min.js')}catch{}}
   if(width<=760){const box=await feature.locator('img').boundingBox();assert(Math.abs(box.width/box.height-1792/2400)<.02,'mobile uses original portrait proportions');}
   assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('.tailoring-primary-card').count(),4);
   assert.equal(await page.locator('[data-moving-gallery]').count(),2);
-  assert.equal(await page.locator('#tailoring-final a[href="/request/?general=1"]').innerText(),'Request a Quote');
+  assert.equal(await page.locator('#tailoring-final a[href="/request/?general=1"]').innerText(),'Request a Quotation');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'home overflow '+width);
   if([390,1440].includes(width)){await feature.screenshot({path:path.join(OUT,'feature-'+width+'.png')});await page.screenshot({path:path.join(OUT,'homepage-'+width+'.png'),fullPage:true});}
   results.views.push({page:'Home',width,status:'PASS'});

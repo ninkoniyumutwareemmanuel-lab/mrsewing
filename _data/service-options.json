@@ -13,40 +13,40 @@
       "id": "standard",
       "title": "Standard Service",
       "description": "Regular assessed service, with the actual completion date agreed for your order.",
-      "href": "/customer-information/#standard",
+      "href": "/our-process/",
       "action": "Read Standard service information"
     },
     {
       "id": "express",
       "title": "Express Service",
       "description": "Priority work is subject to garment assessment, feasibility, available capacity and an agreed quotation.",
-      "href": "/customer-information/#express",
+      "href": "/payments/#express",
       "action": "Read Express service information"
     },
     {
       "id": "vip",
       "title": "VIP Service",
       "description": "Personal, event, group or complex requirements are assessed individually. The agreed quotation defines the scope and arrangements.",
-      "href": "/customer-information/#vip",
+      "href": "/services/vip/",
       "action": "Explore VIP assistance"
     },
     {
       "id": "on-site",
       "title": "On-Site Services",
-      "href": "/customer-information/#on-site",
+      "href": "/services/mobile-fitting/",
       "action": "Discuss a professional visit"
     },
     {
       "id": "collection-delivery",
       "title": "Collection & Delivery",
-      "href": "/customer-information/#delivery",
+      "href": "/delivery-and-collection/",
       "action": "Read collection & delivery information"
     },
     {
       "id": "after-hours",
       "title": "After-Hours Service",
       "description": "Assistance outside normal operating hours requires availability and agreement. Overnight work is individually quoted.",
-      "href": "/customer-information/#after-hours",
+      "href": "/payments/#after-hours",
       "action": "Read hours & additional-charge conditions"
     }
   ],

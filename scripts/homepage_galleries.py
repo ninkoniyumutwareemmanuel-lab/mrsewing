@@ -43,7 +43,12 @@ def suit_section():
  result='<section id="suit-collections" class="home-section suit-collections"><div class="home-shell"><div class="section-heading centered"><p class="home-eyebrow">Find your inspiration</p><h2>Explore Our <em>Suit Collections</em></h2><p>Discover men\'s and women\'s suit styles and find inspiration for your next outfit.</p></div>'
  for gender,title in [('men',"Men's Suits"),('women',"Women's Suits")]:
   text="Explore men's suits in Kigali, from single-breasted styles to three-piece tailoring and formalwear." if gender=='men' else "Find inspiration for women's suits in Kigali, including tailored trousers, skirt suits and three-piece styles."
-  result+='<section class="collection-preview" aria-labelledby="'+gender+'-gallery-heading"><h3 id="'+gender+'-gallery-heading">'+escape(title)+'</h3><p>'+text+'</p>'+gallery(collection_items(gender),title)+'<div class="section-action"><a class="home-button home-button-gold" href="/collections/?gender='+gender+'">View All '+escape(title)+'</a></div></section>'
+  enquiry=''
+  if gender=='women':
+   from clothing_categories import reference_enquiry_prompt
+   from service_landings import whatsapp_url
+   enquiry='<p class="reference-enquiry-prompt">'+escape(reference_enquiry_prompt())+' <a class="home-text-link" href="'+escape(whatsapp_url('suits'),quote=True)+'">Contact Us on WhatsApp</a></p>'
+  result+='<section class="collection-preview" aria-labelledby="'+gender+'-gallery-heading"><h3 id="'+gender+'-gallery-heading">'+escape(title)+'</h3><p>'+text+'</p>'+gallery(collection_items(gender),title)+enquiry+'<div class="section-action"><a class="home-button home-button-gold" href="/collections/?gender='+gender+'">View All '+escape(title)+'</a></div></section>'
  return result+'</div></section>'
 def moments_gallery():
  return gallery(project_items(),'Completed Mr Sewing tailoring projects')+'<div class="section-action"><a class="home-button home-button-gold" href="/our-work/">Explore Our Work</a></div>'

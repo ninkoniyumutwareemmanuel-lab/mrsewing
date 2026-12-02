@@ -26,9 +26,9 @@ R53's 25 uploaded photographs are prepared as 22 records, MS-152–MS-173. Sover
 
 1. Review actual image/video content, truthful name/category/views and evidence. A file upload is not inventory or completed-garment proof.
 2. Record applicable permission and approval scope without inventing creator, fabric composition, production history, stock or technical guarantees.
-3. Assign a deliberate eligible category and clear only genuinely resolved blockers. Set publication status through the existing records and loaders.
+3. Assign a deliberate eligible category and clear only genuinely resolved blockers. For a newly approved publication, record its actual first-publication timestamp as timezone-aware `published_at` and cite the approval/publication record in `published_at_evidence` before setting publication status through the existing records and loaders. Do not backdate legacy records or use a caption edit, build time or filesystem modification date.
 4. Reuse the existing design-detail, selected-design, fabric and quotation journey. Do not create another form or Shop product just to display a reference.
-5. Use `scripts/media_sorting.py` for verified date-added/upload/publication metadata. Keep unknown dates in their documented stable order and ties stable. Never call an upload date a garment-manufacture date. Keep family/views together.
+5. Use `scripts/media_sorting.py`: evidence-backed first-publication timestamps sort newest first with stable ID ties; documented historical upload/added dates retain the legacy fallback. Keep records without verified dates in their established stable order, after dated records. A new eligible record with its verified publication timestamp automatically reaches all relevant galleries through the shared loaders; do not maintain separate page photo lists. Never call an upload date a garment-manufacture date. Keep family/views together.
 6. Homepage rows draw from the same approved records. Latest R63/R64 presentation uses opposite directions with tap/keyboard/Escape pause and reduced-motion support; do not restore an obsolete visible-button design.
 
 ## Silent homepage video preparation

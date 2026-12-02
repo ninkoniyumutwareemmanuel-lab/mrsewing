@@ -36,6 +36,8 @@ INDEXABLE_ROUTES = {
     '/guides/fabrics/',
     *['/guides/fabrics/'+c['id']+'/' for c in json.loads((ROOT/'_data/fabric-collections.json').read_text())['collections']],
     '/customer-information/',
+    '/payments/',
+    '/benefits/',
     '/privacy-policy/',
     '/refund-policy/',
     '/delivery-and-collection/',

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from customer_site import hero, service_map, service_page
 from service_landings import combined_card, configuration, contact_actions, whatsapp_url
+from service_information import destination
 from customer_policies import facts, sections
 from public_content import public_texts
 
@@ -36,17 +37,22 @@ for ident in ['alterations', 'garment-care', 'mobile-fitting', 'vip']:
     rendered_hero = re.search(r'<div class="service-hero-actions">(.*?)</div>', page, re.S)[1]
     assert rendered_hero.count('<a ') == 2
     assert 'href="/request/' + ident + '/"' in rendered_hero
-    assert 'Request a Quote' in rendered_hero and actions['label'] in rendered_hero
+    assert 'Request a Quotation' in rendered_hero and actions['label'] in rendered_hero
     assert 'class="service-comparison service-category-grid"' in page
     assert 'service-assessment' in page and 'service-requirements' in page
     assert 'service-quotation' in page and 'service-process' in page
-    assert '/customer-information/#payments' in page
+    assert 'href="' + destination('payments') + '"' in page
+    assert page.count('data-service-information="' + ident + '"') == 1
+    assert 'Everything you need to know before ordering.' in page
     assert 'class="related-service"' in page
     assert '/services/repair-and-care/' not in page
     main = re.search(r'<main\b[^>]*>(.*?)</main>', page, re.S)[1]
     assert not re.search(r'\b(?:35|25|60)%', main), 'full shared surcharge rules belong to the hub'
     for key in ['policyMobileMeasurement', 'policyMobileConsultation', 'policyMobileAssistance', 'policyVIP', 'policyCharges', 'policyTransport']:
-        assert public_texts(facts()['texts'])[key] not in unescape(page), key + ' must not be repeated in full'
+        if ident == 'mobile-fitting' and key in {'policyMobileMeasurement', 'policyMobileConsultation', 'policyMobileAssistance'}:
+            assert public_texts(facts()['texts'])[key] in unescape(page), key + ' service-specific visit conditions must be direct'
+        else:
+            assert public_texts(facts()['texts'])[key] not in unescape(page), key + ' shared rules must not be repeated in full'
     for anchor, title, text in sections(ident):
         assert 'id="service-info-' + anchor + '"' in page
     if ident in {'alterations', 'garment-care'}:
@@ -54,7 +60,8 @@ for ident in ['alterations', 'garment-care', 'mobile-fitting', 'vip']:
         assert parse_qs(urlsplit(whatsapp_url('combined')).query)['text'] == [actions['messages']['combined']]
         assert 'Combined Repair &amp; Care' in page
         assert '/request/' + ident + '/?combined=1' in page
-        assert len(re.findall(r'class="service-option"', page)) == 6
+        assert len(re.findall(r'class="service-option"', page)) == 0, 'old repeated bottom cards replaced by one prominent scoped panel'
+        assert 'id="service-garment-receipt"' in page and 'id="service-handover"' in page
         assert 'id="service-faqs-' + ident + '"' in page
         assert public_texts(facts()['texts'])[facts()['services'][ident]['timingTextKey']] in unescape(page)
     if ident == 'alterations':
@@ -89,4 +96,4 @@ assert 'Independent Tailoring Assistance' in service_page('mobile-fitting')
 assert 'service-info-mobile' in service_page('mobile-fitting')
 assert len(configuration()['mobile-fitting']['categories']) == 3
 assert '25,000 RWF' not in facts['texts']['policyMobileConsultation']
-print('PASS four scoped service landings: two hero actions, official service messages, preserved forms/anchors/media, garment categories/assessment/turnaround, shared information links, coordinated Combined request from both departments, no duplicated universal rules or numeric tariffs')
+print('PASS four scoped service landings: two hero actions, official service messages, preserved forms/anchors/media, garment categories/assessment/turnaround, shared information links, coordinated Combined request from both departments, scoped top panel with dedicated destinations, source-backed mobile conditions and no numeric tariffs')

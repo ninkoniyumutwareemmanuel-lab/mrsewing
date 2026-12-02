@@ -44,7 +44,8 @@ class GalleryGuideContracts(unittest.TestCase):
         document = Document(build_collections.render('collections.html', 'all', 'Showroom', self.designs))
         self.assertEqual(document.h1, 1)
         self.assertEqual(document.cards, [d['id'] for d in self.designs])
-        self.assertEqual(len(set(document.cards)), 28)
+        self.assertEqual(len(set(document.cards)), 31)
+        self.assertEqual(document.cards[:3], ['MS-174','MS-175','MS-176'])
         for design in self.designs:
             self.assertIn(build_collections.design_route(design), document.links)
         self.assertIn('/request/custom-tailoring/?suit=1', document.links)
@@ -75,8 +76,14 @@ class GalleryGuideContracts(unittest.TestCase):
             self.assertEqual(document.h1, 1)
             self.assertIn('/request/custom-tailoring/?suit=1', document.links)
             self.assertTrue(any('/special-order/?category=' in url for url in document.links))
-            for route in ('/guides/fabrics/', '/measurements/', '/customer-information/',
-                          '/customer-information/#on-site', '/customer-information/#payments'):
+            for route in ('/guides/fabrics/', '/measurements/', '/customer-information/'):
+                self.assertIn(route, document.links)
+            # The owner-approved top service panel links directly to each shared
+            # destination. Existing style-gallery compatibility signposts remain.
+            shared_routes = (('/services/mobile-fitting/', '/payments/')
+                             if 'data-service-information=' in source
+                             else ('/customer-information/#on-site', '/customer-information/#payments'))
+            for route in shared_routes:
                 self.assertIn(route, document.links)
 
     def test_guides_preserve_catalogue_and_shared_information(self):

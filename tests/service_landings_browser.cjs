@@ -44,12 +44,22 @@ const result = {layer: 'local Chromium, external handoffs mocked', widths, pages
         await page.locator('.service-overview').waitFor();
         await overflow();
         assert.equal(await page.locator('main h1').count(), 1);
+        const panel = page.locator('[data-service-information="' + id + '"]');
+        assert.equal(await panel.count(), 1);
+        assert((await panel.innerText()).includes('Everything you need to know before ordering.'));
+        assert(await page.locator('.service-hero').evaluate((hero, aside) => !!(hero.compareDocumentPosition(aside) & Node.DOCUMENT_POSITION_FOLLOWING), await panel.elementHandle()));
+        if (width === 320) { await panel.locator('summary').focus(); await page.keyboard.press('Enter'); }
+        else await panel.locator('summary').click();
+        assert(await panel.locator('details').evaluate(d => d.open));
+        assert(await panel.locator('a[href="/payments/"]').isVisible());
+        await panel.locator('summary').click();
+        assert.equal(await panel.locator('details').evaluate(d => d.open), false);
         assert.equal(await page.locator('.service-hero-actions a').count(), 2);
         const hero = page.locator('.service-hero-actions a.service-chat-button');
         assert.equal(await hero.innerText(), whatsappLabel);
-        assert.equal(await page.locator('.service-hero-actions a[href="/request/' + id + '/"]').innerText(), 'Request a Quote');
+        assert.equal(await page.locator('.service-hero-actions a[href="/request/' + id + '/"]').innerText(), 'Request a Quotation');
         assert.equal(await page.locator('.related-services .related-service').count(), 3);
-        assert((await page.locator('.service-information-links a[href="/customer-information/#payments"]').count()) > 0);
+        assert((await page.locator('.service-information-links a[href="/payments/"]').count()) > 0);
         assert(!/\b[\d,]+\s+RWF\b/.test(await page.locator('.service-overview').innerText()));
         assert.equal(await page.locator('.service-hero-photo img').evaluate(image => image.complete && image.naturalWidth > 0), true);
         assert(!/VIP Subscription|being developed/.test(await page.locator('.service-overview').innerText()));
@@ -61,7 +71,9 @@ const result = {layer: 'local Chromium, external handoffs mocked', widths, pages
           assert.equal(await page.locator('.service-combined a').count(), 2);
           assert.equal(await page.locator('.service-combined a.service-chat-button').innerText(), whatsappLabel);
           assert((await page.locator('.service-combined').innerText()).includes('not charged twice'));
-          assert.equal(await page.locator('.service-options .service-option').count(), 6);
+          assert.equal(await page.locator('.service-options .service-option').count(), 0, 'repeated bottom cards replaced by shared top panel');
+          assert.equal(await page.locator('#service-garment-receipt').count(), 1);
+          assert.equal(await page.locator('#service-handover').count(), 1);
           assert((await page.locator('.service-faqs, [id^="service-faqs-"] details, .service-information[aria-labelledby^="service-faqs-"] details').count()) > 0);
         }
         await page.screenshot({path:path.join(out, id + '-' + width + '.png'), fullPage:true});

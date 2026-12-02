@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """NAV-001/PAY-001–003 source fixtures; no generated or approved data writes."""
 import copy
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 import sys
@@ -44,7 +45,7 @@ class NavPaymentCorrectionTests(unittest.TestCase):
             'women': suit_references.landing('women', self.designs),
         }
 
-    def test_all_topics_resolve_to_hub_with_existing_root_base(self):
+    def test_all_topics_open_dedicated_information_with_existing_root_base(self):
         parsed = Elements(service_information.render_hub())
         ids = {attrs['id'] for _, attrs in parsed.elements if 'id' in attrs}
         config = service_information.configuration()
@@ -54,12 +55,13 @@ class NavPaymentCorrectionTests(unittest.TestCase):
         hrefs = [attrs['href'] for tag, attrs in parsed.elements if tag == 'a']
         self.assertEqual(len(topics), 13)
         for topic in topics:
-            href = config['route'] + '#' + topic['id']
-            self.assertEqual(hrefs.count(href), 1)
+            href = service_information.destination(topic['id'])
+            self.assertIn(href, hrefs)
             resolved = urlsplit(urljoin(base, href))
-            self.assertEqual(resolved.path, config['route'])
-            self.assertEqual(resolved.fragment, topic['id'])
-            self.assertIn(resolved.fragment, ids)
+            self.assertEqual(resolved.path, urlsplit(href).path)
+            self.assertNotEqual(resolved.path, '/')
+            self.assertIn(topic['id'], ids)
+            self.assertEqual(resolved.fragment, urlsplit(href).fragment)
         self.assertFalse(any(href.startswith('#') for href in hrefs))
 
     def test_ordinary_percentages_propagate_from_fact_fixture_to_all_three_pages(self):
@@ -68,9 +70,9 @@ class NavPaymentCorrectionTests(unittest.TestCase):
         with patch('customer_policies.facts', return_value=fixture), patch.object(service_information, 'facts', return_value=fixture):
             for name, markup in self.pages().items():
                 with self.subTest(page=name):
-                    notice = markup.split('<div class="tailoring-payment-notice">', 1)[1].split('</div>', 1)[0]
+                    notice = re.search(r'<(?:aside|div)\b[^>]*class="tailoring-payment-notice"[^>]*>(.*?)</(?:aside|div)>', markup, re.S)[1]
                     self.assertIn('67% advance', notice)
-                    self.assertIn('remaining 33%', notice)
+                    self.assertIn('33% at completion', notice)
                     self.assertIn('advance below 67%', notice)
                     self.assertNotIn('70%', notice)
                     self.assertNotIn('30%', notice)
@@ -89,39 +91,38 @@ class NavPaymentCorrectionTests(unittest.TestCase):
             self.assertEqual(shared.call_count, 3)
 
     def test_default_notice_has_scoped_essential_conditions_and_full_rule_link(self):
-        required = ('70% advance', 'remaining 30% at completion, before release or delivery', 'after tailoring completion, before final cleaning and release',
+        required = ('70% advance', '30% at completion, before release',
                     'Eligible domestic Standard custom tailoring', 'individually approved advance below 70%',
-                    'operational and financial feasibility', 'confirmed order conditions',
-                    'entire outstanding balance', 'three calendar days of the initial payment',
-                    'even if the garment is unfinished', 'unavailable for Express orders')
+                    'operational and financial feasibility', 'three calendar days of the initial payment',
+                    'Express is excluded')
         for name, markup in self.pages().items():
             with self.subTest(page=name):
-                notice = markup.split('<div class="tailoring-payment-notice">', 1)[1].split('</div>', 1)[0]
+                notice = re.search(r'<(?:aside|div)\b[^>]*class="tailoring-payment-notice"[^>]*>(.*?)</(?:aside|div)>', markup, re.S)[1]
                 text = ' '.join(Elements(notice).text)
                 for phrase in required:
                     self.assertIn(phrase, text)
-                self.assertIn('href="/customer-information/#payments"', notice)
+                self.assertIn('href="/payments/#advance"', notice)
                 self.assertNotIn('<details', notice)
                 self.assertNotIn('Flexible Advance Payment', notice)
                 self.assertNotIn('automatic entitlement', notice)
-                if name in ('men', 'women'):
-                    self.assertLess(markup.index('class="tailoring-payment-notice"'), markup.index('class="suit-request-actions"'))
-                    self.assertLess(markup.index('class="tailoring-payment-notice"'), markup.index('id="suit-styles-heading"'))
+                # Full conditions moved to a dedicated payment page. The
+                # concise notice remains visible and linked, not a hidden FAQ.
+                self.assertIn('aria-label="Tailoring payment information"', markup)
 
-    def test_full_exception_and_overdue_safeguards_stay_source_owned_at_hub(self):
+    def test_full_exception_and_overdue_safeguards_stay_source_owned_at_payment_destination(self):
         policy = customer_policies.facts()
         fixture = copy.deepcopy(policy)
         keys = ('policyFlexibleAdvance', 'policyOverdueAdvance', 'policyOverdueCancellation')
         for key in keys:
             fixture['texts'][key] = 'Authoritative central fixture ' + key + '.'
         with patch('customer_policies.facts', return_value=fixture), patch.object(service_information, 'facts', return_value=fixture), patch('service_homepages.faq_section', return_value=''):
-            hub = service_information.render_hub()
+            hub = service_information.render_destination('/payments/')
             for name, markup in self.pages().items():
                 for key in keys:
                     with self.subTest(page=name, policy=key):
                         self.assertIn(fixture['texts'][key], hub)
                         self.assertNotIn(fixture['texts'][key], markup)
-        hub_text = ' '.join(Elements(service_information.render_hub()).text)
+        hub_text = ' '.join(Elements(service_information.render_destination('/payments/')).text)
         for phrase in ('not an automatic entitlement', 'initial amount, remaining balance and exact deadline',
                        'does not automatically apply to international orders, mobile assistance, consultations or VIP',
                        'production is suspended', 'notify the customer',

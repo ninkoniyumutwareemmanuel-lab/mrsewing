@@ -35,8 +35,10 @@ class ProgressAccessibilityTests(unittest.TestCase):
         self.assertNotIn("caption+' · '+(quoteStep+1)+' of '+parts.length",current)
 
     def test_no_dialog_visual_or_form_schema_changes(self):
+        from ia_scope_preservation import assert_information_scope
+        assert_information_scope(self)
         for name in ['_templates/tailoring-request-dialog.css','_data/customer-policy-facts.json',
-                     '_data/customer-release.json','scripts/quotation_commercial.py']:
+                     'scripts/quotation_commercial.py']:
             path=ROOT/name
             if path.exists():
                 with self.subTest(name=name):

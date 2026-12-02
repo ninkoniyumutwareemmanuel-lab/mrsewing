@@ -1,3 +1,13 @@
+## 1 December implementation completion and new reference photographs
+
+`terms_reader.production_terms_html` supplies the normal effective Terms root; its immutable `/current/` source remains the consent authority. Explicit `/terms-and-conditions/review/` retains the PDF reader. `prepare_release_candidate.STAGING_ONLY_PREFIXES` excludes that entire directory from production; `build_rebuild_preview` admits only the checksum-validated current review PDF and six manifested page images after authentication, with all other documents omitted.
+
+Three exact owner-approved women’s references are registered in the existing collection/category/identity/inventory sources (MS-174–176, original upload d0117202). `media_sorting` uses verified-upload evidence without inventing publication/manufacturing chronology. `homepage_galleries.collection_items` and the women’s featured projection share the same ordered loader; safe optional `fit=contain` reaches both server/client cards. The enquiry prompt lives once in clothing-category-config. New pages have independent canonical/metadata/search-intent records; no Shop publication.
+
+# Latest information architecture — 1 December 2026
+
+Current governing reference: `2026-12-01-01`. Service-specific processes and approved completion estimates stay on each service page. Shared organization and scoped component: `_data/service-information-hub.json` + `scripts/service_information.py` + `_templates/service-information.css`; new `/payments/`, existing `/benefits/` and `/delivery-and-collection/`, concise `/customer-information/` retaining13topic/numeric anchors. Dedicated metadata remains in public-page-seo/search-intent; shared public labels are centrally derived for tracking/search. See `INFORMATION_ARCHITECTURE_IMPLEMENTATION.md` for preservation and verification. Historical architectural notes below are superseded only within the latest owner scope. No Main/production/accounts/budgets change.
+
 # Website source map
 
 ## Current architecture — Phase 2B, 28 November 2026

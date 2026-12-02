@@ -52,6 +52,29 @@ class TermsRecoveryTests(unittest.TestCase):
         self.assertEqual([p['page'] for p in manifest['pages']],[1,2,3,4,5,6])
         self.assertEqual(manifest['rendering'],{'widthPixels':1360})
 
+    def test_protected_review_asset_paths_validate_exact_registered_document(self):
+        entry=reader.received_version()
+        manifest=reader.page_manifest(entry)
+        expected={entry['publishedPath'].lstrip('/')} | {item['path'].lstrip('/') for item in manifest['pages']}
+        self.assertEqual(reader.review_asset_paths(root=ROOT),expected)
+        self.assertEqual(len(expected),7)
+        self.assertNotIn('assets/policy-documents/terms-and-conditions/1.0.pdf',expected)
+        self.assertNotIn('assets/policy-documents/terms-and-conditions/pages/manifest.json',expected)
+
+    def test_current_terms_and_review_keep_distinct_roles(self):
+        from customer_site import information
+        current=(ROOT/'terms-and-conditions/current/index.html').read_text()
+        effective=information('/terms-and-conditions/')
+        review=information(reader.REVIEW_PATH)
+        from prelaunch_security_content import main_body
+        self.assertEqual(main_body(effective),main_body(current))
+        self.assertNotIn('termsPdfDialog',effective)
+        self.assertIn('termsPdfDialog',review)
+        self.assertIn('not the officially effective Terms',review)
+        registry=json.loads((ROOT/'_data/policy-documents.json').read_text())['documents']['terms-and-conditions']
+        self.assertIsNone(registry['currentVersion'])
+        self.assertTrue(all(v['effectiveDate'] is None for v in registry['receivedVersions']))
+
     def test_mutated_page_manifest_or_pdf_fails_in_temporary_fixture(self):
         data=json.loads((ROOT/'_data/policy-documents.json').read_text())
         entry=data['documents']['terms-and-conditions']['receivedVersions'][-1]

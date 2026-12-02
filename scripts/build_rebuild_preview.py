@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MIME = {
     '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript',
     '.mjs': 'application/javascript', '.json': 'application/json',
-    '.txt': 'text/plain', '.xml': 'application/xml',
+    '.txt': 'text/plain', '.xml': 'application/xml', '.pdf': 'application/pdf',
     '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml',
     '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
     '.avif': 'image/avif', '.webp': 'image/webp', '.gif': 'image/gif',
@@ -73,9 +73,19 @@ def outputs(root=ROOT, *, branch=None, projection_fn=None):
         for name in ('terms-and-conditions/index.html', 'terms-and-conditions.html'):
             if name in files:
                 files[name] = production_terms_html(root=root).encode()
-        # Review media does not activate an unapproved contractual document.
+        # Preserve only the separately requested, registered review document
+        # and its genuine page images inside the authenticated allowlist. This
+        # does not activate it or publish it through the production projection.
+        review_assets = frozenset()
+        if 'terms-and-conditions/review/index.html' in files:
+            from terms_reader import review_asset_paths
+            review_assets = review_asset_paths(root=root)
+            missing = review_assets - files.keys()
+            if missing:
+                raise ValueError('Protected Terms review dependencies missing: ' + ', '.join(sorted(missing)))
         files = {name: data for name, data in files.items()
-                 if not name.lower().endswith('.pdf') and not name.startswith('assets/policy-documents/')}
+                 if (not name.lower().endswith('.pdf') and not name.startswith('assets/policy-documents/'))
+                 or name in review_assets}
     assets, overrides = {}, {}
     for name, data in sorted(files.items()):
         if name.startswith('.') or name.startswith('_'):

@@ -48,6 +48,7 @@ jobs:
           python tests/custom_tailoring_architecture.py
           python tests/service_options.py
           python tests/service_information.py
+          python tests/service_ia_coverage.py
           python tests/nav_payment_corrections.py
           python tests/tracking_scope_preservation.py
           python tests/content_authority_corrections.py
@@ -64,6 +65,8 @@ jobs:
           python tests/business_settings_sync.py
           python tests/content_offers.py
           python tests/media_publication_order.py
+          python tests/gallery_publication_projections.py
+          python tests/new_womens_reference_registration.py
           python tests/seo_preservation.py
           python tests/sitemap_discovery.py
           python tests/terms_reader_main_base.py
@@ -159,6 +162,9 @@ jobs:
             artifacts/shop-customer/
             artifacts/home-about/
             artifacts/services/
+            artifacts/information-architecture/
+            artifacts/fabric-design-combinations/
+            artifacts/new-womens-references/
             artifacts/service-requests/
             artifacts/rebuild-guides/
             artifacts/navigation/

@@ -14,5 +14,10 @@
 .service-hero-actions .service-chat-button{background:#191714;color:#f0d48f;border:1px solid #a88a4b}
 .service-information a:focus-visible,.service-information summary:focus-visible,.service-hero-actions .service-chat-button:focus-visible{outline:3px solid #f0d48f;outline-offset:4px}
 .suits-homepage .service-hero{margin-bottom:28px}
+.suit-order-steps{padding-left:23px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 30px;margin:24px 0;color:#d4b267}
+.suit-order-steps li{padding-left:5px;min-width:0}.suit-order-steps h3{font-size:21px;margin:0 0 8px}
+.suit-order-steps p{margin:0;font-size:14px;line-height:1.7}
+.suit-completion-estimates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:22px 0}
+.suit-completion-estimates dt{font-size:14px;line-height:1.5;color:#e3ded3}.suit-completion-estimates dd{margin:8px 0 0;font:500 26px/1.3 Georgia,serif;color:#f0d58e}
 @media(max-width:850px){.service-editorial-grid{grid-template-columns:1fr;gap:18px}.service-information{scroll-margin-top:135px}}
-@media(max-width:540px){.suit-category-grid{grid-template-columns:1fr;gap:15px}.suit-category-grid article{padding:20px}.service-information .service-hero-actions .home-button{width:100%}}
+@media(max-width:540px){.suit-category-grid,.suit-order-steps{grid-template-columns:1fr;gap:20px}.suit-category-grid article{padding:20px}.service-information .service-hero-actions .home-button{width:100%}.suit-completion-estimates{gap:12px}.suit-completion-estimates dd{font-size:23px}}

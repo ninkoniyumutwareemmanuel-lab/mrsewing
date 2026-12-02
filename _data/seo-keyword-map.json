@@ -257,11 +257,11 @@
   },
   {
     "route": "/delivery-and-collection/",
-    "intent": "service handover and collection conditions",
-    "kigali": "garment delivery and collection in Kigali",
-    "rwanda": "tailoring handover guidance in Rwanda",
-    "global": "garment delivery, collection and storage guidance",
-    "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+    "intent": "plan garment shipping and handover arrangements",
+    "kigali": "garment collection and delivery Kigali",
+    "rwanda": "garment shipping arrangements Rwanda",
+    "global": "custom garment shipping and handover",
+    "method": "Approved source-backed information architecture, 1 December 2026. Editorial search intent only; no measured demand or ranking."
   },
   {
     "route": "/faq/",
@@ -558,5 +558,45 @@
     "rwanda": "women's three-piece suits in Rwanda",
     "global": "women's three-piece suits design references",
     "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/payments/",
+    "intent": "understand service payment and priority-work requirements",
+    "kigali": "tailoring payment arrangements Kigali",
+    "rwanda": "custom tailoring payments Rwanda",
+    "global": "tailoring payment and Express conditions",
+    "method": "Approved source-backed information architecture, 1 December 2026. Editorial search intent only; no measured demand or ranking."
+  },
+  {
+    "route": "/benefits/",
+    "intent": "check eligibility for approved suit inclusions and programmes",
+    "kigali": "suit benefits Kigali",
+    "rwanda": "Mr Sewing customer benefits Rwanda",
+    "global": "custom suit inclusions and programme eligibility",
+    "method": "Approved source-backed information architecture, 1 December 2026. Editorial search intent only; no measured demand or ranking."
+  },
+  {
+    "route": "/collections/designs/elegant-white-power-suit/",
+    "intent": "view this named women’s suit reference and request an assessed custom tailoring quotation",
+    "kigali": "Elegant White Power Suit design reference in Kigali",
+    "rwanda": "Elegant White Power Suit tailoring inspiration Rwanda",
+    "global": "Elegant White Power Suit women’s suit inspiration",
+    "method": "Owner-approved named design reference1December2026; unmeasured editorial search intent, not search-volume or ranking evidence."
+  },
+  {
+    "route": "/collections/designs/classic-brown-executive-suit/",
+    "intent": "view this named women’s suit reference and request an assessed custom tailoring quotation",
+    "kigali": "Classic Brown Executive Suit design reference in Kigali",
+    "rwanda": "Classic Brown Executive Suit tailoring inspiration Rwanda",
+    "global": "Classic Brown Executive Suit women’s suit inspiration",
+    "method": "Owner-approved named design reference1December2026; unmeasured editorial search intent, not search-volume or ranking evidence."
+  },
+  {
+    "route": "/collections/designs/lavender-elegance-suit/",
+    "intent": "view this named women’s suit reference and request an assessed custom tailoring quotation",
+    "kigali": "Lavender Elegance Suit design reference in Kigali",
+    "rwanda": "Lavender Elegance Suit tailoring inspiration Rwanda",
+    "global": "Lavender Elegance Suit women’s suit inspiration",
+    "method": "Owner-approved named design reference1December2026; unmeasured editorial search intent, not search-volume or ranking evidence."
   }
 ]

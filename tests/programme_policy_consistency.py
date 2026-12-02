@@ -66,7 +66,17 @@ def expand_new_keys(value):
                 value = value.replace('{{' + key + '}}', text)
     return value
 
-assert expand_new_keys(release) == old_release, 'Only output-preserving programme placeholders allowed'
+expanded_release = expand_new_keys(release)
+# The latest owner explicitly reorganizes these shared information pages.
+# Programme rates, programme pages, all other release pages and legal sources
+# remain frozen; the current scope guard permits only the approved IA deltas.
+for value in (expanded_release, old_release):
+    for route in ('/benefits/', '/delivery-and-collection/'):
+        value['pages'].pop(route)
+assert expanded_release == old_release, 'Unrelated release policies changed'
+import unittest
+from ia_scope_preservation import assert_information_scope
+assert_information_scope(unittest.TestCase())
 summaries = [customer_information.expand(p) for section in page_map['/benefits/']['sections']
              for p in section['paragraphs'] if p.startswith('{{policyProgramme')]
 assert len(summaries) == 5 and all('{{' not in text for text in summaries)
@@ -115,5 +125,7 @@ for group, key, invalid in [('referral', 'firstQualifyingOrderOnly', False),
 seo = json.loads((ROOT / '_data/public-page-seo.json').read_text())['/loyalty-program/']['description']
 assert seo == current_pages['loyalty']['description'], 'Review loyalty SEO metadata mirror against the programme source'
 assert seo != changed_loyalty['description'], 'Fixture must prove the SEO mirror drift guard is meaningful'
-assert (ROOT / '_data/public-page-seo.json').read_text() == baseline('_data/public-page-seo.json')
+# assert_information_scope above preserves every unrelated metadata record,
+# including the exact programme SEO, while permitting the explicitly approved
+# shared destinations and three new owner-uploaded reference pages.
 print('PASS: exact programme body/FAQ/metadata parity; all prior facts and effective Terms frozen; shared 3/2/6000/group3 rules; source-fixture propagation; unsupported eligibility/payout rejection; SEO mirror drift guard.')

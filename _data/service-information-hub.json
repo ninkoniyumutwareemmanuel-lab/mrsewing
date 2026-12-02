@@ -2,21 +2,413 @@
   "schemaVersion": 1,
   "route": "/customer-information/",
   "title": "Service Information & Options",
-  "description": "One place to understand quotations, service options, payments and arrangements before confirming your garment work.",
-  "owners": {"commercialRules": "_data/customer-policy-facts.json via customer_policies.facts and public_content.public_texts", "benefits": "Existing suit and tuxedo package authorities via suit_pricing", "hours": "_data/business-hours.json and business.json", "contacts": "_data/business.json and contact-v2.json", "legacyOrderGuidance": "_data/customer-release.json"},
+  "description": "Everything you need to know before ordering.",
+  "owners": {
+    "commercialRules": "_data/customer-policy-facts.json via customer_policies.facts and public_content.public_texts",
+    "benefits": "Existing suit and tuxedo package authorities via suit_pricing",
+    "hours": "_data/business-hours.json and business.json",
+    "contacts": "_data/business.json and contact-v2.json",
+    "legacyOrderGuidance": "_data/customer-release.json"
+  },
   "sections": [
-    {"id":"standard","title":"Standard Service & Order Confirmation","policyKeys":["policyStandardTailoring","policyProductionStart"],"legacySections":["1","2"],"legacyAnchors":["1","2"]},
-    {"id":"service-estimates","title":"Service Completion Estimates","policyKeys":["policyTailoringTime","policyAlterationTime","policyCareTime"]},
-    {"id":"express","title":"Express Service","policyKeys":["policyExpressTailoring","policyCustomerDelays"],"legacyAnchors":["4"]},
-    {"id":"vip","title":"VIP Assistance","policyKeys":["policyVIP"],"links":[["/services/vip/","Explore VIP Services"]]},
-    {"id":"on-site","title":"On-Site Measurements, Fittings & Assistance","policyKeys":["policyMobileMeasurement","policyMobileConsultation","policyMobileAssistance","policyMeasurementAppointments","policyMeasurementLocations","policyOnlineMeasurements"],"links":[["/services/mobile-fitting/","Explore Mobile Assistance"],["/measurements/","Read the Measurements Guide"]]},
-    {"id":"delivery","title":"Collection & Delivery","policyKeys":["policyCustomDelivery","policyTransport","policyCustomerCollection"],"links":[["/delivery-and-collection/","Read Delivery & Collection Guidance"]]},
-    {"id":"after-hours","title":"Additional Charges & After-Hours Work","policyKeys":["policyCharges"]},
-    {"id":"payments","title":"Payment Stages & Verification","policyKeys":["policyDomesticPayment","policyInternationalPayment","policyPaymentVerification","policyExpressAdvance"],"details":[{"title":"Individually approved Standard tailoring exceptions","policyKeys":["policyFlexibleAdvance","policyOverdueAdvance","policyOverdueCancellation"]}],"legacyAnchors":["3"]},
-    {"id":"benefits","title":"Eligible Suit Benefits & Discounts","policyKeys":["policyAllSuitBenefits","policyCleaningBenefits","policyGiftBenefits","policyParentChild","policyBulk"],"links":[["/benefits/","Read Suit Benefits & Eligibility"]]},
-    {"id":"fabric","title":"Customer-Supplied Fabric","policyKeys":["policyOwnFabric"],"links":[["/guides/fabrics/","Explore the Fabric Guide"]]},
-    {"id":"cancellations","title":"Cancellations & Refund Assessment","policyKeys":["policyRefundBeforeProduction","policyRefundAfterProduction","policyRefundAssessment"],"links":[["/refund-policy/","Read Refund & Cancellation Policy"],["/terms-and-conditions/current/","Read Current Terms & Conditions"]]},
-    {"id":"hours","title":"Opening Hours & Appointments","policyKeys":[],"legacyAnchors":["5"]},
-    {"id":"contact","title":"Communication & Contact","policyKeys":["policyQuotationTargets","policySubmissionConfirmation"],"legacySections":["6"],"legacyAnchors":["6"],"links":[["/contact/","Contact Us"],["/faq/","Browse FAQs"]]}
-  ]
+    {
+      "id": "standard",
+      "title": "Order Confirmation",
+      "policyKeys": [
+        "policyStandardTailoring",
+        "policyProductionStart"
+      ],
+      "legacySections": [
+        "1",
+        "2"
+      ],
+      "legacyAnchors": [
+        "1",
+        "2"
+      ],
+      "destination": "/our-process/",
+      "description": "Understand the steps from enquiry to an accepted service.",
+      "links": [
+        [
+          "/our-process/",
+          "How Your Order Works"
+        ]
+      ]
+    },
+    {
+      "id": "service-estimates",
+      "title": "Service Completion Estimates",
+      "policyKeys": [
+        "policyTailoringTime",
+        "policyAlterationTime",
+        "policyCareTime"
+      ],
+      "destination": "/services/custom-tailoring/#tailoring-conditions",
+      "description": "Find the approved estimate on the page for your service.",
+      "links": [
+        [
+          "/services/custom-tailoring/#tailoring-conditions",
+          "Custom Tailoring Estimates"
+        ],
+        [
+          "/suits/#suit-production",
+          "Suit Estimates"
+        ],
+        [
+          "/services/alterations/#service-info-timing",
+          "Alterations Estimates"
+        ],
+        [
+          "/services/garment-care/#service-info-timing",
+          "Garment Care Estimates"
+        ]
+      ]
+    },
+    {
+      "id": "express",
+      "title": "Express Service",
+      "policyKeys": [
+        "policyExpressTailoring",
+        "policyCustomerDelays"
+      ],
+      "legacyAnchors": [
+        "4"
+      ],
+      "destination": "/payments/#express",
+      "description": "Read eligibility, confirmed arrangements and applicable payment requirements.",
+      "links": [
+        [
+          "/payments/#express",
+          "Read Express Service"
+        ]
+      ]
+    },
+    {
+      "id": "vip",
+      "title": "VIP Assistance",
+      "policyKeys": [
+        "policyVIP"
+      ],
+      "links": [
+        [
+          "/services/vip/",
+          "Read VIP Assistance"
+        ]
+      ],
+      "destination": "/services/vip/",
+      "description": "Explore individually assessed personal and event assistance."
+    },
+    {
+      "id": "on-site",
+      "title": "Visits & Mobile Assistance",
+      "policyKeys": [
+        "policyMobileMeasurement",
+        "policyMobileConsultation",
+        "policyMobileAssistance",
+        "policyMeasurementAppointments",
+        "policyMeasurementLocations",
+        "policyOnlineMeasurements"
+      ],
+      "links": [
+        [
+          "/services/mobile-fitting/",
+          "Read Visits & Mobile Assistance"
+        ]
+      ],
+      "destination": "/services/mobile-fitting/",
+      "description": "Compare measurements, consultations and professional assistance."
+    },
+    {
+      "id": "delivery",
+      "title": "Shipping & Delivery",
+      "policyKeys": [
+        "policyCustomDelivery",
+        "policyTransport",
+        "policyCustomerCollection"
+      ],
+      "links": [
+        [
+          "/delivery-and-collection/",
+          "Read Shipping & Delivery"
+        ]
+      ],
+      "destination": "/delivery-and-collection/",
+      "description": "Plan drop-off, collection, transport and garment handover."
+    },
+    {
+      "id": "after-hours",
+      "title": "After-Hours Arrangements",
+      "policyKeys": [
+        "policyCharges"
+      ],
+      "destination": "/payments/#after-hours",
+      "description": "Read the approved additional-charge and overnight conditions.",
+      "links": [
+        [
+          "/payments/#after-hours",
+          "Read After-Hours Arrangements"
+        ]
+      ]
+    },
+    {
+      "id": "payments",
+      "title": "Payments & Express Service",
+      "policyKeys": [
+        "policyDomesticPayment",
+        "policyInternationalPayment",
+        "policyPaymentVerification",
+        "policyExpressAdvance"
+      ],
+      "details": [
+        {
+          "title": "Individually approved Standard tailoring exceptions",
+          "policyKeys": [
+            "policyFlexibleAdvance",
+            "policyOverdueAdvance",
+            "policyOverdueCancellation"
+          ]
+        }
+      ],
+      "legacyAnchors": [
+        "3"
+      ],
+      "destination": "/payments/",
+      "description": "Understand normal advances, individually approved exceptions and payment verification.",
+      "links": [
+        [
+          "/payments/",
+          "Read Payments & Express Service"
+        ]
+      ]
+    },
+    {
+      "id": "benefits",
+      "title": "Offers, Discounts & Benefits",
+      "policyKeys": [
+        "policyAllSuitBenefits",
+        "policyCleaningBenefits",
+        "policyGiftBenefits",
+        "policyParentChild",
+        "policyBulk"
+      ],
+      "links": [
+        [
+          "/benefits/",
+          "Read Offers, Discounts & Benefits"
+        ]
+      ],
+      "destination": "/benefits/",
+      "description": "Check suit inclusions, loyalty, referrals and group eligibility."
+    },
+    {
+      "id": "fabric",
+      "title": "Fabric & Measurement Guides",
+      "policyKeys": [
+        "policyOwnFabric"
+      ],
+      "links": [
+        [
+          "/guides/fabrics/",
+          "Fabric Guide"
+        ],
+        [
+          "/measurements/",
+          "Measurements Guide"
+        ]
+      ],
+      "destination": "/guides/fabrics/",
+      "description": "Explore fabric preferences and measurement guidance."
+    },
+    {
+      "id": "cancellations",
+      "title": "Policies & Conditions",
+      "policyKeys": [
+        "policyRefundBeforeProduction",
+        "policyRefundAfterProduction",
+        "policyRefundAssessment"
+      ],
+      "links": [
+        [
+          "/terms-and-conditions/current/",
+          "Current Terms & Conditions"
+        ],
+        [
+          "/refund-policy/",
+          "Refund & Cancellation Policy"
+        ],
+        [
+          "/privacy-policy/",
+          "Privacy Policy"
+        ]
+      ],
+      "destination": "/refund-policy/",
+      "description": "Read current Terms, refund and cancellation conditions, and privacy information."
+    },
+    {
+      "id": "hours",
+      "title": "Opening Hours & Appointments",
+      "policyKeys": [],
+      "legacyAnchors": [
+        "5"
+      ],
+      "destination": "/contact/#hours-heading",
+      "description": "Confirm the workplace, opening hours and your visit.",
+      "links": [
+        [
+          "/contact/#hours-heading",
+          "Read Opening Hours & Appointments"
+        ]
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contact & Customer Support",
+      "policyKeys": [
+        "policyQuotationTargets",
+        "policySubmissionConfirmation"
+      ],
+      "legacySections": [
+        "6"
+      ],
+      "legacyAnchors": [
+        "6"
+      ],
+      "links": [
+        [
+          "/customer-support/",
+          "Read Contact & Customer Support"
+        ]
+      ],
+      "destination": "/customer-support/",
+      "description": "Ask a question or obtain help with an existing request."
+    }
+  ],
+  "panelTopics": [
+    {
+      "topic": "payments",
+      "label": "Payments & Express Service",
+      "services": [
+        "custom-tailoring",
+        "suits",
+        "alterations",
+        "garment-care",
+        "mobile-fitting",
+        "vip"
+      ]
+    },
+    {
+      "topic": "benefits",
+      "label": "Offers, Discounts & Benefits",
+      "services": [
+        "custom-tailoring",
+        "suits",
+        "garment-care"
+      ]
+    },
+    {
+      "topic": "delivery",
+      "label": "Shipping & Delivery",
+      "services": [
+        "custom-tailoring",
+        "suits",
+        "alterations",
+        "garment-care",
+        "vip"
+      ]
+    },
+    {
+      "topic": "on-site",
+      "label": "Visits & Mobile Assistance",
+      "services": [
+        "custom-tailoring",
+        "suits",
+        "alterations",
+        "mobile-fitting",
+        "vip"
+      ]
+    },
+    {
+      "topic": "fabric",
+      "label": "Relevant Guides",
+      "services": [
+        "custom-tailoring",
+        "suits",
+        "alterations",
+        "garment-care"
+      ]
+    },
+    {
+      "topic": "cancellations",
+      "label": "Policies & Conditions",
+      "services": [
+        "custom-tailoring",
+        "suits",
+        "alterations",
+        "garment-care",
+        "mobile-fitting",
+        "vip"
+      ]
+    },
+    {
+      "topic": "contact",
+      "label": "Contact & Customer Support",
+      "services": [
+        "custom-tailoring",
+        "suits",
+        "alterations",
+        "garment-care",
+        "mobile-fitting",
+        "vip"
+      ]
+    }
+  ],
+  "dedicatedPages": {
+    "/payments/": {
+      "title": "Payments & Express Service",
+      "description": "Understand payment stages, individually approved advance exceptions and Express arrangements before confirming your service.",
+      "sections": [
+        {
+          "id": "standard",
+          "title": "Normal Advances, Balances & Verification",
+          "policyKeys": [
+            "policyDomesticPayment",
+            "policyInternationalPayment",
+            "policyPaymentVerification"
+          ]
+        },
+        {
+          "id": "advance",
+          "title": "Individually Approved Standard Tailoring Exceptions",
+          "policyKeys": [
+            "policyFlexibleAdvance"
+          ]
+        },
+        {
+          "id": "overdue",
+          "title": "Overdue Payments, Suspension & Cancellation Assessment",
+          "policyKeys": [
+            "policyOverdueAdvance",
+            "policyOverdueCancellation"
+          ]
+        },
+        {
+          "id": "express",
+          "title": "Express Eligibility & Payment",
+          "policyKeys": [
+            "policyExpressTailoring",
+            "policyExpressAdvance",
+            "policyDeadlineAssessment",
+            "policyCustomerDelays"
+          ]
+        },
+        {
+          "id": "after-hours",
+          "title": "Express, After-Hours & Overnight Charges",
+          "policyKeys": [
+            "policyCharges"
+          ]
+        }
+      ]
+    }
+  }
 }

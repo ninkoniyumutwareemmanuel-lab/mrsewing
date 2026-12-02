@@ -66,6 +66,40 @@ class RebuildPreviewBuildTests(unittest.TestCase):
         self.assertNotIn('held.pdf',worker)
         self.assertNotIn('policy-documents/held',worker)
 
+    def test_registered_review_pdf_and_all_page_images_are_authenticated_assets(self):
+        from terms_reader import review_asset_paths, received_version, page_manifest
+        worker=tool.outputs(ROOT,branch='phase1/customer-journey-repairs')[ROOT/'_worker.js']
+        config=json.loads(worker.split('const CONFIG = ',1)[1].split(';\n',1)[0])
+        entry=received_version()
+        expected=review_asset_paths()
+        self.assertEqual(len(expected),1+entry['technicalInspection']['pages'])
+        self.assertEqual(expected,{entry['publishedPath'].lstrip('/')} |
+                         {item['path'].lstrip('/') for item in page_manifest(entry)['pages']})
+        actual={name for name in config['assets']
+                if name.lower().endswith('.pdf') or name.startswith('assets/policy-documents/')}
+        self.assertEqual(actual,expected,'Only the validated review document and page images may be served')
+        self.assertIn('terms-and-conditions/review/index.html',config['assets'])
+        self.assertEqual(config['assets'][entry['publishedPath'].lstrip('/')]['type'],'application/pdf')
+        for item in page_manifest(entry)['pages']:
+            self.assertEqual(config['assets'][item['path'].lstrip('/')]['type'],'image/png')
+        self.assertEqual(config['deniedHosts'],['main.mrsewing-staging.pages.dev','mrsewingfashion.com','www.mrsewingfashion.com'])
+        self.assertIn("const COOKIE = '__Host-ms-preview'",worker)
+        self.assertIn("const SESSION_PATH = '/__preview/session'",worker)
+        for guard in ("form-action 'none'","connect-src 'self'","object-src 'none'",
+                      'private, no-store','noindex, nofollow, noarchive, nosnippet'):
+            self.assertIn(guard,worker)
+
+    def test_incomplete_review_projection_fails_closed(self):
+        self.settings['shopReviewEnabled']=True
+        self.save()
+        files={'terms-and-conditions/review/index.html':b'Protected review',
+               'assets/policy-documents/terms-and-conditions/1.2.pdf':b'Fixture PDF'}
+        expected=frozenset({'assets/policy-documents/terms-and-conditions/1.2.pdf',
+                            'assets/policy-documents/terms-and-conditions/pages/1.2-01.png'})
+        with patch('terms_reader.review_asset_paths',return_value=expected):
+            with self.assertRaisesRegex(ValueError,'Protected Terms review dependencies missing'):
+                tool.outputs(self.root,branch='phase1/customer-journey-repairs',projection_fn=lambda **_: (files,[]))
+
     def test_main_unrelated_project_and_enquiry_activation_rejected(self):
         for branch in ('main', 'release/unapproved', 'detached'):
             with self.subTest(branch=branch), self.assertRaises(ValueError):

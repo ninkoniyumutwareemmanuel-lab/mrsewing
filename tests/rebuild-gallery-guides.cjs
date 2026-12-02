@@ -17,10 +17,14 @@ const results = {layer:'Local Chromium; all external traffic blocked', views:[],
     const staticPage = await nojs.newPage();
     await staticPage.goto(BASE + '/collections/');
     const data = await staticPage.locator('#showroom-data').textContent().then(JSON.parse);
-    assert.equal(data.designs.length, 28);
+    assert.equal(data.designs.length, 31, 'prior28plus3ownerapprovedwomenreferences');
+    assert.deepEqual(data.designs.slice(0,3).map(d=>d.id), ['MS-174','MS-175','MS-176']);
     assert.deepEqual(await staticPage.locator('#design-grid article').evaluateAll(nodes => nodes.map(n => n.dataset.id)), data.designs.map(d => d.id));
-    assert.equal(await staticPage.locator('#design-grid img').count(), 28);
+    assert.equal(await staticPage.locator('#design-grid img').count(), 31);
     assert(await staticPage.locator('.show-controls').isHidden());
+    assert(!['fixed','sticky'].includes(await staticPage.locator('#site-header,.homepage-header').first().evaluate(n=>getComputedStyle(n).position)),'expanded no-JS navigation must not obstruct garment browsing, with or without its optional wrapper');
+    await staticPage.locator('#design-grid article').first().locator('a').click();
+    assert.equal(new URL(staticPage.url()).pathname,data.designs[0].url,'first static photograph remains directly clickable');
     for (const design of [data.designs[0], data.designs.at(-1)]) {
       await staticPage.goto(BASE + design.url);
       const target = new URL(await staticPage.locator('.design-enquiry').getAttribute('href'), BASE);
@@ -31,7 +35,7 @@ const results = {layer:'Local Chromium; all external traffic blocked', views:[],
       await staticPage.locator('#open-photo').click();
       assert.equal(new URL(staticPage.url()).pathname, new URL(original, BASE).pathname);
     }
-    results.noJavaScript = {status:'PASS', all28PhotographsAndNames:true, exactOriginalPhotoRequest:true, fullOriginalLink:true};
+    results.noJavaScript = {status:'PASS', allPublishedPhotographsAndNames:true,publishedDesignCount:31, exactOriginalPhotoRequest:true, fullOriginalLink:true};
     await nojs.close();
     const context = await browser.newContext({reducedMotion:'reduce'});
     await context.route('**/*', route => new URL(route.request().url()).origin === BASE ? route.continue() : route.abort());
@@ -44,7 +48,7 @@ const results = {layer:'Local Chromium; all external traffic blocked', views:[],
       for (const route of categoryRoutes) {
         await page.goto(BASE + route);
         assert.equal(await page.locator('main h1').count(), 1);
-        assert.equal(await page.locator('main a[href="/request/custom-tailoring/?suit=1"]').count(), 1);
+        assert.equal(await page.locator('main a[href="/request/custom-tailoring/?suit=1"]').count(), ['/mensuits/','/womensuits/'].includes(route) ? 2 : 1, 'gender landings retain hero and service-information quotation actions; style galleries retain one');
         assert(await page.locator('main a[href="/customer-information/"]').count());
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), route + ' at ' + width);
       }

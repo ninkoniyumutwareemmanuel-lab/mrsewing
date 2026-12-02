@@ -1,4 +1,52 @@
 {
+  "MS-174": {
+    "name": "Elegant White Power Suit",
+    "image": "/The%20Elegant%20White%20Power%20Suit.webp",
+    "route": "/collections/designs/elegant-white-power-suit/",
+    "audience": "women",
+    "images": [
+      {
+        "src": "/The%20Elegant%20White%20Power%20Suit.webp",
+        "alt": "White women's pantsuit on a black mannequin, with a fitted overlapping-front blazer and wide-leg trousers against a black background",
+        "width": 956,
+        "height": 1646,
+        "url": "https://mrsewingfashion.com/The%20Elegant%20White%20Power%20Suit.webp"
+      }
+    ],
+    "category": "Women's Single-Breasted Suits"
+  },
+  "MS-175": {
+    "name": "Classic Brown Executive Suit",
+    "image": "/The%20Classic%20Brown%20Executive%20Suit.webp",
+    "route": "/collections/designs/classic-brown-executive-suit/",
+    "audience": "women",
+    "images": [
+      {
+        "src": "/The%20Classic%20Brown%20Executive%20Suit.webp",
+        "alt": "Brown women's double-breasted suit with straight-leg trousers, a white shirt and coordinating brown tie against a black background",
+        "width": 1060,
+        "height": 1484,
+        "url": "https://mrsewingfashion.com/The%20Classic%20Brown%20Executive%20Suit.webp"
+      }
+    ],
+    "category": "Women's Double-Breasted Suits"
+  },
+  "MS-176": {
+    "name": "Lavender Elegance Suit",
+    "image": "/Lavender%20Elegance%20Suit.webp",
+    "route": "/collections/designs/lavender-elegance-suit/",
+    "audience": "women",
+    "images": [
+      {
+        "src": "/Lavender%20Elegance%20Suit.webp",
+        "alt": "Lavender women's double-breasted pantsuit with a fitted-waist blazer and wide-leg trousers against a black background",
+        "width": 1122,
+        "height": 1402,
+        "url": "https://mrsewingfashion.com/Lavender%20Elegance%20Suit.webp"
+      }
+    ],
+    "category": "Women's Double-Breasted Suits"
+  },
   "MS-096": {
     "name": "Light single-breasted tailoring",
     "image": "/r4.jpeg",

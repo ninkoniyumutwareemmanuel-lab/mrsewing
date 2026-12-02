@@ -5,7 +5,7 @@ The effective loader still requires deliberate publication/category placement. P
 Reference photographs are not evidence of stock or completed Mr Sewing work.
 Verified family views and variants retain their existing identities and source filenames.
 
-28 existing-public designs; 173 original garment records; 440 total image assets inventoried.
+31 existing-public designs; 176 original garment records; 443 total image assets inventoried.
 
 | ID | Original | Showroom | Provenance | Rights |
 | --- | --- | --- | --- | --- |
@@ -182,3 +182,6 @@ Verified family views and variants retain their existing identities and source f
 | MS-171 | `crimson-admiral-chain-brooch-double-breasted-suit-03.webp` | excluded pending review | design_inspiration | approved |
 | MS-172 | `champagne-cocoa-peak-lapel-double-breasted-suit-01.webp` | excluded pending review | design_inspiration | approved |
 | MS-173 | `burgundy-admiral-chain-brooch-double-breasted-suit-01.webp` | excluded pending review | design_inspiration | approved |
+| MS-174 | `The Elegant White Power Suit.webp` | existing public display preserved | design_inspiration | approved |
+| MS-175 | `The Classic Brown Executive Suit.webp` | existing public display preserved | design_inspiration | approved |
+| MS-176 | `Lavender Elegance Suit.webp` | existing public display preserved | design_inspiration | approved |

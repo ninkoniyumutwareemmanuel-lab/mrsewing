@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "nextId": 174,
+  "nextId": 177,
   "retiredIds": [],
   "designs": [
     {
@@ -6498,6 +6498,168 @@
         "evidenceRef": "Owner22November2026R61 repository-media authorization, recorded in docs/R61_OWNER_MEDIA_AND_TAILORING_HOMEPAGE_2026-11-22.md; owner-represented permission, not independent creator/licence verification. Reconciled25November2026.",
         "scope": "Owner authorizes website use of repository photographs; deliberate collection placement remains separate."
       }
+    },
+    {
+      "id": "MS-174",
+      "slug": "elegant-white-power-suit",
+      "name": "Elegant White Power Suit",
+      "gender": "women",
+      "styles": [
+        "single-breasted"
+      ],
+      "occasions": [],
+      "colors": [
+        "White"
+      ],
+      "garmentType": "suit",
+      "description": "A sophisticated white women's pantsuit featuring a fitted, waist-defining blazer with an overlapping front and elegant wide-leg trousers. A timeless design suitable for business meetings, formal events and professional occasions.",
+      "images": [
+        {
+          "src": "/The Elegant White Power Suit.webp",
+          "originalPath": "The Elegant White Power Suit.webp",
+          "width": 956,
+          "height": 1646,
+          "position": "50% 0%",
+          "alt": "White women's pantsuit on a black mannequin, with a fitted overlapping-front blazer and wide-leg trousers against a black background",
+          "fit": "contain"
+        }
+      ],
+      "provenance": "design_inspiration",
+      "provenanceEvidence": "Owner 1 December 2026 new women's suit references instruction authorizes these three exact uploads as reference-design publications and homepage features. Original upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00. Owner-represented website permission, not an independent creator/licence audit or completed Mr Sewing workmanship claim.",
+      "rightsStatus": "approved",
+      "published": true,
+      "publicationBasis": "owner_approved_design_reference",
+      "sources": [
+        "Owner 1 December 2026 new women's suit references instruction authorizes these three exact uploads as reference-design publications and homepage features. Original upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00. Owner-represented website permission, not an independent creator/licence audit or completed Mr Sewing workmanship claim.",
+        "Original uploaded filename preserved: The Elegant White Power Suit.webp"
+      ],
+      "metadataEvidence": [
+        "A single visible front fastening and overlapping fitted blazer with wide-leg trousers; direct image review 1 December 2026.",
+        "Owner-supplied name and garment description, 1 December 2026"
+      ],
+      "sourceAnchor": "The Elegant White Power Suit.webp",
+      "classification": "reference-design",
+      "metadataReviewStatus": "approved",
+      "publicationBlockers": [],
+      "uploadCommit": "d0117202f27ec5fa219b05ff5a32cae6fbc968c8",
+      "sourceOrCreator": null,
+      "publicationPermission": {
+        "approved": true,
+        "date": "2026-12-01",
+        "evidenceRef": "Owner 1 December 2026 new women's suit references instruction authorizes these three exact uploads as reference-design publications and homepage features. Original upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00. Owner-represented website permission, not an independent creator/licence audit or completed Mr Sewing workmanship claim.",
+        "scope": "Display the original as a tailoring design reference in the existing eligible galleries and homepage. No Shop stock, price, sale or Mr Sewing manufacturing claim."
+      },
+      "mediaDateAdded": "2026-12-01",
+      "mediaDateBasis": "verified-upload",
+      "mediaDateEvidence": "Git upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00; owner approves the three listed references in this order. This is an upload date, not garment manufacture or first website publication."
+    },
+    {
+      "id": "MS-175",
+      "slug": "classic-brown-executive-suit",
+      "name": "Classic Brown Executive Suit",
+      "gender": "women",
+      "styles": [
+        "double-breasted"
+      ],
+      "occasions": [],
+      "colors": [
+        "Brown"
+      ],
+      "garmentType": "suit",
+      "description": "A stylish brown women's suit featuring a tailored double-breasted blazer, matching straight-leg trousers and a coordinating brown tie. A confident, polished look suitable for corporate wear, business meetings and formal occasions.",
+      "images": [
+        {
+          "src": "/The Classic Brown Executive Suit.webp",
+          "originalPath": "The Classic Brown Executive Suit.webp",
+          "width": 1060,
+          "height": 1484,
+          "position": "50% 0%",
+          "alt": "Brown women's double-breasted suit with straight-leg trousers, a white shirt and coordinating brown tie against a black background",
+          "fit": "contain"
+        }
+      ],
+      "provenance": "design_inspiration",
+      "provenanceEvidence": "Owner 1 December 2026 new women's suit references instruction authorizes these three exact uploads as reference-design publications and homepage features. Original upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00. Owner-represented website permission, not an independent creator/licence audit or completed Mr Sewing workmanship claim.",
+      "rightsStatus": "approved",
+      "published": true,
+      "publicationBasis": "owner_approved_design_reference",
+      "sources": [
+        "Owner 1 December 2026 new women's suit references instruction authorizes these three exact uploads as reference-design publications and homepage features. Original upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00. Owner-represented website permission, not an independent creator/licence audit or completed Mr Sewing workmanship claim.",
+        "Original uploaded filename preserved: The Classic Brown Executive Suit.webp"
+      ],
+      "metadataEvidence": [
+        "Two button columns on the double-breasted brown blazer, straight-leg trousers and coordinating tie; direct image review 1 December 2026.",
+        "Owner-supplied name and garment description, 1 December 2026"
+      ],
+      "sourceAnchor": "The Classic Brown Executive Suit.webp",
+      "classification": "reference-design",
+      "metadataReviewStatus": "approved",
+      "publicationBlockers": [],
+      "uploadCommit": "d0117202f27ec5fa219b05ff5a32cae6fbc968c8",
+      "sourceOrCreator": null,
+      "publicationPermission": {
+        "approved": true,
+        "date": "2026-12-01",
+        "evidenceRef": "Owner 1 December 2026 new women's suit references instruction authorizes these three exact uploads as reference-design publications and homepage features. Original upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00. Owner-represented website permission, not an independent creator/licence audit or completed Mr Sewing workmanship claim.",
+        "scope": "Display the original as a tailoring design reference in the existing eligible galleries and homepage. No Shop stock, price, sale or Mr Sewing manufacturing claim."
+      },
+      "mediaDateAdded": "2026-12-01",
+      "mediaDateBasis": "verified-upload",
+      "mediaDateEvidence": "Git upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00; owner approves the three listed references in this order. This is an upload date, not garment manufacture or first website publication."
+    },
+    {
+      "id": "MS-176",
+      "slug": "lavender-elegance-suit",
+      "name": "Lavender Elegance Suit",
+      "gender": "women",
+      "styles": [
+        "double-breasted"
+      ],
+      "occasions": [],
+      "colors": [
+        "Lavender"
+      ],
+      "garmentType": "suit",
+      "description": "A beautiful lavender women's pantsuit featuring a structured, double-breasted blazer with a fitted waist and flowing wide-leg trousers. A refined, modern look suitable for business, formal celebrations and special occasions.",
+      "images": [
+        {
+          "src": "/Lavender Elegance Suit.webp",
+          "originalPath": "Lavender Elegance Suit.webp",
+          "width": 1122,
+          "height": 1402,
+          "position": "50% 0%",
+          "alt": "Lavender women's double-breasted pantsuit with a fitted-waist blazer and wide-leg trousers against a black background",
+          "fit": "contain"
+        }
+      ],
+      "provenance": "design_inspiration",
+      "provenanceEvidence": "Owner 1 December 2026 new women's suit references instruction authorizes these three exact uploads as reference-design publications and homepage features. Original upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00. Owner-represented website permission, not an independent creator/licence audit or completed Mr Sewing workmanship claim.",
+      "rightsStatus": "approved",
+      "published": true,
+      "publicationBasis": "owner_approved_design_reference",
+      "sources": [
+        "Owner 1 December 2026 new women's suit references instruction authorizes these three exact uploads as reference-design publications and homepage features. Original upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00. Owner-represented website permission, not an independent creator/licence audit or completed Mr Sewing workmanship claim.",
+        "Original uploaded filename preserved: Lavender Elegance Suit.webp"
+      ],
+      "metadataEvidence": [
+        "Two button columns on the lavender double-breasted blazer, a fitted waist and wide-leg trousers; direct image review 1 December 2026.",
+        "Owner-supplied name and garment description, 1 December 2026"
+      ],
+      "sourceAnchor": "Lavender Elegance Suit.webp",
+      "classification": "reference-design",
+      "metadataReviewStatus": "approved",
+      "publicationBlockers": [],
+      "uploadCommit": "d0117202f27ec5fa219b05ff5a32cae6fbc968c8",
+      "sourceOrCreator": null,
+      "publicationPermission": {
+        "approved": true,
+        "date": "2026-12-01",
+        "evidenceRef": "Owner 1 December 2026 new women's suit references instruction authorizes these three exact uploads as reference-design publications and homepage features. Original upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00. Owner-represented website permission, not an independent creator/licence audit or completed Mr Sewing workmanship claim.",
+        "scope": "Display the original as a tailoring design reference in the existing eligible galleries and homepage. No Shop stock, price, sale or Mr Sewing manufacturing claim."
+      },
+      "mediaDateAdded": "2026-12-01",
+      "mediaDateBasis": "verified-upload",
+      "mediaDateEvidence": "Git upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00; owner approves the three listed references in this order. This is an upload date, not garment manufacture or first website publication."
     }
   ]
 }

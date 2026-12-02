@@ -118,20 +118,22 @@ assert.deepEqual(shell.serviceNavigation,['custom-tailoring','suits','alteration
    assert.equal(await page.locator('.related-service').count(),3,'three contextual related services');
    assert.equal(await page.locator('.related-service a[href="/suits/"]').count(),1);
    assert.equal(await page.locator('.tailoring-hub-service').count(),0,'S01 is custom clothing, not another service overview');
-   assert.equal(await page.locator('.tailoring-hub-fact').count(),5,'scoped customer policy facts including international prepayment');
-   assert.equal(await page.locator('.s01-steps li').count(),4,'four actual customer journey steps');
+   assert.equal(await page.locator('.tailoring-hub-fact').count(),2,'service-specific Standard and Express estimates remain on S01');
+   assert.equal(await page.locator('.s01-steps li').count(),6,'six actual enquiry-to-handover journey steps');
    assert.equal(await page.locator('#fabric-and-fitting').locator('..').locator('.s01-columns article').count(),2,'fabric and fitting guidance');
    assert.equal(await page.locator('.s01-conditions a').count(),6,'scoped shared conditions');
-   assert(await page.locator('.tailoring-hub-fact-grid').innerText().then(t=>t.includes('1–3 weeks')&&t.includes('2–3 days')&&t.includes('70%')&&t.includes('30%')),'approved tailoring estimates and payments are visible');
-   assert.equal(await page.locator('#service-info-charges a').getAttribute('href'),'/customer-information/#after-hours','shared charges have one home');
+   assert(await page.locator('.tailoring-hub-fact-grid').innerText().then(t=>t.includes('1–3 weeks')&&t.includes('2–3 days')),'approved service-specific tailoring estimates are visible');
+   assert.equal(await page.locator('#service-info-charges a').getAttribute('href'),'/payments/#after-hours','shared charges have one dedicated home');
    await page.locator('#service-info-charges a').click();
    assert((await page.locator('#after-hours').locator('..').innerText()).includes('35%'),'approved surcharge available at shared destination');
+   assert((await page.locator('.service-hub-section[aria-labelledby="standard"]').innerText()).includes('100%'),'international prepayment remains available at its authoritative destination');
    await page.goBack();
+   assert((await page.locator('.tailoring-payment-notice').innerText()).includes('70% advance'),'concise normal payment discoverability remains on S01');
    for(const href of ['/guides/fabrics/','/measurements/','/customer-information/','/services/custom-tailoring/special-order/','/services/alterations/','/services/garment-care/','/services/mobile-fitting/']){
     assert(await page.locator('a[href="'+href+'"]').count()>0,'missing customer guidance/service route '+href);
    }
    const factsColumns=await page.locator('.tailoring-hub-fact-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length);
-   assert.equal(factsColumns,width<=320?1:width<=850?2:4,'policy card layout '+width);
+   assert.equal(factsColumns,width<=320?1:2,'service estimate layout '+width);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'hub horizontal overflow '+width);
    if(width===390||width===1440)await page.screenshot({path:path.join(dest,'tailoring-services-'+width+'.png'),fullPage:true});
    await page.goto(base+'/collections/?gender=men',{waitUntil:'domcontentloaded'});
@@ -153,7 +155,12 @@ assert.deepEqual(shell.serviceNavigation,['custom-tailoring','suits','alteration
    if(width===390||width===1440)await page.screenshot({path:path.join(dest,'shop-'+width+'.png'),fullPage:true});
    if(width===390){
     await page.goto(base+'/terms-and-conditions/',{waitUntil:'domcontentloaded'});
-    assert(await page.locator('#termsPdfDialog').isVisible(),'PDF reader stays present');
+    assert.equal(await page.locator('#termsPdfDialog').count(),0,'customer Terms root uses preserved effective HTML, not a review PDF');
+    assert((await page.locator('main').innerText()).includes('Identity and scope'),'complete effective legal document remains available');
+    assert.equal(await page.locator('main [id="1"]').count(),1,'effective section numbering retained');
+    await page.screenshot({path:path.join(dest,'effective-terms-390.png')});
+    await page.goto(base+'/terms-and-conditions/review/',{waitUntil:'domcontentloaded'});
+    assert(await page.locator('#termsPdfDialog').isVisible(),'unchanged PDF reader remains available only for explicit protected review');
     assert.equal(await page.locator('.terms-popup-page').count(),require('../_data/policy-documents.json').documents['terms-and-conditions'].receivedVersions.at(-1).technicalInspection.pages);
     await page.screenshot({path:path.join(dest,'terms-390.png')});
    }

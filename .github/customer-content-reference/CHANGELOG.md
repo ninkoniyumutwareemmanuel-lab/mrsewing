@@ -1,3 +1,6 @@
+# 1 December 2026 — 2026-12-01-01
+Owner authorizes source-preserving service information architecture and focused visual refinement from732907ff on protected staging only. Current pointer/source matrix/unresolved/page map updated together; historical versions retained. No commercial or effective legal amendment.
+
 Additional owner CONTENT-001–007 review appended to current scope; latest explicit dated commercial authority must be established before any benefit changes. No new arrangement inferred.
 
 ## Controlled technical corrections —2026-11-30-01

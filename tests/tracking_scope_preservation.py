@@ -19,8 +19,7 @@ AUTHORITIES = (
     '_data/policy-documents.json', '_data/customer-request-backend.json',
     '_data/public-api.json', '_data/shop-products.json',
     '_data/shop-public-enquiries.json', '_data/shop-release.json',
-    '_data/public-content-policy.json', '_data/public-page-seo.json',
-    '_data/seo-search-intent.json', '_data/seo-keyword-map.json',
+    '_data/public-content-policy.json',
     '_data/business.json', '_data/business-hours.json',
     '_templates/whatsapp-consent.js',
 )
@@ -64,7 +63,16 @@ def assert_tracking_authorities_preserved(case):
             return re.sub(r'{{(policyProgramme\w+)}}', lambda match: texts[match[1]], value)
         return value
     name = '_data/customer-release.json'
-    case.assertEqual(restore(json.loads((ROOT / name).read_text())), json.loads(original(name)), name)
+    current_release = restore(json.loads((ROOT / name).read_text()))
+    old_release = json.loads(original(name))
+    # Latest owner reorganizes only these two shared destinations. Their
+    # commercial facts remain byte-frozen by the current scope guard.
+    for value in (current_release, old_release):
+        for route in ('/benefits/', '/delivery-and-collection/'):
+            value['pages'].pop(route)
+    case.assertEqual(current_release, old_release, name)
+    from ia_scope_preservation import assert_information_scope
+    assert_information_scope(case)
     source = (ROOT / '_templates/customer-tracking.js').read_text()
     before = original('_templates/customer-tracking.js').decode()
     for start, end in (

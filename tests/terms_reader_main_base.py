@@ -8,7 +8,7 @@ from pathlib import Path
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from terms_reader import received_version,render,CURRENT_PATH,page_url,page_manifest
+from terms_reader import received_version,render,CURRENT_PATH,REVIEW_PATH,page_url,page_manifest,production_terms_html
 
 class TermsReaderTests(unittest.TestCase):
     def test_approved_pdf_unactivated(self):
@@ -47,12 +47,36 @@ class TermsReaderTests(unittest.TestCase):
         self.assertNotIn('release-section',html)
         for index in range(1,received_version()['technicalInspection']['pages']+1):
             self.assertIn(page_url(received_version(),index),html)
-        for path in ('terms-and-conditions.html','terms-and-conditions/index.html'):
+        for path in ('terms-and-conditions/review/index.html',):
             document=(ROOT/path).read_text()
             self.assertIn('<dialog id="termsPdfDialog"',document)
             self.assertIn('class="terms-popup-page"',document)
             self.assertNotIn('This browser cannot display',document)
             self.assertNotIn('class="release-section" id="1"',document)
+
+    def test_effective_root_preserves_literal_document_and_separate_review(self):
+        from customer_site import information
+        from prelaunch_security_content import main_body
+        current=(ROOT/'terms-and-conditions/current/index.html').read_text()
+        effective=production_terms_html()
+        self.assertEqual(information('/terms-and-conditions/'),effective)
+        # This snapshot protects both legal clauses and their reviewed presentation.
+        legal=re.search(r'<main\b[^>]*>.*?</main>',current,re.S).group(0)
+        self.assertEqual(hashlib.sha256(legal.encode()).hexdigest(),
+                         '4917e7011e618233d9243d499d11e41e7ad879f7705b1a7212deaf32994ff3b2')
+        for path in ('terms-and-conditions.html','terms-and-conditions/index.html'):
+            document=(ROOT/path).read_text()
+            self.assertEqual(main_body(document),main_body(current))
+            self.assertNotIn('termsPdfDialog',document)
+            self.assertNotIn('/assets/policy-documents/',document)
+            self.assertIn('href="https://mrsewingfashion.com/terms-and-conditions/"',document)
+            for ident in re.findall(r'\bid="([^"]+)"',current):
+                self.assertIn('id="'+ident+'"',document)
+        review=(ROOT/REVIEW_PATH.strip('/')/'index.html').read_text()
+        self.assertIn('termsPdfDialog',review)
+        self.assertIn('noindex',review)
+        self.assertIn('authorized for staging review, not the officially effective Terms',review)
+        self.assertNotIn('https://mrsewingfashion.com'+REVIEW_PATH,(ROOT/'sitemap.xml').read_text())
 
     def test_pdf_image_manifest_and_png_integrity(self):
         entry=received_version()
@@ -98,7 +122,7 @@ class TermsReaderTests(unittest.TestCase):
         self.assertIn('id="1"',old)
         source=(ROOT/'scripts/customer_site.py').read_text()
         self.assertIn("link('/terms-and-conditions/current/','Terms & Conditions','')",source)
-        self.assertIn("if route!='/terms-and-conditions/'",source)
+        self.assertIn("route not in {'/terms-and-conditions/','/terms-and-conditions/review/'}",source)
 
 if __name__=='__main__':
     unittest.main()

@@ -20,7 +20,7 @@
     const a=el('a',null,{class:'design-preview view-details-btn',href:d.url}),i=d.images[0],p=el('picture',null);
     const sizes='(min-width: 1100px) 280px, (min-width: 600px) 30vw, calc((100vw - 52px) / 2)';
     if(i.avif)p.append(el('source',null,{type:'image/avif',srcset:i.avif,sizes}));
-    const img=el('img',null,{src:i.thumb,srcset:i.srcset,sizes,alt:i.alt,width:i.width,height:i.height,loading:'lazy',decoding:'async'});img.style.objectPosition=i.position;p.append(img);
+    const img=el('img',null,{src:i.thumb,srcset:i.srcset,sizes,alt:i.alt,width:i.width,height:i.height,loading:'lazy',decoding:'async'});img.style.objectPosition=i.position;if(i.fit==='contain'){img.style.objectFit='contain';img.style.backgroundColor='#000';}p.append(img);
     a.append(p,el('span',d.name,{class:'show-card-copy'}),el('span',d.workmanship||'Design Inspiration',{class:'show-workmanship'}));const article=el('article',null,{class:'show-card','data-id':d.id});article.append(a);cards.set(d.id,article);return article;
   }
   function render(append=false){

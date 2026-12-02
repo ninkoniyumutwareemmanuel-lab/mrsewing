@@ -1,6 +1,6 @@
 {
   "rule": "R41; V1 SEO Master; comprehensive staging completion",
-  "date": "2026-11-29",
+  "date": "2026-12-01",
   "scope": "Production-eligible canonical pages only; entire protected staging remains noindex. Explicitly excludes transactional selections/forms, booking/private routes, held Shop, Terms/PDF transition, thin legacy pages and duplicate process helpers.",
   "pages": [
     {
@@ -592,21 +592,20 @@
     {
       "route": "/delivery-and-collection/",
       "pageId": "P04",
-      "primaryTopic": "garment delivery and collection in Kigali",
+      "primaryTopic": "garment collection and delivery Kigali",
       "secondaryTopics": [
-        "collection and return arrangements",
-        "delivery eligibility and quotations",
-        "ready notification and authorised collection",
-        "garment storage requirements"
+        "garment pickup Kigali",
+        "international garment shipping assessment",
+        "workplace garment collection"
       ],
       "keywordCandidates": {
-        "kigali": "garment delivery and collection in Kigali",
-        "rwanda": "tailoring handover guidance in Rwanda",
-        "global": "garment delivery, collection and storage guidance"
+        "kigali": "garment collection and delivery Kigali",
+        "rwanda": "garment shipping arrangements Rwanda",
+        "global": "custom garment shipping and handover"
       },
-      "searchIntent": "service handover and collection conditions",
+      "searchIntent": "plan garment shipping and handover arrangements",
       "canonical": "https://mrsewingfashion.com/delivery-and-collection/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "Owner information-architecture instruction, 1 December 2026; source-backed customer information, no search-volume or ranking claim."
     },
     {
       "route": "/faq/",
@@ -1354,6 +1353,93 @@
       "searchIntent": "specific suit construction and style selection",
       "canonical": "https://mrsewingfashion.com/womensuits/three-piece/",
       "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/payments/",
+      "pageId": "G-PAY",
+      "primaryTopic": "tailoring payments and Express conditions",
+      "secondaryTopics": [
+        "tailoring advance payments",
+        "Express tailoring conditions",
+        "payment verification"
+      ],
+      "keywordCandidates": {
+        "kigali": "tailoring payment arrangements Kigali",
+        "rwanda": "custom tailoring payments Rwanda",
+        "global": "tailoring payment and Express conditions"
+      },
+      "searchIntent": "understand service payment and priority-work requirements",
+      "canonical": "https://mrsewingfashion.com/payments/",
+      "basis": "Owner information-architecture instruction, 1 December 2026; source-backed customer information, no search-volume or ranking claim."
+    },
+    {
+      "route": "/benefits/",
+      "pageId": "G-BENEFITS",
+      "primaryTopic": "Mr Sewing suit benefits and discounts",
+      "secondaryTopics": [
+        "qualifying suit benefits",
+        "loyalty and referral eligibility",
+        "group tailoring benefits"
+      ],
+      "keywordCandidates": {
+        "kigali": "suit benefits Kigali",
+        "rwanda": "Mr Sewing customer benefits Rwanda",
+        "global": "custom suit inclusions and programme eligibility"
+      },
+      "searchIntent": "check eligibility for approved suit inclusions and programmes",
+      "canonical": "https://mrsewingfashion.com/benefits/",
+      "basis": "Owner information-architecture instruction, 1 December 2026; source-backed customer information, no search-volume or ranking claim."
+    },
+    {
+      "route": "/collections/designs/elegant-white-power-suit/",
+      "pageId": "MS-174",
+      "primaryTopic": "Elegant White Power Suit design reference",
+      "secondaryTopics": [
+        "women’s custom suit inspiration",
+        "fabric and fit discussion"
+      ],
+      "keywordCandidates": {
+        "kigali": "Elegant White Power Suit design reference in Kigali",
+        "rwanda": "Elegant White Power Suit tailoring inspiration Rwanda",
+        "global": "Elegant White Power Suit women’s suit inspiration"
+      },
+      "searchIntent": "view this named women’s suit reference and request an assessed custom tailoring quotation",
+      "canonical": "https://mrsewingfashion.com/collections/designs/elegant-white-power-suit/",
+      "basis": "Owner supplied exact name/description and approved featured reference placement1December2026; no stock, workmanship, composition, traffic or ranking claim."
+    },
+    {
+      "route": "/collections/designs/classic-brown-executive-suit/",
+      "pageId": "MS-175",
+      "primaryTopic": "Classic Brown Executive Suit design reference",
+      "secondaryTopics": [
+        "women’s custom suit inspiration",
+        "fabric and fit discussion"
+      ],
+      "keywordCandidates": {
+        "kigali": "Classic Brown Executive Suit design reference in Kigali",
+        "rwanda": "Classic Brown Executive Suit tailoring inspiration Rwanda",
+        "global": "Classic Brown Executive Suit women’s suit inspiration"
+      },
+      "searchIntent": "view this named women’s suit reference and request an assessed custom tailoring quotation",
+      "canonical": "https://mrsewingfashion.com/collections/designs/classic-brown-executive-suit/",
+      "basis": "Owner supplied exact name/description and approved featured reference placement1December2026; no stock, workmanship, composition, traffic or ranking claim."
+    },
+    {
+      "route": "/collections/designs/lavender-elegance-suit/",
+      "pageId": "MS-176",
+      "primaryTopic": "Lavender Elegance Suit design reference",
+      "secondaryTopics": [
+        "women’s custom suit inspiration",
+        "fabric and fit discussion"
+      ],
+      "keywordCandidates": {
+        "kigali": "Lavender Elegance Suit design reference in Kigali",
+        "rwanda": "Lavender Elegance Suit tailoring inspiration Rwanda",
+        "global": "Lavender Elegance Suit women’s suit inspiration"
+      },
+      "searchIntent": "view this named women’s suit reference and request an assessed custom tailoring quotation",
+      "canonical": "https://mrsewingfashion.com/collections/designs/lavender-elegance-suit/",
+      "basis": "Owner supplied exact name/description and approved featured reference placement1December2026; no stock, workmanship, composition, traffic or ranking claim."
     }
   ],
   "temporarilyExcludedPages": {

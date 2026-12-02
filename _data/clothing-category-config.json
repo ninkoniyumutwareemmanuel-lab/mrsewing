@@ -18,7 +18,8 @@
       "filterField": "gender",
       "filterValue": "women",
       "landingRoute": "/womensuits/",
-      "coverDesignId": "MS-151"
+      "coverDesignId": "MS-174"
     }
-  ]
+  ],
+  "referenceEnquiryPrompt": "Love one of these designs? Contact Mr Sewing Fashion to discuss fabric options, measurements, customisation and pricing."
 }

@@ -14,13 +14,17 @@ BASE='9cb4a07b43322421e05198898977048f64aca749'
 
 class OptimizationSources(unittest.TestCase):
     def test_commercial_legal_ids_and_feature_gates_are_unchanged(self):
-        for name in ['customer-policy-facts','customer-release','customer-faqs','suit-package-prices',
+        for name in ['customer-policy-facts','customer-faqs','suit-package-prices',
                      'tuxedo-package-prices','policy-documents','customer-request-backend','public-api',
                      'shop-products','shop-release','public-content-policy','business','business-hours',
-                     'advertising-measurement','meta-pixel','public-page-seo','seo-search-intent','seo-keyword-map']:
+                     'advertising-measurement','meta-pixel']:
             path='_data/'+name+'.json'
             with self.subTest(path=path):
                 self.assertEqual((ROOT/path).read_bytes(),subprocess.check_output(['git','show',BASE+':'+path],cwd=ROOT))
+
+    def test_authorized_information_changes_preserve_all_other_authorities(self):
+        from ia_scope_preservation import assert_information_scope
+        assert_information_scope(self)
 
     def test_receipt_is_not_a_form_or_direct_entry_success(self):
         path=ROOT/'enquiry-received/index.html'

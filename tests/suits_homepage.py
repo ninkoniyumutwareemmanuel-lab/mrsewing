@@ -48,26 +48,31 @@ class SuitHomepageTests(unittest.TestCase):
                 markup = pages.suits_content()
             self.assertIn('Changed authoritative ' + key, markup)
 
-    def test_universal_rules_propagate_at_the_hub_and_suits_link_to_them(self):
+    def test_universal_rules_propagate_to_dedicated_sources_and_suits_link(self):
         data = facts()
-        for key in ['policyAllSuitBenefits', 'policyTailoringTime', 'policyProductionStart', 'policyDomesticPayment', 'policyInternationalPayment', 'policyExpressAdvance', 'policyFlexibleAdvance', 'policyOverdueAdvance']:
+        destinations = {
+            'policyAllSuitBenefits': '/benefits/',
+            'policyDomesticPayment': '/payments/', 'policyInternationalPayment': '/payments/',
+            'policyExpressAdvance': '/payments/', 'policyFlexibleAdvance': '/payments/',
+            'policyOverdueAdvance': '/payments/'
+        }
+        for key, route in destinations.items():
             with self.subTest(key=key):
                 fixture = copy.deepcopy(data)
                 marker = 'Changed authoritative ' + key
                 fixture['texts'][key] = marker
-                # FAQs still reuse the current published answers; isolate
-                # the service body to reject duplicate universal rule copies.
                 with patch('customer_policies.facts', return_value=fixture), patch.object(information, 'facts', return_value=fixture), patch.object(pages, 'faq_section', return_value=''):
                     markup = pages.suits_content()
-                    hub = information.render_hub()
-                self.assertIn(marker, hub)
+                    dedicated = information.render_destination(route)
+                    directory = information.render_hub()
+                self.assertIn(marker, dedicated)
                 self.assertNotIn(marker, markup)
+                self.assertNotIn(marker, directory)
         markup = pages.suits_content()
-        hub = information.render_hub()
-        for topic in ['standard', 'express', 'vip', 'on-site', 'delivery', 'after-hours', 'payments', 'benefits']:
+        for topic in ['express', 'on-site', 'delivery', 'payments', 'benefits']:
             with self.subTest(topic=topic):
-                self.assertIn('href="/customer-information/#' + topic + '"', markup)
-                self.assertIn('id="' + topic + '"', hub)
+                self.assertIn('href="' + information.destination(topic) + '"', markup)
+        self.assertEqual(markup.count('data-service-information="suits"'), 1)
 
     def test_payment_and_production_essentials_follow_authoritative_values(self):
         fixture = copy.deepcopy(facts())
@@ -78,7 +83,7 @@ class SuitHomepageTests(unittest.TestCase):
         fixture['payments']['internationalCustomAdvancePercent'] = 99
         with patch('customer_policies.facts', return_value=fixture):
             markup = pages.suits_content()
-        for value in ['Fixture standard estimate', 'Fixture express estimate', 'Normal domestic advance: 71%', 'remaining 29%', 'International custom orders require 99% before production', 'production starts with the official notice']:
+        for value in ['Fixture standard estimate', 'Fixture express estimate', '71% advance', '29% at completion', 'International custom orders require 99% before production', 'official production-start notice']:
             self.assertIn(value, markup)
         self.assertIn('before final cleaning and release', markup)
 

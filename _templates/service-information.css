@@ -10,3 +10,48 @@
 .service-hub-section a,.service-hub-terms a{color:#efd18a;text-underline-offset:4px}
 .service-hub-topics a:focus-visible,.service-information-links a:focus-visible{outline:3px solid #efd18a;outline-offset:4px}
 @media(max-width:540px){.service-hub-topics{gap:8px}.service-hub-topics a{flex:1 1 45%;font-size:13px}.service-hub-section h2{scroll-margin-top:110px}}
+
+/* One prominent, native disclosure; no overlay or extra controller is needed. */
+.service-information-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:28px}
+.service-information-main{min-width:0}
+.service-information-sidebar{min-width:0;align-self:start}
+.service-information-panel{border:1px solid #6f592e;border-radius:8px;background:linear-gradient(135deg,#19160f,#11110f);color:#f4ecdb;overflow:hidden}
+.service-information-panel summary{display:flex;gap:12px;align-items:flex-start;min-height:80px;padding:19px 18px;cursor:pointer;list-style:none}
+.service-information-panel summary::-webkit-details-marker{display:none}
+.service-information-panel summary>span:nth-child(2){flex:1;min-width:0}
+.service-information-panel summary strong{display:block;font:400 23px/1.25 Georgia,serif;color:#efd18a}
+.service-panel-description{display:block;margin-top:7px;font-size:14px;line-height:1.55;color:#ddd5c6}
+.service-panel-mark{font-size:23px;line-height:1.25;color:#efd18a}
+.service-panel-toggle{font-size:25px;line-height:1.1;color:#efd18a;transition:transform .15s}
+.service-information-panel[open] .service-panel-toggle{transform:rotate(45deg)}
+.service-information-panel nav{padding:0 18px 16px}
+.service-information-panel ul{list-style:none;padding:0;margin:0;border-top:1px solid #51452d}
+.service-information-panel li{border-bottom:1px solid #383225}
+.service-information-panel li>a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px;padding:12px 0;color:#f3e7ca;text-decoration:none;font-size:15px;line-height:1.45}
+.service-information-panel li>a:hover,.service-panel-directory:hover{text-decoration:underline;text-underline-offset:4px}
+.service-information-panel a:focus-visible,.service-information-panel summary:focus-visible{outline:3px solid #efd18a;outline-offset:-3px}
+.service-panel-policy-links{display:flex;flex-wrap:wrap;gap:0 15px;padding-bottom:8px}
+.service-panel-policy-links a{display:inline-flex;align-items:center;min-height:44px;color:#dfc78d;font-size:13px}
+.service-panel-directory{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:7px;color:#efd18a;font-size:14px}
+.service-directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px}
+.service-information-directory .service-hub-section h2{font-size:25px}
+.service-information-directory .service-information-links{gap:0 18px;margin-bottom:0}
+.service-information-directory .service-hub-section p{margin-bottom:6px}
+.service-information-directory .service-hub-topics{gap:8px}
+.shared-information-page .service-hub-section h2,.service-information-directory .service-hub-section h2{scroll-margin-top:145px}
+.tailoring-payment-notice{margin:18px 0;padding:13px 0 13px 16px;border-left:2px solid #a88a4b}
+.tailoring-payment-notice p{margin:0;font-size:14px;line-height:1.7;max-width:80ch}
+@media(min-width:1100px){
+ .service-information-layout{grid-template-columns:minmax(0,1fr) 300px;gap:40px}
+ .service-information-sidebar{grid-column:2;grid-row:1;position:sticky;top:120px}
+ .service-information-main{grid-column:1;grid-row:1}
+ .service-information-panel summary{padding:19px 16px}
+ .service-information-main .s01-columns,.service-information-main .service-editorial-grid,.service-information-main .service-comparison{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .service-information-layout{gap:20px;margin-top:22px}
+ .service-information-panel summary strong{font-size:21px}
+ .service-directory-grid{grid-template-columns:minmax(0,1fr)}
+ .shared-information-page .service-hub-section h2,.service-information-directory .service-hub-section h2{scroll-margin-top:110px}
+}
+@media(prefers-reduced-motion:reduce){.service-panel-toggle{transition:none}}

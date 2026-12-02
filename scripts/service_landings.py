@@ -66,9 +66,10 @@ def _actions(ident, link):
 
 
 def _hub(topics):
-    """Short links to the one shared customer-information authority."""
+    """Short links to dedicated destinations from the shared directory model."""
     from service_homepages import page_link
-    return '<div class="service-information-links">' + ''.join(page_link('/customer-information/#' + anchor, label, 'home-button service-information-button') for anchor, label in topics) + '</div>'
+    from service_information import destination
+    return '<div class="service-information-links">' + ''.join(page_link(destination(anchor), label, 'home-button service-information-button') for anchor, label in topics) + '</div>'
 
 
 def _legacy(ident):
@@ -80,38 +81,45 @@ def content(service, hero, link):
     from customer_policies import facts
     from public_content import public_texts
     from service_homepages import faq_section, page_link
-    from service_options import render, related_cards
+    from service_options import related_cards
+    from service_information import destination, service_layout
 
     ident = service['id']
     record = configuration()[ident]
     cover, updated = re.subn(r'(<div class="service-hero-actions">).*?(</div>)', lambda match: match[1] + _actions(ident, link) + match[2], hero(ident), count=1, flags=re.S)
     if updated != 1:
         raise ValueError('Service hero must retain its shared action container')
-    body = '<div class="service-overview service-homepage">' + cover
+    body = ''
+    policy = facts()
+    texts = public_texts(policy['texts'])
     scope_id = 'service-info-mobile' if ident == 'mobile-fitting' else 'service-categories'
-    categories = '<div class="service-comparison service-category-grid">' + ''.join('<article><h3>' + escape(item['title']) + '</h3>' + _paragraph(item['description']) + '</article>' for item in record['categories']) + '</div>'
+    categories = '<div class="service-comparison service-category-grid">' + ''.join('<article><h3>' + escape(item['title']) + '</h3>' + _paragraph(texts[item['policyKey']] if item.get('policyKey') else item['description']) + '</article>' for item in record['categories']) + '</div>'
     body += _section(record['scopeTitle'], _paragraph(record['scopeIntro']) + categories, scope_id)
+    if record.get('receipt'):
+        body += _section(record['receiptTitle'], _paragraph(record['receipt']) + page_link(destination('delivery'), 'Shipping & Delivery'), 'service-garment-receipt')
     body += _section(record['assessmentTitle'], _paragraph(record['assessment']), 'service-assessment')
     requirements = _paragraph(record['requirementsIntro']) + _list(record['requirements'])
     if ident == 'alterations':
         requirements += _legacy('corrections') + '<p class="service-small">For fit or workmanship concerns, contact the team promptly for assessment. ' + page_link('/measurements/', 'Read Measurements & Fittings') + ' and ' + page_link('/terms-and-conditions/current/', 'the current Terms & Conditions') + '.</p>'
     body += _section(record['requirementsTitle'], requirements, 'service-requirements')
-    body += _section(record['pricingTitle'], _legacy('payment') + _paragraph(record['pricing']) + _hub([('payments', 'Payment & Order Confirmation')]), 'service-quotation')
+    body += _section(record['pricingTitle'], _legacy('payment') + _paragraph(record['pricing']) + _hub([('payments', 'Payments & Express Service')]), 'service-quotation')
     if ident in {'alterations', 'garment-care'}:
-        policy = facts()
-        timing = public_texts(policy['texts'])[policy['services'][ident]['timingTextKey']]
+        timing = texts[policy['services'][ident]['timingTextKey']]
         body += _section('Service Turnaround', _paragraph(timing) + _paragraph('Tell us your preferred completion date before handover. An enquiry does not reserve capacity or confirm that date.'), 'service-info-timing')
+    else:
+        body += _section(record['timingTitle'], _paragraph(record['timing']), 'service-info-timing')
     process = '<ol class="service-steps">' + ''.join('<li><strong>' + escape(item['title']) + '</strong><span>' + escape(item['description']) + '</span></li>' for item in record['steps']) + '</ol>'
     body += _section('How to Arrange Your Service', process, 'service-process')
+    body += _section(record['handoverTitle'], _paragraph(record['handover']), 'service-handover')
     if ident in {'alterations', 'garment-care'}:
-        # Preserve useful old deep links as signposts to central information.
-        body += _legacy('charges') + _legacy('transport') + render(ident)
+        # Preserve old anchors without another set of universal policy cards.
+        body += _legacy('charges') + _legacy('transport') + '<span class="service-anchor" id="service-options-' + ident + '" aria-hidden="true"></span>'
         body += combined_card(ident)
         if ident == 'garment-care':
-            body += '<p class="service-small">For included suit-cleaning eligibility, ' + page_link('/customer-information/#benefits', 'read Customer Benefits') + '. An included initial standard cleaning is not charged twice.</p>'
+            body += '<p class="service-small">For included suit-cleaning eligibility, ' + page_link(destination('benefits'), 'read Offers, Discounts & Benefits') + '. An included initial standard cleaning is not charged twice.</p>'
     else:
-        body += _section('Service Options & Convenience', _legacy('vip') + _paragraph('Discuss relevant assistance, timing and location requirements with the team. Read the shared guidance before agreeing your arrangements.') + _hub([('on-site', 'On-Site Services'), ('vip', 'VIP Service'), ('express', 'Express Service'), ('after-hours', 'After-Hours Service'), ('delivery', 'Collection & Delivery')]), 'service-options-' + ident)
+        body += _legacy('vip') + '<span class="service-anchor" id="service-options-' + ident + '" aria-hidden="true"></span>'
     body += related_cards(record['related'], 'Related Services', 'related-services-' + ident)
     body += faq_section(record['faqIds'], record['faqTitle'], 'service-faqs-' + ident)
     body += _section('Discuss Your Request', _paragraph('Share your requirements with our team or open the service request form for review.') + '<div class="service-contact-actions">' + _actions(ident, link) + '</div>' + '<p class="service-small">Opening WhatsApp lets you review and send a message. An enquiry does not confirm an accepted order or appointment.</p>' + '<p class="service-policy-links"><a href="/faq/">FAQs</a><a href="/terms-and-conditions/current/">Current Terms &amp; Conditions</a><a href="/refund-policy/">Refunds &amp; Cancellations</a><a href="/privacy-policy/">Privacy Policy</a></p>', 'service-enquiry')
-    return body + '</div>'
+    return '<div class="service-overview service-homepage">' + cover + service_layout(ident, body) + '</div>'

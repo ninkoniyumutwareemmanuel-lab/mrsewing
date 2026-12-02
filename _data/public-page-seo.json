@@ -124,12 +124,12 @@
     "description": "Contact Mr Sewing Fashion for bespoke tailoring in Kigali, Rwanda. Book a consultation, share your design, or plan a visit to our workshop."
   },
   "/customer-information/": {
-    "title": "Service Information & Options | Mr Sewing Fashion, Kigali",
-    "description": "Understand service options, quotation and order requirements, payment, timing and collection arrangements for Mr Sewing Fashion services in Kigali, Rwanda."
+    "title": "Service Information & Options | Mr Sewing Fashion",
+    "description": "Find payments and Express conditions, suit benefits, shipping, visits, guides, current policies and customer support in one clear Mr Sewing Fashion information directory."
   },
   "/delivery-and-collection/": {
-    "title": "Delivery, Collection & Storage | Mr Sewing Fashion, Kigali",
-    "description": "Read delivery, collection and garment storage guidance for Mr Sewing Fashion in Kigali, Rwanda. Confirm eligibility, charges and handover with your quotation."
+    "title": "Shipping & Delivery | Mr Sewing Fashion, Kigali",
+    "description": "Plan garment drop-off, collection, Kigali delivery and assessed shipping outside Kigali or Rwanda. Confirm handover, charges and applicable service conditions."
   },
   "/faq/": {
     "title": "Tailoring FAQs for Kigali Clients | Mr Sewing Fashion",
@@ -278,5 +278,25 @@
   "/womensuits/three-piece/": {
     "title": "Women's Three-Piece Suits | Mr Sewing Fashion, Kigali",
     "description": "Explore three-piece tailoring references. Browse design references for an individually assessed tailoring quotation."
+  },
+  "/payments/": {
+    "title": "Payments & Express Service | Mr Sewing Fashion, Kigali",
+    "description": "Understand tailoring payment stages, individually approved Standard advance exceptions, Express eligibility, agreed charges and payment verification at Mr Sewing Fashion."
+  },
+  "/benefits/": {
+    "title": "Offers, Discounts & Suit Benefits | Mr Sewing Fashion",
+    "description": "Explore qualifying suit benefits, loyalty, referral, family and group arrangements at Mr Sewing Fashion. Read eligibility and discount combination conditions."
+  },
+  "/collections/designs/elegant-white-power-suit/": {
+    "title": "Elegant White Power Suit — Design Reference | Mr Sewing Fashion",
+    "description": "Explore Elegant White Power Suit as a women’s suit design reference with Mr Sewing Fashion in Kigali, Rwanda. Discuss fabric, measurements, customisation and a quotation."
+  },
+  "/collections/designs/classic-brown-executive-suit/": {
+    "title": "Classic Brown Executive Suit — Design Reference | Mr Sewing Fashion",
+    "description": "Explore Classic Brown Executive Suit as a women’s suit design reference with Mr Sewing Fashion in Kigali, Rwanda. Discuss fabric, measurements, customisation and a quotation."
+  },
+  "/collections/designs/lavender-elegance-suit/": {
+    "title": "Lavender Elegance Suit — Design Reference | Mr Sewing Fashion",
+    "description": "Explore Lavender Elegance Suit as a women’s suit design reference with Mr Sewing Fashion in Kigali, Rwanda. Discuss fabric, measurements, customisation and a quotation."
   }
 }

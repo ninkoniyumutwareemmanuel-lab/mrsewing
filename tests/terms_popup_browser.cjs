@@ -14,11 +14,18 @@ const expected=entry.technicalInspection.pages;
   for(const width of [320,390,768,1440]){
    const height=width<600?844:900;
    const context=await browser.newContext({viewport:{width,height},isMobile:width<600,hasTouch:width<600,deviceScaleFactor:1,reducedMotion:'reduce'});
+   await context.route('**/*',route=>{const u=new URL(route.request().url());return u.origin===new URL(base).origin?route.continue():route.abort();});
    const page=await context.newPage();
    const errors=[];
    page.on('pageerror',e=>errors.push(e.message));
-   const response=await page.goto(base+'/terms-and-conditions/',{waitUntil:'networkidle'});
-   assert.equal(response.status(),200,'Terms route HTTP 200');
+   const effective=await page.goto(base+'/terms-and-conditions/',{waitUntil:'networkidle'});
+   assert.equal(effective.status(),200,'Effective Terms route HTTP 200');
+   assert.equal(await page.locator('#termsPdfDialog').count(),0,'normal Terms root never activates the review PDF');
+   assert(await page.getByRole('heading',{name:'Identity and scope',exact:false}).count()>0,'complete current effective Terms are visible');
+   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://mrsewingfashion.com/terms-and-conditions/');
+   await page.screenshot({path:path.join('artifacts/r55-terms','effective-terms-'+width+'.png'),fullPage:true});
+   const response=await page.goto(base+'/terms-and-conditions/review/',{waitUntil:'networkidle'});
+   assert.equal(response.status(),200,'Separate protected review route HTTP 200');
    const modal=page.locator('#termsPdfDialog');
    await modal.waitFor({state:'visible'});
    const bounds=await modal.boundingBox();
@@ -57,7 +64,7 @@ const expected=entry.technicalInspection.pages;
    assert.deepEqual(errors,[],'no page JS errors');
    await page.locator('[data-terms-close]').click();
    await page.waitForURL(base+'/',{timeout:15000});
-   console.log('PASS: R55 Chromium popup at '+width+'px, '+expected+' pages, scroll/zoom/close, no plug-in');
+   console.log('PASS: effective Terms preserved; separate protected PDF review at '+width+'px, '+expected+' pages, scroll/zoom/close, no plug-in');
    await context.close();
   }
  }finally{await browser.close();}

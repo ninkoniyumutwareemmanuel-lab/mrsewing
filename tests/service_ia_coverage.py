@@ -1,0 +1,138 @@
+"""Service-specific coverage and shared-source contracts for the approved IA.
+
+No providers, browser transports or customer records are accessed here.
+"""
+import copy
+from html import unescape
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+from customer_policies import facts
+from customer_site import hero, service_map
+import custom_tailoring_landing as custom
+import service_homepages as suits
+import service_information as information
+import service_landings as landings
+from public_content import public_texts
+
+
+class Structure(HTMLParser):
+    def __init__(self, markup):
+        super().__init__(); self.nodes = []; self.feed(markup)
+    def handle_starttag(self, tag, attrs):
+        self.nodes.append((tag, dict(attrs)))
+
+
+class ServiceInformationCoverage(unittest.TestCase):
+    def test_independent_fabric_and_design_combinations_are_complete(self):
+        markup = custom.render(service_map()['custom-tailoring'], hero)
+        combinations = [attrs['data-tailoring-combination'] for _, attrs in Structure(markup).nodes if 'data-tailoring-combination' in attrs]
+        self.assertEqual(set(combinations), {
+            'company-fabric-website-design', 'company-fabric-customer-design',
+            'customer-fabric-website-design', 'customer-fabric-customer-design'})
+        self.assertEqual(len(combinations), 4)
+        for phrase in ['Fabric supplied by Mr Sewing', 'Your own fabric', 'Choose an available design', 'Your own design or professional guidance']:
+            self.assertIn(phrase, unescape(markup))
+        self.assertIn('suitability, quantity, condition', unescape(markup))
+        self.assertIn('cut, make and trim (CMT)', markup)
+        self.assertIn('/services/custom-tailoring/special-order/', markup)
+        self.assertNotIn('type="file"', markup)
+
+    def test_custom_order_process_reaches_completion_and_handover(self):
+        data = custom.content_data()
+        self.assertEqual(len(data['process']['steps']), 6)
+        process = ' '.join(item['description'] for item in data['process']['steps'])
+        for phrase in ['design', 'fabric', 'quotation', 'measurements', 'fittings', 'production-start notice', 'payment verification', 'collect', 'delivery']:
+            self.assertIn(phrase, process)
+        markup = custom.render(service_map()['custom-tailoring'], hero)
+        for key in ['standardTurnaround', 'expressTurnaround']:
+            self.assertIn(facts()['services']['custom-tailoring'][key], unescape(markup))
+        self.assertIn('href="/payments/#advance"', markup)
+        self.assertIn('below 70%', unescape(markup))
+        self.assertIn('three calendar days of the initial payment', unescape(markup))
+        self.assertIn('Express is excluded', markup)
+
+    def test_all_suit_entry_points_reuse_one_order_information_source(self):
+        for audience in [None, 'men', 'women']:
+            with self.subTest(audience=audience):
+                markup = suits.suit_order_information(audience)
+                self.assertEqual(markup.count('data-suit-information='), 1)
+                for ident in ['suit-design-options', 'suit-fabrics', 'suit-measurements', 'suit-pricing', 'suit-order-process', 'suit-production', 'suit-payment']:
+                    self.assertIn('id="' + ident + '"', markup)
+                for phrase in ['your own photograph or sketch', 'fabric you supply', 'quantity, condition', 'fittings', 'before final cleaning and release', 'official production-start notice']:
+                    self.assertIn(phrase, unescape(markup))
+                for key in ['standardTurnaround', 'expressTurnaround']:
+                    self.assertIn(facts()['services']['custom-tailoring'][key], unescape(markup))
+                self.assertIn('href="/request/custom-tailoring/?suit=1"', markup)
+                self.assertIn('href="/payments/#advance"', markup)
+        with self.assertRaises(ValueError):
+            suits.suit_order_information('unapproved-category')
+
+    def test_each_service_keeps_its_scope_and_one_prominent_shared_component(self):
+        pages = {'custom-tailoring': custom.render(service_map()['custom-tailoring'], hero), 'suits': suits.suits_content()}
+        for ident in landings.configuration():
+            pages[ident] = landings.content(service_map()[ident], hero, suits.page_link)
+        for ident, markup in pages.items():
+            with self.subTest(service=ident):
+                self.assertEqual(markup.count('data-service-information="' + ident + '"'), 1)
+                self.assertIn('Everything you need to know before ordering.', markup)
+                self.assertEqual(len(re.findall(r'<h1\b', markup)), 1)
+                self.assertLess(markup.index('class="service-hero-actions"'), markup.index('class="service-information-sidebar"'))
+                self.assertLess(markup.index('class="service-information-sidebar"'), markup.index('class="service-information-main"'))
+                self.assertNotIn('class="service-option"', markup)
+                self.assertIn('Request a Quotation', markup)
+                self.assertNotIn('type="file"', markup)
+                self.assertNotRegex(markup, r'\b[\d,]+\s+RWF\b')
+
+    def test_alterations_and_care_have_receipt_assessment_work_and_handover(self):
+        for ident in ['alterations', 'garment-care']:
+            with self.subTest(service=ident):
+                markup = landings.content(service_map()[ident], hero, suits.page_link)
+                for section in ['service-garment-receipt', 'service-assessment', 'service-requirements', 'service-quotation', 'service-info-timing', 'service-process', 'service-handover']:
+                    self.assertIn('id="' + section + '"', markup)
+                for phrase in ['workplace', 'arranged collection', 'assessment', 'itemized quotation', 'before release']:
+                    self.assertIn(phrase, unescape(markup))
+                self.assertIn('/request/' + ident + '/?combined=1', markup)
+                self.assertIn('no automatic combined-service discount', markup)
+                self.assertIn('not charged twice', markup)
+                timing = public_texts(facts()['texts'])[facts()['services'][ident]['timingTextKey']]
+                self.assertIn(timing, unescape(markup))
+
+    def test_mobile_eligibility_and_limits_use_the_existing_authority(self):
+        source = facts()
+        for key in ['policyMobileMeasurement', 'policyMobileConsultation', 'policyMobileAssistance']:
+            with self.subTest(key=key):
+                fixture = copy.deepcopy(source)
+                fixture['texts'][key] = 'Source-specific marker ' + key
+                with patch('customer_policies.facts', return_value=fixture):
+                    markup = landings.content(service_map()['mobile-fitting'], hero, suits.page_link)
+                self.assertIn('Source-specific marker ' + key, markup)
+        markup = landings.content(service_map()['mobile-fitting'], hero, suits.page_link)
+        self.assertIn('up to five people and three hours', markup)
+        self.assertIn('required 70% garment advance', markup)
+        self.assertIn('separately purchased service', markup)
+        for ident in ['mobile-fitting', 'vip']:
+            markup = landings.content(service_map()[ident], hero, suits.page_link)
+            self.assertIn('individually', markup)
+            self.assertIn('id="service-info-timing"', markup)
+            self.assertNotIn('Standard estimate:', markup)
+            self.assertNotIn('VIP Subscription', markup)
+
+    def test_authorities_backend_and_tracking_are_unchanged(self):
+        baseline = '732907ff5bd15429855ec7a55bc1922012928efa'
+        for path in ['_data/customer-policy-facts.json', '_data/suit-package-prices.json', '_data/tuxedo-package-prices.json', '_data/customer-request-backend.json', '_data/policy-documents.json', '_data/advertising-measurement.json', '_data/meta-pixel.json', '_templates/customer-tracking.js', '_templates/meta-event-adapter.js', '_templates/enquiry-measurement.js']:
+            with self.subTest(path=path):
+                original = subprocess.check_output(['git', 'show', baseline + ':' + path], cwd=ROOT)
+                self.assertEqual((ROOT / path).read_bytes(), original)
+
+
+if __name__ == '__main__':
+    unittest.main()

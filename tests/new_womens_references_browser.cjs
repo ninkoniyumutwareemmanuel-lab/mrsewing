@@ -1,0 +1,57 @@
+/* Owner-approved references: actual local Chromium, all external traffic blocked. */
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {chromium}=(()=>{for(const name of [process.env.PLAYWRIGHT_MODULE,'playwright','playwright-core','/workspace/tools/phase1/node_modules/playwright-core'].filter(Boolean)){try{return require(name);}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;}}throw Error('Existing browser dependency unavailable');})();
+const ROOT=path.resolve(__dirname,'..'),BASE=process.env.REVIEW_BASE_URL||'http://127.0.0.1:8020',OUT=process.env.REVIEW_ARTIFACTS||'/tmp/mrsewing-new-womens-references';
+const source=require('../_data/collection-designs.json').designs;
+const ids=['MS-174','MS-175','MS-176'],records=ids.map(id=>source.find(d=>d.id===id));
+const prompt=require('../_data/clothing-category-config.json').referenceEnquiryPrompt;
+const report={layer:'Local Chromium; external providers and advertising blocked',views:[],errors:[],missing:[],outbound:[],realSubmissions:false};
+(async()=>{fs.mkdirSync(OUT,{recursive:true});const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY||'/usr/bin/chromium',args:['--no-sandbox']});
+try{
+ const context=await browser.newContext({viewport:{width:390,height:900},reducedMotion:'reduce'});
+ await context.route('**/*',route=>{if(new URL(route.request().url()).origin!==new URL(BASE).origin){report.outbound.push(new URL(route.request().url()).origin);return route.abort();}assert.equal(route.request().method(),'GET','This test must not submit enquiries');return route.continue();});
+ const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(BASE)&&r.status()>=400)report.missing.push({url:r.url(),status:r.status()});});
+ for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:900});
+  await page.goto(BASE+'/collections/?gender=women',{waitUntil:'load'});
+  await page.waitForFunction(()=>document.querySelector('#design-grid article')?.dataset.id==='MS-174');
+  assert.deepEqual(await page.locator('#design-grid article').evaluateAll(ns=>ns.slice(0,3).map(n=>n.dataset.id)),ids);
+  assert.deepEqual(await page.locator('#design-grid article img').evaluateAll(ns=>ns.slice(0,3).map(n=>getComputedStyle(n).objectFit)),['contain','contain','contain']);
+  assert.equal(await page.locator('#design-grid img[fetchpriority="high"]').count(),1);
+  await page.locator('#design-search').fill('Lavender Elegance');await page.waitForFunction(()=>document.querySelectorAll('#design-grid article').length===1);
+  assert.equal(await page.locator('#design-grid article').getAttribute('data-id'),'MS-176');
+  await page.locator('.show-filter-panel summary').click();
+  await page.locator('#clear-filters').click();await page.waitForFunction(()=>document.querySelectorAll('#design-grid article').length>1);
+  assert.deepEqual(await page.locator('#design-grid article').evaluateAll(ns=>ns.slice(0,3).map(n=>n.dataset.id)),ids);
+  await page.screenshot({path:path.join(OUT,'showroom-'+width+'.png')});report.views.push({width,page:'Showroom',ordering:'PASS',containment:'PASS',searchReset:'PASS'});
+  await page.goto(BASE+'/',{waitUntil:'load'});
+  const women=page.locator('[data-moving-gallery]').filter({has:page.locator('figure[data-reference="MS-174"]')});assert.equal(await women.count(),1);
+  assert.deepEqual(await women.locator('.moving-gallery-group').first().locator('figure').evaluateAll(ns=>ns.slice(0,3).map(n=>n.dataset.reference)),ids);
+  const section=women.locator('..');assert((await section.innerText()).includes(prompt));
+  assert.deepEqual(await women.locator('.moving-gallery-group').first().locator('figure img').evaluateAll(ns=>ns.slice(0,3).map(n=>getComputedStyle(n).objectFit)),['contain','contain','contain']);
+  await women.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(OUT,'home-women-'+width+'.png')});report.views.push({width,page:'Home travelling women gallery',ordering:'PASS',prompt:'PASS'});
+  await page.goto(BASE+'/womensuits/',{waitUntil:'load'});
+  assert.deepEqual(await page.locator('.women-featured-designs [data-design-id]').evaluateAll(ns=>ns.map(n=>n.dataset.designId)),ids);
+  assert((await page.locator('.women-featured-designs').innerText()).includes(prompt));
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  const featured=page.locator('.women-featured-designs');
+  for(const img of await featured.locator('img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(n=>n.decode());assert(await img.evaluate(n=>n.complete&&n.naturalWidth>0),'Every featured original loads when viewed');}
+  await featured.evaluate(n=>{const bars=[...document.querySelectorAll('header,.announcement-bar')].map(e=>e.getBoundingClientRect().bottom).filter(v=>v>0&&v<innerHeight/2);const offset=Math.max(110,...bars);window.scrollTo(0,scrollY+n.getBoundingClientRect().top-offset-15);});
+  await page.screenshot({path:path.join(OUT,'women-featured-'+width+'.png')});
+  if(width<700){await featured.locator('img').last().evaluate(n=>window.scrollTo(0,scrollY+n.getBoundingClientRect().top-220));await page.screenshot({path:path.join(OUT,'women-featured-lavender-'+width+'.png')});}
+  report.views.push({width,page:'Women’s Suits featured references',ordering:'PASS',overflow:'PASS',allOriginalsDecoded:true});
+  for(const d of records){
+   const route='/collections/designs/'+d.slug+'/';await page.goto(BASE+route,{waitUntil:'load'});
+   assert.equal(await page.locator('main h1').innerText(),d.name);assert.equal(await page.locator('.design-description').innerText(),d.description);
+   assert.equal((await page.locator('.design-information .home-eyebrow').textContent()).trim(),'Design Inspiration');
+   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://mrsewingfashion.com'+route);
+   const original=new URL(await page.locator('#open-photo').getAttribute('href'),BASE);assert.equal(decodeURIComponent(original.pathname),d.images[0].src);
+   const selected=new URL(await page.locator('.design-enquiry').getAttribute('href'),BASE);assert.equal(selected.searchParams.get('design'),d.id);assert.equal(decodeURIComponent(new URL(selected.searchParams.get('photo')).pathname),d.images[0].src);
+   await page.locator('#open-photo').click();await page.locator('#photo-viewer[open]').waitFor();assert.equal(decodeURIComponent(new URL(await page.locator('#photo-viewer img').getAttribute('src'),BASE).pathname),d.images[0].src);await page.locator('#close-photo').click();
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await page.screenshot({path:path.join(OUT,d.slug+'-'+width+'.png')});report.views.push({width,page:d.name,description:'EXACT',classification:'Design Inspiration',fullPhoto:'PASS',selectionContext:'PASS'});
+  }
+ }
+ assert.deepEqual(report.errors,[]);assert.deepEqual(report.missing,[]);assert.deepEqual(report.outbound,[]);report.status='PASS';await context.close();
+}catch(error){report.status='FAIL';report.failure={message:error.message,stack:error.stack};process.exitCode=1;}finally{await browser.close();fs.writeFileSync(path.join(OUT,'results.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));}})();

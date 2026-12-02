@@ -1,5 +1,6 @@
 """No-JS photo discovery and scoped gallery first-paint priority."""
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -27,9 +28,13 @@ class GalleryLoadingTests(unittest.TestCase):
         before = subprocess.check_output(['git', 'show', '9cb4a07b:' + name], cwd=ROOT, text=True)
         current = (ROOT / name).read_text()
         self.assertEqual(current.split('/* R64:')[0], before.split('/* R64:')[0])
-        for name in ['_data/media-video-records.json', '_data/media-library-settings.json',
-                     '_data/collection-designs.json']:
+        for name in ['_data/media-video-records.json', '_data/media-library-settings.json']:
             self.assertEqual((ROOT / name).read_bytes(), subprocess.check_output(['git', 'show', '9cb4a07b:' + name], cwd=ROOT))
+
+        old=json.loads(subprocess.check_output(['git','show','732907ff:_data/collection-designs.json'],cwd=ROOT))
+        current=json.loads((ROOT/'_data/collection-designs.json').read_text())
+        self.assertEqual(current['designs'][:-3],old['designs'])
+        self.assertEqual([r['id'] for r in current['designs'][-3:]],['MS-174','MS-175','MS-176'])
 
     def test_source_keeps_all_photographs_and_only_one_high_priority(self):
         designs = load()[0]

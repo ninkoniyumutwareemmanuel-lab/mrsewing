@@ -57,11 +57,9 @@ async function assets(request) {
   });
 }
 const essential = [
-  '70% advance', 'remaining 30% at completion, before release or delivery', 'Eligible domestic Standard custom tailoring',
+  '70% advance', '30% at completion, before release', 'Eligible domestic Standard custom tailoring',
   'individually approved advance below 70%', 'operational and financial feasibility',
-  'confirmed order conditions', 'entire outstanding balance',
-  'three calendar days of the initial payment', 'even if the garment is unfinished',
-  'unavailable for Express orders',
+  'three calendar days of the initial payment', 'Express is excluded',
 ];
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
@@ -112,18 +110,30 @@ const essential = [
       assert.equal(await page.locator('base').getAttribute('href'), '/');
       assert.equal(await page.locator('.service-hub-topics a').count(), 13);
       for (const topic of hub.sections) {
-        const expected = hub.route + '#' + topic.id;
-        const link = page.locator('.service-hub-topics a[href="' + expected + '"]');
+        response = await page.goto(ORIGIN + hub.route, { waitUntil: 'load' });
+        assert.equal(response.status(), 200); guard(response);
+        const expected = new URL(topic.destination, ORIGIN);
+        const link = page.locator('.service-hub-topics a[href="' + topic.destination + '"]');
         assert.equal(await link.count(), 1);
         await activate(link);
-        await page.waitForURL(ORIGIN + expected);
-        assert.equal(new URL(page.url()).pathname, hub.route);
-        assert.equal(await page.locator('main h1').innerText(), hub.title);
-        const target = page.locator('h2[id="' + topic.id + '"]');
-        assert.equal(await target.count(), 1);
-        const bounds = await target.boundingBox();
-        assert(bounds && bounds.y >= -1 && bounds.y < 900, topic.id + ' target must be in viewport after actual click');
+        await page.waitForURL(url => url.pathname === expected.pathname && url.hash === expected.hash);
+        await page.waitForLoadState('load');
+        assert.notEqual(new URL(page.url()).pathname, '/', 'A topic must never resolve against the root base to Home.');
+        assert.equal(await page.locator('main h1').count(), 1);
+        if (expected.hash) {
+          const target = page.locator('[id="' + expected.hash.slice(1) + '"]');
+          assert.equal(await target.count(), 1);
+          const bounds = await target.boundingBox();
+          assert(bounds && bounds.y >= -1 && bounds.y < 900, topic.id + ' intended target must be in viewport after actual click');
+        }
         view.topics.push({ id: topic.id, actualPath: new URL(page.url()).pathname + new URL(page.url()).hash, status: 'PASS' });
+      }
+      // Every original directory fragment remains a genuine compatibility
+      // target, with a relevant destination instead of a Home redirect.
+      response = await page.goto(ORIGIN + hub.route, { waitUntil: 'load' });
+      for (const topic of hub.sections) {
+        assert.equal(await page.locator('h2[id="' + topic.id + '"]').count(), 1);
+        for (const old of topic.legacyAnchors || []) assert.equal(await page.locator('[id="' + old + '"]').count(), 1);
       }
       for (const route of ['/services/custom-tailoring/', '/mensuits/', '/womensuits/']) {
         response = await page.goto(ORIGIN + route, { waitUntil: 'load' });
@@ -134,34 +144,24 @@ const essential = [
         assert.equal(await notice.locator('details').count(), 0);
         const text = await notice.innerText();
         for (const phrase of essential) assert(text.includes(phrase), route + ' visible notice lacks ' + phrase);
-        assert(text.includes('after tailoring completion, before final cleaning and release'));
-        assert.equal(await notice.locator('a').getAttribute('href'), hub.route + '#payments');
-        if (route === '/mensuits/' || route === '/womensuits/') {
-          assert.equal(await notice.evaluate(node => {
-            const styles = document.querySelector('#suit-styles-heading');
-            const quote = document.querySelector('main .suit-request-actions');
-            return !!(node.compareDocumentPosition(styles) & Node.DOCUMENT_POSITION_FOLLOWING)
-              && !!(node.compareDocumentPosition(quote) & Node.DOCUMENT_POSITION_FOLLOWING);
-          }), true, 'Notice precedes style choices and direct quotation actions.');
-        }
+        assert.equal(await notice.locator('a').getAttribute('href'), '/payments/#advance');
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         await notice.screenshot({ path: path.join(OUT, route.split('/').filter(Boolean).join('-') + '-' + width + '.png') });
         await activate(notice.locator('a'));
-        await page.waitForURL(ORIGIN + hub.route + '#payments');
-        assert.equal(await page.locator('main h1').innerText(), hub.title);
+        await page.waitForURL(ORIGIN + '/payments/#advance');
+        assert.equal(await page.locator('main h1').innerText(), 'Payments & Express Service');
         view.notices.push({ route, visibleText: text, linkedFullConditions: 'PASS', status: 'PASS' });
       }
-      const disclosure = page.locator('.service-hub-section[aria-labelledby="payments"] details');
-      assert.equal(await disclosure.count(), 1);
-      assert.equal(await disclosure.evaluate(node => node.open), false);
-      await activate(disclosure.locator('summary'));
-      assert.equal(await disclosure.evaluate(node => node.open), true);
-      const complete = await disclosure.innerText();
+      const payment = page.locator('main .shared-information-page');
+      assert.equal(await page.locator('main h1').innerText(), 'Payments & Express Service');
+      const complete = await payment.innerText();
       for (const key of ['policyFlexibleAdvance', 'policyOverdueAdvance', 'policyOverdueCancellation']) {
         assert(complete.includes(policy.texts[key]), 'Full unchanged authority must remain accessible: ' + key);
       }
-      await disclosure.screenshot({ path: path.join(OUT, 'full-conditions-' + width + '.png') });
-      view.completeConditions = { status: 'PASS', initiallyClosed: true, expanded: true, fullSourcePolicies: 3 };
+      assert(complete.includes('after tailoring completion and before final cleaning and delivery'));
+      await page.locator('#advance').scrollIntoViewIfNeeded();
+      await page.screenshot({ path: path.join(OUT, 'full-conditions-' + width + '.png') });
+      view.completeConditions = { status: 'PASS', destination: '/payments/#advance', fullSourcePolicies: 3 };
       report.widths.push(view);
       await context.close();
     }

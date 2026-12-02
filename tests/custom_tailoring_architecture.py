@@ -23,7 +23,7 @@ class CustomTailoringTests(unittest.TestCase):
         self.assertIn('<h1>Custom Tailoring &amp; Clothing Services</h1>', markup)
         self.assertIn('cut, make and trim (CMT)', markup)
         self.assertIn('href="/services/custom-tailoring/special-order/"', markup)
-        self.assertIn('Request a Quote', markup)
+        self.assertIn('Request a Quotation', markup)
         self.assertNotIn('id="customerRequestForm"', markup)
         self.assertNotIn('How Else Can We Help?', markup)
         self.assertNotIn('official activation is being reconciled', markup)
@@ -40,26 +40,39 @@ class CustomTailoringTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             landing.text('')
 
-    def test_shared_rules_propagate_at_the_hub_and_services_link_to_them(self):
+    def test_shared_rules_propagate_at_dedicated_destinations_and_services_link(self):
+        # Current owner architecture makes the directory concise. The actual
+        # authoritative rules now render at the relevant dedicated destination.
         policy = facts()
-        for key in ['policyTailoringTime', 'policyProductionStart', 'policyDomesticPayment', 'policyCharges', 'policyExpressAdvance', 'policyInternationalPayment', 'policyFlexibleAdvance', 'policyOverdueAdvance', 'policyCustomDelivery']:
+        destinations = {
+            'policyDomesticPayment': '/payments/', 'policyCharges': '/payments/',
+            'policyExpressAdvance': '/payments/', 'policyInternationalPayment': '/payments/',
+            'policyFlexibleAdvance': '/payments/', 'policyOverdueAdvance': '/payments/',
+            'policyCustomDelivery': '/delivery-and-collection/'
+        }
+        for key, route in destinations.items():
             with self.subTest(key=key):
                 fixture = copy.deepcopy(policy)
                 marker = 'Authoritative fixture ' + key
                 fixture['texts'][key] = marker
-                # Published FAQs have their own source-projection contract;
-                # this check isolates the service's concise editorial body.
                 with patch('customer_policies.facts', return_value=fixture), patch.object(information, 'facts', return_value=fixture), patch('service_homepages.faq_section', return_value=''):
-                    hub = information.render_hub()
+                    dedicated = information.render_destination(route)
                     rendered = landing.render(service_map()['custom-tailoring'], hero)
-                self.assertIn(marker, hub)
+                    directory = information.render_hub()
+                self.assertIn(marker, dedicated)
                 self.assertNotIn(marker, rendered)
+                self.assertNotIn(marker, directory)
+        fixture = copy.deepcopy(policy)
+        fixture['texts']['policyProductionStart'] = 'Authoritative production-start fixture'
+        with patch('customer_policies.facts', return_value=fixture):
+            rendered = landing.render(service_map()['custom-tailoring'], hero)
+        self.assertIn('Authoritative production-start fixture', rendered)
         hub = information.render_hub()
         rendered = landing.render(service_map()['custom-tailoring'], hero)
         self.assertIn('href="/customer-information/"', rendered)
-        for topic in ['standard', 'express', 'vip', 'on-site', 'payments', 'after-hours', 'delivery']:
+        for topic in ['payments', 'on-site', 'after-hours', 'delivery']:
             with self.subTest(topic=topic):
-                self.assertIn('href="/customer-information/#' + topic + '"', rendered)
+                self.assertIn('href="' + information.destination(topic) + '"', rendered)
                 self.assertIn('id="' + topic + '"', hub)
 
     def test_scoped_fabric_and_payment_timing_essentials_keep_authoritative_sources(self):
@@ -78,8 +91,8 @@ class CustomTailoringTests(unittest.TestCase):
             rendered = landing.render(service_map()['custom-tailoring'], hero)
         self.assertIn('Fixture estimate', rendered)
         self.assertIn('Fixture express estimate', rendered)
-        self.assertIn('<strong>71%</strong>', rendered)
-        self.assertIn('<strong>29%</strong>', rendered)
+        self.assertIn('71% advance', rendered)
+        self.assertIn('29% at completion', rendered)
         self.assertIn('Full payment must be verified before garment release.', rendered)
 
     def test_custom_clothing_routes_suits_to_its_independent_information_page(self):
@@ -88,8 +101,9 @@ class CustomTailoringTests(unittest.TestCase):
         self.assertIn('id="tailoring-hub-categories"', markup)
         for route in ['/suits/', '/services/alterations/', '/services/garment-care/']:
             self.assertIn('href="' + route + '"', markup)
-        self.assertIn('Customer-Supplied Fabric &amp; Design', markup)
-        self.assertIn('Service Options &amp; Convenience', markup)
+        self.assertIn('data-tailoring-combination="customer-fabric-customer-design"', markup)
+        self.assertEqual(markup.count('data-service-information="custom-tailoring"'), 1)
+        self.assertIn('Service Information &amp; Options', markup)
 
     def test_editorial_destinations_reject_external_or_script_urls(self):
         for target in ['javascript:alert(1)', 'https://foreign.invalid/', '//foreign.invalid/', '/\\foreign', '/bad\npath']:

@@ -61,7 +61,7 @@ class ServiceOptionsTests(unittest.TestCase):
         change(data)
         path.write_text(json.dumps(data))
 
-    def test_six_accessible_cards_link_to_the_single_shared_information_hub(self):
+    def test_legacy_convenience_cards_link_to_dedicated_information_destinations(self):
         targets = {row['id'] for row in information.configuration()['sections']}
         for department in options.DEPARTMENTS:
             with self.subTest(department=department):
@@ -72,12 +72,10 @@ class ServiceOptionsTests(unittest.TestCase):
                 self.assertEqual(len(parsed.attrs('h3')), 6)
                 self.assertEqual(parsed.attrs('section')[0]['aria-labelledby'], parsed.attrs('h2')[0]['id'])
                 self.assertFalse(parsed.attrs('form'))
-                for link in parsed.attrs('a'):
-                    route = urlsplit(link['href'])
-                    self.assertEqual(route.path, '/customer-information/')
-                    self.assertIn(route.fragment, targets, link['href'])
-                self.assertEqual([urlsplit(link['href']).fragment for link in parsed.attrs('a')],
-                                 ['standard', 'express', 'vip', 'on-site', 'delivery', 'after-hours'])
+                expected = ['/our-process/', '/payments/#express', '/services/vip/',
+                            '/services/mobile-fitting/', '/delivery-and-collection/', '/payments/#after-hours']
+                self.assertEqual([link['href'] for link in parsed.attrs('a')], expected)
+                self.assertTrue(all(urlsplit(link['href']).path != '/' for link in parsed.attrs('a')))
 
     def test_one_editorial_source_edit_propagates_to_every_department_without_caching(self):
         self.edit('service-options.json', lambda data: data['options'][0].update(description='Fixture shared Standard summary'))
@@ -97,8 +95,8 @@ class ServiceOptionsTests(unittest.TestCase):
             markup = options.render(department)
             for value in ('Fixture standard duration', 'express duration', '31%', '19%', '50%', '18:15', '21:45'):
                 self.assertNotIn(value, markup)
-            self.assertIn('/customer-information/#standard', markup)
-            self.assertIn('/customer-information/#after-hours', markup)
+            self.assertIn('/our-process/', markup)
+            self.assertIn('/payments/#after-hours', markup)
 
     def test_service_timings_and_delivery_entitlements_stay_scoped(self):
         def change(data):
@@ -117,7 +115,7 @@ class ServiceOptionsTests(unittest.TestCase):
             self.assertNotIn('Eligible custom-suit fixture delivery only.', markup)
             self.assertNotIn('Alteration and care fixture transport only.', markup)
             self.assertIn('Professional visits and garment transport are different services.', markup)
-            self.assertIn('/customer-information/#delivery', markup)
+            self.assertIn('/delivery-and-collection/', markup)
         self.assertNotIn('combined', options.configuration()['departments'])
 
     def test_cards_keep_numeric_rules_at_the_hub_under_every_public_projection(self):

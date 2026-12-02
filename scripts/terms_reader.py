@@ -1,9 +1,9 @@
-"""Full-screen, mobile-readable staged Terms PDF viewer.
+"""Preserved effective Terms presentation and separate protected PDF review.
 
-Renders the registered staging-review PDF as page images derived from its
-checksum-verified bytes. Review authorization is not official activation.
-Until official activation, quotation/consultation consent continues pointing
-to the preserved current HTML Terms.
+The customer-facing root reuses the literal effective HTML presentation. The
+registered, checksum-verified PDF reader remains at REVIEW_PATH for protected
+staging review only. Review authorization is not contractual activation, and
+quotation/consultation consent keeps using the preserved current HTML Terms.
 """
 import hashlib
 import json
@@ -14,18 +14,20 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 CURRENT_PATH = '/terms-and-conditions/current/'
+REVIEW_PATH = '/terms-and-conditions/review/'
 PAGE_DIR = '/assets/policy-documents/terms-and-conditions/pages/'
 RENDER_DPI = 160
 
 
 def production_terms_html(route='/terms-and-conditions/', root=ROOT):
-    """Return the preserved effective HTML for an unactivated production release.
+    """Return literal effective HTML for the normal root and production export.
 
-    This is an export projection, never PDF approval or contractual activation.
-    The staging reader stays unchanged. Only canonical/social/schema route
-    metadata is normalized; the effective document body and its noindex status
-    are preserved verbatim. A later activated document requires its own reviewed
-    publication path rather than silently falling back to old terms.
+    Protected staging uses the same presentation as the existing production
+    projection; the unchanged PDF reader is separately available at REVIEW_PATH.
+    This is never PDF approval or contractual activation. Only canonical/social/
+    schema route metadata is normalized; the effective document body and its
+    noindex status are preserved verbatim. A later activated document requires
+    its own reviewed publication path rather than silently falling back.
     """
     if route not in ('/terms-and-conditions/', CURRENT_PATH):
         raise ValueError('Unsupported contractual Terms export route')
@@ -65,20 +67,22 @@ def production_terms_html(route='/terms-and-conditions/', root=ROOT):
     return source
 
 
-def received_version():
-    document = json.loads((ROOT / '_data/policy-documents.json').read_text())['documents']['terms-and-conditions']
+def received_version(root=None):
+    root = Path(root) if root is not None else ROOT
+    document = json.loads((root / '_data/policy-documents.json').read_text())['documents']['terms-and-conditions']
     if document['currentVersion'] is not None:
         raise ValueError('Staging PDF preview must not silently activate Terms')
     versions = document.get('receivedVersions', [])
     if not versions or [v['version'] for v in versions] not in (['1.0'], ['1.0','1.1'], ['1.0','1.2']):
         raise ValueError('Unexpected PDF receipt history')
     for candidate in versions:
-        validate_receipt(candidate)
+        validate_receipt(candidate, root=root)
     return versions[-1]
 
 
-def validate_receipt(entry):
+def validate_receipt(entry, root=None):
     """Validate every retained receipt; a new upload cannot hide a damaged archive."""
+    root = Path(root) if root is not None else ROOT
     expected_approval = 'approved-for-staging-review' if entry['version']=='1.2' else 'approved'
     if (entry['approvalStatus'] != expected_approval
             or entry['publicationStatus'] != 'staging-review'
@@ -89,7 +93,7 @@ def validate_receipt(entry):
         raise ValueError('Unreviewed Terms PDF source')
     fingerprint = entry['sha256']
     for name in (entry['originalUploadPath'], entry['sourcePath'], entry['publishedPath'].lstrip('/')):
-        path = ROOT / name
+        path = root / name
         if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != fingerprint:
             raise ValueError('Terms PDF checksum/path mismatch: ' + name)
     pages = entry['technicalInspection']['pages']
@@ -104,8 +108,9 @@ def page_url(version, number):
     return PAGE_DIR + version['version'] + '-%02d.png' % number
 
 
-def page_manifest(entry):
-    manifest = json.loads((ROOT / 'assets/policy-documents/terms-and-conditions/pages/manifest.json').read_text())
+def page_manifest(entry, root=None):
+    root = Path(root) if root is not None else ROOT
+    manifest = json.loads((root / 'assets/policy-documents/terms-and-conditions/pages/manifest.json').read_text())
     pages=entry['technicalInspection']['pages']
     if (manifest.get('sourcePdfSha256')!=entry['sha256'] or manifest.get('version')!=entry['version']
             or manifest.get('publicationStatus')!='staging-review' or manifest.get('effectiveDate') is not None
@@ -114,12 +119,21 @@ def page_manifest(entry):
     for number,item in enumerate(manifest['pages'],1):
         if item.get('page')!=number or item.get('path')!=page_url(entry,number):
             raise ValueError('Terms page order/path mismatch')
-        raw=(ROOT/item['path'].lstrip('/')).read_bytes()
+        raw=(root/item['path'].lstrip('/')).read_bytes()
         if (not raw.startswith(b'\x89PNG\r\n\x1a\n') or raw[12:16]!=b'IHDR'
                 or struct.unpack('>II',raw[16:24])!=(item['width'],item['height'])
                 or hashlib.sha256(raw).hexdigest()!=item['sha256']):
             raise ValueError('Terms page image checksum/dimensions mismatch')
     return manifest
+
+
+
+def review_asset_paths(root=None):
+    """Exact validated assets for the authenticated review, never public approval."""
+    entry = received_version(root=root)
+    manifest = page_manifest(entry, root=root)
+    return frozenset([entry['publishedPath'].lstrip('/')]
+                     + [item['path'].lstrip('/') for item in manifest['pages']])
 
 
 def render():

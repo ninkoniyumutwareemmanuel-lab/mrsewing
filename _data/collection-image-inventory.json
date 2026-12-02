@@ -6950,6 +6950,51 @@
       "legacyReferences": [
         "scripts/render_terms_page_images.py"
       ]
+    },
+    {
+      "originalImagePath": "The Elegant White Power Suit.webp",
+      "sourceOriginal": "The Elegant White Power Suit.webp",
+      "designId": "MS-174",
+      "galleryLocation": "/collections/designs/elegant-white-power-suit/",
+      "groupedWithOtherPhotographs": false,
+      "provenance": "design_inspiration",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "/womensuits/single-breasted/",
+        "/collections/"
+      ]
+    },
+    {
+      "originalImagePath": "The Classic Brown Executive Suit.webp",
+      "sourceOriginal": "The Classic Brown Executive Suit.webp",
+      "designId": "MS-175",
+      "galleryLocation": "/collections/designs/classic-brown-executive-suit/",
+      "groupedWithOtherPhotographs": false,
+      "provenance": "design_inspiration",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "/womensuits/double-breasted/",
+        "/collections/"
+      ]
+    },
+    {
+      "originalImagePath": "Lavender Elegance Suit.webp",
+      "sourceOriginal": "Lavender Elegance Suit.webp",
+      "designId": "MS-176",
+      "galleryLocation": "/collections/designs/lavender-elegance-suit/",
+      "groupedWithOtherPhotographs": false,
+      "provenance": "design_inspiration",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "/womensuits/double-breasted/",
+        "/collections/"
+      ]
     }
   ],
   "missingLegacyReferences": [],
@@ -6976,6 +7021,9 @@
     "Burgundy Grace Women's Single-Breasted Suit.webp": "82089f9d5a4ead423ab7cf17898c1c8f11d3efe1737f5f78be2f0fe6c7bbee1d",
     "Midnight Elegance Women's Double-Breasted Suit.webp": "306b627eeda0a730fc894ddef34afb8efff4367b4a757d6c7df651b7c9630580",
     "Burgundy Royale Women's Skirt Suit.webp": "87b25bf913d841bfedae578cc6f64425030f462c600da52a1f4525b9b20c5277",
-    "Camel Grace Women's Three-Piece Suit.webp": "8a1c65752e5c9a36b91dc77215e066cf822189f0dd6f5e47df875cf241dcde5a"
+    "Camel Grace Women's Three-Piece Suit.webp": "8a1c65752e5c9a36b91dc77215e066cf822189f0dd6f5e47df875cf241dcde5a",
+    "The Elegant White Power Suit.webp": "d6fc054f9f23a492cf777a90fb12bfb96cc23071f9fa3dde37d4b2258c6384f8",
+    "The Classic Brown Executive Suit.webp": "164045f98adf3fc1e018b0ef2b87cbccb616dc19d031b0cfc137dd7de7c6ace6",
+    "Lavender Elegance Suit.webp": "d2936a36049525a49e69b569351e353ba6f0aa99f3d0c0adf681c5a3deeb9f49"
   }
 }

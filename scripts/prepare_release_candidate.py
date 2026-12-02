@@ -18,6 +18,8 @@ from urllib.parse import unquote, urlsplit, urljoin
 ROOT=Path(__file__).resolve().parents[1]
 INTERNAL={'_data','_templates','_media','scripts','tests','docs','functions','.github','.git','.agents','.codex','.aws','staff','artifacts','node_modules','.wrangler'}
 FRAGMENTS={'header.html','footer.html','hero.html','why-mtm.html'}
+# These review documents are protected-staging content, not public release pages.
+STAGING_ONLY_PREFIXES=('terms-and-conditions/review/',)
 DOMAIN='mrsewingfashion.com'
 
 def path_for(raw, relative, root):
@@ -52,6 +54,7 @@ def projection(root=ROOT, mode='production'):
     for p in root.rglob('*.html'):
         rel=p.relative_to(root)
         if any(part in INTERNAL or part.startswith('.') for part in rel.parts)or str(rel)in FRAGMENTS:continue
+        if mode=='production' and str(rel).startswith(STAGING_ONLY_PREFIXES):continue
         out[str(rel)]=p.read_bytes()
     if mode=='production':
         from shop_release_hold import public_page_navigation
@@ -133,7 +136,7 @@ def prepare(output,mode='production',root=ROOT,check=False):
         target=output/'runtime'/rel;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(value);runtime.append(rel)
     try:commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True,stderr=subprocess.DEVNULL).strip();dirty=bool(subprocess.check_output(['git','status','--porcelain'],cwd=root,text=True).strip())
     except subprocess.CalledProcessError:commit=None;dirty=None
-    manifest={'mode':mode,'sourceCommit':commit,'sourceWorkingTreeDirty':dirty,'deploymentPerformed':False,'publicFiles':{name:{'bytes':len(value),'sha256':hashlib.sha256(value).hexdigest()}for name,value in sorted(files.items())},'runtimeBuildInputs':runtime,'runtimeWarning':'runtime/ is private compiler input, never upload it as public static files. Compatible Pages API and binding verification is a separate release gate.','excludedUnactivatedDocuments':excluded,'termsStatus':'Preserved current effective HTML; no review PDF activation'if mode=='production'else'Existing staging review reader retained','headersStatus':'Host-specific staging noindex preserved; no production-wide noindex added'}
+    manifest={'mode':mode,'sourceCommit':commit,'sourceWorkingTreeDirty':dirty,'deploymentPerformed':False,'publicFiles':{name:{'bytes':len(value),'sha256':hashlib.sha256(value).hexdigest()}for name,value in sorted(files.items())},'runtimeBuildInputs':runtime,'runtimeWarning':'runtime/ is private compiler input, never upload it as public static files. Compatible Pages API and binding verification is a separate release gate.','excludedUnactivatedDocuments':excluded,'termsStatus':'Preserved current effective HTML; no review PDF activation'if mode=='production'else'Effective HTML at normal Terms root; PDF reader retained only at protected review route','headersStatus':'Host-specific staging noindex preserved; no production-wide noindex added'}
     (output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');return manifest
 
 def main():

@@ -6,28 +6,24 @@
     "description": "Clothing made around your design, preferences and measurements in Kigali, Rwanda. Discuss a garment of your own, explore fabric options and request a personalised quotation."
   },
   "scope": {
-    "title": "Our Custom Tailoring Services",
-    "description": "You can enquire directly without choosing a gallery design. Share what you would like made, the occasion and your preferred completion date; we assess the requirements before accepting an order.",
+    "title": "Tailoring Around Your Requirements",
+    "description": "Start with a garment idea, a design you have seen or a request for guidance. Your fabric and design choices are independent: discuss the combination that suits your requirements.",
     "items": [
       {
-        "title": "Custom clothing & special requests",
-        "description": "Discuss shirts, trousers, dresses, jackets, coats or another garment idea. A reference photograph helps explain the style; construction, materials and feasibility must be agreed individually."
+        "title": "Fabric supplied by Mr Sewing",
+        "description": "Discuss suitable fabric options with our team, with help choosing the colour, feel and appearance for your garment. Availability, suitability and the agreed materials are confirmed in the quotation."
       },
       {
-        "title": "Customer-Supplied Fabric Tailoring",
-        "description": "Have material you would like us to use? Ask about cut, make and trim (CMT): making an agreed garment using your fabric, subject to assessment and confirmation of the work and additional materials required."
+        "title": "Your own fabric",
+        "description": "Bring or arrange to provide your material for assessment. We check its suitability, quantity, condition and compatibility with your proposed design before confirming the work and quotation. Ask about cut, make and trim (CMT): making the agreed garment using your fabric, with any additional materials confirmed in the quotation."
       },
       {
-        "title": "Customer-Supplied Design Tailoring",
-        "description": "Have a design photograph or sketch? Describe it in your quotation request and share reference pictures manually with the team on WhatsApp. Feasibility and any changes are agreed before acceptance."
+        "title": "Choose an available design",
+        "description": "Explore our available clothing designs and select the reference you would like to discuss. A design reference guides the quotation; it is not a claim of stock or an exact-reproduction guarantee."
       },
       {
-        "title": "Customer-Supplied Fabric & Design",
-        "description": "Bring both your material and your garment idea. We assess fabric quantity, condition and suitability together with the design, measurements and any additional materials needed."
-      },
-      {
-        "title": "Special Tailoring Requests",
-        "description": "Not represented by a website gallery? Use the direct quotation request to describe the garment, quantity and requirements, or ask for help choosing the design and fabric."
+        "title": "Your own design or professional guidance",
+        "description": "Describe your own design, photograph or sketch, or discuss your preferences with us if you need help. Share reference photographs manually with the team on WhatsApp; feasibility and any changes require agreement."
       }
     ]
   },
@@ -42,29 +38,37 @@
     "ownFabricPolicyKey": "policyOwnFabric"
   },
   "process": {
-    "title": "From Your Idea to an Agreed Order",
+    "title": "From Your First Enquiry to Handover",
     "steps": [
       {
-        "title": "Describe your garment",
-        "description": "Tell us the design, quantity, occasion, fabric preference and requested date. You can discuss reference pictures with the team."
+        "title": "Start your enquiry",
+        "description": "Describe the garment, quantity, occasion and preferred date. Select an available design, provide your own reference or ask for help; choose company-supplied or customer-supplied fabric."
       },
       {
-        "title": "Agree the details",
-        "description": "We assess feasibility, materials, measurements and fittings, then confirm the proposed work, inclusions, price and completion arrangements in a quotation."
+        "title": "Assess design and fabric",
+        "description": "We discuss the construction, materials, suitability and practical requirements. If you supply fabric, its quantity and condition are assessed before acceptance."
       },
       {
-        "title": "Confirm the order",
-        "description": "Accept the quotation and complete its applicable payment and order requirements. An enquiry, payment screenshot or requested date does not confirm a production order."
+        "title": "Review your quotation",
+        "description": "Review the proposed garment, agreed materials, inclusions, price and completion arrangements. Design complexity, fabric, quantity and the work required determine the quotation."
       },
       {
-        "title": "Fittings & handover",
-        "description": "Production follows the official start notice. Complete agreed fittings and payment, then confirm the collection or delivery arrangements for your garment."
+        "title": "Confirm requirements and measurements",
+        "description": "Accept the quotation and complete the applicable payment and order requirements. Agree the measurements and fitting arrangements; an enquiry or payment screenshot does not confirm a production order."
+      },
+      {
+        "title": "Tailoring and fittings",
+        "description": "Production follows the official production-start notice. Attend the agreed fittings and discuss any adjustments with the team within the accepted scope."
+      },
+      {
+        "title": "Completion and handover",
+        "description": "Complete the applicable balance and payment verification, then collect your garment or use an agreed delivery arrangement. For standard suits, the balance is due after tailoring completion and before final cleaning and release."
       }
     ]
   },
   "conditions": {
-    "title": "Before You Confirm",
-    "description": "Your quotation confirms the actual garment, materials, inclusions, applicable charges and completion date. These estimates do not guarantee acceptance of a requested deadline.",
+    "title": "Completion Estimates & Order Confirmation",
+    "description": "These approved service estimates guide your planning. The actual garment, materials, fittings, feasibility, capacity and agreed completion date determine your order arrangements.",
     "details": [
       {
         "id": "service-info-timing",
@@ -115,11 +119,11 @@
   },
   "support": {
     "title": "Guidance for Your Request",
-    "description": "Read the applicable order conditions before confirming. Suit-package benefits and eligibility are explained separately; a reference image is not a promise of exact reproduction or stock.",
+    "description": "Use the relevant guides and shared information before confirming your order. Suit-package benefits have their own eligibility; a reference photograph does not promise exact reproduction or stock.",
     "links": [
       {
-        "href": "/customer-information/",
-        "label": "Order & payment guidance"
+        "href": "/payments/",
+        "label": "Payments & Express Service"
       },
       {
         "href": "/faq/custom-tailoring/",
@@ -169,5 +173,31 @@
     "own-fabric",
     "online-measurements",
     "production-start"
-  ]
+  ],
+  "combinations": {
+    "title": "Choose Your Fabric and Design Together",
+    "description": "You can request any of these combinations, subject to assessment and an accepted quotation. If you need design guidance, ask us before choosing.",
+    "items": [
+      {
+        "id": "company-fabric-website-design",
+        "fabric": "Mr Sewing supplies the fabric",
+        "design": "Choose an available design"
+      },
+      {
+        "id": "company-fabric-customer-design",
+        "fabric": "Mr Sewing supplies the fabric",
+        "design": "Provide your own design"
+      },
+      {
+        "id": "customer-fabric-website-design",
+        "fabric": "Use your own fabric",
+        "design": "Choose an available design"
+      },
+      {
+        "id": "customer-fabric-customer-design",
+        "fabric": "Use your own fabric",
+        "design": "Provide your own design"
+      }
+    ]
+  }
 }

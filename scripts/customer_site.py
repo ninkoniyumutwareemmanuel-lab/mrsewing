@@ -36,7 +36,7 @@ def frame(route,title,description,content,kind='WebPage',service=None):
  seo=(json.loads((ROOT/'_data/public-page-seo.json').read_text()).get(route) if route in {BASE,'/suits/'} else None) or json.loads((ROOT/'_data/page-seo.json').read_text()).get(route.strip('/')+'.html')
  if seo:title,description=seo['title'],seo['description']
  else:title=title+' | Mr Sewing Fashion, Kigali'
- if route!='/terms-and-conditions/' and 'aria-label="Breadcrumb"' not in content and 'service-hero' not in content:content=breadcrumb([('Home','/'),(title.split(' | ')[0],None)])+content
+ if route not in {'/terms-and-conditions/','/terms-and-conditions/review/'} and 'aria-label="Breadcrumb"' not in content and 'service-hero' not in content:content=breadcrumb([('Home','/'),(title.split(' | ')[0],None)])+content
  graph=[{'@type':kind,'@id':DOMAIN+route+'#page','name':title,'url':DOMAIN+route,'description':description,'isPartOf':{'@id':DOMAIN+'/#website'}},{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Home','item':DOMAIN+'/'},{'@type':'ListItem','position':2,'name':title.split(' | ')[0],'item':DOMAIN+route}]}]
  if route=='/about/':
   business=json.loads((ROOT/'_data/business.json').read_text());graph.append({'@type':'Organization','@id':business['@id'],**{k:business[k] for k in ['name','url','telephone','email','logo']},'alternateName':'Mr Sewing','parentOrganization':{'@type':'Organization','name':'NINKONIYUMUTWARE NEXUS LTD'}})
@@ -52,10 +52,10 @@ def frame(route,title,description,content,kind='WebPage',service=None):
   for key,value in {'og:image':DOMAIN+image['src'],'og:image:width':str(image['width']),'og:image:height':str(image['height']),'og:image:alt':image['alt'],'twitter:image':DOMAIN+image['src'],'twitter:image:alt':image['alt']}.items():
    source=re.sub(r'(<meta\b[^>]*(?:property|name)="'+re.escape(key)+r'"[^>]*content=")[^"]*',lambda m:m[1]+escape(value,quote=True),source)
  source=source.replace('class="tailoring-page"','class="tailoring-page customer-site"').replace('/assets/custom-tailoring.js','/assets/customer-site.js').replace('</head>','<link rel="stylesheet" href="/assets/customer-site.css"></head>')
- if route=='/terms-and-conditions/':source=source.replace('</head>','<link rel="stylesheet" href="/assets/terms-reader.css?v=r55-20261121"></head>',1)
+ if route=='/terms-and-conditions/review/':source=source.replace('</head>','<link rel="stylesheet" href="/assets/terms-reader.css?v=r55-20261121"></head>',1)
  if service and service['id']!='custom-tailoring':source=source.replace('</head>','<link rel="stylesheet" href="/assets/service-landings.css?v=20261126"></head>',1)
  assert not re.search(r'{{\w+}}',source)
- if route in {BASE,'/suits/','/services/alterations/','/services/garment-care/','/services/mobile-fitting/','/services/vip/','/customer-information/'}:
+ if route in {BASE,'/suits/','/services/alterations/','/services/garment-care/','/services/mobile-fitting/','/services/vip/','/customer-information/','/payments/','/benefits/','/delivery-and-collection/','/mensuits/','/womensuits/'}:
   source=source.replace('</style>',__import__('service_options').styletext()+'\n'+__import__('service_homepages').styletext()+'\n'+__import__('service_information').styletext()+'</style>',1)
  if route==BASE:source=__import__('custom_tailoring_mobile').decorate(source)
  if route=='/suits/':source=__import__('announcement_bar').decorate(source)
@@ -150,14 +150,20 @@ def request_page(special=False):
  return frame(route,'Special Order Design Enquiry' if special else 'Your Service Quotation Request','Review design, fabric preferences, priority and contact details before sending a quotation enquiry.',body)
 
 def information(route):
+ from service_information import dedicated_pages, render_destination
+ if route in dedicated_pages() or route in {'/benefits/','/delivery-and-collection/'}:
+  config = dedicated_pages().get(route) or data()['pages'][route]
+  return frame(route,config['title'],config.get('description',config.get('intro','')),render_destination(route))
  if route=='/customer-information/':
   from service_information import configuration,render_hub
   info=configuration()
   return frame(route,info['title'],info['description'],render_hub())
  if route=='/terms-and-conditions/':
+  from terms_reader import production_terms_html
+  return production_terms_html()
+ if route=='/terms-and-conditions/review/':
   from terms_reader import render
-  d=data()['pages'][route]
-  return frame(route,d['title'],d['intro'],render())
+  return frame(route,'Terms PDF — Protected Staging Review','Review the unactivated Terms PDF; current effective customer Terms remain unchanged.',render())
  d=data()['pages'][route];body=breadcrumb([('Home','/'),(d['title'],None)])+intro(d['title'],'Discover materials, textures, patterns and colours for your next custom-made garment.' if route=='/guides/fabrics/' else d['intro'])
  if route=='/guides/fabrics/':
   body+=guides.fabric_guide()
@@ -196,7 +202,7 @@ def information(route):
  return frame(route,d['title'],d['intro'],body+related())
 
 def process_page(route):
- if route=='/our-process/':return frame(route,'How Your Order Works','Understand quotation, acceptance, payment, sourcing, confirmation, production and handover.',intro('How Your Order Works','From enquiry to an individually confirmed service.')+''.join(section(s['title'],s['paragraphs']) for s in data()['pages']['/customer-information/']['sections'])+related())
+ if route=='/our-process/':return frame(route,'How Your Order Works','Understand quotation, acceptance, payment, sourcing, confirmation, production and handover.',intro('How Your Order Works','From enquiry to an individually confirmed service.')+''.join(section(s['title'],s['paragraphs']) for s in data()['pages']['/customer-information/']['sections'] if s['id'] in {'1','2'})+__import__('service_information').links(topics=['payments','delivery','contact']))
  return frame(route,'Made-to-Measure Tailoring','Plan your design, measurements, fittings and quotation with Mr Sewing Fashion.',intro('Made Around Your Measurements','Start with a design and preferences. Consultation and measurements are arranged where applicable; feasibility, fabric and the quotation are confirmed before production.')+related())
 
 def enquiry_receipt_page():
@@ -206,10 +212,10 @@ def enquiry_receipt_page():
  source=frame('/enquiry-received/','Request Status','Review the acknowledgement of a Mr Sewing Fashion enquiry.',body)
  return source.replace('</head>','<meta name="referrer" content="no-referrer"></head>',1)
 
-def extra_routes():return ['/request/vip-subscription/','/media-kit/','/services/vip/','/services/vip/subscription/',BASE+'fabric/','/guides/fabrics/','/customer-information/','/delivery-and-collection/','/benefits/','/customer-support/','/request/',BASE+'design-choice/']
+def extra_routes():return ['/request/vip-subscription/','/media-kit/','/services/vip/','/services/vip/subscription/',BASE+'fabric/','/guides/fabrics/','/customer-information/','/payments/','/delivery-and-collection/','/benefits/','/customer-support/','/request/',BASE+'design-choice/']
 def outputs():
  from whatsapp_consent import page as whatsapp_page
- out={ROOT/r.strip('/')/'index.html':information(r) for r in extra_routes() if r in data()['pages']}
+ out={ROOT/r.strip('/')/'index.html':information(r) for r in extra_routes() if r in data()['pages'] or r in __import__('service_information').dedicated_pages()}
  for slug in guides.showroom_routes():
   route='/guides/fabrics/'+slug+'/'
   title=slug.capitalize()+' Collection'
@@ -218,6 +224,8 @@ def outputs():
   out[ROOT/route.strip('/')/'index.html']=frame(route,title,desc,content)
  out[ROOT/'whatsapp/index.html']=whatsapp_page()
  out[ROOT/'enquiry-received/index.html']=enquiry_receipt_page()
+ # An explicit authenticated review destination, never the effective customer Terms.
+ out[ROOT/'terms-and-conditions/review/index.html']=information('/terms-and-conditions/review/')
  from build_collections import load,design_route
  from suit_references import assignment,category_label,model
  from portfolio_requests import model as portfolio_model

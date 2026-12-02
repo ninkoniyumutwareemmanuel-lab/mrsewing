@@ -9,9 +9,18 @@
     "title": "Our Suit Tailoring Services",
     "description": "Discuss a suit for work, a wedding, graduation or another formal occasion. We assess your design, fabric, measurements and requested date before confirming the garment and quotation.",
     "items": [
-      {"title": "Business & formal suits", "description": "Plan a suit for everyday professional dressing or a formal event, with the cut, garment composition and finishing agreed for your requirements."},
-      {"title": "Wedding & groom suits", "description": "Discuss the occasion, styling preferences and any coordinated garments. Group requirements and each person's measurements are assessed; no automatic group service or discount is implied."},
-      {"title": "Graduation & occasion suits", "description": "Tell us the event date and preferred style. We confirm feasibility and the fitting schedule before accepting a completion deadline."}
+      {
+        "title": "Business & formal suits",
+        "description": "Plan a suit for everyday professional dressing or a formal event, with the cut, garment composition and finishing agreed for your requirements."
+      },
+      {
+        "title": "Wedding & groom suits",
+        "description": "Discuss the occasion, styling preferences and any coordinated garments. Group requirements and each person's measurements are assessed; no automatic group service or discount is implied."
+      },
+      {
+        "title": "Graduation & occasion suits",
+        "description": "Tell us the event date and preferred style. We confirm feasibility and the fitting schedule before accepting a completion deadline."
+      }
     ]
   },
   "types": {
@@ -21,27 +30,47 @@
   "pricing": {
     "title": "Suit Pricing & Quotations",
     "description": "Request a personalised quotation for the design, fabric, garment quantity, inclusions and service arrangements you need. A reference photograph is not a fixed-price product or a promise of available fabric.",
-    "policyKeys": ["policySuitPrices", "policyAllSuitBenefits"],
+    "policyKeys": [
+      "policySuitPrices",
+      "policyAllSuitBenefits"
+    ],
     "benefitsLabel": "Read suit-package benefits & eligibility"
   },
   "preparation": {
     "title": "Fabrics & Customisation",
-    "description": "Choose a fabric preference, ask us to help, or discuss material you supply. Colours and reference styles guide the conversation; suitability and availability are confirmed before acceptance.",
+    "description": "Discuss suitable fabric supplied by Mr Sewing, ask us to help choose, or provide material of your own for assessment. Your design and fabric preferences can be combined; colours and references are not confirmation of availability or suitability.",
     "measurementsTitle": "Measurements & Fittings",
     "measurementsPolicyKey": "policyMeasurementAppointments",
     "onlinePolicyKey": "policyOnlineMeasurements"
   },
   "production": {
     "title": "Suit Production & Turnaround",
-    "policyKeys": ["policyTailoringTime", "policyProductionStart"]
+    "policyKeys": [
+      "policyTailoringTime",
+      "policyProductionStart"
+    ]
   },
   "payment": {
     "title": "Payment & Order Confirmation",
     "description": "Quotation acceptance, verified payment, order confirmation and the official production-start notice are separate steps. Your accepted quotation records the applicable requirements.",
-    "policyKeys": ["policyDomesticPayment"],
+    "policyKeys": [
+      "policyDomesticPayment"
+    ],
     "details": [
-      {"title": "International suit orders", "policyKeys": ["policyInternationalPayment"]},
-      {"title": "Express payment & individually approved Standard exceptions", "policyKeys": ["policyExpressAdvance", "policyFlexibleAdvance", "policyOverdueAdvance"]}
+      {
+        "title": "International suit orders",
+        "policyKeys": [
+          "policyInternationalPayment"
+        ]
+      },
+      {
+        "title": "Express payment & individually approved Standard exceptions",
+        "policyKeys": [
+          "policyExpressAdvance",
+          "policyFlexibleAdvance",
+          "policyOverdueAdvance"
+        ]
+      }
     ]
   },
   "categories": {
@@ -49,13 +78,52 @@
     "description": "Browse a category, choose a style and select the design you want to discuss. Your selected designs, quantities and fabric preferences continue into the existing quotation journey. You can also enquire without choosing a website design."
   },
   "related": [
-    {"destinationId": "custom-tailoring", "description": "Discuss shirts, dresses, trousers, jackets or another custom garment, including your own fabric and design."},
-    {"destinationId": "alterations", "description": "Request suit alterations, fitting adjustments or repairs to an existing garment, subject to assessment."},
-    {"destinationId": "garment-care", "description": "Discuss suitable suit cleaning, care and finishing. The garment and care requirements are assessed before acceptance."}
+    {
+      "destinationId": "custom-tailoring",
+      "description": "Discuss shirts, dresses, trousers, jackets or another custom garment, including your own fabric and design."
+    },
+    {
+      "destinationId": "alterations",
+      "description": "Request suit alterations, fitting adjustments or repairs to an existing garment, subject to assessment."
+    },
+    {
+      "destinationId": "garment-care",
+      "description": "Discuss suitable suit cleaning, care and finishing. The garment and care requirements are assessed before acceptance."
+    }
   ],
-  "faqIds": ["tailoring-timing", "own-fabric", "suit-package", "production-start"],
+  "faqIds": [
+    "tailoring-timing",
+    "own-fabric",
+    "suit-package",
+    "production-start"
+  ],
   "final": {
     "title": "Plan Your Suit with Mr Sewing",
     "description": "Have your own reference photograph or sketch, or need help choosing? Describe it in your enquiry and share pictures manually with the team on WhatsApp. You do not need to take screenshots of website designs. A request is for assessment, not a confirmed order."
+  },
+  "design": {
+    "title": "Choose a Suit Design or Bring Your Own",
+    "description": "Select an available suit design, share your own photograph or sketch, or ask for help deciding. You can combine any design choice with suitable fabric supplied by Mr Sewing or fabric you supply for assessment."
+  },
+  "order": {
+    "title": "How to Order Your Suit",
+    "steps": [
+      {
+        "title": "Choose or describe your suit",
+        "description": "Tell us the occasion, suit style, number of garments and preferred completion date. Select a website reference, discuss your own design or ask the team for guidance."
+      },
+      {
+        "title": "Agree fabric and quotation",
+        "description": "Choose a fabric preference or ask for advice. If you supply fabric, its suitability, quantity, condition and compatibility with the design are assessed. Review the quotation for the garments, construction, complexity, inclusions and agreed requirements."
+      },
+      {
+        "title": "Confirm measurements and the order",
+        "description": "Agree measurements and fittings, accept the quotation and complete its applicable payment and order requirements. Production starts with the official notice after the required steps, rather than the date of your enquiry."
+      },
+      {
+        "title": "Tailoring, fittings and handover",
+        "description": "Complete the agreed fittings and review the finished work. For standard suits, the remaining balance is due after tailoring completion, before final cleaning and release. Collect your suit or confirm an agreed delivery arrangement; full payment must be verified before release."
+      }
+    ]
   }
 }

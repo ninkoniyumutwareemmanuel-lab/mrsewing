@@ -158,8 +158,8 @@
       ]
     },
     "/delivery-and-collection/": {
-      "title": "Delivery, Collection & Storage",
-      "intro": "Agree the practical handover arrangements and check your ready notification.",
+      "title": "Shipping & Delivery",
+      "intro": "Plan workplace drop-off, arranged collection, shipping and handover with the team before confirming your service.",
       "source": "S-OWNER-2026-11-05 §18",
       "sections": [
         {
@@ -168,6 +168,19 @@
           "paragraphs": [
             "{{policyCustomDelivery}}",
             "{{policyTransport}}"
+          ]
+        },
+        {
+          "id": "shipping",
+          "title": "Outside Kigali & International Shipping",
+          "paragraphs": [
+            "Shipping outside Kigali or Rwanda requires assessment of the destination, available arrangements and applicable charges before acceptance. No fixed shipping price, coverage or delivery deadline is promised without confirmation."
+          ],
+          "links": [
+            [
+              "/payments/#standard",
+              "International Order Payment Requirements"
+            ]
           ]
         },
         {
@@ -181,7 +194,7 @@
           "id": "3",
           "title": "Changes and unsuccessful delivery",
           "paragraphs": [
-            "The documented rescheduling policy allows at least one hour’s notice. Later changes or failed delivery may involve justified approved additional costs, agreed as applicable; no automatic flat fee is published. If the company causes a missed delivery, contact Support for the applicable business-responsibility arrangements. The exact reimbursement/remedy rule still requires source reconciliation; do not assume a customer-caused fee applies."
+            "The documented rescheduling policy allows at least one hour’s notice. Later changes or failed delivery may involve justified approved additional costs, agreed as applicable; no automatic flat fee is published. If the company causes a missed delivery, contact Support for the applicable business-responsibility arrangements."
           ]
         },
         {
@@ -202,8 +215,8 @@
       ]
     },
     "/benefits/": {
-      "title": "Suit Benefits, Loyalty & Referrals",
-      "intro": "Approved customer discounts apply to qualifying suits, not automatically to unrelated services. Confirm eligibility with the team.",
+      "title": "Offers, Discounts & Benefits",
+      "intro": "Explore approved suit inclusions, loyalty and referral benefits, and family or group eligibility. The applicable conditions are confirmed for your order.",
       "source": "S-OWNER-2026-11-05 §§23–24",
       "sections": [
         {
@@ -249,6 +262,14 @@
             "{{policyAllSuitBenefits}}",
             "{{policyCleaningBenefits}}",
             "{{policyGiftBenefits}}"
+          ]
+        },
+        {
+          "id": "family",
+          "title": "Family & Children’s Benefits",
+          "paragraphs": [
+            "{{policyParentChild}}",
+            "{{policyChildren}}"
           ]
         }
       ]
