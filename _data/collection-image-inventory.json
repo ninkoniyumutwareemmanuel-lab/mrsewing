@@ -6995,6 +6995,216 @@
         "/womensuits/double-breasted/",
         "/collections/"
       ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-custom-tailoring-320.2d47eb45db.webp",
+      "sourceOriginal": "hero-custom-tailoring.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-custom-tailoring-480.52174880b8.webp",
+      "sourceOriginal": "hero-custom-tailoring.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-custom-tailoring-768.897ee8936f.webp",
+      "sourceOriginal": "hero-custom-tailoring.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-custom-tailoring-1024.92f9312d76.webp",
+      "sourceOriginal": "hero-custom-tailoring.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-alterations-320.bac107e26a.webp",
+      "sourceOriginal": "hero-alterations.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-alterations-480.6e69399c3a.webp",
+      "sourceOriginal": "hero-alterations.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-alterations-768.a1f0e5ec67.webp",
+      "sourceOriginal": "hero-alterations.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-garment-care-320.8c8e60a8f1.webp",
+      "sourceOriginal": "hero-garment-care.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-garment-care-480.1d307d1d74.webp",
+      "sourceOriginal": "hero-garment-care.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-garment-care-768.47ac98979d.webp",
+      "sourceOriginal": "hero-garment-care.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/classic-white-fitted-formal-dress-shirt-320.3eacdc7ff1.webp",
+      "sourceOriginal": "classic-white-fitted-formal-dress-shirt.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/classic-white-fitted-formal-dress-shirt-480.919480749c.webp",
+      "sourceOriginal": "classic-white-fitted-formal-dress-shirt.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/classic-white-fitted-formal-dress-shirt-768.c6f8519a6c.webp",
+      "sourceOriginal": "classic-white-fitted-formal-dress-shirt.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/classic-white-fitted-formal-dress-shirt-1024.2848b879a9.webp",
+      "sourceOriginal": "classic-white-fitted-formal-dress-shirt.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
     }
   ],
   "missingLegacyReferences": [],

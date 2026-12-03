@@ -58,7 +58,9 @@ def clothing_cards():
             path = ROOT / image['src'].lstrip('/')
             if hashlib.sha256(path.read_bytes()).hexdigest() != image['sha256']:
                 raise ValueError('Review the approved illustration replacement before publication')
-            photo = '<img src="' + escape(image['src'], quote=True) + '" width="' + str(image['width']) + '" height="' + str(image['height']) + '" alt="' + escape(image['alt'], quote=True) + '" loading="lazy" decoding="async">'
+            from phase_one_image_delivery import attributes
+            responsive = attributes(image, '(min-width: 1000px) 280px, (min-width: 600px) 45vw, 46vw')
+            photo = '<img src="' + escape(image['src'], quote=True) + '" width="' + str(image['width']) + '" height="' + str(image['height']) + '" alt="' + escape(image['alt'], quote=True) + '"' + responsive + ' loading="lazy" decoding="async">'
             kind = 'Illustrative shirt reference'
         else:
             candidates = designs if entry['id'] == 'complete-outfits' else audience_designs(entry['audience'], designs)
@@ -99,7 +101,12 @@ def service_cards(exclude=None, ident='services', title='Our Services', support=
         if service == exclude:
             continue
         image = images[service]
-        photo = '<img src="' + escape(image['src'], quote=True) + '" alt="' + escape(image['alt'], quote=True) + '" width="' + str(image['width']) + '" height="' + str(image['height']) + '" loading="lazy" decoding="async">'
+        from phase_one_image_delivery import attributes
+        # Actual card proportions differ from full-width service heroes. Keep
+        # native lazy loading and all gallery eager priorities unchanged.
+        mobile_size = '90vw' if service == 'custom-tailoring' and not exclude else '34vw'
+        responsive = attributes(image, '(min-width: 1000px) ' + ('45vw' if exclude else '34vw') + ', (min-width: 600px) 45vw, ' + mobile_size)
+        photo = '<img src="' + escape(image['src'], quote=True) + '" alt="' + escape(image['alt'], quote=True) + '" width="' + str(image['width']) + '" height="' + str(image['height']) + '"' + responsive + ' loading="lazy" decoding="async">'
         cards.append('<a class="p1-service-card' + (' p1-service-primary' if service == 'custom-tailoring' else '') + '" data-service-card="' + service + '" href="' + service_map()[service]['route'] + '"><figure>' + photo + '<figcaption><h3>' + labels[service] + '</h3><p>' + escape(descriptions[service]) + '</p><span class="p1-card-action">Explore Service <span aria-hidden="true">→</span></span></figcaption></figure></a>')
     return section(ident, title, '<div class="p1-services-grid' + (' p1-two-services' if exclude else '') + '">' + ''.join(cards) + '</div>' + support, 'Three independent services, with optional On-site assistance where suitable.' if not exclude else '')
 

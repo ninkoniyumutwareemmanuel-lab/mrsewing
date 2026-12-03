@@ -25,7 +25,8 @@ def hero(ident):
  s=service_map()[ident]
  image=json.loads((ROOT/'_data/service-hero-images.json').read_text())['images'][ident]
  assert (ROOT/image['src'].lstrip('/')).is_file(),image['src']
- photo='<img src="'+escape(image['src'],quote=True)+'" width="'+str(image['width'])+'" height="'+str(image['height'])+'" alt="'+escape(image['alt'],quote=True)+'" loading="eager" fetchpriority="high" decoding="async">'
+ responsive=__import__('phase_one_image_delivery').attributes(image,'(min-width: 1000px) 45vw, 100vw') if ident in {'custom-tailoring','alterations','garment-care'} else ''
+ photo='<img src="'+escape(image['src'],quote=True)+'" width="'+str(image['width'])+'" height="'+str(image['height'])+'" alt="'+escape(image['alt'],quote=True)+'"'+responsive+' loading="eager" fetchpriority="high" decoding="async">'
  actions=[('/mensuits/','Explore Men’s Suits'),('/womensuits/','Explore Women’s Suits')] if ident=='custom-tailoring' else [(__import__('service_landings').whatsapp_url(ident),__import__('service_landings').contact_actions()['label'])]
  if ident=='custom-tailoring':actions.append((BASE+'special-order/','Special Tailoring'))
  return '<section class="service-hero" style="--hero-mobile-position:'+escape(image.get('mobilePosition','50% 50%'),quote=True)+'"><div class="service-hero-copy"><p class="service-breadcrumb" role="navigation" aria-label="Breadcrumb">'+link('/','Home','')+' / '+link('/services/','Services','')+'</p><p class="home-eyebrow">Our Service</p><h1>'+escape(s['title'])+'</h1><p>'+escape(s['intro'])+'</p><div class="service-hero-actions">'+''.join(link(u,t,'home-button home-button-gold') for u,t in actions)+'</div><ul class="service-features"><li><span aria-hidden="true">◇</span> Personal guidance</li><li><span aria-hidden="true">✂</span> Individually assessed</li><li><span aria-hidden="true">✓</span> Agreed quotation</li></ul></div><div class="service-hero-photo">'+photo+'</div></section>'

@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Four scoped responsive photographs: bytes, rights authority and loading guards."""
+from pathlib import Path
+import copy
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import phase_one_image_delivery as delivery
+import customer_site
+import phase_one_presentation
+
+BASELINE = 'feb0e4cbfa151f2838fab657f755d783b7185cbb'
+
+
+def before(name):
+    return subprocess.check_output(['git', 'show', BASELINE + ':' + name], cwd=ROOT)
+
+
+class PhaseOneImageDelivery(unittest.TestCase):
+    def test_only_four_new_delivery_records_and_historical_records_unchanged(self):
+        old = json.loads(before('_data/image-delivery.json'))
+        current = json.loads((ROOT / '_data/image-delivery.json').read_text())
+        expected = set(delivery.approved_sources())
+        self.assertEqual(len(expected), 4)
+        self.assertEqual(set(current) - set(old), expected)
+        for name, record in old.items():
+            self.assertEqual(current[name], record, name)
+        for authority in ['_data/service-hero-images.json', '_data/phase-one-presentation.json']:
+            self.assertEqual((ROOT / authority).read_bytes(), before(authority))
+
+    def test_originals_and_committed_derivatives_have_verified_bytes_and_aspect_ratio(self):
+        for name, source in delivery.approved_sources().items():
+            self.assertEqual((ROOT / name).read_bytes(), before(name), name)
+            self.assertEqual(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), source['sha256'])
+            record = delivery.verified_entry(name)
+            self.assertTrue(all(row['width'] < source['width'] for row in record['variants']))
+            self.assertTrue(all(row['bytes'] < record['originalBytes'] for row in record['variants']))
+            self.assertEqual([row['width'] for row in record['variants']], [width for width in delivery.WIDTHS if width < source['width']])
+
+    def test_standard_library_only_check_has_no_pillow_dependency(self):
+        result = subprocess.run([sys.executable, '-S', str(ROOT / 'scripts/phase_one_image_delivery.py'), '--check'], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('no Pillow required', result.stdout)
+
+    def test_supporting_inventories_preserve_original_records_and_do_not_publish_merchandise(self):
+        expected = {row['src'] for name in delivery.approved_sources() for row in delivery.verified_entry(name)['variants']}
+        collection_name = '_data/collection-image-inventory.json'
+        old = json.loads(before(collection_name))
+        actual = json.loads((ROOT / collection_name).read_text())
+        self.assertEqual(actual['images'][:len(old['images'])], old['images'])
+        added = actual['images'][len(old['images']):]
+        self.assertEqual({row['originalImagePath'] for row in added}, expected)
+        self.assertTrue(all(row['designId'] is None and row['galleryLocation'] is None and row['provenance'] == 'not_a_design_record' for row in added))
+        shop_name = '_data/shop-image-inventory.json'
+        old = json.loads(before(shop_name))
+        actual = json.loads((ROOT / shop_name).read_text())
+        self.assertEqual(actual['images'][:len(old['images'])], old['images'])
+        added = actual['images'][len(old['images']):]
+        self.assertEqual({row['path'].lstrip('/') for row in added}, expected)
+        self.assertTrue(all(not row['publishedShopIds'] and not row['matchedShopIds'] and not row['existingSuitReferenceIds'] for row in added))
+        self.assertEqual(actual['totals']['publishedShopProducts'], old['totals']['publishedShopProducts'])
+        self.assertEqual(actual['totals']['candidateImages'], old['totals']['candidateImages'])
+
+    def test_hero_original_alt_dimensions_and_initial_priority_are_preserved(self):
+        for service in delivery.PRINCIPAL:
+            hero = customer_site.hero(service)
+            tag = re.search(r'<div class="service-hero-photo">(<img[^>]+>)', hero).group(1)
+            source = json.loads((ROOT / '_data/service-hero-images.json').read_text())['images'][service]
+            self.assertIn('src="' + source['src'] + '"', tag)
+            for field in ['alt', 'width', 'height']:
+                from html import escape
+                self.assertIn(field + '="' + escape(str(source[field]), quote=True) + '"', tag)
+            self.assertIn('srcset="', tag)
+            self.assertIn('sizes="(min-width: 1000px) 45vw, 100vw"', tag)
+            self.assertIn('loading="eager" fetchpriority="high"', tag)
+        self.assertNotIn('srcset=', re.search(r'<div class="service-hero-photo">(<img[^>]+>)', customer_site.hero('vip')).group(1))
+
+    def test_card_delivery_keeps_loading_layout_and_gallery_priority(self):
+        clothing = phase_one_presentation.clothing_cards()
+        shirt = re.search(r'data-clothing-card="shirts"[\s\S]*?(<img[^>]+>)', clothing).group(1)
+        self.assertIn('src="/classic-white-fitted-formal-dress-shirt.webp"', shirt)
+        self.assertIn('srcset="', shirt)
+        self.assertIn('loading="lazy"', shirt)
+        self.assertIn('sizes="(min-width: 1000px) 280px, (min-width: 600px) 45vw, 46vw"', shirt)
+        cards = phase_one_presentation.service_cards()
+        self.assertEqual(cards.count('srcset="'), 3)
+        self.assertEqual(cards.count('loading="lazy"'), 3)
+        gallery = phase_one_presentation.latest_designs()
+        self.assertEqual(gallery.count('loading="eager"'), 2)
+        self.assertEqual(gallery.count('fetchpriority="auto"'), 2)
+
+    def test_tampered_hash_missing_width_and_original_change_fail_closed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in ['_data/service-hero-images.json', '_data/phase-one-presentation.json', '_data/image-delivery.json']:
+                target = root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(ROOT / name, target)
+            for name in delivery.approved_sources():
+                shutil.copy2(ROOT / name, root / name)
+                record = delivery.verified_entry(name)
+                for row in record['variants']:
+                    target = root / row['src']
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(ROOT / row['src'], target)
+            manifest_path = root / '_data/image-delivery.json'
+            original = json.loads(manifest_path.read_text())
+            name = next(iter(delivery.approved_sources()))
+            for edit in [lambda record: record['variants'][0].update(sha256='0' * 64),
+                         lambda record: record['variants'].pop(),
+                         lambda record: record.update(sourceSha256='0' * 64)]:
+                altered = copy.deepcopy(original)
+                edit(altered[name])
+                manifest_path.write_text(json.dumps(altered))
+                with self.assertRaises(ValueError):
+                    delivery.verified_entry(name, root)
+            manifest_path.write_text(json.dumps(original))
+            (root / name).write_bytes(b'changed synthetic original')
+            with self.assertRaises(ValueError):
+                delivery.verified_entry(name, root)
+
+
+if __name__ == '__main__':
+    unittest.main()

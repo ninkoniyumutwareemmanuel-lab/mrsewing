@@ -73,6 +73,7 @@ jobs:
           python tests/fabric_evaluation_release.py
           python tests/shop_reference_projection.py
           python tests/reference_seo_projection.py
+          python tests/phase_one_image_delivery.py
           python tests/seo_preservation.py
           python tests/sitemap_discovery.py
           python tests/terms_reader_main_base.py

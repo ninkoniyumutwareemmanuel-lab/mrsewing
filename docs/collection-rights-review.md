@@ -5,7 +5,7 @@ The effective loader still requires deliberate publication/category placement. P
 Reference photographs are not evidence of stock or completed Mr Sewing work.
 Verified family views and variants retain their existing identities and source filenames.
 
-31 existing-public designs; 176 original garment records; 443 total image assets inventoried.
+31 existing-public designs; 176 original garment records; 457 total image assets inventoried.
 
 | ID | Original | Showroom | Provenance | Rights |
 | --- | --- | --- | --- | --- |

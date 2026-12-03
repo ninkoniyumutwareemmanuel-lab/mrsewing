@@ -31,6 +31,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The reader regression compares exact assets with the recorded Main
+          # commit. A depth-one checkout cannot supply that historical object.
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

@@ -8,7 +8,11 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets/images'
 OUT.mkdir(exist_ok=True)
-manifest = {}
+# Preserve the separately reviewed WebP authoring subset when regenerating the
+# historical JPEG derivatives; this command does not regenerate that subset.
+manifest_path = ROOT / '_data/image-delivery.json'
+manifest = {name: record for name, record in json.loads(manifest_path.read_text()).items()
+            if record.get('deliveryScope') == 'phase-one-approved-2026-12-02-responsive'} if manifest_path.is_file() else {}
 for source in sorted(ROOT.glob('*.jpeg')):
     with Image.open(source) as original:
         image = ImageOps.exif_transpose(original)
