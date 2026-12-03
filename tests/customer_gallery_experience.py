@@ -48,7 +48,7 @@ assert len(titles)==len(set(titles)),'Detail titles must distinguish legitimate 
 assert gallery.workmanship_label({'provenance':'made_by_mr_sewing','images':[{'src':'/unverified.jpeg'}]})=='Design Inspiration'
 assert gallery.workmanship_label({'provenance':'unverified','images':[{'src':'/h1.jpeg'}]})=='Design Inspiration'
 html=gallery.render('collections.html','all','Showroom',designs)
-assert '<h1 id="show-title">Showroom</h1>' in html
+assert '<h1 id="show-title">Outfits</h1>' in html
 assert '<details class="show-filter-panel">' in html
 assert all(x in html for x in ('id="design-search"','id="style-filter"','id="occasion-filter"','id="load-more"'))
 assert html.count('<article class="show-card"')==len(designs),'Every approved photograph/name must be available in static HTML'

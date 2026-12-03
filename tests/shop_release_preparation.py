@@ -21,7 +21,7 @@ from urllib.parse import parse_qs, urlsplit
 
 
 class ShopReleasePreparationTests(unittest.TestCase):
-    def test_actual_navigation_is_removed_and_hero_is_preserved(self):
+    def test_shop_hold_survives_owner_approved_phase_one_hero(self):
         self.assertFalse(settings()['publicNavigation'])
         self.assertTrue(private_review_navigation())
         self.assertIn('/shop/', component('header'))
@@ -33,13 +33,18 @@ class ShopReleasePreparationTests(unittest.TestCase):
         self.assertNotIn('/shop/', public_navigation('<a class="button" href="https://mrsewingfashion.com/shop/">Shop</a>'))
         masthead = '<header class="shop-masthead"><a href="/shop/">Home</a></header>'
         self.assertEqual(public_page_navigation(masthead), masthead)
-        # Phase1 explicitly moves editable copy into its central record. Preserve
-        # the actual hero presentation/actions, not its former source-file shape.
+        # The latest Phase One explicitly replaces hero copy/actions while
+        # retaining the original photograph and all Shop-publication safeguards.
         reference = subprocess.check_output(['git', 'show', '7808a5a1:_templates/homepage-tailoring.html'], cwd=ROOT, text=True)
         reference = re.search(r'<section class="hero-section.*?</section>', reference, re.S)[0]
         current = render_sections()['hero']
         plain = lambda source: ' '.join(unescape(re.sub(r'<[^>]+>', ' ', source)).split())
-        self.assertEqual(plain(current), plain(reference))
+        copy=json.loads((ROOT / '_data/homepage-content.json').read_text())['hero']
+        self.assertEqual(copy['title'], 'Tailored to Your Style')
+        self.assertEqual(copy['description'], 'Custom-made clothing in Kigali, Rwanda.')
+        self.assertIn(copy['title'], plain(current))
+        self.assertIn(copy['description'], plain(current))
+        self.assertNotIn('/shop/', current)
         class Hero(HTMLParser):
             def __init__(self, source):
                 super().__init__(); self.images=[]; self.links=[]; self.feed(source)
@@ -50,7 +55,13 @@ class ShopReleasePreparationTests(unittest.TestCase):
                     url=urlsplit(item['href'])
                     self.links.append((url.path,parse_qs(url.query),url.fragment,item.get('class')))
         self.assertEqual(Hero(current).images, Hero(reference).images)
-        self.assertEqual(Hero(current).links, Hero(reference).links)
+        actions=Hero(current).links
+        self.assertEqual(len(actions), 2)
+        self.assertEqual([(item[0],item[1],item[2]) for item in actions], [
+            ('/services/custom-tailoring/special-order/', {}, ''),
+            ('/', {}, 'clothing')])
+        self.assertIn('Request a Quotation', plain(current))
+        self.assertIn('Explore Our Clothing', plain(current))
 
     def test_sitemap_and_all_direct_staging_pages_are_excluded(self):
         urls = [node.text for node in ET.parse(ROOT / 'sitemap.xml').findall('.//{*}loc')]

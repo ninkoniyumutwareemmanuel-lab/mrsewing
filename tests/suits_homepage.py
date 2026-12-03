@@ -72,7 +72,9 @@ class SuitHomepageTests(unittest.TestCase):
         for topic in ['express', 'on-site', 'delivery', 'payments', 'benefits']:
             with self.subTest(topic=topic):
                 self.assertIn('href="' + information.destination(topic) + '"', markup)
-        self.assertEqual(markup.count('data-service-information="suits"'), 1)
+        self.assertEqual(markup.count('data-service-experience="suits"'), 1)
+        self.assertEqual(markup.count('id="mrServiceInformation"'), 1)
+        self.assertIn('data-service-topic="payments"', markup)
 
     def test_payment_and_production_essentials_follow_authoritative_values(self):
         fixture = copy.deepcopy(facts())
@@ -124,9 +126,12 @@ class SuitHomepageTests(unittest.TestCase):
         self.assertTrue(any(n.get('@type') == 'Service' and n.get('name') == 'Suit Tailoring' for n in nodes))
         self.assertIn('property="og:image" content="https://mrsewingfashion.com/hero-custom-tailoring.webp"', markup)
 
-    def test_four_service_architecture_and_unchanged_business_authorities(self):
+    def test_three_principal_services_keep_suits_and_business_authorities(self):
         shell = json.loads((ROOT / '_data/site-shell.json').read_text())
-        self.assertEqual(shell['serviceNavigation'], ['custom-tailoring', 'suits', 'alterations', 'garment-care'])
+        self.assertEqual(shell['serviceNavigation'], ['custom-tailoring', 'alterations', 'garment-care'])
+        self.assertIn('suits', shell['primaryNavigation'])
+        self.assertNotIn('mobile-fitting', shell['serviceNavigation'])
+        self.assertNotIn('vip', shell['serviceNavigation'])
         self.assertEqual(shell['destinations']['suits']['href'], '/suits/')
         for path in ['_data/customer-policy-facts.json', '_data/suit-package-prices.json', '_data/tuxedo-package-prices.json', '_data/policy-documents.json', '_data/customer-request-backend.json', '_data/shop-products.json', '_data/meta-pixel.json', '_templates/enquiry-measurement.js']:
             with self.subTest(path=path):

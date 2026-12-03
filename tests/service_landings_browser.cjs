@@ -44,22 +44,40 @@ const result = {layer: 'local Chromium, external handoffs mocked', widths, pages
         await page.locator('.service-overview').waitFor();
         await overflow();
         assert.equal(await page.locator('main h1').count(), 1);
-        const panel = page.locator('[data-service-information="' + id + '"]');
+        const panel = page.locator('[data-service-experience="' + id + '"]');
         assert.equal(await panel.count(), 1);
-        assert((await panel.innerText()).includes('Everything you need to know before ordering.'));
-        assert(await page.locator('.service-hero').evaluate((hero, aside) => !!(hero.compareDocumentPosition(aside) & Node.DOCUMENT_POSITION_FOLLOWING), await panel.elementHandle()));
+        assert((await panel.textContent()).includes('Everything you need to know before ordering.'));
+        assert((await panel.locator('summary').getAttribute('aria-label')).includes('Service Information & Options'));
+        assert.equal(await panel.evaluate(n=>getComputedStyle(n).position),'fixed','service information remains available while scrolling');
+        const priorURL=page.url();
         if (width === 320) { await panel.locator('summary').focus(); await page.keyboard.press('Enter'); }
         else await panel.locator('summary').click();
-        assert(await panel.locator('details').evaluate(d => d.open));
-        assert(await panel.locator('a[href="/payments/"]').isVisible());
-        await panel.locator('summary').click();
-        assert.equal(await panel.locator('details').evaluate(d => d.open), false);
+        const info=page.locator('#mrServiceInformation');
+        await info.waitFor({state:'visible'});
+        assert.equal(await info.locator('.mr-service-info-header p').innerText(),'Everything you need to know before ordering.');
+        assert(await info.locator('a[data-service-topic="payments"]').isVisible());
+        await info.locator('a[data-service-topic="payments"]').click();
+        await page.waitForFunction(()=>document.querySelector('[data-service-info-status]')?.hidden===true && document.querySelector('[data-service-info-article]')?.textContent.includes('70%'));
+        assert.equal(page.url(),priorURL,'full payment information opens inside the current service page');
+        assert((await info.locator('[data-service-info-article]').innerText()).includes('three calendar days'));
+        await info.locator('[data-service-info-back]').click();
+        assert(await info.locator('[data-service-info-home]').isVisible());
+        await info.locator('[data-service-info-close]').click();
+        await info.waitFor({state:'hidden'});
+        assert.equal(page.url(),priorURL);
         assert.equal(await page.locator('.service-hero-actions a').count(), 2);
         const hero = page.locator('.service-hero-actions a.service-chat-button');
         assert.equal(await hero.innerText(), whatsappLabel);
         assert.equal(await page.locator('.service-hero-actions a[href="/request/' + id + '/"]').innerText(), 'Request a Quotation');
-        assert.equal(await page.locator('.related-services .related-service').count(), 3);
-        assert((await page.locator('.service-information-links a[href="/payments/"]').count()) > 0);
+        if (id === 'alterations' || id === 'garment-care') {
+          const other=id==='alterations'?'garment-care':'alterations';
+          assert.deepEqual(await page.locator('[data-phase-section="other-services"] [data-service-card]').evaluateAll(ns=>ns.map(n=>n.dataset.serviceCard)),['custom-tailoring',other]);
+          assert(await page.locator('[data-phase-section="standard-express"] a[href="/payments/"]').count());
+          assert.equal(await page.locator('.footer-col').count(),0,'principal service footer is minimal');
+        } else {
+          assert.equal(await page.locator('.related-services .related-service').count(), 3);
+          assert((await page.locator('.service-information-links a[href="/payments/"]').count()) > 0);
+        }
         assert(!/\b[\d,]+\s+RWF\b/.test(await page.locator('.service-overview').innerText()));
         assert.equal(await page.locator('.service-hero-photo img').evaluate(image => image.complete && image.naturalWidth > 0), true);
         assert(!/VIP Subscription|being developed/.test(await page.locator('.service-overview').innerText()));

@@ -3,12 +3,14 @@
 import hashlib
 import json
 import re
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from terms_reader import received_version,render,CURRENT_PATH,REVIEW_PATH,page_url,page_manifest,production_terms_html
+from terms_reader import received_version,render,CURRENT_PATH,REVIEW_PATH,page_url,page_manifest,production_terms_html,effective_consent_metadata,decorate_contextual_terms
 
 class TermsReaderTests(unittest.TestCase):
     def test_approved_pdf_unactivated(self):
@@ -54,29 +56,101 @@ class TermsReaderTests(unittest.TestCase):
             self.assertNotIn('This browser cannot display',document)
             self.assertNotIn('class="release-section" id="1"',document)
 
-    def test_effective_root_preserves_literal_document_and_separate_review(self):
+    def test_main_pdf_root_is_review_only_and_effective_export_stays_literal(self):
         from customer_site import information
         from prelaunch_security_content import main_body
         current=(ROOT/'terms-and-conditions/current/index.html').read_text()
         effective=production_terms_html()
-        self.assertEqual(information('/terms-and-conditions/'),effective)
+        self.assertIn('termsPdfDialog',information('/terms-and-conditions/'))
+        self.assertIn('not the officially effective Terms',information('/terms-and-conditions/'))
         # This snapshot protects both legal clauses and their reviewed presentation.
         legal=re.search(r'<main\b[^>]*>.*?</main>',current,re.S).group(0)
         self.assertEqual(hashlib.sha256(legal.encode()).hexdigest(),
                          '4917e7011e618233d9243d499d11e41e7ad879f7705b1a7212deaf32994ff3b2')
         for path in ('terms-and-conditions.html','terms-and-conditions/index.html'):
             document=(ROOT/path).read_text()
-            self.assertEqual(main_body(document),main_body(current))
-            self.assertNotIn('termsPdfDialog',document)
-            self.assertNotIn('/assets/policy-documents/',document)
+            self.assertIn('termsPdfDialog',document)
+            self.assertIn('not the officially effective Terms',document)
             self.assertIn('href="https://mrsewingfashion.com/terms-and-conditions/"',document)
-            for ident in re.findall(r'\bid="([^"]+)"',current):
-                self.assertIn('id="'+ident+'"',document)
+        self.assertEqual(main_body(effective),main_body(current))
+        self.assertNotIn('termsPdfDialog',effective)
         review=(ROOT/REVIEW_PATH.strip('/')/'index.html').read_text()
         self.assertIn('termsPdfDialog',review)
         self.assertIn('noindex',review)
         self.assertIn('authorized for staging review, not the officially effective Terms',review)
         self.assertNotIn('https://mrsewingfashion.com'+REVIEW_PATH,(ROOT/'sitemap.xml').read_text())
+
+    def test_contextual_effective_reader_never_substitutes_review_pdf(self):
+        metadata=effective_consent_metadata()
+        self.assertEqual(metadata,{'id':'general-2026-11-05-r6','route':CURRENT_PATH,
+                                  'kind':'preserved-effective-html',
+                                  'sha256':'fe399bcc00e0bbec9409bb0228a6f50cc4f9c873d13be4fbeb05ba903b00165e'})
+        source='<html><body><a href="/terms-and-conditions/#6">Read Terms</a><a href="/terms-and-conditions/review/">Review PDF</a></body></html>'
+        updated=decorate_contextual_terms(source)
+        self.assertIn('href="'+CURRENT_PATH+'#6"',updated)
+        self.assertIn('href="'+REVIEW_PATH+'"',updated)
+        self.assertIn('/assets/contextual-terms.js',updated)
+        self.assertEqual(updated,decorate_contextual_terms(updated))
+        current=(ROOT/'terms-and-conditions/current/index.html').read_text()
+        self.assertEqual(decorate_contextual_terms(current),current)
+        self.assertEqual(decorate_contextual_terms('<nav>fragment</nav>'),'<nav>fragment</nav>')
+        js=(ROOT/'_templates/contextual-terms.js').read_text()
+        for forbidden in ['localStorage','sessionStorage','FormData','termsAccepted','requestConsent','fetch(']:
+            self.assertNotIn(forbidden,js)
+        self.assertIn('window.top.MrTermsReader',js)
+        self.assertIn('mrsewing:terms-reader-close',js)
+        self.assertIn('history.pushState({...history.state,mrTermsReader:token}',js)
+        self.assertIn("link.hasAttribute('data-terms-direct-fallback')",js)
+
+    def test_known_terms_aliases_use_the_same_legal_reader(self):
+        for alias in ('/terms-and-conditions','/terms-and-conditions/index.html',
+                      '/terms-and-conditions.html','terms-and-conditions.html',
+                      './terms-and-conditions/','/terms-and-conditions/current',
+                      '/terms-and-conditions/current/index.html',
+                      'https://mrsewingfashion.com/terms-and-conditions/'):
+            with self.subTest(alias=alias):
+                source='<html><body><a href="'+alias+'?source=public#6">Read Terms</a></body></html>'
+                document=decorate_contextual_terms(source)
+                self.assertIn('href="'+CURRENT_PATH+'?source=public#6"',document)
+                self.assertEqual(document,decorate_contextual_terms(document))
+        for alias in ('/terms-and-conditions/review','/terms-and-conditions/review/index.html'):
+            document=decorate_contextual_terms('<html><body><a href="'+alias+'">Review PDF</a></body></html>')
+            self.assertIn('href="'+REVIEW_PATH+'"',document)
+        external='<html><body><a href="https://unrelated.invalid/terms-and-conditions/">External</a></body></html>'
+        self.assertIn('href="https://unrelated.invalid/terms-and-conditions/"',decorate_contextual_terms(external))
+
+    def test_effective_identity_cannot_accept_tampered_html_or_pdf_activation(self):
+        """A legal-source change requires an explicit migration, not a new hash."""
+        with tempfile.TemporaryDirectory() as folder:
+            fixture=Path(folder)
+            for name in ('_data/policy-documents.json','terms-and-conditions/current/index.html'):
+                target=fixture/name;target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(ROOT/name,target)
+            self.assertEqual(effective_consent_metadata(fixture),effective_consent_metadata())
+            current=fixture/'terms-and-conditions/current/index.html'
+            original=current.read_bytes();current.write_bytes(original+b'\n<!-- changed -->')
+            with self.assertRaisesRegex(ValueError,'explicitly reviewed acceptance migration'):
+                effective_consent_metadata(fixture)
+            current.write_bytes(original)
+            registry=fixture/'_data/policy-documents.json'
+            data=json.loads(registry.read_text());data['documents']['terms-and-conditions']['currentVersion']='1.2'
+            registry.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError,'explicitly reviewed acceptance migration'):
+                effective_consent_metadata(fixture)
+
+    def test_review_reader_css_and_existing_behavior_match_recorded_main(self):
+        """Only the embedded close handshake extends the reviewed controller."""
+        import subprocess
+        main='d69023f5d6b1aa240696dbf98cb82517b0bc3964'
+        self.assertEqual((ROOT/'_templates/terms-reader.css').read_bytes(),
+                         subprocess.check_output(['git','show',main+':assets/terms-reader.css'],cwd=ROOT))
+        baseline=subprocess.check_output(['git','show',main+':assets/terms-reader.js'],cwd=ROOT,text=True)
+        extension=""" if(window.parent!==window){
+  // The shared contextual owner retains the untouched form and its focus.
+  window.parent.postMessage({type:'mrsewing:terms-reader-close'},location.origin);return;
+ }
+"""
+        self.assertEqual((ROOT/'_templates/terms-reader.js').read_text().replace(extension,''),baseline)
 
     def test_pdf_image_manifest_and_png_integrity(self):
         entry=received_version()

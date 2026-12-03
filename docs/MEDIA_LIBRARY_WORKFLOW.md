@@ -1,3 +1,7 @@
+## 2 December2026 permanent publication relationship
+
+Keep the existing design catalogue as the reference authority. Deliberately approved `categoryId` with placement evidence projects eligible references into audience/style/Home/Showroom/detail views. New catalogue placements outside historicalassignments require verified first-publication timestamp/evidence; oldundated order remainsstable. Explicit protected `shopEnquiry` approved metadata permits quotation-only Shop display (MS174–176 approvedbylatestowner, Available on Backorder); it doesnot grant merchandise SKU/stock/price/checkout/publication. Existing fingerprintedShop displays and strict merchandisevalidator remain separate. Rawuploads/drafts/proposedcategories/heldrights never autopublish; OurWork requiresverifiedcompletedprojectpermission.
+
 # Clothing media workflow
 
 Reconciled 25 November 2026. Reuse existing records rather than creating another gallery database.

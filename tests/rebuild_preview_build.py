@@ -46,9 +46,10 @@ class RebuildPreviewBuildTests(unittest.TestCase):
         self.assertIn('"index.html":{"type":"text/html; charset=utf-8"}', worker)
         self.assertEqual(json.loads(result[self.root / '_routes.json']), {'version': 1, 'include': ['/*'], 'exclude': []})
 
-    def test_private_shop_uses_staging_but_preserves_effective_terms_and_document_hold(self):
+    def test_private_shop_keeps_review_reader_effective_compatibility_and_document_hold(self):
         files={'shop/index.html':b'<h1>Approved enquiry display</h1>',
                'terms-and-conditions/index.html':b'Review PDF reader',
+               'terms-and-conditions/current/index.html':b'Effective HTML terms',
                'assets/policy-documents/held/manifest.json':b'{}',
                'held.pdf':b'held PDF bytes'}
         modes=[]
@@ -57,12 +58,15 @@ class RebuildPreviewBuildTests(unittest.TestCase):
             return dict(files),[]
         self.settings['shopReviewEnabled']=True
         self.save()
-        with patch('terms_reader.production_terms_html',return_value='Effective HTML terms'):
+        with patch('terms_reader.production_terms_html',side_effect=AssertionError('Private presentation must not be replaced by production Terms')):
             worker=tool.outputs(self.root,branch='phase1/customer-journey-repairs',projection_fn=projection)[self.root/'_worker.js']
         self.assertEqual(modes,['staging'])
         self.assertIn('Approved enquiry display',worker)
         self.assertIn('Effective HTML terms',worker)
-        self.assertNotIn('Review PDF reader',worker)
+        self.assertIn('Review PDF reader',worker)
+        config=json.loads(worker.split('const CONFIG = ',1)[1].split(';\n',1)[0])
+        self.assertEqual(config['overrides']['terms-and-conditions/index.html'],'Review PDF reader')
+        self.assertEqual(config['overrides']['terms-and-conditions/current/index.html'],'Effective HTML terms')
         self.assertNotIn('held.pdf',worker)
         self.assertNotIn('policy-documents/held',worker)
 

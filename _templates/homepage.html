@@ -25,27 +25,17 @@
 {{header}}
     </div>
 
-  <main id="main-content">
-    <!-- Homepage content is rendered at build time; no document fetches. -->
-    <div id="hero-section" class="site-component">
-{{hero}}
+  <main id="main-content" class="phase-one-page p1-home">
+    {{hero}}
+    <div class="home-shell p1-home-content">
+      {{clothing}}
+      {{latest}}
+      {{services}}
+      {{onsite}}
+      {{work}}
+      {{inspiration}}
     </div>
-    {{content_offers}}
-    <div id="services-section" class="site-component">{{services}}</div>
-    <div id="information-section" class="site-component">{{information}}</div>
-    <div id="process-section" class="site-component">{{process}}</div>
-    {{suit_collections}}
-    <div id="benefits-section" class="site-component">{{benefits}}</div>
-    {{recent_work}}
-    <div id="options-section" class="site-component">{{options}}</div>
-    <div id="customers-section" class="site-component">{{customers}}</div>
-    <div id="programs-section" class="site-component">{{programs}}</div>
-    <div id="final-section" class="site-component">{{final}}</div>
-    <div id="contact-section" class="site-component">{{payment_methods}}
-{{contact}}</div>
   </main>
-
-
 
   <!-- Homepage-specific footer; standalone pages retain their shared footer. -->
   <div id="site-footer" class="site-component">

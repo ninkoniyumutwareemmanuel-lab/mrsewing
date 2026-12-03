@@ -2,40 +2,30 @@
   "schemaVersion": 1,
   "designMessage": "Hello Mr Sewing Fashion, I would like to discuss my clothing design and a quotation.",
   "hero": {
-    "title": "Professional Tailoring",
-    "emphasis": "& Custom-Made Clothing",
-    "description": "Custom suits and clothing, made to suit your design, style and measurements.",
+    "title": "Tailored to Your Style",
+    "emphasis": "",
+    "description": "Custom-made clothing in Kigali, Rwanda.",
     "actions": [
       {
-        "label": "Send Your Design on WhatsApp",
-        "designContact": true
+        "label": "Request a Quotation",
+        "href": "/services/custom-tailoring/special-order/"
       },
       {
-        "label": "Explore Clothing Designs",
-        "href": "/collections/"
-      },
-      {
-        "label": "Tailoring & Clothing Services",
-        "href": "/services/custom-tailoring/"
+        "label": "Explore Our Clothing",
+        "href": "/#clothing"
       }
     ]
   },
   "services": {
     "eyebrow": "Made for your measurements",
-    "title": "Professional Tailoring & Personal Service",
-    "description": "Start with your clothing design, explore suit references, or discuss the support your garment needs.",
+    "title": "Our Services",
+    "description": "Three independent services, with Custom Tailoring at the heart of Mr Sewing Fashion.",
     "cards": [
       {
         "destinationId": "custom-tailoring",
         "kicker": "Made to your requirements",
         "description": "Explore custom-made clothing, suit designs, fabric options, measurements and fittings. Share your design for assessment and a personalised quotation.",
         "action": "Explore tailoring services"
-      },
-      {
-        "destinationId": "suits",
-        "kicker": "Made for your occasion",
-        "description": "Plan a custom-made suit, compare supported styles and discuss fabric, measurements, fittings and a quotation.",
-        "action": "Explore suit tailoring"
       },
       {
         "destinationId": "alterations",

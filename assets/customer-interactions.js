@@ -1,9 +1,9 @@
-/* WhatsApp chat opens directly; Terms are accessible in the site footer. */
+/* WhatsApp chat opens directly; current Terms use the shared contextual reader. */
 (()=>{'use strict';let photo,opener;
 function dialog(id,title){const d=document.createElement('dialog');d.id=id;d.className='customer-dialog';d.setAttribute('aria-labelledby',id+'-title');d.innerHTML='<button type="button" class="dialog-close" aria-label="Close dialog">Close</button><h2 id="'+id+'-title">'+title+'</h2>';d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('close',()=>{opener?.focus({preventScroll:true});});document.body.append(d);return d;}
 function openWhatsApp(text){const u=new URL('https://wa.me/250787411501');if(text)u.searchParams.set('text',String(text).slice(0,6000));window.MrEnquiryMeasurement?.whatsappClick();window.open(u.href,'_blank','noopener');}
 window.MrSewingWhatsApp={open:openWhatsApp};
-/* Existing footer Policies menu remains the sole footer Terms navigation. */
+/* Shared document review keeps explicit agreement separate from contact intent. */
 document.addEventListener('click',e=>{
  const link=e.target.closest?.('[data-enlarge]');if(!link)return;const u=new URL(link.href,location.href);
  if(u.origin!==location.origin||!/^https?:$/.test(u.protocol))return;
@@ -127,6 +127,13 @@ document.addEventListener('click',e=>{
    if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
    let url;try{url=new URL(link.href,location.href);}catch{return;}
    if(url.origin!==location.origin||!supported(url.pathname))return;
-   event.preventDefault();open(link,url);
+   event.preventDefault();
+   // The existing request-context capture listener annotates this link later
+   // in the same click. Open only after that normalization so the first and
+   // resumed form use the same public context and retain the live iframe.
+   setTimeout(()=>{
+     let normalized;try{normalized=new URL(link.href,location.href);}catch{return;}
+     if(normalized.origin===location.origin&&supported(normalized.pathname))open(link,normalized);
+   },0);
  },true);
 })();

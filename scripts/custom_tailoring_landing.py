@@ -54,50 +54,44 @@ def actions():
 def render(service, hero):
     from customer_policies import facts
     from public_content import public_texts
-    from service_options import related_cards
     from service_homepages import hero as service_hero, faq_section
-    from service_information import destination, service_layout, tailoring_payment_notice
+    from service_information import tailoring_payment_notice
+    from service_experience import service_tools, onsite, pricing
+    from phase_one_presentation import section as approved_section, clothing_cards, latest_designs, service_cards, our_work, outfit_inspiration
 
     data = content_data()
     policy = facts()
     texts = public_texts(policy['texts'])
-    cover = service_hero('custom-tailoring', data['hero'])
+    intro = dict(data['hero'])
+    intro['title'] = 'Tailored to Your Style'
+    cover = service_hero('custom-tailoring', intro).replace('<section class="service-hero"', '<section data-phase-section="hero" class="service-hero"', 1)
+    cover = cover.replace('<p class="home-eyebrow">Our Service</p>', '<p class="home-eyebrow">Custom Tailoring · Kigali, Rwanda</p>', 1)
 
-    scope = '<div class="s01-columns">' + ''.join('<article><h3>' + text(item['title']) + '</h3>' + paragraph(item['description']) + '</article>' for item in data['scope']['items']) + '</div>'
-    combinations = data['combinations']
-    combinations_body = '<ul class="s01-combinations">' + ''.join(
-        '<li data-tailoring-combination="' + text(item['id']) + '"><strong>' + text(item['fabric'])
-        + '</strong><span>' + text(item['design']) + '</span></li>' for item in combinations['items']) + '</ul>'
-    combinations_body += '<p>' + page_link('/collections/', 'Browse Designs') + '</p>'
-    prep = data['preparation']
-    preparation = '<div class="s01-columns"><article><h3>' + text(prep['fabricTitle']) + '</h3>' + paragraph(prep['fabricDescription']) + page_link('/guides/fabrics/', 'Explore the Fabric Guide') + '</article><article><h3>' + text(prep['measurementsTitle']) + '</h3>' + paragraph(prep['measurementsDescription']) + page_link('/measurements/', 'Read the Measurements Guide') + '</article></div><details class="s01-detail"><summary>' + text(prep['ownFabricSummary']) + '</summary>' + paragraph(texts[prep['ownFabricPolicyKey']]) + '</details>'
-    process = '<ol class="s01-steps">' + ''.join('<li><span aria-hidden="true">' + f'{i:02}' + '</span><div><h3>' + text(step['title']) + '</h3>' + paragraph(step['description']) + '</div></li>' for i, step in enumerate(data['process']['steps'], 1)) + '</ol>'
+    scope = '<div class="p1-options-grid">' + ''.join('<article><h3>' + text(item['title']) + '</h3>' + paragraph(item['description']) + '</article>' for item in data['scope']['items']) + '</div>'
+    combinations = '<ul class="p1-combinations">' + ''.join('<li data-tailoring-combination="' + text(item['id']) + '"><strong>' + text(item['fabric']) + '</strong><span>' + text(item['design']) + '</span></li>' for item in data['combinations']['items']) + '</ul>'
+    fabric = '<span id="tailoring-hub-fabric-title" class="service-anchor" aria-hidden="true"></span><span id="custom-clothing" class="service-anchor" aria-hidden="true"></span><span id="tailoring-fabric-design-options" class="service-anchor" aria-hidden="true"></span><span id="fabric-and-fitting" class="service-anchor" aria-hidden="true"></span>' + scope + combinations
+    from fabric_classifications import public_summary
+    fabric += '<div class="p1-options-grid"><article><h3>Elegra Fabrics</h3>' + paragraph(public_summary('elegra')) + paragraph(public_summary('pricing')) + page_link('/guides/fabrics/#elegra-fabrics', 'Explore Elegra Fabrics') + '</article><article><h3>Patterned &amp; Special Fabrics</h3>' + paragraph(public_summary('patterned-special')) + paragraph(public_summary('availability')) + page_link('/guides/fabrics/#patterned-special-fabrics', 'Explore Patterned & Special Fabrics') + '</article></div>'
+    fabric += '<details class="s01-detail"><summary>' + text(data['preparation']['ownFabricSummary']) + '</summary>' + paragraph(texts[data['preparation']['ownFabricPolicyKey']]) + '</details>'
+    fabric += '<details class="p1-inline-faq"><summary>Fabric, design and measurement questions</summary>' + faq_section(data['faqIds'], 'Custom Tailoring FAQs', 'custom-tailoring-faqs') + '</details>'
 
+    order = '<span class="service-anchor" id="tailoring-process" aria-hidden="true"></span><span class="service-anchor" id="tailoring-hub-intro" aria-hidden="true"></span><ol class="p1-process">' + ''.join('<li><h3>' + text(step['title']) + '</h3>' + paragraph(step['description']) + '</li>' for step in data['process']['steps']) + '</ol>'
+    order += '<p>' + page_link('/measurements/', 'Read the Measurement Guide') + ' · ' + page_link('/delivery-and-collection/', 'Shipping & Delivery') + '</p>'
     tailoring = policy['services']['custom-tailoring']
-    facts_rows = [
-        ('Standard tailoring estimate', tailoring['standardTurnaround'], 'Actual timing depends on the assessed garment and accepted order.'),
-        ('Express tailoring estimate', tailoring['expressTurnaround'], 'Feasibility, capacity and the agreed surcharge apply.')
-    ]
-    conditions = '<div class="tailoring-hub-fact-grid">' + ''.join('<article class="tailoring-hub-fact"><h3>' + text(title) + '</h3><strong>' + text(value) + '</strong>' + paragraph(description) + '</article>' for title, value, description in facts_rows) + '</div>'
-    conditions += paragraph(texts['policyProductionStart'])
-    conditions += tailoring_payment_notice(policy)
-    # Keep established section links useful while full shared rules have one home.
-    targets = {'service-info-timing':'standard', 'payment-arrangements':'payments',
-               'service-info-charges':'after-hours', 'service-info-international':'payments',
-               'service-info-exception':'payments', 'service-info-transport':'delivery'}
-    conditions += '<div class="s01-conditions">' + ''.join('<div id="' + text(item['id']) + '">' + page_link(destination(targets[item['id']]), item['title']) + '</div>' for item in data['conditions']['details']) + '</div>'
-    conditions += paragraph('Full payment must be verified before garment release. Read the shared service information and applicable Terms before confirming your order.')
-    conditions += page_link('/customer-information/', 'Read Service Information & Options')
+    timing = '<span class="service-anchor" id="tailoring-hub-essentials-title" aria-hidden="true"></span><span class="service-anchor" id="service-info-timing" aria-hidden="true"></span><span class="service-anchor" id="tailoring-conditions" aria-hidden="true"></span><div class="p1-timing"><article><h3>Standard tailoring estimate</h3><strong>' + text(tailoring['standardTurnaround']) + '</strong></article><article><h3>Express tailoring estimate</h3><strong>' + text(tailoring['expressTurnaround']) + '</strong></article></div>'
+    timing += paragraph(data['conditions']['description']) + paragraph(texts['policyProductionStart'])
+    timing += tailoring_payment_notice(policy)
+    timing += paragraph('Full payment must be verified before garment release.')
+    timing += '<p>' + page_link('/payments/', 'Read Payments & Express Service') + '</p>'
+    # Preserve the old useful signposts without copying complete shared policies.
+    timing += ''.join('<span class="service-anchor" id="' + text(item['id']) + '" aria-hidden="true"></span>' for item in data['conditions']['details'] if item['id'] != 'service-info-timing')
 
-    related = related_cards(data['related'], 'Related Services', 'tailoring-hub-categories')
-    support = '<ul class="s01-guidance-links">' + ''.join('<li>' + page_link(item['href'], item['label']) + '</li>' for item in data['support']['links']) + '</ul>'
-    final = '<div class="service-hero-actions">' + actions() + '</div><p class="s01-related">Need work on an existing garment? ' + page_link('/services/alterations/', 'Alterations & Repairs') + ' · ' + page_link('/services/garment-care/', 'Garment Care') + '</p>'
-    body = '<div class="s01-content">' + section('custom-clothing', data['scope'], scope)
-    body += section('tailoring-fabric-design-options', combinations, combinations_body)
-    body += section('fabric-and-fitting', prep, preparation)
-    body += section('tailoring-pricing', data['pricing'], page_link('/services/custom-tailoring/special-order/', 'Request a Quotation', 'home-button home-button-gold'))
-    body += section('tailoring-process', data['process'], process) + section('tailoring-conditions', data['conditions'], conditions)
-    body += '<span class="s01-legacy-anchor" id="service-options-custom-tailoring" aria-hidden="true"></span>'
-    body += related + section('tailoring-guidance', data['support'], support)
-    body += faq_section(data['faqIds'], 'Custom Tailoring FAQs', 'custom-tailoring-faqs') + section('tailoring-enquiry', data['final'], final) + '</div>'
-    return cover + service_layout('custom-tailoring', body)
+    body = '<div class="phase-one-page p1-principal-service" data-principal-service="custom-tailoring">' + cover
+    body += '<span id="tailoring-hub-categories" class="service-anchor" aria-hidden="true"></span>' + clothing_cards() + latest_designs()
+    body += approved_section('fabric-design', 'Fabric & Design Options', fabric, data['scope']['description'])
+    body += approved_section('order-process', 'How to Place an Order', order)
+    body += approved_section('standard-express', 'Standard & Express', timing)
+    body += '<span id="service-options-custom-tailoring" class="service-anchor" aria-hidden="true"></span><span id="tailoring-pricing" class="service-anchor" aria-hidden="true"></span>' + pricing('custom-tailoring') + onsite('custom-tailoring')
+    body += '<span id="tailoring-hub-additional" class="service-anchor" aria-hidden="true"></span><span id="tailoring-hub-final-title" class="service-anchor" aria-hidden="true"></span>' + service_cards(exclude='custom-tailoring', ident='other-services', title='Our Other Services') + our_work() + outfit_inspiration()
+    body += '</div>' + service_tools('custom-tailoring')
+    return body

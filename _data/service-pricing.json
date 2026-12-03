@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "authority": "Owner Phase One approved website design and main service implementation, 2 December 2026; existing commercial visibility restrictions remain.",
+  "publicationRule": "Use existing public-content-policy.json and approved category-specific source records. Never derive a starting price by taking a minimum of unrelated tiers.",
+  "services": {
+    "custom-tailoring": {
+      "rows": [
+        {
+          "id": "men-suits",
+          "label": "Men’s Suits"
+        },
+        {
+          "id": "women-suits",
+          "label": "Women’s Suits"
+        },
+        {
+          "id": "shirts",
+          "label": "Custom Shirts"
+        },
+        {
+          "id": "trousers",
+          "label": "Custom Trousers"
+        },
+        {
+          "id": "outfits",
+          "label": "Complete Outfits"
+        },
+        {
+          "id": "jackets",
+          "label": "Jackets & Separates"
+        },
+        {
+          "id": "own-fabric",
+          "label": "Customer-supplied fabric"
+        }
+      ],
+      "quotationRoute": "/services/custom-tailoring/special-order/"
+    },
+    "alterations": {
+      "rows": [
+        {
+          "id": "shirt",
+          "label": "Shirts"
+        },
+        {
+          "id": "trousers",
+          "label": "Trousers"
+        },
+        {
+          "id": "jacket",
+          "label": "Jackets"
+        },
+        {
+          "id": "dress",
+          "label": "Dresses"
+        },
+        {
+          "id": "suit",
+          "label": "Suits"
+        },
+        {
+          "id": "other",
+          "label": "Other garment alterations or repairs"
+        }
+      ],
+      "quotationRoute": "/request/alterations/"
+    },
+    "garment-care": {
+      "rows": [
+        {
+          "id": "shirt",
+          "label": "Shirts"
+        },
+        {
+          "id": "trousers",
+          "label": "Trousers"
+        },
+        {
+          "id": "jacket",
+          "label": "Jackets"
+        },
+        {
+          "id": "dress",
+          "label": "Dresses"
+        },
+        {
+          "id": "suit",
+          "label": "Suits"
+        },
+        {
+          "id": "other",
+          "label": "Other garment-care assessment"
+        }
+      ],
+      "quotationRoute": "/request/garment-care/"
+    },
+    "mobile-fitting": {
+      "rows": [
+        {
+          "id": "order-visit",
+          "label": "Order-related Measurement Visit"
+        },
+        {
+          "id": "consultation",
+          "label": "Independent Consultation & Fitting"
+        },
+        {
+          "id": "assistance",
+          "label": "Independent Tailoring Assistance"
+        }
+      ],
+      "quotationRoute": "/request/mobile-fitting/"
+    },
+    "vip": {
+      "rows": [
+        {
+          "id": "individual",
+          "label": "Individually assessed VIP assistance"
+        }
+      ],
+      "quotationRoute": "/request/vip/"
+    }
+  }
+}

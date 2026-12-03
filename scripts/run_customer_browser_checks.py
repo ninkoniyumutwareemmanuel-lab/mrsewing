@@ -40,6 +40,8 @@ CHECKS = [
     ('validation-consistency', 'tests/validation-consistency.spec.cjs', 'artifacts/validation-consistency'),
     ('shop-quantity-parity', 'tests/shop-quantity-parity.spec.cjs', 'artifacts/shop-quantity-parity'),
     ('shop-email-parity', 'tests/shop-email-parity.spec.cjs', 'artifacts/shop-email-parity'),
+    ('contextual-terms', 'tests/contextual_terms_browser.cjs', 'artifacts/contextual-terms'),
+    ('phase-one-acceptance', 'tests/phase_one_acceptance.cjs', 'artifacts/phase-one-acceptance'),
 ]
 
 

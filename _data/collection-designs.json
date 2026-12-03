@@ -6551,7 +6551,18 @@
       },
       "mediaDateAdded": "2026-12-01",
       "mediaDateBasis": "verified-upload",
-      "mediaDateEvidence": "Git upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00; owner approves the three listed references in this order. This is an upload date, not garment manufacture or first website publication."
+      "mediaDateEvidence": "Git upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00; owner approves the three listed references in this order. This is an upload date, not garment manufacture or first website publication.",
+      "categoryId": "women-single-breasted",
+      "categoryPlacementEvidence": "Owner 2 December 2026 Consolidated Final Corrections, sections 8–10: preserve the existing approved women’s suit category and use this catalogue relationship for shared publication projections.",
+      "shopEnquiry": {
+        "enabled": true,
+        "availability": "Available on Backorder",
+        "approval": {
+          "approved": true,
+          "date": "2026-12-02",
+          "source": "Owner Consolidated Final Corrections, sections 8–11; protected staging custom-tailoring quotation enquiries only"
+        }
+      }
     },
     {
       "id": "MS-175",
@@ -6605,7 +6616,18 @@
       },
       "mediaDateAdded": "2026-12-01",
       "mediaDateBasis": "verified-upload",
-      "mediaDateEvidence": "Git upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00; owner approves the three listed references in this order. This is an upload date, not garment manufacture or first website publication."
+      "mediaDateEvidence": "Git upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00; owner approves the three listed references in this order. This is an upload date, not garment manufacture or first website publication.",
+      "categoryId": "women-double-breasted",
+      "categoryPlacementEvidence": "Owner 2 December 2026 Consolidated Final Corrections, sections 8–10: preserve the existing approved women’s suit category and use this catalogue relationship for shared publication projections.",
+      "shopEnquiry": {
+        "enabled": true,
+        "availability": "Available on Backorder",
+        "approval": {
+          "approved": true,
+          "date": "2026-12-02",
+          "source": "Owner Consolidated Final Corrections, sections 8–11; protected staging custom-tailoring quotation enquiries only"
+        }
+      }
     },
     {
       "id": "MS-176",
@@ -6659,7 +6681,18 @@
       },
       "mediaDateAdded": "2026-12-01",
       "mediaDateBasis": "verified-upload",
-      "mediaDateEvidence": "Git upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00; owner approves the three listed references in this order. This is an upload date, not garment manufacture or first website publication."
+      "mediaDateEvidence": "Git upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00; owner approves the three listed references in this order. This is an upload date, not garment manufacture or first website publication.",
+      "categoryId": "women-double-breasted",
+      "categoryPlacementEvidence": "Owner 2 December 2026 Consolidated Final Corrections, sections 8–10: preserve the existing approved women’s suit category and use this catalogue relationship for shared publication projections.",
+      "shopEnquiry": {
+        "enabled": true,
+        "availability": "Available on Backorder",
+        "approval": {
+          "approved": true,
+          "date": "2026-12-02",
+          "source": "Owner Consolidated Final Corrections, sections 8–11; protected staging custom-tailoring quotation enquiries only"
+        }
+      }
     }
   ]
 }

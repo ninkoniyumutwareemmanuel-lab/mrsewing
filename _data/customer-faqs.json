@@ -82,7 +82,7 @@
     },
     {
       "slug": "mobile-fitting",
-      "title": "Mobile Fitting",
+      "title": "On-site Service",
       "description": "Request a fitting visit in Kigali and understand what to prepare and confirm.",
       "destination": "/services/mobile-fitting/",
       "icon": "pin",
@@ -111,7 +111,7 @@
     },
     {
       "slug": "alterations",
-      "title": "Alterations & Refinements",
+      "title": "Alterations & Repairs",
       "description": "Ask about fit adjustments, garment assessment, quotations and timing.",
       "destination": "/services/alterations/",
       "icon": "scissors",
@@ -139,7 +139,7 @@
     },
     {
       "slug": "express-tailoring",
-      "title": "Express Tailoring",
+      "title": "Standard & Express",
       "description": "Discuss an urgent garment request without confusing work estimates with delivery dates.",
       "destination": "/services/express-tailoring/",
       "icon": "clock",
@@ -167,11 +167,21 @@
         "deadline",
         "timing",
         "turnaround"
+      ],
+      "questionGroups": [
+        {
+          "title": "Standard & Express",
+          "question": "express-request"
+        },
+        {
+          "title": "Express Payment",
+          "question": "express-advance"
+        }
       ]
     },
     {
       "slug": "garment-care",
-      "title": "Mr Sewing Garment Care",
+      "title": "Garment Care",
       "description": "Discuss garment suitability, care enquiries, payment and handover arrangements.",
       "destination": "/services/garment-care/",
       "icon": "hanger",
@@ -199,7 +209,7 @@
     },
     {
       "slug": "collections-designs",
-      "title": "Collections & Design Requests",
+      "title": "Suits & Design References",
       "description": "Find inspiration, share an individual design and distinguish it from completed work.",
       "destination": "/services/custom-tailoring/",
       "icon": "grid",
@@ -254,7 +264,7 @@
     },
     {
       "slug": "prices-packages-payments",
-      "title": "Prices, Suit Packages & Payments",
+      "title": "Pricing, Advances & Payment Arrangements",
       "description": "Suit quotations, Tier / Quality, standard contents, included items and payment stages.",
       "destination": "/services/custom-tailoring/",
       "icon": "receipt",
@@ -299,6 +309,24 @@
         "balance",
         "deposit",
         "Cotton"
+      ],
+      "questionGroups": [
+        {
+          "title": "Pricing",
+          "question": "suit-starting-cost"
+        },
+        {
+          "title": "Advance Payments",
+          "question": "domestic-deposit"
+        },
+        {
+          "title": "Exceptional Payment Arrangements",
+          "question": "flexible-advance"
+        },
+        {
+          "title": "Exceptional Payment Deadlines",
+          "question": "exceptional-payment-deadline"
+        }
       ]
     },
     {
@@ -329,7 +357,7 @@
     },
     {
       "slug": "production-delivery",
-      "title": "Production, Delivery & Collection",
+      "title": "Completion, Shipping & Delivery",
       "description": "Understand stage estimates, readiness, included Kigali delivery and other handover arrangements.",
       "destination": "/our-process/",
       "icon": "truck",
@@ -361,6 +389,16 @@
         "turnaround",
         "delivery",
         "collection"
+      ],
+      "questionGroups": [
+        {
+          "title": "Completion Timelines",
+          "question": "tailoring-timing"
+        },
+        {
+          "title": "Shipping & Delivery",
+          "question": "delivery-arrangements"
+        }
       ]
     },
     {
@@ -393,7 +431,7 @@
     },
     {
       "slug": "privacy-photographs",
-      "title": "Privacy & Customer Photographs",
+      "title": "Privacy Policy & Customer Photographs",
       "description": "Understand form processing and where to ask about your information or a photograph.",
       "destination": "/privacy-policy/",
       "icon": "shield",
@@ -415,6 +453,175 @@
         "photograph",
         "personal information"
       ]
+    },
+    {
+      "slug": "shirts-trousers-outfits",
+      "title": "Shirts, Trousers & Outfits",
+      "description": "Discuss garment requirements, your own reference and coordinated custom clothing.",
+      "destination": "/services/custom-tailoring/special-order/",
+      "icon": "hanger",
+      "questions": [
+        "separates-enquiry",
+        "separates-fabric-options",
+        "outfits-reference-work"
+      ],
+      "related": [
+        "custom-tailoring",
+        "fabrics-elegra",
+        "collections-designs"
+      ],
+      "keywords": [
+        "shirts,",
+        "trousers",
+        "outfits"
+      ],
+      "approvalSource": "Owner Phase One approved website design and main service implementation, 2 December 2026; existing approved shared authorities",
+      "approvalDate": "2026-12-02"
+    },
+    {
+      "slug": "fabrics-elegra",
+      "title": "Fabrics & Elegra Fabrics",
+      "description": "Understand regular plain and solid-colour options without confusing materials, collections or price tiers.",
+      "destination": "/guides/fabrics/#elegra-fabrics",
+      "icon": "grid",
+      "questions": [
+        "elegra-meaning",
+        "fabric-fibre-weave",
+        "elegra-prices-stock"
+      ],
+      "related": [
+        "patterned-special-fabrics",
+        "custom-tailoring",
+        "prices-packages-payments"
+      ],
+      "keywords": [
+        "fabrics",
+        "elegra",
+        "fabrics"
+      ],
+      "approvalSource": "Owner Phase One approved website design and main service implementation, 2 December 2026; existing approved shared authorities",
+      "approvalDate": "2026-12-02"
+    },
+    {
+      "slug": "patterned-special-fabrics",
+      "title": "Patterned & Special Fabrics",
+      "description": "Explore patterned and decorative references and understand assessment and individual quotations.",
+      "destination": "/guides/fabrics/#patterned-special-fabrics",
+      "icon": "grid",
+      "questions": [
+        "patterned-special-meaning",
+        "patterned-special-confirmation",
+        "patterned-special-own-fabric"
+      ],
+      "related": [
+        "fabrics-elegra",
+        "custom-tailoring",
+        "production-delivery"
+      ],
+      "keywords": [
+        "patterned",
+        "special",
+        "fabrics"
+      ],
+      "approvalSource": "Owner Phase One approved website design and main service implementation, 2 December 2026; existing approved shared authorities",
+      "approvalDate": "2026-12-02"
+    },
+    {
+      "slug": "offers-discounts-benefits",
+      "title": "Offers, Discounts & Benefits",
+      "description": "Find the approved suit inclusions, family arrangements and benefit-combination rules.",
+      "destination": "/benefits/",
+      "icon": "receipt",
+      "questions": [
+        "benefits-included",
+        "benefits-cleaning-gifts",
+        "benefits-family-group",
+        "benefits-combination"
+      ],
+      "related": [
+        "loyalty-programme",
+        "referral-programme",
+        "prices-packages-payments"
+      ],
+      "keywords": [
+        "offers,",
+        "discounts",
+        "benefits"
+      ],
+      "approvalSource": "Owner Phase One approved website design and main service implementation, 2 December 2026; existing approved shared authorities",
+      "approvalDate": "2026-12-02"
+    },
+    {
+      "slug": "loyalty-programme",
+      "title": "Loyalty Programme",
+      "description": "Understand repeat qualifying suit purchases and how eligibility is checked.",
+      "destination": "/loyalty-program/",
+      "icon": "receipt",
+      "questions": [
+        "loyalty-begin",
+        "loyalty-first-multiple",
+        "loyalty-combine"
+      ],
+      "related": [
+        "offers-discounts-benefits",
+        "referral-programme",
+        "prices-packages-payments"
+      ],
+      "keywords": [
+        "loyalty",
+        "programme"
+      ],
+      "approvalSource": "Owner Phase One approved website design and main service implementation, 2 December 2026; existing approved shared authorities",
+      "approvalDate": "2026-12-02"
+    },
+    {
+      "slug": "referral-programme",
+      "title": "Referral Programme",
+      "description": "Read the approved new-customer and referrer benefits and request participation.",
+      "destination": "/referral-program/",
+      "icon": "chat",
+      "questions": [
+        "referral-customer-benefit",
+        "referral-commission-benefit",
+        "referral-participation",
+        "referral-discount-combination"
+      ],
+      "related": [
+        "loyalty-programme",
+        "offers-discounts-benefits",
+        "prices-packages-payments"
+      ],
+      "keywords": [
+        "referral",
+        "programme"
+      ],
+      "approvalSource": "Owner Phase One approved website design and main service implementation, 2 December 2026; existing approved shared authorities",
+      "approvalDate": "2026-12-02"
+    },
+    {
+      "slug": "terms-document-access",
+      "title": "Terms & Conditions Document Access",
+      "description": "Open the applicable Terms without losing an unfinished request or accepting automatically.",
+      "destination": "/terms-and-conditions/current/",
+      "icon": "shield",
+      "questions": [
+        "terms-open-current",
+        "terms-reading-agreement",
+        "terms-keep-progress"
+      ],
+      "related": [
+        "privacy-photographs",
+        "cancellations-changes",
+        "prices-packages-payments"
+      ],
+      "keywords": [
+        "terms",
+        "conditions",
+        "document",
+        "access"
+      ],
+      "approvalSource": "Owner Phase One approved website design and main service implementation, 2 December 2026; existing approved shared authorities",
+      "approvalDate": "2026-12-02"
     }
   ],
   "questions": {
@@ -1606,6 +1813,190 @@
       "approvalSource": "Customer Terms & Conditions v1.1 — owner approved 25 November 2026; staging review",
       "approvalDate": "2026-11-25",
       "source": "/faq/cancellations-changes/#restart-cancelled-order"
+    },
+    "separates-enquiry": {
+      "question": "How do I request a custom shirt, trousers or a complete outfit?",
+      "answer": "Tell the team which garments you need, their intended use and the look you have in mind. You can share a design reference or ask for design assistance. Start a <a href=\"/services/custom-tailoring/special-order/\">custom clothing quotation enquiry</a>; suitability, measurements, fabric and the final quotation require confirmation.",
+      "keywords": [],
+      "source": "/services/custom-tailoring/special-order/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "separates-fabric-options": {
+      "question": "Can I combine my own design with Mr Sewing-supplied or customer-supplied fabric?",
+      "answer": "Yes, you can discuss either design source with either fabric option. {{policyOwnFabric}} See <a href=\"/services/custom-tailoring/#tailoring-hub-fabric-title\">fabric and design options</a>.",
+      "keywords": [],
+      "source": "/services/custom-tailoring/special-order/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "outfits-reference-work": {
+      "question": "Does an outfit reference mean Mr Sewing has already made or stocked it?",
+      "answer": "No. <a href=\"/collections/\">Outfits</a> contains approved design references for discussing a custom-made garment. Reference photographs are not proof of ready-made stock, confirmed fabric or exact reproduction. <a href=\"/our-work/\">Our Work</a> is reserved for verified completed Mr Sewing garments.",
+      "keywords": [],
+      "source": "/services/custom-tailoring/special-order/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "elegra-meaning": {
+      "question": "What does Elegra Fabrics mean?",
+      "answer": "{{fabricClassElegra}}",
+      "keywords": [],
+      "source": "/guides/fabrics/#elegra-fabrics",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "fabric-fibre-weave": {
+      "question": "Are fibre names, weaves and fabric constructions the same thing?",
+      "answer": "{{fabricClassClassification}}",
+      "keywords": [],
+      "source": "/guides/fabrics/#elegra-fabrics",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "elegra-prices-stock": {
+      "question": "Does every Elegra fabric have the same price or confirmed availability?",
+      "answer": "{{fabricClassPricing}} {{fabricClassAvailability}}",
+      "keywords": [],
+      "source": "/guides/fabrics/#elegra-fabrics",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "patterned-special-meaning": {
+      "question": "What are Patterned & Special Fabrics?",
+      "answer": "{{fabricClassPatternedSpecial}}",
+      "keywords": [],
+      "source": "/guides/fabrics/#patterned-special-fabrics",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "patterned-special-confirmation": {
+      "question": "Can I order a fabric simply because it appears in the guide?",
+      "answer": "{{fabricClassAvailability}} Discuss your preferred material and design with the team before relying on availability, suitability or a completion date.",
+      "keywords": [],
+      "source": "/guides/fabrics/#patterned-special-fabrics",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "patterned-special-own-fabric": {
+      "question": "Can I bring my own patterned or special fabric?",
+      "answer": "{{policyOwnFabric}} Discuss the requested pattern or decorative effect alongside the garment design so the team can assess the complete request.",
+      "keywords": [],
+      "source": "/guides/fabrics/#patterned-special-fabrics",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "benefits-included": {
+      "question": "What benefits are included with a qualifying custom suit?",
+      "answer": "{{policyAllSuitBenefits}} See <a href=\"/benefits/\">Offers, Discounts &amp; Benefits</a> for the applicable scope.",
+      "keywords": [],
+      "source": "/benefits/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "benefits-cleaning-gifts": {
+      "question": "Where can I check cleaning benefits and collection gifts?",
+      "answer": "{{policyCleaningBenefits}} {{policyGiftBenefits}}",
+      "keywords": [],
+      "source": "/benefits/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "benefits-family-group": {
+      "question": "Where do I check family and group order benefits?",
+      "answer": "{{policyParentChild}} For other group or bulk arrangements, review <a href=\"/benefits/\">the shared benefits information</a> and ask the team to confirm the applicable quotation and eligibility.",
+      "keywords": [],
+      "source": "/benefits/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "benefits-combination": {
+      "question": "Can different customer discounts be added together?",
+      "answer": "{{policyProgrammeDiscountCombination}}",
+      "keywords": [],
+      "source": "/benefits/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "loyalty-begin": {
+      "question": "When does the loyalty benefit begin?",
+      "answer": "{{policyProgrammeLoyalty}} Review the <a href=\"/loyalty-program/\">Loyalty Programme</a> and ask the team to confirm your qualifying purchase history.",
+      "keywords": [],
+      "source": "/loyalty-program/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "loyalty-first-multiple": {
+      "question": "Do several suits in my first order count as separate repeat purchases?",
+      "answer": "No. Multiple suits in one first order do not automatically count as separate qualifying purchases. The team checks the applicable purchase history before confirming eligibility.",
+      "keywords": [],
+      "source": "/loyalty-program/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "loyalty-combine": {
+      "question": "Can I combine loyalty with another eligible customer discount?",
+      "answer": "{{policyProgrammeDiscountCombination}}",
+      "keywords": [],
+      "source": "/loyalty-program/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "referral-customer-benefit": {
+      "question": "What benefit may an eligible new referred customer receive?",
+      "answer": "{{policyProgrammeReferralCustomer}}",
+      "keywords": [],
+      "source": "/referral-program/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "referral-commission-benefit": {
+      "question": "What is the approved referrer commission?",
+      "answer": "{{policyProgrammeReferrerCommission}}",
+      "keywords": [],
+      "source": "/referral-program/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "referral-participation": {
+      "question": "How do I request participation in the referral programme?",
+      "answer": "Use the <a href=\"/referral-program/#conditions\">Referral Programme conditions and participation enquiry</a>. The team verifies eligibility and attribution. An enquiry does not approve participation, create a referral code or issue a commission; do not submit another person’s private contact details without authority.",
+      "keywords": [],
+      "source": "/referral-program/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "referral-discount-combination": {
+      "question": "Is a referrer commission the same as the customer’s discount?",
+      "answer": "{{policyProgrammeDiscountCombination}}",
+      "keywords": [],
+      "source": "/referral-program/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "terms-open-current": {
+      "question": "Where do I read the Terms that apply to my request?",
+      "answer": "Use the <a href=\"/terms-and-conditions/current/\">Read Terms &amp; Conditions</a> control beside the relevant request or consent action. Read the current conditions together with your quotation and the <a href=\"/refund-policy/\">Refund Policy</a>. A separate review document does not replace the currently applicable agreement.",
+      "keywords": [],
+      "source": "/terms-and-conditions/current/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "terms-reading-agreement": {
+      "question": "Does opening, scrolling through or closing Terms mean that I agreed?",
+      "answer": "No. Reading or closing the document does not select a consent checkbox. Complete the applicable explicit agreement yourself before submitting a request.",
+      "keywords": [],
+      "source": "/terms-and-conditions/current/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
+    },
+    "terms-keep-progress": {
+      "question": "Can I close Terms and continue my unfinished request?",
+      "answer": "Yes. Use the reader’s close control to return to the current page and continue your request. Your existing selections and entries are kept in the open request; opening Terms does not submit an enquiry or confirm an order.",
+      "keywords": [],
+      "source": "/terms-and-conditions/current/",
+      "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
+      "approvalDate": "2026-12-02"
     }
   },
   "synonyms": [

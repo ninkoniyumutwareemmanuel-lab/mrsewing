@@ -15,6 +15,12 @@ def ordered(products, evidence=None):
  if evidence is None:
   raw=json.loads((ROOT/'_data/shop-products.json').read_text())['products']
   evidence={p['id']:p for p in raw}
+  # Reference enquiries retain their own design identities and publication
+  # chronology. Shop approval or an edited description is not a new media date.
+  design_source=ROOT/'_data/collection-designs.json'
+  if design_source.is_file():
+   reference_ids={p['id'] for p in products if p.get('referenceDesignId')==p['id']}
+   evidence.update({p['id']:p for p in json.loads(design_source.read_text())['designs'] if p['id'] in reference_ids})
  return newest_first(products,evidence=evidence)
 
 def load(source=None):

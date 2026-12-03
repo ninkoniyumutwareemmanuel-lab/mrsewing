@@ -1,5 +1,6 @@
 /* Email-only selected-design validation. No files, private records, payments or reservations. */
 import {validateFields} from '../../scripts/edge/customer-requests.mjs';
+import {applyEffectiveTerms} from './terms-consent.js';
 import {fabrics} from '../../scripts/edge/request-data.mjs';
 import {colours,patterns} from './fabric-preferences.js';
 import {validateQuotationDetails,applyQuotationDetails,specialOrderFields,directSuitOrderFields} from './quotation-details.js';
@@ -123,6 +124,7 @@ export async function handleSelected(request,key,fetcher=fetch,now=Date.now()){
  fields['Requested Completion Deadline']=fields['Requested Completion Date']+' '+fields['Requested Completion Time']+' '+TIME_ZONE;fields['Deadline Status']='Requested only; feasibility and completion date/time require business confirmation.';
  fields.Consent=v2?'Terms & Conditions and Privacy Policy accepted; request for human review only':'Terms accepted; request for human review only';
  }
+ applyEffectiveTerms(fields);
  }catch(error){return reply(400,{success:false,error:error instanceof SyntaxError?'Invalid request.':error.message});}
  if(!key)return reply(503,{success:false,error:'Submission is not configured. No request was confirmed.'});
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const r=await fetcher('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:key,subject:fields['Service Request Scope']?(fields.Service==='Clothing Alterations & Repairs'?'Alterations & Repairs':'Garment Care')+' Quotation Request - Mr Sewing':fields['Design Order Type']==='Direct Suit Enquiry'?'Direct Suit Quotation Request - Mr Sewing':fields['Design Order Type']==='Special Order'?'Special Tailoring Quotation Request - Mr Sewing':'Selected Design Quotation Request - Mr Sewing',from_name:'Mr Sewing Website',...fields,...(fields['Email Address']?{replyto:fields['Email Address']}:{}),botcheck:''}),signal:controller.signal});const result=await r.json();if(!r.ok||result.success!==true)return reply(502,{success:false,error:'The submission service did not confirm acceptance.'});return reply(200,{success:true});}catch{return reply(502,{success:false,error:'We could not confirm submission. It may have arrived; contact Customer Support before retrying.'});}finally{clearTimeout(timer);}

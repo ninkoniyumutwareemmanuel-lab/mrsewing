@@ -15,6 +15,9 @@ def historical_cotton_table():
  return '<div class="tw"><table class="price-table"><caption>Cotton standard suit base prices — RWF</caption><thead><tr><th scope="col">Standard suit</th><th scope="col">Base price (RWF)</th></tr></thead><tbody>'+''.join('<tr><th scope="row">'+escape(row['garment'])+'</th><td>'+format(row['priceRwf'],',')+'</td></tr>' for row in information()['cotton'])+'</tbody></table></div>'
 def expand(text):
  data=information();data.update(__import__('public_content').public_texts(__import__('customer_policies').facts()['texts']));data['cotton_table']=cotton_table()
+ if '{{fabricClass' in text:
+  from fabric_classifications import public_summary
+  data.update({token:public_summary(key) for token,key in [('fabricClassElegra','elegra'),('fabricClassPatternedSpecial','patterned-special'),('fabricClassClassification','classification'),('fabricClassPricing','pricing'),('fabricClassAvailability','availability')]})
  for key,value in data.items():
   if isinstance(value,str):text=text.replace('{{'+key+'}}',value)
  assert not re.search(r'{{\w+}}',text),text

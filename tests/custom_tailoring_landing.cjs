@@ -18,8 +18,13 @@ let browser,page,accept=false,calls=0,payload,forwarded;
  page=await ctx.newPage();page.on('pageerror',e=>result.errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(BASE)&&r.status()>=400&&!r.url().includes('/api/'))result.missing.push({url:r.url(),status:r.status()})});
  for(const width of [320,390,768,1440]){
    await page.setViewportSize({width,height:900});const r=await page.goto(BASE+'/services/custom-tailoring/',{waitUntil:'load'});assert.equal(r.status(),200);
-   assert.equal(await page.locator('h1').innerText(),'Custom Tailoring & Clothing Services');assert.equal(await page.locator('.s01-steps li').count(),6);assert.equal(await page.locator('.tailoring-hub-category').count(),0);
-   assert.deepEqual(await page.locator('.related-service a').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['/suits/','/services/alterations/','/services/garment-care/']);
+   assert.equal(await page.locator('h1').innerText(),'Tailored to Your Style');
+   assert.equal(await page.locator('.p1-process > li').count(),6,'all enquiry-to-handover stages remain');
+   assert.deepEqual(await page.locator('[data-clothing-card]').evaluateAll(ns=>ns.map(n=>n.dataset.clothingCard)),['mensuits','womensuits','shirts','complete-outfits']);
+   assert.equal(await page.locator('[data-tailoring-combination]').count(),4,'both fabric and design sources support all combinations');
+   assert.deepEqual(await page.locator('[data-phase-section="other-services"] [data-service-card]').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['/services/alterations/','/services/garment-care/']);
+   assert.equal(await page.locator('[data-service-experience="custom-tailoring"]').count(),1);
+   assert.equal(await page.locator('#mrServiceInformation').count(),1);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));result.views.push({width,status:'PASS'});
  }
  await page.setViewportSize({width:390,height:900});const trigger=page.locator('.service-hero-actions a').first();await trigger.click();await page.locator('#mrCustomerFormPopup').waitFor({state:'visible'});

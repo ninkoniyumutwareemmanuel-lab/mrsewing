@@ -1,3 +1,11 @@
+## 2026-12-02-02 — owner-approved Phase One layouts and shared experience
+
+Newapproved3service/Home/Custom/AlterCaresequences,contextualin-panelinformation/permanentcontacts/Pricing/On-site/fabricreview/FAQ/photography/minimalfooter. ExistingcommercialpriceholdandTermsPDFstatuspreserved;categorydetailedredesignreservedPhaseTwo. Pre-phase61WIPfilesbackedup; noMain/live/accountschange. Previousdatedsnapshotsretained.
+
+## 2026-12-02-01 — scoped final corrections
+
+Latest owner5a65372c baseline: exact Main Terms reader/contextual presentation approval distinct from reviewPDF legal status; retain effective agreement fallback, remove ordinaryTerms navigation; explicit174–176 protectedShop Backorder enquiries; sharedpublication/newestMen feature; policy/FAQ preservation and template inventory. No commercial/legal activation, generalredesign, Main/production/accounts change. Previous2026-12-01-01 snapshot preserved.
+
 # 1 December 2026 — 2026-12-01-01
 Owner authorizes source-preserving service information architecture and focused visual refinement from732907ff on protected staging only. Current pointer/source matrix/unresolved/page map updated together; historical versions retained. No commercial or effective legal amendment.
 

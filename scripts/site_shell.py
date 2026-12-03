@@ -110,8 +110,13 @@ def render(name, current=None, root=ROOT):
         raise ValueError('The logo must belong to the verified website')
     nav = []
     for key in config['primaryNavigation']:
-        if key == 'services':
-            nav.append('<li class="services-dropdown"><details><summary>Services <span aria-hidden="true">⌄</span></summary><ul>' + links(config['serviceNavigation'], root, current) + '</ul></details></li>')
+        if key in ('services', 'guides', 'company'):
+            label, css, entries = {
+                'services': ('Services', 'services-dropdown', 'serviceNavigation'),
+                'guides': ('Custom Guides', 'header-guides', 'guideNavigation'),
+                'company': ('About & Contact', 'header-company', 'companyNavigation'),
+            }[key]
+            nav.append('<li class="' + css + '" data-nav-group="' + key + '"><details><summary>' + escape(label) + ' <span aria-hidden="true">⌄</span></summary><ul>' + links(config[entries], root, current) + '</ul></details></li>')
         else:
             nav.append('<li>' + link(destination(key, root), current) + '</li>')
     workshop = contact['mainWorkshop']
@@ -140,3 +145,18 @@ def render(name, current=None, root=ROOT):
     if re.search(r'{{\w+}}', markup):
         raise ValueError('Unexpanded shared shell placeholder')
     return markup
+
+
+def minimal_footer(root=ROOT):
+    """Service-only footer: approved social destinations and legal copyright.
+
+    Header and persistent service tools retain policy/help access; no duplicate
+    service directory or fabricated customer information is introduced here.
+    """
+    company = read('customer-information.json', root)['company']
+    year = configuration(root)['copyrightYear']
+    copyright = escape(str(year) + ' ' + company + '. All Rights Reserved.')
+    return ('<footer class="homepage-footer service-minimal-footer" data-service-minimal-footer>'
+            '<div class="home-shell footer-bottom"><p>&copy; ' + copyright + '</p>'
+            '<div class="social-icons" role="group" aria-label="Social media">'
+            + social_links(root) + '</div></div></footer>')

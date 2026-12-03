@@ -1,3 +1,9 @@
+## Latest reader decision — 2 December2026
+
+Owner approves exact Main PDFreader presentation and contextual progress-preserving access, not contractualactivationofV1.2. Terms is no longer ordinaryheader/footer/directorycontent. Root and explicitreviewroute provide protectedMain-stylePDFreview; one contextualreader opens immutable/current/effectiveHTML fallback until an authorizedmatchingPDF exists. See `FINAL_CORRECTIONS_IMPLEMENTATION_2026-12-02.md`.
+
+**Productionblocker:** registry currentVersion=null, no registered effectivePDF; review1.2 cannot be the acceptedagreement. Existing serveridentifiergeneral-2026-11-05-r6 plus exactHTMLhash describecurrentfallbackonly. No effective date or legal approval is inferred. Preserve all original/versionedPDFs, page manifests and explicit agreement. Opening/scrolling/download/close doesnot accept. The fullPDF-onlyacceptance goal remains incomplete until legal reconciliation/activationauthorization.
+
 # Policy document workflow — recovered 25 November 2026
 
 Work in `phase1/customer-journey-repairs` and the `mrsewing-staging` project only. Changing a PDF on staging is not authorization to activate its contractual effect on the official website. Preserve confirmed customer agreements and the separate currently effective consent destination.

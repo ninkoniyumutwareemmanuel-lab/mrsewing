@@ -49,6 +49,44 @@ class References(HTMLParser):
             self.paths.extend(item.strip().split()[0] for item in a['srcset'].split(',') if item.strip())
     handle_startendtag=handle_starttag
 
+def without_fabric_evaluation(source):
+    """Keep the owner-evaluation catalogue out of a future public release.
+
+    Approved general fabric terminology remains public. This bounded block is
+    a staging presentation, not supplier stock or commercial eligibility.
+    Malformed markers fail rather than silently dropping unrelated content.
+    """
+    start='<!-- staging-fabric-evaluation:start -->'
+    end='<!-- staging-fabric-evaluation:end -->'
+    while start in source:
+        begin=source.index(start)
+        finish=source.find(end,begin+len(start))
+        if finish < 0 or start in source[begin+len(start):finish] or end in source[:begin]:
+            raise ValueError('Malformed staging fabric evaluation boundary')
+        source=source[:begin]+source[finish+len(end):]
+    if end in source:
+        raise ValueError('Unmatched staging fabric evaluation boundary')
+    return source
+
+def public_review_projection(name, value):
+    if name.endswith('.html'):
+        return without_fabric_evaluation(value.decode()).encode()
+    if name.endswith('.json'):
+        data=json.loads(value)
+        changed=False
+        def clean(item):
+            nonlocal changed
+            if isinstance(item,str):
+                result=without_fabric_evaluation(item)
+                changed=changed or result!=item
+                return result
+            if isinstance(item,list):return [clean(child) for child in item]
+            if isinstance(item,dict):return {key:clean(child) for key,child in item.items()}
+            return item
+        result=clean(data)
+        if changed:return (json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n').encode()
+    return value
+
 def projection(root=ROOT, mode='production'):
     root=Path(root).resolve();out={};excluded=[]
     for p in root.rglob('*.html'):
@@ -59,7 +97,7 @@ def projection(root=ROOT, mode='production'):
     if mode=='production':
         from shop_release_hold import public_page_navigation
         for name in out:
-            out[name]=public_page_navigation(out[name].decode(),root=root).encode()
+            out[name]=public_review_projection(name,public_page_navigation(out[name].decode(),root=root).encode())
         from terms_reader import production_terms_html
         for name in ('terms-and-conditions/index.html','terms-and-conditions.html'):
             if name in out:out[name]=production_terms_html(root=root).encode()
@@ -86,6 +124,7 @@ def projection(root=ROOT, mode='production'):
         if name in visited:continue
         visited.add(name)
         if Path(name).suffix.lower()not in ('.html','.css','.js','.mjs','.json','.webmanifest'):continue
+        if mode=='production':out[name]=public_review_projection(name,out[name])
         text=out[name].decode(errors='replace');strong=[]
         if name.endswith('.html'):
             doc=References();doc.feed(text)

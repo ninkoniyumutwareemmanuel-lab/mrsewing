@@ -116,32 +116,22 @@ def support(markup):
     return markup
 
 
+def support_disclosure():
+    """Retain the existing working support form within the approved Services section."""
+    from build_homepage import Section
+    parser = Section((ROOT / '_templates/homepage-sections.html').read_text(), 'section', ('id', 'customer-support'))
+    parser.feed(parser.source)
+    if parser.markup is None:
+        raise ValueError('The existing approved support form must be preserved')
+    return '<details class="p1-support-disclosure"><summary>Questions before you start? Contact our team</summary>' + support(parser.markup) + '</details>'
+
+
 def render_sections():
-    from site_shell import destination
-    from homepage_video_cards import render as videos
+    """Owner-approved Phase One sequence over the existing shared authorities."""
+    from phase_one_presentation import clothing_cards, latest_designs, service_cards, our_work, outfit_inspiration
+    from service_experience import onsite
     data = content()
-    result = {}
-    hero = data['hero']
-    # Preserve the approved hero markup and responsive asset authority.
     source = (ROOT / '_templates/homepage-tailoring.html').read_text()
     backdrop = re.search(r'<div class="hero-backdrop">.*?</div>', source, re.S).group()
-    result['hero'] = '<section class="hero-section tailoring-first-hero" aria-labelledby="hero-title">' + backdrop + '<div class="home-shell hero-grid"><div class="hero-content"><p class="home-eyebrow">' + text(business_display()['brand_intro']) + '</p><h1 id="hero-title">' + text(hero['title']) + ' <em>' + text(hero['emphasis']) + '</em></h1><p class="hero-description">' + text(hero['description']) + '</p><div class="hero-actions tailoring-hero-actions">' + actions(hero['actions']) + '</div></div></div></section>'
-    cards = []
-    for card in data['services']['cards']:
-        target = destination(card['destinationId'])
-        attributes = ' data-whatsapp-modal' if card['destinationId'] == 'combined' else ''
-        cards.append('<a class="tailoring-primary-card" href="' + href(target['href']) + '"' + attributes + '><span class="tailoring-card-kicker">' + text(card['kicker']) + '</span><h3>' + text(target['label']) + '</h3><p>' + text(card['description']) + '</p><span class="tailoring-card-link">' + text(card['action']) + ' <span aria-hidden="true">→</span></span></a>')
-    result['services'] = '<section class="home-services home-section tailoring-first-showcase" id="services" aria-labelledby="services-title"><div class="home-shell"><div class="tailoring-photo-duo" role="group" aria-label="Suit design reference videos">' + videos() + '</div>' + heading(data['services'], 'services-title') + '<div class="tailoring-primary-grid">' + ''.join(cards) + '</div>' + feature() + '</div></section>'
-    information = ''.join('<a href="' + href(c['href']) + '"><strong>' + text(c['title']) + '</strong><span>' + text(c['description']) + '</span><small>' + text(c['action']) + ' →</small></a>' for c in data['information']['cards'])
-    result['information'] = section('customer-information', 'tailor-essentials', data['information'], '<div class="tailor-info-grid">' + information + '</div>')
-    steps = ''.join('<li><span>' + f'{i:02}' + '</span><strong>' + text(c['title']) + '</strong><p>' + text(c['description']) + '</p></li>' for i, c in enumerate(data['process']['steps'], 1))
-    result['process'] = section('tailoring-process', 'tailor-process', data['process'], '<ol class="tailor-process-grid">' + steps + '</ol><div class="section-action"><a class="tailor-text-link" href="' + href(data['process']['href']) + '">' + text(data['process']['action']) + ' →</a></div>')
-    benefits = ''.join('<article><strong>' + text(c['title']) + '</strong><p>' + text(c['description']) + '</p></article>' for c in data['benefits']['cards'])
-    result['benefits'] = section('tailoring-benefits', 'tailor-benefits', data['benefits'], '<div class="tailor-benefit-grid">' + benefits + '</div><div class="section-action"><a class="tailor-text-link" href="' + href(data['benefits']['href']) + '">' + text(data['benefits']['action']) + ' →</a></div>')
-    options = ''.join('<a href="' + href(c['href']) + '"><span class="tailor-option-label">' + text(c['kicker']) + '</span><h3>' + text(c['title']) + '</h3><p>' + text(c['description']) + '</p><span>' + text(c['action']) + ' →</span></a>' for c in data['options']['cards'])
-    result['options'] = section('order-options', 'tailor-options', data['options'], '<div class="tailor-options-grid">' + options + '</div>')
-    programmes = ''.join('<a href="' + href(c['href']) + '"><strong>' + text(c['title']) + '</strong><span>' + text(c['description']) + '</span></a>' for c in data['programs']['cards'])
-    result['programs'] = section('customer-programs', 'tailor-programs', data['programs'], '<div class="tailor-programs-grid">' + programmes + '</div>')
-    final = data['final']
-    result['final'] = section('tailoring-final', 'tailor-final', final, '<div class="tailor-final-actions">' + actions(final['actions']) + '</div>')
-    return result
+    hero = '<section class="hero-section tailoring-first-hero" data-phase-section="hero" aria-labelledby="hero-title">' + backdrop + '<div class="home-shell hero-grid"><div class="hero-content"><p class="home-eyebrow">' + text(business_display()['brand_intro']) + '</p><h1 id="hero-title">' + text(data['hero']['title']) + '</h1><p class="hero-description">' + text(data['hero']['description']) + '</p><div class="hero-actions tailoring-hero-actions">' + actions(data['hero']['actions']) + '</div></div></div></section>'
+    return {'hero':hero, 'clothing':clothing_cards(), 'latest':latest_designs(), 'services':service_cards(support=support_disclosure()), 'onsite':onsite('custom-tailoring'), 'work':our_work(), 'inspiration':outfit_inspiration()}

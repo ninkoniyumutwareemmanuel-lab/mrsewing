@@ -56,12 +56,17 @@ class SiteShellTests(unittest.TestCase):
     def test_navigation_contract_and_existing_controller_selectors(self):
         header = self.render('header')
         config = shell.configuration(self.fixture)
-        self.assertEqual(config['primaryNavigation'], ['home', 'services', 'suits', 'showroom', 'our-work', 'shop', 'about', 'contact'])
-        self.assertEqual(config['serviceNavigation'], ['custom-tailoring', 'suits', 'alterations', 'garment-care'])
+        self.assertEqual(config['primaryNavigation'], ['home', 'services', 'suits', 'showroom', 'our-work', 'shop', 'guides', 'faq', 'company'])
+        self.assertEqual(config['serviceNavigation'], ['custom-tailoring', 'alterations', 'garment-care'])
         self.assertIn('id="home-navigation"', header)
         self.assertIn('class="home-menu-toggle"', header)
         self.assertIn('aria-expanded="false" aria-controls="home-navigation"', header)
-        self.assertIn('class="services-dropdown"><details><summary>Services', header)
+        self.assertIn('class="services-dropdown" data-nav-group="services"><details><summary>Services', header)
+        self.assertEqual(config['guideNavigation'], ['measurements', 'fabrics', 'loyalty', 'referral'])
+        self.assertEqual(config['companyNavigation'], ['about', 'contact', 'privacy', 'refund'])
+        self.assertIn('>Custom Guides <', header)
+        self.assertIn('>Outfits</a>', header)
+        self.assertNotIn('/terms-and-conditions/', header)
         self.assertIn('/shop/', header)
         from shop_release_hold import public_page_navigation
         self.assertNotIn('/shop/', public_page_navigation(header))
@@ -119,16 +124,28 @@ class SiteShellTests(unittest.TestCase):
                 path = ROOT / urlsplit(href).path.lstrip('/')
                 self.assertTrue((path / 'index.html').is_file() if path.is_dir() else path.is_file(), key)
         footer = self.render('footer')
-        for route in ('/services/vip/', '/services/mobile-fitting/', '/measurements/', '/guides/fabrics/', '/faq/', '/terms-and-conditions/', '/privacy-policy/', '/refund-policy/', '/loyalty-program/', '/referral-program/'):
+        self.assertNotIn('/terms-and-conditions/', footer)
+        self.assertEqual(config['footerPolicies'], ['privacy', 'refund'])
+        for route in ('/services/vip/', '/services/mobile-fitting/', '/measurements/', '/guides/fabrics/', '/faq/', '/privacy-policy/', '/refund-policy/', '/loyalty-program/', '/referral-program/'):
             self.assertIn('href="' + route + '"', footer)
 
-    def test_same_shell_adapter_and_central_four_service_about_picker(self):
+    def test_same_shell_adapter_and_central_three_service_about_picker(self):
         self.assertEqual(shared_components.header('/'), component('header', '/'))
         self.assertEqual(shared_components.footer(), component('footer') + '<script src="/assets/request-context.js" defer></script>')
         picker = shared_components.services_picker()
         self.assertEqual([x['href'] for x in Navigation(picker).links], [shell.destination(key)['href'] for key in shell.configuration()['serviceNavigation']])
         for name in ('header', 'footer'):
             self.assertNotIn('{{', component(name))
+
+    def test_minimal_service_footer_uses_only_approved_socials_and_copyright(self):
+        footer = shell.minimal_footer(root=self.fixture)
+        self.assertIn('data-service-minimal-footer', footer)
+        self.assertIn('All Rights Reserved.', footer)
+        self.assertIn('aria-label="Social media"', footer)
+        for directory in ('Service Links', 'Customer Guides', 'Quick Information', '/terms-and-conditions/', 'tel:', 'mailto:'):
+            self.assertNotIn(directory, footer)
+        self.edit('contact-v2.json', lambda d: d['social'].update(youtube='https://youtube.com/@test-service-footer'))
+        self.assertIn('https://youtube.com/@test-service-footer', shell.minimal_footer(root=self.fixture))
 
     def test_no_business_numbers_or_social_urls_in_editable_shell_templates(self):
         source = '\n'.join((ROOT / '_templates' / f'homepage-{name}.html').read_text() for name in ('header', 'footer'))

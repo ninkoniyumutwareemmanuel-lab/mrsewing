@@ -70,11 +70,11 @@ def load():
             permission=record.get('publicationPermission',{})
             assert record['rightsStatus']=='approved' and permission.get('approved') is True and permission.get('evidenceRef'), 'Family publication needs recorded permission'
             assert record.get('metadataReviewStatus')=='approved' and not record.get('publicationBlockers'), 'Family metadata/placement requires final review'
-            category_data=json.loads((ROOT/'_data/suit-reference-categories.json').read_text())
-            assert any(record['id'] in category['designIds'] for category in category_data['categories']), 'Prepared family must have deliberate published category placement'
+            from suit_references import categories as publication_categories
+            assert any(record['id'] in category['designIds'] for category in publication_categories()), 'Prepared family must have deliberate published category placement'
         if record['published'] and permitted:
             item={k:record[k] for k in ['id','slug','name','gender','styles','occasions','colors','garmentType','description','provenance']}|{'images':images}
-            item.update({key:record[key] for key in ['family','catalogueNumbers','metadataReviewStatus','publicationBlockers','proposedCategoryId'] if key in record})
+            item.update({key:record[key] for key in ['family','catalogueNumbers','metadataReviewStatus','publicationBlockers','proposedCategoryId','categoryId'] if key in record})
             project=evidence.get(record['images'][0]['src'])
             if project:item.update(name=project['title'],description=project['context'],provenance='made_by_mr_sewing')
             # These two category assignments were explicitly owner-approved in the homepage brief.
@@ -198,7 +198,7 @@ def render(name,gender,title,designs):
     nav=clothing_nav(designs)
     # Every eligible design is a crawlable photograph/name card before JS runs.
     # The enhanced browser applies its existing filters and 12-card pagination.
-    values={'header':header,'footer':footer,'title':escape('Showroom' if gender=='all' else title),'page_title':escape(seo['title'],quote=True),'description':escape(seo['description'],quote=True),'route':route,'legacy_redirect':legacy_script(name),'styles':shared.component_css()+'\n'+ICON_CSS+'\n'+(ROOT/'_templates/collections.css').read_text(),'cards':''.join(card(d,i<4,i==0) for i,d in enumerate(selected)),'styles_options':options('styles'),'occasions_options':options('occasions'),'data':json_script({'designs':[public_data(d) for d in selected],'defaultGender':gender}),'fallback':''.join('<li><a href="'+design_route(d)+'">'+escape(design_name(d))+'</a></li>' for d in selected),'count':str(len(selected)),'collection_nav':nav}
+    values={'header':header,'footer':footer,'title':escape(__import__('site_shell').destination('showroom')['label'] if gender=='all' else title),'page_title':escape(seo['title'],quote=True),'description':escape(seo['description'],quote=True),'route':route,'legacy_redirect':legacy_script(name),'styles':shared.component_css()+'\n'+ICON_CSS+'\n'+(ROOT/'_templates/collections.css').read_text(),'cards':''.join(card(d,i<4,i==0) for i,d in enumerate(selected)),'styles_options':options('styles'),'occasions_options':options('occasions'),'data':json_script({'designs':[public_data(d) for d in selected],'defaultGender':gender}),'fallback':''.join('<li><a href="'+design_route(d)+'">'+escape(design_name(d))+'</a></li>' for d in selected),'count':str(len(selected)),'collection_nav':nav}
     schema={'@context':'https://schema.org','@type':'CollectionPage','@id':'https://mrsewingfashion.com'+route+'#webpage','url':'https://mrsewingfashion.com'+route,'name':seo['title'],'description':seo['description'],'about':{'@id':'https://mrsewingfashion.com/#organization'},'mainEntity':{'@type':'ItemList','numberOfItems':len(selected),'itemListElement':[{'@type':'ListItem','position':i+1,'name':design_name(d),'url':'https://mrsewingfashion.com'+design_route(d)} for i,d in enumerate(selected)]}}
     values['schema']=json_script(schema)
     values['gallery_preloads']=gallery_preloads(selected)

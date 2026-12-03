@@ -5,13 +5,17 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
 from shop_catalog import load,ordered,route,category_route,categories
-from public_enquiries import approved
+from public_enquiries import approved,design_references
 from build_commerce import outputs,shop,draft_page
 
 OUT=Path(os.environ.get('SHOP_REVIEW_ARTIFACTS',str(Path(tempfile.gettempdir())/'mrsewing-shop-completion')))
 OUT.mkdir(parents=True,exist_ok=True)
 enquiries=approved()
 assert len(enquiries)==26 and load()==[]
+references=design_references()
+assert [p['id'] for p in references]==['MS-174','MS-175','MS-176']
+display=ordered(enquiries+references)
+assert [p['id'] for p in display[:3]]==['MS-174','MS-175','MS-176']
 assert all(set(p)=={'id','slug','name','category','description','images'} for p in enquiries)
 raw=json.loads((ROOT/'_data/shop-products.json').read_text())['products']
 assert all(p['publicationStatus']=='draft' and p['priceRwf'] is None and p['stockQuantity'] is None and p['availability'] is None and not p['variations'] for p in raw)
@@ -36,7 +40,7 @@ assert ordered(enquiries)==enquiries  # explicit legacy fallback; current dates 
 rendered=outputs()
 pages={('/' if path==ROOT/'index.html' else '/'+str(path.relative_to(ROOT).parent)+'/'):source for path,source in rendered.items() if path.suffix=='.html' and path.is_relative_to(ROOT/'shop')}
 listing=pages['/shop/']
-assert listing.count('data-product-card')==26
+assert listing.count('data-product-card')==29
 assert 'Our catalogue is being prepared' not in listing and 'Coming Soon' not in listing
 assert 'Reference designs are not Shop stock' in listing
 assert '<option value="newest">Newest first</option>' in listing
@@ -86,8 +90,8 @@ assert re.findall(r'<a class="product-card[^>]+href="([^"]+)"',related_source)==
 # Exercise the real gallery renderer with several individually approved fixture views.
 multiple=copy.deepcopy(enquiries[0]);multiple['images']+=copy.deepcopy(enquiries[1]['images'])
 assert draft_page(multiple,enquiries).count('data-enlarge')==2
-(OUT/'fixtures.json').write_text(json.dumps({'pages':pages,'salePages':sale_pages,'orderPages':order_pages,'enquiries':enquiries,'sourceOrder':[route(p) for p in enquiries]},ensure_ascii=False))
+(OUT/'fixtures.json').write_text(json.dumps({'pages':pages,'salePages':sale_pages,'orderPages':order_pages,'enquiries':enquiries,'references':references,'sourceOrder':[route(p) for p in display]},ensure_ascii=False))
 (OUT/'sale-fixtures.json').write_text(json.dumps(fixtures))
-report={'status':'PASS','scope':'In-memory rendering and private synthetic fixtures only; no site generation or external request','approvedEnquiries':len(enquiries),'publishedSaleProducts':len(load()),'categories':categories(enquiries),'checkedDetailPages':len(enquiries),'ordering':'Evidenced timestamp descending, stable ID tie-break, metadata edit stable; undated approved source-order fallback','publicationGates':True,'multiplePhotoEnlargement':True,'realOrdersOrMessages':False}
+report={'status':'PASS','scope':'In-memory rendering and private synthetic fixtures only; no site generation or external request','approvedEnquiries':len(enquiries),'approvedReferenceEnquiries':len(references),'publishedSaleProducts':len(load()),'categories':categories(display),'checkedLegacyDetailPages':len(enquiries),'ordering':'Evidenced timestamp descending, stable ID tie-break, metadata edit stable; undated approved source-order fallback','publicationGates':True,'multiplePhotoEnlargement':True,'realOrdersOrMessages':False}
 (OUT/'contracts.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

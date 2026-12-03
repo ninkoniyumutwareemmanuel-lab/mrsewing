@@ -546,7 +546,12 @@
       }
       error.textContent = "";
       opener = form.querySelector("[type=submit]");
-      prepared = "Hello Mr Sewing Fashion, I would like to enquire about purchasing " + form.dataset.productName + ".\nProduct: " + form.dataset.productUrl + "\nRequested quantity: " + quantity + "\nPreferred payment: " + form.elements.payment.value + "\nPreferences: " + (form.elements.preferences.value.trim() || "Please advise") + "\nPlease confirm availability, options, final price and payment instructions.";
+      const reference = form.dataset.enquiryKind === "tailoring-reference";
+      prepared = (reference
+        ? "Hello Mr Sewing Fashion, I would like to request a custom-tailoring quotation based on " + form.dataset.productName + ".\nDesign reference: " + form.dataset.designReferenceUrl + "\nEnquiry details: " + form.dataset.productUrl
+        : "Hello Mr Sewing Fashion, I would like to enquire about purchasing " + form.dataset.productName + ".\nProduct: " + form.dataset.productUrl)
+        + "\nRequested quantity: " + quantity + "\nPreferred payment: " + form.elements.payment.value + "\nPreferences: " + (form.elements.preferences.value.trim() || "Please advise")
+        + (reference ? "\nPlease discuss fabric options, measurements, customisation and pricing. I understand the garment and quotation require confirmation." : "\nPlease confirm availability, options, final price and payment instructions.");
       summary.textContent = form.dataset.productName + " — requested quantity: " + quantity + ". Payment preference: " + form.elements.payment.value + ".";
       accept.checked = false;
       next.disabled = true;

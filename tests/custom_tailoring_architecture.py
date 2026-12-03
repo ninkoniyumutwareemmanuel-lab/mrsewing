@@ -20,7 +20,7 @@ from customer_policies import facts
 class CustomTailoringTests(unittest.TestCase):
     def test_distinct_page_purpose_and_direct_existing_enquiry(self):
         markup = service_page('custom-tailoring')
-        self.assertIn('<h1>Custom Tailoring &amp; Clothing Services</h1>', markup)
+        self.assertIn('<h1>Tailored to Your Style</h1>', markup)
         self.assertIn('cut, make and trim (CMT)', markup)
         self.assertIn('href="/services/custom-tailoring/special-order/"', markup)
         self.assertIn('Request a Quotation', markup)
@@ -28,11 +28,12 @@ class CustomTailoringTests(unittest.TestCase):
         self.assertNotIn('How Else Can We Help?', markup)
         self.assertNotIn('official activation is being reconciled', markup)
         self.assertNotIn('Request a flexible advance payment', markup)
-        self.assertIn('Existing Standard-order advance exception', markup)
+        self.assertIn('Eligible domestic Standard custom tailoring may request an individually approved advance below 70%', unescape(markup))
+        self.assertIn('Full settlement is due within three calendar days of the initial payment; Express is excluded.', unescape(markup))
 
     def test_editorial_copy_is_projected_and_escaped(self):
         data = copy.deepcopy(landing.content_data())
-        data['scope']['title'] = 'Fixture <script> is text'
+        data['scope']['items'][0]['description'] = 'Fixture <script> is text'
         with patch.object(landing, 'content_data', return_value=data):
             markup = landing.render(service_map()['custom-tailoring'], hero)
         self.assertIn('Fixture &lt;script&gt; is text', markup)
@@ -60,7 +61,13 @@ class CustomTailoringTests(unittest.TestCase):
                     rendered = landing.render(service_map()['custom-tailoring'], hero)
                     directory = information.render_hub()
                 self.assertIn(marker, dedicated)
-                self.assertNotIn(marker, rendered)
+                if key == 'policyCharges':
+                    # Phase One Pricing explicitly discloses applicable approved
+                    # surcharges, still projected from the same policy authority.
+                    self.assertEqual(rendered.count(marker), 1)
+                    self.assertIn('data-pricing-component', rendered)
+                else:
+                    self.assertNotIn(marker, rendered)
                 self.assertNotIn(marker, directory)
         fixture = copy.deepcopy(policy)
         fixture['texts']['policyProductionStart'] = 'Authoritative production-start fixture'
@@ -69,11 +76,17 @@ class CustomTailoringTests(unittest.TestCase):
         self.assertIn('Authoritative production-start fixture', rendered)
         hub = information.render_hub()
         rendered = landing.render(service_map()['custom-tailoring'], hero)
-        self.assertIn('href="/customer-information/"', rendered)
-        for topic in ['payments', 'on-site', 'after-hours', 'delivery']:
+        self.assertIn('data-service-information-open', rendered)
+        self.assertIn('id="mrServiceInformation"', rendered)
+        for topic, panel_id in [('payments', 'payments'), ('on-site', 'onsite'), ('delivery', 'delivery')]:
             with self.subTest(topic=topic):
-                self.assertIn('href="' + information.destination(topic) + '"', rendered)
+                self.assertIn('href="' + information.destination(topic) + '" data-service-topic="' + panel_id + '"', rendered)
                 self.assertIn('id="' + topic + '"', hub)
+        self.assertIn('id="after-hours"', hub)
+        # After-hours is part of the full Payments topic, rather than another
+        # link that navigates away from the principal service.
+        from service_experience import topic_content
+        self.assertIn(facts()['texts']['policyCharges'], unescape(topic_content('payments')))
 
     def test_scoped_fabric_and_payment_timing_essentials_keep_authoritative_sources(self):
         policy = facts()
@@ -99,10 +112,10 @@ class CustomTailoringTests(unittest.TestCase):
         markup = landing.render(service_map()['custom-tailoring'], hero)
         self.assertNotIn('class="tailoring-hub-category"', markup)
         self.assertIn('id="tailoring-hub-categories"', markup)
-        for route in ['/suits/', '/services/alterations/', '/services/garment-care/']:
+        for route in ['/mensuits/', '/womensuits/', '/services/alterations/', '/services/garment-care/']:
             self.assertIn('href="' + route + '"', markup)
         self.assertIn('data-tailoring-combination="customer-fabric-customer-design"', markup)
-        self.assertEqual(markup.count('data-service-information="custom-tailoring"'), 1)
+        self.assertEqual(markup.count('data-service-experience="custom-tailoring"'), 1)
         self.assertIn('Service Information &amp; Options', markup)
 
     def test_editorial_destinations_reject_external_or_script_urls(self):
@@ -115,7 +128,7 @@ class CustomTailoringTests(unittest.TestCase):
         self.assertIn('href="https://mrsewingfashion.com/services/custom-tailoring/"', markup)
         seo = json.loads((ROOT / '_data/public-page-seo.json').read_text())['/services/custom-tailoring/']
         self.assertIn('<title>' + seo['title'].replace('&', '&amp;') + '</title>', markup)
-        self.assertIn('Custom Tailoring & Clothing Services', unescape(markup))
+        self.assertIn('Tailored to Your Style', unescape(markup))
         self.assertIn('id="tailoring-hub-categories"', markup)
         for old in ['tailoring-hub-fabric-title', 'tailoring-hub-essentials-title', 'tailoring-hub-final-title']:
             self.assertIn('id="' + old + '"', markup)

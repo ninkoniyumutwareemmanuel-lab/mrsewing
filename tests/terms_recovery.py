@@ -64,11 +64,14 @@ class TermsRecoveryTests(unittest.TestCase):
     def test_current_terms_and_review_keep_distinct_roles(self):
         from customer_site import information
         current=(ROOT/'terms-and-conditions/current/index.html').read_text()
-        effective=information('/terms-and-conditions/')
+        root_review=information('/terms-and-conditions/')
+        effective=reader.production_terms_html()
         review=information(reader.REVIEW_PATH)
         from prelaunch_security_content import main_body
         self.assertEqual(main_body(effective),main_body(current))
         self.assertNotIn('termsPdfDialog',effective)
+        self.assertIn('termsPdfDialog',root_review)
+        self.assertIn('not the officially effective Terms',root_review)
         self.assertIn('termsPdfDialog',review)
         self.assertIn('not the officially effective Terms',review)
         registry=json.loads((ROOT/'_data/policy-documents.json').read_text())['documents']['terms-and-conditions']

@@ -45,18 +45,20 @@ def frame(route,title,description,content,kind='WebPage',service=None):
   graph.extend(n for n in contact_schema()['@graph'] if n.get('@type') in ['Organization','Place'])
  if service:graph.append({'@type':'Service','name':service['title'],'serviceType':service['title'],'url':DOMAIN+route,'provider':{'@id':DOMAIN+'/#organization'},'areaServed':'Kigali, Rwanda'})
  source=(ROOT/'_templates/custom-tailoring-page.html').read_text()
- values={'title':escape(title,quote=False),'title_attr':escape(title,quote=True),'description':escape(description,quote=True),'route':route,'content':'<div class="home-shell release-main">'+content+'</div>','header':component('header',route),'footer':component('footer')+'<script src="/assets/request-context.js" defer></script>','schema':json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c'),'styles':shared.site_css()+'\n'+(ROOT/'_templates/homepage-phase1.css').read_text()+'\n'+ICON_CSS}
+ values={'title':escape(title,quote=False),'title_attr':escape(title,quote=True),'description':escape(description,quote=True),'route':route,'content':'<div class="home-shell release-main">'+content+'</div>','header':component('header',route),'footer':(__import__('site_shell').minimal_footer() if route in {BASE,'/services/alterations/','/services/garment-care/'} else component('footer'))+'<script src="/assets/request-context.js" defer></script>','schema':json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False).replace('<','\\u003c'),'styles':shared.site_css()+'\n'+(ROOT/'_templates/homepage-phase1.css').read_text()+'\n'+ICON_CSS}
  for key,value in values.items():source=source.replace('{{'+key+'}}',value)
  if route in {BASE,'/suits/'}:
   image=json.loads((ROOT/'_data/service-hero-images.json').read_text())['images']['custom-tailoring']
   for key,value in {'og:image':DOMAIN+image['src'],'og:image:width':str(image['width']),'og:image:height':str(image['height']),'og:image:alt':image['alt'],'twitter:image':DOMAIN+image['src'],'twitter:image:alt':image['alt']}.items():
    source=re.sub(r'(<meta\b[^>]*(?:property|name)="'+re.escape(key)+r'"[^>]*content=")[^"]*',lambda m:m[1]+escape(value,quote=True),source)
  source=source.replace('class="tailoring-page"','class="tailoring-page customer-site"').replace('/assets/custom-tailoring.js','/assets/customer-site.js').replace('</head>','<link rel="stylesheet" href="/assets/customer-site.css"></head>')
- if route=='/terms-and-conditions/review/':source=source.replace('</head>','<link rel="stylesheet" href="/assets/terms-reader.css?v=r55-20261121"></head>',1)
+ if route in {'/terms-and-conditions/','/terms-and-conditions/review/'}:source=source.replace('</head>','<link rel="stylesheet" href="/assets/terms-reader.css?v=r55-20261121"></head>',1)
  if service and service['id']!='custom-tailoring':source=source.replace('</head>','<link rel="stylesheet" href="/assets/service-landings.css?v=20261126"></head>',1)
  assert not re.search(r'{{\w+}}',source)
  if route in {BASE,'/suits/','/services/alterations/','/services/garment-care/','/services/mobile-fitting/','/services/vip/','/customer-information/','/payments/','/benefits/','/delivery-and-collection/','/mensuits/','/womensuits/'}:
   source=source.replace('</style>',__import__('service_options').styletext()+'\n'+__import__('service_homepages').styletext()+'\n'+__import__('service_information').styletext()+'</style>',1)
+ if route in {BASE,'/services/alterations/','/services/garment-care/'}:
+  source=source.replace('</head>','<link rel="stylesheet" href="/assets/phase-one-pages.css?v=20261202"><script src="/assets/phase-one-pages.js?v=20261202" defer></script></head>',1)
  if route==BASE:source=__import__('custom_tailoring_mobile').decorate(source)
  if route=='/suits/':source=__import__('announcement_bar').decorate(source)
  return source
@@ -70,9 +72,14 @@ def service_page(ident):
  return frame(s['route'],s['title'],s['intro'],body,service=s)
 
 def overview():
- body=intro('Our Services','Explore four ordinary service categories and the dedicated VIP Services entry point.')+'<div class="release-cards">'
- for s in data()['services']:body+='<article class="release-card"><h2>'+escape(s['title'])+'</h2><p>'+escape(s['intro'])+'</p>'+link(s['route'],'Explore Service','home-button home-button-gold')+'</article>'
- return frame('/services/','Tailoring & Garment Services','Explore Mr Sewing Fashion tailoring, alterations, garment care, mobile assistance and personalised VIP enquiries in Kigali.',body+'</div>')
+ from site_shell import configuration
+ principal=configuration()['serviceNavigation']
+ body=intro('Our Services','Custom tailoring, alterations and repairs, and garment care in Kigali. Discuss the service that fits your requirements.')+'<div class="release-cards">'
+ for ident in principal:
+  s=service_map()[ident]
+  body+='<article class="release-card"><h2>'+escape(s['title'])+'</h2><p>'+escape(s['intro'])+'</p>'+link(s['route'],'Explore Service','home-button home-button-gold')+'</article>'
+ body+='</div>'+__import__('service_experience').onsite('custom-tailoring')+'<p>For individually assessed premium assistance, '+link('/services/vip/','explore VIP Services','')+'.</p>'
+ return frame('/services/','Tailoring & Garment Services','Explore Mr Sewing Fashion custom tailoring, alterations, repairs and garment care in Kigali, with optional on-site assistance.',body)
 
 def design_choice():return standard().replace(DOMAIN+BASE+'standard-order/',DOMAIN+BASE+'design-choice/')
 
@@ -159,8 +166,8 @@ def information(route):
   info=configuration()
   return frame(route,info['title'],info['description'],render_hub())
  if route=='/terms-and-conditions/':
-  from terms_reader import production_terms_html
-  return production_terms_html()
+  from terms_reader import render
+  return frame(route,'Terms PDF — Protected Staging Review','Review the unactivated Terms PDF; current effective customer Terms remain unchanged.',render())
  if route=='/terms-and-conditions/review/':
   from terms_reader import render
   return frame(route,'Terms PDF — Protected Staging Review','Review the unactivated Terms PDF; current effective customer Terms remain unchanged.',render())
@@ -281,6 +288,9 @@ def outputs():
  out[ROOT/'assets/fabric-showroom.js']=(ROOT/'_templates/fabric-showroom.js').read_text()
  out[ROOT/'assets/terms-reader.css']=(ROOT/'_templates/terms-reader.css').read_text()
  out[ROOT/'assets/terms-reader.js']=(ROOT/'_templates/terms-reader.js').read_text()
+ out[ROOT/'assets/contextual-terms.css']=(ROOT/'_templates/contextual-terms.css').read_text()
+ out[ROOT/'assets/contextual-terms.js']=(ROOT/'_templates/contextual-terms.js').read_text()
+ out[ROOT/'functions/_lib/terms-consent-data.js']='// Existing effective HTML agreement; not a PDF activation.\nexport const effectiveTerms='+json.dumps(__import__('terms_reader').effective_consent_metadata(),separators=(',',':'))+';\n'
  import shared_components as shared
  from suit_references import categories,category_label
  out[ROOT/'assets/customer-site.js']=shared.menu_script()+'\n'+(ROOT/'_templates/customer-site.js').read_text().replace('/* suit-category-labels */{}',json.dumps({c['id']:category_label(c) for c in categories()}))
@@ -295,5 +305,8 @@ def outputs():
  out[ROOT/'why-choose/index.html']=out[ROOT/'why-choose.html']
  out[ROOT/'happy-customers.html']=recovered_alias('/our-work/','Completed Mr Sewing Projects')
  out[ROOT/'happy-customers/index.html']=out[ROOT/'happy-customers.html']
- out[ROOT/'showroom/index.html']=recovered_alias('/collections/','Showroom — Explore Clothing Designs',translate_audience=True)
+ out[ROOT/'showroom/index.html']=recovered_alias('/collections/','Outfits — Explore Clothing Designs',translate_audience=True)
+ out.update(__import__('service_experience').outputs())
+ out.update(__import__('phase_one_presentation').outputs())
+ out.update(__import__('fabric_classifications').assets())
  return out

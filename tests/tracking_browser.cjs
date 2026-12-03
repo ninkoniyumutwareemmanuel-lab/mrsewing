@@ -22,7 +22,7 @@ const result={scope:'Actual browser with local pages under synthetic official ho
  assert.equal(vendor.filter(x=>x.kind==='google').length,1);assert.equal(vendor.filter(x=>x.kind==='meta').length,1);
  assert(vendor.some(x=>x.url.includes('GTM-WHR49M4D')));await page.screenshot({path:path.join(OUT,'consented-home-390.png')});
  await page.evaluate(()=>{document.addEventListener('click',e=>{if(e.target.closest('a[href^="tel:"],a[href*="maps.app.goo.gl"]'))e.preventDefault();});});
- const phone=page.locator('a[href^="tel:"]').first();await phone.click();
+ const phone=page.locator('a[href^="tel:"]:visible').first();assert.equal(await phone.count(),1,'a visible official contact action remains available');await phone.click();
  await page.evaluate(()=>{const a=document.createElement('a');a.href='/whatsapp/?text=Synthetic%20enquiry';a.target='_blank';a.id='qa-wa';a.textContent='Synthetic contact';document.body.append(a);});await page.locator('#qa-wa').click();
  await page.evaluate(()=>{const form=document.createElement('form');form.id='customerRequestForm';form.dataset.kind='quotation';
   MrEnquiryMeasurement.support(form,'request_submission_failed');

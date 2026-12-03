@@ -41,19 +41,19 @@ class Elements(HTMLParser):
 class HomepageArchitectureTests(unittest.TestCase):
     def test_effective_copy_update_changes_homepage_without_template_edit(self):
         data = deepcopy(homepage_content.content())
-        data['information']['cards'][0]['description'] = 'Fixture copy <safe> & escaped.'
+        data['hero']['description'] = 'Fixture copy <safe> & escaped.'
         with patch.object(homepage_content, 'content', return_value=data):
             output = render()
         self.assertIn('Fixture copy &lt;safe&gt; &amp; escaped.', output)
         self.assertNotIn('Fixture copy', render())
-        self.assertNotIn(data['information']['cards'][0]['description'], (ROOT / '_templates/homepage-tailoring.html').read_text())
+        self.assertNotIn(data['hero']['description'], (ROOT / '_templates/homepage-tailoring.html').read_text())
 
-    def test_four_independent_service_cards_without_a_combined_department(self):
+    def test_three_principal_service_cards_and_separate_suits_navigation(self):
         sections = homepage_content.render_sections()
         doc = Elements(sections['services'])
-        cards = [a for t, a in doc.elements if t == 'a' and 'tailoring-primary-card' in a.get('class', '').split()]
-        self.assertEqual(len(cards), 4)
-        self.assertEqual([a['href'] for a in cards], ['/services/custom-tailoring/', '/suits/', '/services/alterations/', '/services/garment-care/'])
+        cards = [a for t, a in doc.elements if t == 'a' and 'p1-service-card' in a.get('class', '').split()]
+        self.assertEqual(len(cards), 3)
+        self.assertEqual([a['href'] for a in cards], ['/services/custom-tailoring/', '/services/alterations/', '/services/garment-care/'])
         self.assertNotIn('home-suits-entry', sections['services'])
         self.assertNotIn('href="/shop/', sections['services'])
         self.assertTrue(private_review_navigation())
@@ -98,7 +98,7 @@ class HomepageArchitectureTests(unittest.TestCase):
     def test_support_form_and_current_customer_scripts_preserved(self):
         output = finalize(render(), ROOT / 'index.html')
         form = lambda s: re.search(r'<form\b[^>]*id="supportForm".*?</form>', s, re.S).group()
-        self.assertEqual(form(output), form(old('index.html')))
+        self.assertEqual(form(output), form(old('index.html')).replace('href="/terms-and-conditions/"', 'href="/terms-and-conditions/current/"'))
         # Selection navigation is intentionally moved to the real Suits parent;
         # behavioral suites retain its payload/state/expiry protections.
         for filename in ('_templates/homepage-corrective.js', '_templates/whatsapp-consent.js', '_data/customer-policy-facts.json', '_data/selected-design-request-config.json'):
@@ -123,7 +123,7 @@ class HomepageArchitectureTests(unittest.TestCase):
         previous = json.loads(old('_data/advertising-measurement.json'))
         self.assertEqual(tracking.pop('publicReferrerPaths'), previous.pop('publicReferrerPaths') + ['/suits/', '/customer-information/', '/delivery-and-collection/'] + ['/guides/fabrics/'+slug+'/' for slug in ['super','americano','wool','star','linen','polyester','cotton']])
         self.assertEqual(tracking, previous, 'No tracking identifiers, consent, account or conversion changes')
-        for name in ('Standard Order', 'Express Order', 'VIP Order', 'Loyalty Programme', 'Referral Programme', 'Payment Methods', 'Customer <em>Support</em>'):
+        for name in ('Tailored to Your Style', 'Custom-made clothing in Kigali, Rwanda.', 'Explore Our Clothing', 'Latest Designs', 'Our Services', 'On-site Service', 'Our Work', 'Outfit Inspiration', 'Customer <em>Support</em>'):
             self.assertIn(name, output)
 
     def test_homepage_route_metadata_and_no_active_offer(self):
@@ -135,6 +135,18 @@ class HomepageArchitectureTests(unittest.TestCase):
         self.assertNotIn('content-offer', output)
         self.assertIn('https://youtube.com/@mr.sewingfashion', output)
         self.assertNotIn('https://youtube.com/@mr.sewingfashiondesigner', output)
+
+
+    def test_encoded_original_image_paths_and_boundary(self):
+        from build_homepage import reserve_image_space
+        markup = '<img src="/The%20Elegant%20White%20Power%20Suit.webp" alt="White suit">'
+        result = reserve_image_space(re.match(r'<img[^>]*>', markup))
+        self.assertIn('/The%20Elegant%20White%20Power%20Suit.webp', result)
+        self.assertRegex(result, r'width="[1-9][0-9]*"')
+        self.assertRegex(result, r'height="[1-9][0-9]*"')
+        for source in ('/%2e%2e/outside.webp', 'https://unrelated.example/hero.webp'):
+            with self.subTest(source=source), self.assertRaises(ValueError):
+                reserve_image_space(re.match(r'<img[^>]*>', '<img src="' + source + '">'))
 
 
 if __name__ == '__main__':

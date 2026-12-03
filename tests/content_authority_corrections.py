@@ -17,7 +17,7 @@ BASE = '6936bbad5dd8275cb19ee42154b3dc3e80c7d806'
 
 
 class ContentAuthorityCorrectionTests(unittest.TestCase):
-    def test_only_three_misleading_faq_fields_change(self):
+    def test_historical_corrections_and_original_commercial_answers_are_preserved(self):
         old = json.loads(subprocess.check_output(['git', 'show', BASE + ':_data/customer-faqs.json'], cwd=ROOT))
         actual = json.loads((ROOT / '_data/customer-faqs.json').read_text())
         expected = copy.deepcopy(old)
@@ -25,7 +25,22 @@ class ContentAuthorityCorrectionTests(unittest.TestCase):
         topic['description'] = actual_topic = next(t for t in actual['topics'] if t['slug'] == topic['slug'])['description']
         for key in ['tailoring-next', 'cotton-prices']:
             expected['questions'][key]['answer'] = actual['questions'][key]['answer']
-        self.assertEqual(actual, expected, 'IDs, links, eligibility and other commercial answers must remain unchanged')
+        # Phase One adds explicitly approved topic navigation and new derived
+        # guidance without changing any existing commercial answer record.
+        renamed = {'mobile-fitting':'On-site Service','alterations':'Alterations & Repairs',
+                   'garment-care':'Garment Care','collections-designs':'Suits & Design References',
+                   'express-tailoring':'Standard & Express',
+                   'prices-packages-payments':'Pricing, Advances & Payment Arrangements',
+                   'production-delivery':'Completion, Shipping & Delivery',
+                   'privacy-photographs':'Privacy Policy & Customer Photographs'}
+        for item in expected['topics']:
+            if item['slug'] in renamed:item['title']=renamed[item['slug']]
+        original_slugs={item['slug'] for item in expected['topics']}
+        historical=copy.deepcopy(actual)
+        historical['topics']=[item for item in historical['topics'] if item['slug'] in original_slugs]
+        for item in historical['topics']:item.pop('questionGroups',None)
+        historical['questions']={key:actual['questions'][key] for key in old['questions']}
+        self.assertEqual(historical, expected, 'Original IDs, links, eligibility and commercial answers must remain unchanged')
         self.assertNotIn('Cotton base prices', actual_topic)
         self.assertNotIn('Cotton prices', actual['questions']['tailoring-next']['answer'])
         self.assertNotIn('fabric tiers and photographs', actual['questions']['cotton-prices']['answer'])

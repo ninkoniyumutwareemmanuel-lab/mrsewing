@@ -81,27 +81,13 @@ def tailoring_payment_notice(policy=None):
 
 
 def service_panel(department):
-    config = configuration()
-    if department not in {'custom-tailoring', 'suits', 'alterations', 'garment-care', 'mobile-fitting', 'vip'}:
-        raise ValueError('Unknown service information scope')
-    rows = [row for row in config['panelTopics'] if department in row['services']]
-    items = []
-    for row in rows:
-        target = '/terms-and-conditions/current/' if row['topic'] == 'cancellations' else destination(row['topic'])
-        items.append('<li><a href="' + escape(_route(target), quote=True) + '"><span>' + escape(row['label'])
-                     + '</span><span aria-hidden="true">→</span></a>'
-                     + ('<div class="service-panel-policy-links"><a href="/refund-policy/">Refunds &amp; Cancellations</a><a href="/privacy-policy/">Privacy Policy</a></div>' if row['topic'] == 'cancellations' else '')
-                     + '</li>')
-    return ('<aside class="service-information-sidebar" data-service-information="' + department + '">'
-            '<details class="service-information-panel"><summary><span class="service-panel-mark" aria-hidden="true">ⓘ</span>'
-            '<span><strong role="heading" aria-level="2">Service Information &amp; Options</strong><span class="service-panel-description">Everything you need to know before ordering.</span></span>'
-            '<span class="service-panel-toggle" aria-hidden="true">+</span></summary>'
-            '<nav aria-label="Service Information &amp; Options"><ul>' + ''.join(items) + '</ul>'
-            '<a class="service-panel-directory" href="/customer-information/">View All Service Information <span aria-hidden="true">→</span></a></nav></details></aside>')
+    """Shared-widget upgrade only; detailed category page layouts stay intact."""
+    from service_experience import service_tools
+    return service_tools(department, contacts=False)
 
 
 def service_layout(department, body):
-    return ('<div class="service-information-layout">' + service_panel(department)
+    return ('<div class="service-information-layout mr-service-information-layout">' + service_panel(department)
             + '<div class="service-information-main">' + body + '</div></div>')
 
 

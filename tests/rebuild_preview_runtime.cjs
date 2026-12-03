@@ -255,20 +255,31 @@ async function check(name, run) {
           assert(!/Add to Cart|Buy Now|Proceed to Checkout/.test(html), 'No sale or payment controls are activated.');
         }
         if (route === 'terms-and-conditions') {
-          assert(!html.includes('termsPdfDialog'));
-          assert.equal(assetCalls, before, 'Current Terms uses the approved inline projection.');
+          assert(html.includes('termsPdfDialog'));
+          assert(html.includes('Staging review'));
+          assert.equal(assetCalls, before, 'Protected root reader uses the approved inline projection.');
         }
       }
     });
-    await check('Authenticated preview holds review PDFs and all request APIs while preserving current effective Terms', async () => {
+    await check('Authenticated preview permits only the exact registered review document and holds all real request APIs', async () => {
       const cookie = '__Host-ms-preview=' + syntheticKey;
-      assert(!Object.keys(configuration.assets).some(name => /\.pdf$/i.test(name) || name.startsWith('assets/policy-documents/')));
       const policy = JSON.parse(fs.readFileSync(path.join(ROOT, '_data/policy-documents.json'), 'utf8'));
+      const terms=policy.documents['terms-and-conditions'];
+      assert.equal(terms.currentVersion,null);
+      const review=terms.receivedVersions.at(-1);
+      assert.equal(review.approvalStatus,'approved-for-staging-review');
+      const pages=JSON.parse(fs.readFileSync(path.join(ROOT,'assets/policy-documents/terms-and-conditions/pages/manifest.json'),'utf8'));
+      const expectedAssets=[review.publishedPath,...pages.pages.map(p=>p.path)];
+      assert.deepEqual(Object.keys(configuration.assets).filter(name=>/\.pdf$/i.test(name)||name.startsWith('assets/policy-documents/')).map(name=>'/'+name).sort(),expectedAssets.slice().sort());
       for (const document of Object.values(policy.documents)) {
         for (const version of document.receivedVersions || []) {
-          const denied = await dispatch(ORIGIN + version.publishedPath, { headers:{ Cookie:cookie } });
-          guard(denied); assert.equal(denied.status, 404, 'Review PDF remains unavailable in the protected completion preview.');
+          const response = await dispatch(ORIGIN + version.publishedPath, { headers:{ Cookie:cookie } });
+          guard(response); assert.equal(response.status, version===review?200:404);
         }
+      }
+      for(const route of expectedAssets){
+        const anonymous=await dispatch(ORIGIN+route);guard(anonymous);assert.equal(anonymous.status,401);
+        const allowed=await dispatch(ORIGIN+route,{headers:{Cookie:cookie}});guard(allowed);assert.equal(allowed.status,200);
       }
       const current = await dispatch(ORIGIN + '/terms-and-conditions/current/', { headers:{ Cookie:cookie } });
       guard(current); assert.equal(current.status, 200);
@@ -288,7 +299,7 @@ async function check(name, run) {
       const response = await page.goto(ORIGIN + '/shop/', { waitUntil:'load' });
       assert.equal(response.status(), 200); assert.match(response.headers()['x-robots-tag'], /noindex/);
       const cards = page.locator('#shopGrid [data-product-card]');
-      assert.equal(await cards.count(), 26);
+      assert.equal(await cards.count(), 29);
       assert.equal(await page.locator('[data-commerce-form],a[href="/shop/cart/"]').count(), 0);
       assert(!/Add to Cart|Buy Now|Proceed to Checkout/.test(await page.locator('main').innerText()));
       assert.equal(await page.locator('nav[aria-label="Product categories"]').count(), 1);

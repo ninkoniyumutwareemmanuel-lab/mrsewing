@@ -29,7 +29,7 @@
       "href": "/suits/"
     },
     "showroom": {
-      "label": "Showroom",
+      "label": "Outfits",
       "href": "/collections/"
     },
     "our-work": {
@@ -77,11 +77,11 @@
       "href": "/refund-policy/"
     },
     "loyalty": {
-      "label": "Loyalty Program",
+      "label": "Loyalty Programme",
       "href": "/loyalty-program/"
     },
     "referral": {
-      "label": "Referral Program",
+      "label": "Referral Programme",
       "href": "/referral-program/"
     },
     "shop": {
@@ -91,6 +91,14 @@
     "service-information": {
       "label": "Service Information & Options",
       "href": "/customer-information/"
+    },
+    "measurements": {
+      "label": "Measurement Guide",
+      "href": "/measurements/"
+    },
+    "fabrics": {
+      "label": "Fabric Guide",
+      "href": "/guides/fabrics/"
     }
   },
   "primaryNavigation": [
@@ -100,12 +108,12 @@
     "showroom",
     "our-work",
     "shop",
-    "about",
-    "contact"
+    "guides",
+    "faq",
+    "company"
   ],
   "serviceNavigation": [
     "custom-tailoring",
-    "suits",
     "alterations",
     "garment-care"
   ],
@@ -130,7 +138,6 @@
     "referral"
   ],
   "footerPolicies": [
-    "terms",
     "privacy",
     "refund"
   ],
@@ -140,5 +147,17 @@
     "tiktok",
     "youtube"
   ],
-  "copyrightYear": 2026
+  "copyrightYear": 2026,
+  "guideNavigation": [
+    "measurements",
+    "fabrics",
+    "loyalty",
+    "referral"
+  ],
+  "companyNavigation": [
+    "about",
+    "contact",
+    "privacy",
+    "refund"
+  ]
 }

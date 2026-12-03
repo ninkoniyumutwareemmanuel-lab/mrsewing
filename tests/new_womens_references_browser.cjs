@@ -1,6 +1,6 @@
 /* Owner-approved references: actual local Chromium, all external traffic blocked. */
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const {chromium}=(()=>{for(const name of [process.env.PLAYWRIGHT_MODULE,'playwright','playwright-core','/workspace/tools/phase1/node_modules/playwright-core'].filter(Boolean)){try{return require(name);}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;}}throw Error('Existing browser dependency unavailable');})();
 const ROOT=path.resolve(__dirname,'..'),BASE=process.env.REVIEW_BASE_URL||'http://127.0.0.1:8020',OUT=process.env.REVIEW_ARTIFACTS||'/tmp/mrsewing-new-womens-references';
 const source=require('../_data/collection-designs.json').designs;
@@ -26,11 +26,13 @@ try{
   assert.deepEqual(await page.locator('#design-grid article').evaluateAll(ns=>ns.slice(0,3).map(n=>n.dataset.id)),ids);
   await page.screenshot({path:path.join(OUT,'showroom-'+width+'.png')});report.views.push({width,page:'Showroom',ordering:'PASS',containment:'PASS',searchReset:'PASS'});
   await page.goto(BASE+'/',{waitUntil:'load'});
-  const women=page.locator('[data-moving-gallery]').filter({has:page.locator('figure[data-reference="MS-174"]')});assert.equal(await women.count(),1);
-  assert.deepEqual(await women.locator('.moving-gallery-group').first().locator('figure').evaluateAll(ns=>ns.slice(0,3).map(n=>n.dataset.reference)),ids);
-  const section=women.locator('..');assert((await section.innerText()).includes(prompt));
-  assert.deepEqual(await women.locator('.moving-gallery-group').first().locator('figure img').evaluateAll(ns=>ns.slice(0,3).map(n=>getComputedStyle(n).objectFit)),['contain','contain','contain']);
-  await women.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(OUT,'home-women-'+width+'.png')});report.views.push({width,page:'Home travelling women gallery',ordering:'PASS',prompt:'PASS'});
+  const latest=page.locator('[data-phase-gallery]');assert.equal(await latest.count(),1);
+  assert.deepEqual(await latest.locator('[data-phase-gallery-track] a[data-design-id]').evaluateAll(ns=>ns.slice(0,3).map(n=>n.dataset.designId)),ids);
+  assert((await page.locator('[data-phase-section="outfit-inspiration"] .p1-reference-prompt').innerText()).includes(prompt));
+  assert.deepEqual(await latest.locator('[data-phase-gallery-track] img').evaluateAll(ns=>ns.slice(0,3).map(n=>getComputedStyle(n).objectFit)),['contain','contain','contain']);
+  assert.deepEqual(await latest.locator('[data-phase-gallery-track] img').evaluateAll(ns=>ns.slice(0,2).map(n=>n.loading)),['eager','eager'],'Important initial photographs retain eager loading');
+  for(const image of await latest.locator('[data-phase-gallery-track] img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(n=>n.decode());}
+  await latest.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(OUT,'home-women-'+width+'.png')});report.views.push({width,page:'Home Latest Designs',ordering:'PASS',prompt:'PASS in Outfit Inspiration',containment:'PASS',initialPriority:'PASS'});
   await page.goto(BASE+'/womensuits/',{waitUntil:'load'});
   assert.deepEqual(await page.locator('.women-featured-designs [data-design-id]').evaluateAll(ns=>ns.map(n=>n.dataset.designId)),ids);
   assert((await page.locator('.women-featured-designs').innerText()).includes(prompt));
@@ -47,6 +49,7 @@ try{
    assert.equal((await page.locator('.design-information .home-eyebrow').textContent()).trim(),'Design Inspiration');
    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://mrsewingfashion.com'+route);
    const original=new URL(await page.locator('#open-photo').getAttribute('href'),BASE);assert.equal(decodeURIComponent(original.pathname),d.images[0].src);
+   const imageResponse=await page.request.get(original.href);assert.equal(imageResponse.status(),200);assert.equal(crypto.createHash('sha256').update(await imageResponse.body()).digest('hex'),crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT,d.images[0].src.replace(/^\//,'')))).digest('hex'),'The delivered original matches its preserved source bytes');
    const selected=new URL(await page.locator('.design-enquiry').getAttribute('href'),BASE);assert.equal(selected.searchParams.get('design'),d.id);assert.equal(decodeURIComponent(new URL(selected.searchParams.get('photo')).pathname),d.images[0].src);
    await page.locator('#open-photo').click();await page.locator('#photo-viewer[open]').waitFor();assert.equal(decodeURIComponent(new URL(await page.locator('#photo-viewer img').getAttribute('src'),BASE).pathname),d.images[0].src);await page.locator('#close-photo').click();
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

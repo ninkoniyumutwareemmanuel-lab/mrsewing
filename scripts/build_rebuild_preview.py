@@ -69,10 +69,9 @@ def outputs(root=ROOT, *, branch=None, projection_fn=None):
     shop_review = settings.get('shopReviewEnabled') is True
     files, _ = projection_fn(root=root, mode='staging' if shop_review else 'production')
     if shop_review:
-        from terms_reader import production_terms_html
-        for name in ('terms-and-conditions/index.html', 'terms-and-conditions.html'):
-            if name in files:
-                files[name] = production_terms_html(root=root).encode()
+        # The owner explicitly restored Main's reader presentation for private
+        # review. Keep the actual staging root; contractual links still use the
+        # immutable /current/ document and production has its own projection.
         # Preserve only the separately requested, registered review document
         # and its genuine page images inside the authenticated allowlist. This
         # does not activate it or publish it through the production projection.

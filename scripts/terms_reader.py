@@ -1,9 +1,8 @@
-"""Preserved effective Terms presentation and separate protected PDF review.
+"""One contextual reader, immutable effective consent and separate PDF review.
 
-The customer-facing root reuses the literal effective HTML presentation. The
-registered, checksum-verified PDF reader remains at REVIEW_PATH for protected
-staging review only. Review authorization is not contractual activation, and
-quotation/consultation consent keeps using the preserved current HTML Terms.
+The owner restored Main's PDF presentation for protected review. No effective
+PDF is registered, so contextual agreement links retain the exact current HTML
+as an explicit compatibility fallback. Review authorization is not activation.
 """
 import hashlib
 import json
@@ -17,14 +16,67 @@ CURRENT_PATH = '/terms-and-conditions/current/'
 REVIEW_PATH = '/terms-and-conditions/review/'
 PAGE_DIR = '/assets/policy-documents/terms-and-conditions/pages/'
 RENDER_DPI = 160
+EFFECTIVE_HTML_SHA256 = 'fe399bcc00e0bbec9409bb0228a6f50cc4f9c873d13be4fbeb05ba903b00165e'
+
+
+def effective_consent_metadata(root=ROOT):
+    """Fingerprint the existing agreement, never infer a PDF activation.
+
+    The identifier is the already-established server-owned acceptance identifier
+    from the existing request-storage architecture, not an invented PDF version.
+    An official document replacement requires a separately reviewed migration.
+    """
+    root = Path(root)
+    document = json.loads((root / '_data/policy-documents.json').read_text())['documents']['terms-and-conditions']
+    source = (root / 'terms-and-conditions/current/index.html').read_bytes()
+    fingerprint = hashlib.sha256(source).hexdigest()
+    if document.get('currentVersion') is not None or fingerprint != EFFECTIVE_HTML_SHA256:
+        raise ValueError('Effective Terms require their explicitly reviewed acceptance migration')
+    return {'id': 'general-2026-11-05-r6', 'route': CURRENT_PATH,
+            'kind': 'preserved-effective-html', 'sha256': fingerprint}
+
+
+def decorate_contextual_terms(source, path=None):
+    """Normalize contextual links and load one reusable, on-demand reader.
+
+    The preserved current agreement stays byte-identical. Main's unactivated
+    PDF is never a no-JavaScript fallback for an agreement/consent link. Assets
+    also load on browsing pages whose existing forms are created dynamically.
+    """
+    if '<html' not in source.lower() or '</body>' not in source.lower():
+        return source
+    canonical = re.search(r'<link\b(?=[^>]*\brel=["\']canonical["\'])[^>]*\bhref=["\']([^"\']+)', source, re.I)
+    if (path and str(path).replace('\\', '/').endswith('terms-and-conditions/current/index.html')) or (
+            canonical and canonical[1].rstrip('/') == 'https://mrsewingfashion.com/terms-and-conditions/current'):
+        return source
+
+    def anchor(match):
+        tag = match[0]
+        def href(item):
+            value = item[2]
+            value = re.sub(r'^https://(?:www\.)?mrsewingfashion\.com(?=/)', '', value)
+            # Known old direct/index links must preserve progress too. A review
+            # URL remains explicitly review-only; it never becomes consent.
+            parts = re.match(r'^(?:\./)?/?terms-and-conditions(?P<tail>/current(?:/index\.html|/)?|/review(?:/index\.html|/)?|/index\.html|\.html|/)?(?P<suffix>[?#].*)?$', value)
+            if parts:
+                target = REVIEW_PATH if (parts['tail'] or '').startswith('/review') else CURRENT_PATH
+                return item[1] + target + (parts['suffix'] or '') + item[3]
+            return item[0]
+        return re.sub(r'(\bhref\s*=\s*["\'])([^"\']+)(["\'])', href, tag, flags=re.I)
+
+    source = re.sub(r'<a\b[^>]*>', anchor, source, flags=re.I)
+    if '/assets/contextual-terms.js' not in source:
+        source = re.sub(r'</body>', '<script src="/assets/contextual-terms.js?v=20261202" defer></script></body>', source, count=1, flags=re.I)
+    return source
 
 
 def production_terms_html(route='/terms-and-conditions/', root=ROOT):
     """Return literal effective HTML for the normal root and production export.
 
-    Protected staging uses the same presentation as the existing production
-    projection; the unchanged PDF reader is separately available at REVIEW_PATH.
-    This is never PDF approval or contractual activation. Only canonical/social/
+    The public projection preserves effective HTML while the protected root
+    restores Main's review-only PDF interface. Contextual acceptance remains on
+    CURRENT_PATH until a matching PDF is explicitly authorized. This is never
+    PDF approval or contractual activation. Only canonical/social/
     schema route metadata is normalized; the effective document body and its
     noindex status are preserved verbatim. A later activated document requires
     its own reviewed publication path rather than silently falling back.

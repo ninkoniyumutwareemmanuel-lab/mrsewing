@@ -67,6 +67,12 @@ jobs:
           python tests/media_publication_order.py
           python tests/gallery_publication_projections.py
           python tests/new_womens_reference_registration.py
+          python tests/phase_one_navigation_faq.py
+          python tests/fabric_classification_pricing.py
+          python tests/service_experience.py
+          python tests/fabric_evaluation_release.py
+          python tests/shop_reference_projection.py
+          python tests/reference_seo_projection.py
           python tests/seo_preservation.py
           python tests/sitemap_discovery.py
           python tests/terms_reader_main_base.py
@@ -131,6 +137,8 @@ jobs:
           node tests/tracking_reliability.cjs
           node tests/meta_event_adapter.cjs
           node tests/meta_public_activity.cjs
+          node tests/terms_consent_identity.mjs
+          node tests/shop-preview-route.mjs
       - name: Install Chromium browser QA
         run: |
           npm install --no-save --no-package-lock playwright@1.56.1 axe-core@4.14.0 miniflare@5.20261104.0-beta
@@ -177,6 +185,8 @@ jobs:
             artifacts/shop-quantity-parity/
             artifacts/shop-email-parity/
             artifacts/nav-pay-corrections/
+            artifacts/contextual-terms/
+            artifacts/phase-one-acceptance/
           if-no-files-found: ignore
       - name: Verify generated outputs are committed for this exact event
         run: |

@@ -7,7 +7,33 @@ from customer_navigation import breadcrumb
 ROOT=Path(__file__).resolve().parents[1]
 BASE='/suits/'
 def model():return json.loads((ROOT/'_data/suit-reference-categories.json').read_text())
-def categories():return model()['categories']
+def categories():
+ """Resolve legacy placements and explicitly approved catalogue relationships.
+
+ ``categoryId`` is a reviewed placement, unlike ``proposedCategoryId``. A future
+ approved reference therefore needs no second hand-maintained page photo list.
+ Held uploads remain held, and malformed/conflicting live placements fail closed.
+ """
+ result=model()['categories'];known={c['id']:c for c in result}
+ source=json.loads((ROOT/'_data/collection-designs.json').read_text())['designs']
+ for record in source:
+  category_id=record.get('categoryId')
+  if category_id is None:continue
+  assert category_id in known, 'A design categoryId must reference a registered category'
+  category=known[category_id]
+  assert record['gender']==category['gender'], 'Design audience and reviewed category must agree'
+  old=[c['id'] for c in result if record['id'] in c['designIds']]
+  assert not old or old==[category_id], 'Conflicting legacy and catalogue category placement'
+  if not record.get('published'):continue
+  permission=record.get('publicationPermission',{})
+  assert record.get('rightsStatus')=='approved' and permission.get('approved') is True and permission.get('evidenceRef'), 'Catalogue placement requires recorded image permission'
+  assert record.get('metadataReviewStatus')=='approved' and not record.get('publicationBlockers'), 'Catalogue placement requires approved visual metadata'
+  assert isinstance(record.get('categoryPlacementEvidence'),str) and record['categoryPlacementEvidence'].strip(), 'Catalogue placement requires evidence'
+  if not old:
+   from media_sorting import verified_publication
+   assert verified_publication(record) is not None, 'New publication needs its verified first-publication timestamp and evidence'
+  if record['id'] not in category['designIds']:category['designIds'].append(record['id'])
+ return result
 def category_by_id():return {c['id']:c for c in categories()}
 def assignment(ident):return next((c for c in categories() if ident in c['designIds']),None)
 def references(category,designs):
@@ -40,21 +66,39 @@ def wrap(route,title,description,body,pending=False,gallery=False):
  if pending:html=html.replace('<main ','<main data-publication-hold ',1)
  return with_offer(html)
 
-def featured_womens_designs(designs):
- """Three source-ordered references; future publications update this projection."""
- from homepage_galleries import collection_items
+def audience_designs(gender,designs,homepage=False):
+ """One source-ordered eligible audience projection, before limiting or paging.
+
+ Existing ``homepagePreview:false`` exclusions remain intact for legacy media.
+ Newly reviewed catalogue relationships follow the owner's permanent projection
+ rule without reviving older excluded photographs or treating uploads as approval.
+ """
+ from build_collections import ordered_designs
+ eligible=set()
+ for category in categories():
+  if category['gender']!=gender:continue
+  for design in references(category,designs):
+   if homepage and category.get('homepagePreview') is False and design.get('categoryId')!=category['id']:continue
+   eligible.add(design['id'])
+ return ordered_designs([design for design in designs if design['id'] in eligible])
+
+def featured_designs(gender,designs):
+ """Prominent audience preview from the same ordered publication authority."""
  from build_collections import picture,design_route,design_name,workmanship_label
  from clothing_categories import reference_enquiry_prompt
  from service_landings import whatsapp_url
- pool={d['id']:d for d in designs};picked=[]
- for row in collection_items('women'):
-  if row['id'] not in picked:picked.append(row['id'])
-  if len(picked)==3:break
- cards=[]
- for n,ident in enumerate(picked):
-  d=pool[ident]
-  cards.append('<article class="suit-design-item"><a class="suit-design-card" href="'+design_route(d)+'" data-design-id="'+ident+'">'+picture(d['images'][0],eager=n==0)+'<div class="suit-category-copy"><h3>'+escape(design_name(d))+'</h3><p class="suit-workmanship">'+escape(workmanship_label(d))+'</p></div></a></article>')
- return ('<section class="women-featured-designs" aria-labelledby="women-featured-title"><h2 id="women-featured-title">Featured Women’s Design References</h2><div class="suit-design-grid">'+''.join(cards)+'</div><p>'+escape(reference_enquiry_prompt())+'</p><p><a class="home-text-link" href="'+escape(whatsapp_url('suits'),quote=True)+'">Contact Us on WhatsApp</a></p></section>') if cards else ''
+ selected=audience_designs(gender,designs)[:3];cards=[]
+ for n,design in enumerate(selected):
+  cards.append('<article class="suit-design-item"><a class="suit-design-card" href="'+design_route(design)+'" data-design-id="'+design['id']+'">'+picture(design['images'][0],eager=n==0)+'<div class="suit-category-copy"><h3>'+escape(design_name(design))+'</h3><p class="suit-workmanship">'+escape(workmanship_label(design))+'</p></div></a></article>')
+ audience="Men’s" if gender=='men' else "Women’s"
+ return ('<section class="'+gender+'-featured-designs suit-featured-designs" aria-labelledby="'+gender+'-featured-title"><h2 id="'+gender+'-featured-title">Featured '+audience+' Design References</h2><div class="suit-design-grid">'+''.join(cards)+'</div><p>'+escape(reference_enquiry_prompt())+'</p><p><a class="home-text-link" href="'+escape(whatsapp_url('suits'),quote=True)+'">Contact Us on WhatsApp</a></p></section>') if cards else ''
+
+def featured_womens_designs(designs):
+ """Compatibility name retained for the existing women's projection."""
+ return featured_designs('women',designs)
+
+def featured_mens_designs(designs):
+ return featured_designs('men',designs)
 
 def landing(gender,designs):
  from build_collections import picture,SIZES
@@ -65,7 +109,7 @@ def landing(gender,designs):
  description="Explore men's custom suit styles with Mr Sewing Fashion in Kigali. Compare single-breasted, double-breasted, three-piece, Kaunda and formalwear references for work, weddings and other occasions." if gender=='men' else "Explore women's tailored suits with Mr Sewing Fashion in Kigali. Compare single-breasted, double-breasted, skirt-suit and three-piece references for professional clothing, ceremonies and personal occasions."
  intro='<header class="suit-intro">'+breadcrumb([('Suits',BASE),(title,None)])+'<h1>'+escape(title)+'</h1><p>'+escape(description)+'</p><p>Choose a style to browse designs, or start a quotation with your own requirements. Each garment is assessed individually.</p>'+request_actions(gender)+'</header>'
  service=facts()['services']['custom-tailoring']
- featured=featured_womens_designs(designs) if gender=='women' else ''
+ featured=featured_designs(gender,designs)
  body=featured+'<p class="suit-landing-estimates">Standard suit estimate: '+escape(service['standardTurnaround'])+'. Express suit estimate: '+escape(service['expressTurnaround'])+'. Assessment, feasibility and the agreed completion date apply.</p><section aria-labelledby="suit-styles-heading"><h2 id="suit-styles-heading">Explore Suit Styles</h2><div class="suit-category-grid">'
  for n,c in enumerate(c for c in categories() if c['gender']==gender):
   refs=references(c,designs);cover=refs[0] if refs else None

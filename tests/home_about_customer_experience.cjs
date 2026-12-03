@@ -13,15 +13,21 @@ if(!axePath){try{axePath=require.resolve('axe-core/axe.min.js')}catch{}}
  const page=await context.newPage();page.on('pageerror',e=>results.errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(BASE)&&r.status()>=400)results.missing.push({url:r.url(),status:r.status()})});
  for(const width of widths){
   await page.setViewportSize({width,height:900});await page.goto(BASE+'/',{waitUntil:'domcontentloaded'});
-  const feature=page.locator('.tailoring-feature-photo');await feature.scrollIntoViewIfNeeded();await feature.locator('img').evaluate(i=>i.decode());
-  assert.equal(await feature.getAttribute('href'),'/services/custom-tailoring/');
-  assert((await feature.locator('img').getAttribute('srcset')).includes('/r4.jpeg'),'original approved photograph remains available through responsive sources');
-  assert(/light.*jacket.*trousers/i.test(await feature.locator('img').getAttribute('alt')),'approved library description replaces separately editable home alt');
-  assert.equal(await feature.locator('img').evaluate(i=>getComputedStyle(i).objectFit),'contain','full original portrait must remain visible');
-  if(width<=760){const box=await feature.locator('img').boundingBox();assert(Math.abs(box.width/box.height-1792/2400)<.02,'mobile uses original portrait proportions');}
-  assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('.tailoring-primary-card').count(),4);
-  assert.equal(await page.locator('[data-moving-gallery]').count(),2);
-  assert.equal(await page.locator('#tailoring-final a[href="/request/?general=1"]').innerText(),'Request a Quotation');
+  const feature=page.locator('.p1-work-card').first();await feature.scrollIntoViewIfNeeded();await feature.locator('img').evaluate(i=>i.decode());
+  const projectSlug=await feature.getAttribute('data-project-id');
+  const project=require('../_data/customer-projects.json').projects.find(item=>item.slug===projectSlug);
+  assert(project?.published&&project.completedWorkEvidence&&project.publicationPermission?.approved===true,'home work preview remains evidence/permission gated');
+  assert.equal(await feature.getAttribute('href'),'/our-work/'+projectSlug+'/');
+  const photo=feature.locator('img');
+  const originals=project.images.map(image=>image.src);
+  const urls=await photo.evaluate(image=>[image.getAttribute('src'),image.getAttribute('srcset')||''].join(' '));
+  assert(originals.some(src=>decodeURIComponent(urls).includes(src)),'original approved project photograph remains available');
+  assert(await photo.getAttribute('alt'),'source photograph retains meaningful alt text');
+  assert.equal(await photo.evaluate(i=>getComputedStyle(i).objectFit),'contain','whole approved work photograph stays visible');
+  assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('.p1-service-card').count(),3);
+  assert.equal(await page.locator('[data-phase-gallery]').count(),1);
+  assert.equal((await page.locator('.hero-actions a').first().innerText()).trim(),'Request a Quotation');
+  assert.deepEqual(await page.locator('main [data-phase-section]').evaluateAll(nodes=>nodes.map(n=>n.dataset.phaseSection)),['hero','clothing','latest-designs','services','onsite','our-work','outfit-inspiration']);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'home overflow '+width);
   if([390,1440].includes(width)){await feature.screenshot({path:path.join(OUT,'feature-'+width+'.png')});await page.screenshot({path:path.join(OUT,'homepage-'+width+'.png'),fullPage:true});}
   results.views.push({page:'Home',width,status:'PASS'});
@@ -37,7 +43,7 @@ if(!axePath){try{axePath=require.resolve('axe-core/axe.min.js')}catch{}}
   const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());assert(!JSON.stringify(schema).match(/foundingDate|"founder"|aggregateRating/));
   const logo=page.locator('.about-company-mark img');await logo.scrollIntoViewIfNeeded();await logo.evaluate(i=>i.decode());assert((await logo.boundingBox()).width<=141,'operating-company logo is subordinate');
   const picker=page.locator('[data-service-picker]');assert.equal(await picker.count(),1);await picker.locator('summary').focus();await page.keyboard.press('Enter');assert(await picker.evaluate(e=>e.open));
-  assert.equal(await picker.locator('a').count(),4);await page.keyboard.press('ArrowDown');assert(await picker.locator('a').first().evaluate(e=>e===document.activeElement));await page.keyboard.press('Escape');assert(!(await picker.evaluate(e=>e.open)));
+  assert.equal(await picker.locator('a').count(),3);await page.keyboard.press('ArrowDown');assert(await picker.locator('a').first().evaluate(e=>e===document.activeElement));await page.keyboard.press('Escape');assert(!(await picker.evaluate(e=>e.open)));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'About overflow '+width);
   if([390,1440].includes(width)){await page.screenshot({path:path.join(OUT,'about-'+width+'.png'),fullPage:true});if(axePath){await page.addScriptTag({path:axePath});const violations=await page.evaluate(async()=>{const r=await axe.run(document.querySelector('main'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}});return r.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))});results.axe.push({page:'About',width,violations});assert.equal(violations.length,0,JSON.stringify(violations));}}
   results.views.push({page:'About',width,status:'PASS'});

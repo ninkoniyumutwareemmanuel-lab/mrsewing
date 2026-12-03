@@ -20,6 +20,14 @@ class ProgressAccessibilityTests(unittest.TestCase):
                                      'class="social-icons" role="group" aria-label="Social media"')
                 expected=expected.replace('class="contact-hero-actions" aria-label="Quick contact options"',
                                           'class="contact-hero-actions" role="group" aria-label="Quick contact options"')
+                if name == '_templates/shared/footer.html':
+                    # Latest owner removes the ordinary Terms navigation item;
+                    # Privacy/Refund and the effective contractual source stay.
+                    term='<li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>'
+                    self.assertEqual(expected.count(term),1)
+                    expected=expected.replace(term,'')
+                    self.assertIn('href="/privacy-policy/"',expected)
+                    self.assertIn('href="/refund-policy/"',expected)
                 self.assertNotEqual(expected,old)
                 self.assertEqual((ROOT/name).read_text(),expected)
 

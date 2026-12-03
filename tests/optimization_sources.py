@@ -14,13 +14,21 @@ BASE='9cb4a07b43322421e05198898977048f64aca749'
 
 class OptimizationSources(unittest.TestCase):
     def test_commercial_legal_ids_and_feature_gates_are_unchanged(self):
-        for name in ['customer-policy-facts','customer-faqs','suit-package-prices',
+        for name in ['customer-policy-facts','suit-package-prices',
                      'tuxedo-package-prices','policy-documents','customer-request-backend','public-api',
                      'shop-products','shop-release','public-content-policy','business','business-hours',
                      'advertising-measurement','meta-pixel']:
             path='_data/'+name+'.json'
             with self.subTest(path=path):
                 self.assertEqual((ROOT/path).read_bytes(),subprocess.check_output(['git','show',BASE+':'+path],cwd=ROOT))
+        # The new information centre may add/reorganize topics; no established
+        # commercial question or answer is editable under this presentation task.
+        path='_data/customer-faqs.json'
+        old=json.loads(subprocess.check_output(['git','show',BASE+':'+path],cwd=ROOT))
+        current=json.loads((ROOT/path).read_text())
+        for ident,record in old['questions'].items():
+            self.assertEqual(current['questions'].get(ident),record,ident)
+        self.assertEqual(current['legacyFragments'],old['legacyFragments'])
 
     def test_authorized_information_changes_preserve_all_other_authorities(self):
         from ia_scope_preservation import assert_information_scope

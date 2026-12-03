@@ -82,11 +82,21 @@ class ServiceInformationCoverage(unittest.TestCase):
             pages[ident] = landings.content(service_map()[ident], hero, suits.page_link)
         for ident, markup in pages.items():
             with self.subTest(service=ident):
-                self.assertEqual(markup.count('data-service-information="' + ident + '"'), 1)
+                self.assertEqual(markup.count('data-service-experience="' + ident + '"'), 1)
                 self.assertIn('Everything you need to know before ordering.', markup)
                 self.assertEqual(len(re.findall(r'<h1\b', markup)), 1)
-                self.assertLess(markup.index('class="service-hero-actions"'), markup.index('class="service-information-sidebar"'))
-                self.assertLess(markup.index('class="service-information-sidebar"'), markup.index('class="service-information-main"'))
+                self.assertLess(markup.index('class="service-hero-actions"'), markup.index('class="mr-service-tools"'))
+                self.assertEqual(markup.count('id="mrServiceInformation"'), 1)
+                self.assertIn('data-service-information-open', markup)
+                self.assertIn('data-service-info-back', markup)
+                self.assertIn('data-service-info-close', markup)
+                self.assertIn('data-service-info-content', markup)
+                self.assertIn('data-service-topic="payments"', markup)
+                if ident in {'custom-tailoring', 'alterations', 'garment-care'}:
+                    self.assertEqual(markup.count('class="mr-service-contact-bar"'), 1)
+                    self.assertEqual(markup.count('data-service-panel-contact'), 1)
+                else:
+                    self.assertIn('class="service-information-main"', markup)
                 self.assertNotIn('class="service-option"', markup)
                 self.assertIn('Request a Quotation', markup)
                 self.assertNotIn('type="file"', markup)

@@ -11,15 +11,28 @@ DOMAIN='https://mrsewingfashion.com'
 NOINDEX={'whatsapp.html','services/custom-tailoring/fabric.html','services/vip/subscription.html','request.html','services/custom-tailoring/design-choice.html','services/custom-tailoring/standard-order.html','services/custom-tailoring/special-order.html','booking.html','booking-adjustment.html','booking-housecall.html','booking-workplace.html','measurement-submission.html','reviews.html','w-doublebreasted.html','w-modernsuits.html','shop.html'}
 # Public browsing destinations explicitly requested for sitemap discovery,7Nov2026.
 # Use shared approved reference/category records; never include request or draft-product routes.
-_reference_model=json.loads((ROOT/'_data/suit-reference-categories.json').read_text())
-_reference_ids={ident for c in _reference_model['categories'] for ident in c['designIds']}
+from suit_references import categories as _approved_reference_categories
+_reference_categories=_approved_reference_categories()
 _design_records=json.loads((ROOT/'_data/collection-designs.json').read_text())['designs']
-_public_reference_routes={ '/collections/designs/'+d['slug']+'/' for d in _design_records if d['published'] and d['id'] in _reference_ids }
+
+def public_reference_relationships(records, categories):
+    """Project SEO from the same reviewed placements used by galleries.
+
+    The category resolver validates permissions/metadata/date evidence before
+    this projection. An upload or proposed category is never a placement.
+    """
+    identifiers={ident for category in categories for ident in category['designIds']}
+    references={'/collections/designs/'+record['slug']+'/' for record in records
+                if record['published'] and record['id'] in identifiers}
+    routes={category['route'] for category in categories if category['designIds']}
+    return references,routes
+
+_public_reference_routes,_public_reference_categories=public_reference_relationships(_design_records,_reference_categories)
 from public_enquiries import approved as _approved_enquiries
 _public_shop_categories={category_route(c) for c in sorted({p['category'] for p in _approved_enquiries()})}
 INDEXABLE_ROUTES = {
     *_public_reference_routes,
-    *[c['route'] for c in _reference_model['categories'] if c['designIds']],
+    *_public_reference_categories,
     *_public_shop_categories,
     '/',
     '/services/custom-tailoring/',
@@ -196,4 +209,10 @@ def finalize(source,path):
         redirect='<meta data-legacy-canonical-redirect http-equiv="refresh" content="0;url='+escape(route,quote=True)+'">'
         if source.count('</head>')!=1:raise ValueError('Expected one head on legacy page: '+rel.name)
         source=source.replace('</head>',redirect+'</head>',1)
+    # One shared contextual mechanism, including dynamically opened request forms.
+    # The legal source/acceptance document stays distinct from protected PDF review.
+    from terms_reader import decorate_contextual_terms
+    source=decorate_contextual_terms(source,path)
+    from service_experience import decorate as service_experience
+    source=service_experience(source,path)
     return '\n'.join(line.rstrip() for line in source.splitlines())+'\n'

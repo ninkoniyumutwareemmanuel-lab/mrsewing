@@ -52,6 +52,10 @@ window.addEventListener('resize',setZoom,{passive:true});
 scroller.addEventListener('scroll',requestPageIndicator,{passive:true});
 dialog.querySelectorAll('img').forEach(image=>image.addEventListener('load',requestPageIndicator,{once:true}));
 function closeReader(){
+ if(window.parent!==window){
+  // The shared contextual owner retains the untouched form and its focus.
+  window.parent.postMessage({type:'mrsewing:terms-reader-close'},location.origin);return;
+ }
  if(dialog.open)dialog.close();
  document.body.classList.remove('terms-popup-open');
  let sameOrigin=false;

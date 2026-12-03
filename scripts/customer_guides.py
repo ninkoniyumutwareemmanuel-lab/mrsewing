@@ -23,7 +23,8 @@ def legacy_fabric_guide():
  return '<section class="guide-collection" aria-labelledby="fabric-references-title"><h2 id="fabric-references-title">Compare Fabric References</h2><p>Compare fabric names and descriptions to find a suitable tailoring option.</p><p class="guide-notice">Exact material, suitability, colours and availability are confirmed with our team.</p><h2>Suit fabric references</h2>'+cards('men',show_images=False)+'<h2>Additional suit fabric references</h2>'+cards('women',show_images=False)+'</section>'
 
 def fabric_guide():
- return (ROOT/'_templates/fabric-showroom-home.html').read_text().replace('/assets/fabric-showroom.js','/assets/fabric-showroom.js?v=recovery-20261125')+information_links('fabric')
+ from fabric_classifications import guide
+ return guide()+(ROOT/'_templates/fabric-showroom-home.html').read_text().replace('/assets/fabric-showroom.js','/assets/fabric-showroom.js?v=recovery-20261125')+information_links('fabric')
 
 def information_links(context):
  """Link to shared conditions instead of repeating them in educational guides."""

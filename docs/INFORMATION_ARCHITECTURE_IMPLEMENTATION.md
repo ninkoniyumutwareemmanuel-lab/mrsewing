@@ -1,3 +1,5 @@
+> 2 December2026 scoped update: sharedservice architecture below remains approved. The prior ordinaryHTMLTermsroot/Shop-reference placement instructions are superseded by `FINAL_CORRECTIONS_IMPLEMENTATION_2026-12-02.md`: exact Main reviewreader, contextual current-agreement fallback until effectivePDF is authorized, explicit private174–176 Backorder quotations and Menfeatured projection. No other commercial/content/engineering authority changed.
+
 # Service information architecture implementation register
 
 Reviewed baseline: `732907ff5bd15429855ec7a55bc1922012928efa`; branch `phase1/customer-journey-repairs`; current owner reference `2026-12-01-01`. The owner’s additions-only image upload `d0117202f27ec5fa219b05ff5a32cae6fbc968c8` is preserved as an ancestor. All106 previously unfinished working files were backed up and verified unchanged during that fast-forward.

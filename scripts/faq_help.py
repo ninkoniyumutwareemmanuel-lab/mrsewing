@@ -56,7 +56,9 @@ def search_data():
  entries=[{'id':id,'question':qs[id]['question'],'topic':t['title'],'url':route(t)+'#'+id,'source':DOMAIN+qs[id].get('source',route(t)+'#'+id),'answer':plain(expand(qs[id]['answer'])),'keywords':t.get('keywords',[])+qs[id].get('keywords',[])} for t in topics for id in t['questions']]
  release=json.loads((ROOT/'_data/customer-release.json').read_text())
  entries.extend(__import__('service_information').search_entries())
- for path in ['/terms-and-conditions/','/refund-policy/','/privacy-policy/','/delivery-and-collection/']:
+ # Terms clauses remain in the shared reader, not an ordinary page directory.
+ # Keep the 131 approved FAQ questions and their contextual legal references.
+ for path in ['/refund-policy/','/privacy-policy/','/delivery-and-collection/']:
   page=release['pages'][path]
   for row in page['sections']:
    entries.append({'id':path.strip('/')+'-'+row['id'],'question':row['title'],'topic':page['title'],'url':path+'#'+row['id'],'source':DOMAIN+path+'#'+row['id'],'answer':plain(expand(' '.join(row['paragraphs']))),'keywords':[]})
@@ -72,7 +74,7 @@ def hub(topics,data):
  out='<section class="faq-intro" aria-labelledby="faq-heading"><p class="home-eyebrow">Mr Sewing help centre</p><h1 id="faq-heading">Welcome to the Mr Sewing Help Centre</h1><p>Find answers about our services, prices and your request.</p></section>'
  out+='<form class="faq-search" id="faq-search" role="search" aria-label="Search all FAQ topics" action="/faq/" method="get"><label for="faq-query">Search every topic and answer</label><div class="faq-search-box">'+icon('search')+'<input type="search" id="faq-query" name="q" placeholder="Search for answers…" autocomplete="off" maxlength="160" aria-controls="faq-results" aria-describedby="faq-search-hint"><button type="button" id="faq-clear" aria-label="Clear FAQ search" hidden>'+icon('close')+'</button></div><p id="faq-search-hint" class="faq-search-hint">Search questions, service topics and practical customer guidance.</p></form><noscript><p>Choose a topic below to browse its answers. Search is available when JavaScript is enabled.</p></noscript>'
  out+='<section id="faq-results" aria-labelledby="faq-results-title" hidden><h2 id="faq-results-title">Search results</h2><p id="faq-search-status" class="faq-search-status" role="status" aria-live="polite" aria-atomic="true"></p><ol class="faq-result-list" id="faq-result-list"></ol><div class="faq-empty" id="faq-empty" hidden><p>No answers match your search. Try another word or ask us about your request.</p>'+contact('a customer enquiry','/faq/')+'</div></section>'
- common=['suit-starting-cost','express-cost','locations']
+ common=['suit-starting-cost','domestic-deposit','flexible-advance','exceptional-payment-deadline','express-cost','tailoring-timing','delivery-arrangements','locations']
  out+='<section class="faq-common" id="faq-common" aria-labelledby="faq-common-title"><h2 id="faq-common-title">Common Questions</h2><ul>'+''.join('<li><a href="/faq/'+catalogue()[3][id]+'/#'+id+'">'+escape(data['questions'][id]['question'])+' <span aria-hidden="true">›</span></a></li>' for id in common)+'</ul></section>'
  out+='<nav class="faq-grid" id="faq-topics" aria-label="FAQ topics">'
  for t in topics:
@@ -86,6 +88,9 @@ def hub(topics,data):
 def topic_content(t,topics,qs):
  path=route(t)
  out='<nav class="faq-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/faq/">All FAQ topics</a><span aria-hidden="true">/</span><span>'+escape(t['title'])+'</span></nav><section class="faq-intro" aria-labelledby="faq-heading"><p class="home-eyebrow">Mr Sewing help centre</p><h1 id="faq-heading">'+escape(t['title'])+' FAQs</h1><p>'+escape(t['description'])+'</p></section><div class="faq-topic-layout"><div class="faq-questions">'
+ jumps=t.get('questionGroups',[])
+ if jumps:
+  out+='<nav class="faq-common faq-topic-jumps" aria-label="Information in this topic"><ul>'+''.join('<li><a href="'+path+'#'+group['question']+'">'+escape(group['title'])+'</a></li>' for group in jumps)+'</ul></nav>'
  for id in t['questions']:
   q=qs[id];out+='<details class="faq-question" id="'+id+'"><summary><h2>'+escape(q['question'])+'</h2></summary><div class="faq-answer" data-faq-source="'+DOMAIN+path+'#'+id+'" data-faq-answer="'+escape(plain(expand(q['answer'])),quote=True)+'">'+expand(q['answer'])+'</div></details>'
  out+='</div><aside class="faq-side"><h2>Your next step.</h2><p>Discuss your needs with the team for an assessment, quotation or confirmation of arrangements.</p>'+contact(t['title'],path)+'<a class="faq-side-link" href="'+t['destination']+'">View related '+('service' if t['destination'].startswith('/services/') else 'information')+' <span aria-hidden="true">↗</span></a><a class="faq-side-link" href="/faq/">All FAQ topics</a></aside></div>'

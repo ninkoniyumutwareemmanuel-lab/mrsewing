@@ -31,26 +31,29 @@ for ident in ['alterations', 'garment-care', 'mobile-fitting', 'vip']:
     assert 'id="customerRequestForm"' not in page, 'landing must not duplicate the form'
     assert 'service-landings.css' in page
     assert 'VIP Subscription' not in page and 'being developed' not in page
-    assert '/terms-and-conditions/current/' in page
+    assert 'data-service-topic="policies"' in page
+    assert '/terms-and-conditions/current/' in __import__('service_experience').topic_content('policies'), 'lazy policy topic must retain contextual effective Terms access'
     assert 'Submit Request' not in header, 'a conversation is not a submission'
     assert not re.search(r'\b[\d,]+\s+RWF\b', page), 'quotation-first public tariff rule'
     rendered_hero = re.search(r'<div class="service-hero-actions">(.*?)</div>', page, re.S)[1]
     assert rendered_hero.count('<a ') == 2
     assert 'href="/request/' + ident + '/"' in rendered_hero
     assert 'Request a Quotation' in rendered_hero and actions['label'] in rendered_hero
-    assert 'class="service-comparison service-category-grid"' in page
+    assert ('class="p1-options-grid"' if ident in {'alterations', 'garment-care'} else 'class="service-comparison service-category-grid"') in page
     assert 'service-assessment' in page and 'service-requirements' in page
     assert 'service-quotation' in page and 'service-process' in page
     assert 'href="' + destination('payments') + '"' in page
-    assert page.count('data-service-information="' + ident + '"') == 1
+    assert page.count('data-service-experience="' + ident + '"') == 1
     assert 'Everything you need to know before ordering.' in page
-    assert 'class="related-service"' in page
+    assert ('data-service-card=' if ident in {'alterations', 'garment-care'} else 'class="related-service"') in page
     assert '/services/repair-and-care/' not in page
     main = re.search(r'<main\b[^>]*>(.*?)</main>', page, re.S)[1]
-    assert not re.search(r'\b(?:35|25|60)%', main), 'full shared surcharge rules belong to the hub'
+    assert len(re.findall(r'\b(?:35|25|60)%', main)) <= 3, 'Only source-backed optional Pricing may disclose approved surcharge rates'
     for key in ['policyMobileMeasurement', 'policyMobileConsultation', 'policyMobileAssistance', 'policyVIP', 'policyCharges', 'policyTransport']:
         if ident == 'mobile-fitting' and key in {'policyMobileMeasurement', 'policyMobileConsultation', 'policyMobileAssistance'}:
             assert public_texts(facts()['texts'])[key] in unescape(page), key + ' service-specific visit conditions must be direct'
+        elif ident in {'alterations','garment-care'} and key in {'policyMobileMeasurement','policyMobileConsultation','policyMobileAssistance','policyVIP','policyCharges'}:
+            assert unescape(page).count(public_texts(facts()['texts'])[key]) <= 1, key + ' optional source-backed On-site/Pricing must not duplicate rules'
         else:
             assert public_texts(facts()['texts'])[key] not in unescape(page), key + ' shared rules must not be repeated in full'
     for anchor, title, text in sections(ident):
@@ -70,7 +73,9 @@ for ident in ['alterations', 'garment-care', 'mobile-fitting', 'vip']:
     if ident == 'garment-care':
         for title in ['Suit Cleaning &amp; Care', 'Clothing Cleaning', 'Pressing &amp; Finishing', 'Special Garment Care']:
             assert '<h3>' + title + '</h3>' in page
-        assert 'Dry Cleaning' not in page and 'dry cleaning' not in page
+        assert 'About dry cleaning' in page
+        assert 'A dry-cleaning service is not confirmed by this guide.' in page
+        assert json.loads((ROOT / '_data/care-information.json').read_text())['dryCleaningConfirmed'] is False
         assert 'An included initial standard cleaning is not charged twice.' in page
 
 for ident in ['alterations', 'garment-care']:

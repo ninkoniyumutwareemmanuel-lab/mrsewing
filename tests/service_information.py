@@ -282,7 +282,8 @@ class ServiceInformationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             information.anchor_link('nonexistent', 'Missing topic')
 
-    def test_service_panels_are_scoped_native_disclosures_with_no_duplicate_policies(self):
+    def test_service_panels_are_scoped_native_disclosures_with_lazy_authoritative_topics(self):
+        from service_experience import topic_model, topic_content
         allowed = {'custom-tailoring','suits','alterations','garment-care','mobile-fitting','vip'}
         full = customer_policies.facts()['texts']['policyDomesticPayment']
         for department in allowed:
@@ -292,13 +293,24 @@ class ServiceInformationTests(unittest.TestCase):
             self.assertEqual(len(parsed.attrs('summary')), 1)
             self.assertNotIn('open', parsed.attrs('details')[0])
             self.assertIn('Everything you need to know before ordering.', markup)
-            self.assertLess(markup.index('service-information-sidebar'), markup.index('service-information-main'))
+            self.assertLess(markup.index('class="mr-service-tools"'), markup.index('class="service-information-main"'))
+            self.assertEqual(len(parsed.attrs('dialog')), 1)
+            self.assertEqual(parsed.attrs('dialog')[0]['id'], 'mrServiceInformation')
+            self.assertEqual(markup.count('data-service-experience="' + department + '"'), 1)
             hrefs = [a['href'] for a in parsed.attrs('a')]
             self.assertIn('/payments/', hrefs)
-            self.assertIn('/terms-and-conditions/current/', hrefs)
-            self.assertIn('/refund-policy/', hrefs)
-            self.assertIn('/privacy-policy/', hrefs)
-            self.assertEqual('/benefits/' in hrefs, department in {'custom-tailoring','suits','garment-care'})
+            # Privacy/Refund/Terms are subdocuments inside the same Policies
+            # panel; effective Terms remains the shared contextual reader.
+            policy_topic = topic_content('policies')
+            self.assertIn('href="/terms-and-conditions/current/"', policy_topic)
+            self.assertIn('href="/refund-policy/" data-service-topic="refund"', policy_topic)
+            self.assertIn('href="/privacy-policy/" data-service-topic="privacy"', policy_topic)
+            self.assertIn('/benefits/', hrefs)
+            topics = {row['id']: row for row in topic_model(department)}
+            self.assertTrue({'payments', 'benefits', 'delivery', 'onsite', 'policies', 'privacy', 'refund', 'faq'} <= topics.keys())
+            self.assertEqual('fabric' in topics, department in {'custom-tailoring', 'suits'})
+            for key, row in topics.items():
+                self.assertEqual(row['asset'], '/assets/service-information/' + key + '.json')
             self.assertNotIn(full, Markup(markup).text())
             self.assertFalse(parsed.attrs('form'))
         with self.assertRaises(ValueError):

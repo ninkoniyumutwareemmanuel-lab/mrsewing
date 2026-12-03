@@ -48,8 +48,18 @@ const results = {layer:'Local Chromium; all external traffic blocked', views:[],
       for (const route of categoryRoutes) {
         await page.goto(BASE + route);
         assert.equal(await page.locator('main h1').count(), 1);
-        assert.equal(await page.locator('main a[href="/request/custom-tailoring/?suit=1"]').count(), ['/mensuits/','/womensuits/'].includes(route) ? 2 : 1, 'gender landings retain hero and service-information quotation actions; style galleries retain one');
-        assert(await page.locator('main a[href="/customer-information/"]').count());
+        const genderLanding=['/mensuits/','/womensuits/'].includes(route);
+        assert.equal(await page.locator('main a[href="/request/custom-tailoring/?suit=1"]:visible').count(), genderLanding ? 2 : 1, 'Visible gender landing actions remain distinct from the unopened information-panel contact action');
+        if(genderLanding){
+          const tools=page.locator('main [data-service-experience="suits"]');assert.equal(await tools.count(),1);
+          const originalURL=page.url();await tools.locator('[data-service-information-open]').click();
+          const panel=page.locator('#mrServiceInformation[open]');await panel.waitFor();
+          await panel.locator('[data-service-info-home] [data-service-topic="payments"]').click();
+          await page.waitForFunction(()=>document.querySelector('#mrServiceInformation [data-service-info-status]')?.hidden===true&&document.querySelector('#mrServiceInformation [data-service-info-article]')?.textContent.includes('70%'));
+          assert.equal(page.url(),originalURL,'Shared information is displayed without leaving the collection');
+          await panel.locator('[data-service-info-close]').click();await panel.waitFor({state:'hidden'});
+          await page.waitForFunction(()=>!history.state?.mrServiceInformation);
+        }else assert(await page.locator('main a[href="/customer-information/"]').count());
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), route + ' at ' + width);
       }
       for (const route of ['/guides/fabrics/', '/guides/fabrics/wool/', '/measurements/', '/about/', '/services/express-tailoring/']) {
@@ -66,7 +76,7 @@ const results = {layer:'Local Chromium; all external traffic blocked', views:[],
         if (route === '/measurements/') assert.equal(await page.locator('.measurement-photo').count(), 11);
       }
       await page.goto(BASE + '/mensuits/');
-      await page.locator('main img').evaluateAll(async images => {for(const image of images)image.loading='eager';await Promise.all(images.map(image=>image.decode()))});
+      for(const image of await page.locator('main img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(n=>n.decode());}
       await page.screenshot({path:path.join(OUT, 'mensuits-' + width + '.png'), fullPage:true});
       results.views.push({width,status:'PASS',categoryRoutes:11,guidesAndSupport:5});
     }

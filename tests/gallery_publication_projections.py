@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from copy import deepcopy
 from html.parser import HTMLParser
 import json
+import re
 from pathlib import Path
 import sys
 import unittest
@@ -21,6 +22,7 @@ import build_journey
 import homepage_galleries
 import project_catalog
 import suit_references
+from media_sorting import newest_first
 
 
 @contextmanager
@@ -132,6 +134,144 @@ class GalleryPublicationProjectionTests(unittest.TestCase):
             work = build_journey.work_page(ordered)
             self.assertLess(work.index('/our-work/' + newest + '/'),
                             work.index('/our-work/' + ordered[1]['slug'] + '/'))
+
+
+    def test_both_audience_landings_feature_ordered_designs_before_style_navigation(self):
+        for gender in ('men', 'women'):
+            with self.subTest(gender=gender):
+                ordered = suit_references.audience_designs(gender, self.designs)
+                html = suit_references.landing(gender, self.designs)
+                start = html.index('class="' + gender + '-featured-designs suit-featured-designs"')
+                end = html.index('</section>', start)
+                section = html[start:end]
+                expected = [design['id'] for design in ordered[:3]]
+                actual = re.findall(r'data-design-id="(MS-\d+)"', section)
+                self.assertEqual(actual, expected)
+                self.assertLess(start, html.index('id="suit-styles-heading"'))
+                self.assertIn('loading="eager" fetchpriority="high"', section)
+                self.assertNotIn('stock availability', section)
+                for category in suit_references.categories():
+                    if category['gender'] == gender:
+                        self.assertIn(category['route'] + '?category=' + gender, html)
+
+    def test_future_approved_catalogue_relationship_projects_without_page_lists(self):
+        source = deepcopy(self.raw_designs)
+        record = next(item for item in source['designs'] if item['id'] == 'MS-152')
+        self.assertFalse(record['published'])
+        category_id = 'men-double-breasted'
+        record.update(published=True, metadataReviewStatus='approved', publicationBlockers=[],
+                      categoryId=category_id, categoryPlacementEvidence='Synthetic approved placement fixture only',
+                      published_at='2026-12-02T10:00:00Z',
+                      published_at_evidence='Synthetic first-publication fixture only')
+        with authority_fixture('collection-designs.json', source):
+            ordered = build_collections.load()[0]
+            self.assertEqual(ordered[0]['id'], record['id'])
+            category = suit_references.assignment(record['id'])
+            self.assertEqual(category['id'], category_id)
+            self.assertEqual(suit_references.references(category, ordered)[0]['id'], record['id'])
+            self.assertEqual(suit_references.audience_designs('men', ordered)[0]['id'], record['id'])
+            self.assertEqual(homepage_galleries.collection_items('men')[0]['id'], record['id'])
+            landing = suit_references.landing('men', ordered)
+            feature = landing[landing.index('class="men-featured-designs'):]
+            self.assertEqual(re.findall(r'data-design-id="(MS-\d+)"', feature)[0], record['id'])
+            self.assertEqual(Cards(build_collections.render('collections.html', 'all', 'Showroom', ordered)).ids[0], record['id'])
+            self.assertIn(build_collections.design_route(record), build_collections.render_design(ordered[0], ordered))
+        # The existing category authority was never edited to create a page-specific list.
+        original = json.loads((ROOT / '_data/suit-reference-categories.json').read_text())
+        self.assertNotIn(record['id'], next(c for c in original['categories'] if c['id'] == category_id)['designIds'])
+
+
+    def test_new_catalogue_publication_requires_verified_first_publication_chronology(self):
+        invalid_dates = [
+            {},
+            {'published_at': '2026-12-02T10:00:00Z'},
+            {'published_at': '2026-12-02T10:00:00Z', 'published_at_evidence': ''},
+            {'published_at': '2026-12-02', 'published_at_evidence': 'Synthetic evidence'},
+            {'mediaDateAdded': '2026-12-02', 'mediaDateBasis': 'verified-upload',
+             'mediaDateEvidence': 'Upload alone does not establish new publication time'},
+        ]
+        for date_fields in invalid_dates:
+            with self.subTest(date_fields=date_fields):
+                source = deepcopy(self.raw_designs)
+                record = next(item for item in source['designs'] if item['id'] == 'MS-152')
+                record.update(published=True, metadataReviewStatus='approved', publicationBlockers=[],
+                              categoryId='men-double-breasted',
+                              categoryPlacementEvidence='Synthetic approved placement fixture only', **date_fields)
+                with authority_fixture('collection-designs.json', source):
+                    with self.assertRaisesRegex(AssertionError, 'verified first-publication timestamp'):
+                        suit_references.categories()
+
+    def test_new_publication_order_precedes_preview_limit_and_keeps_family_views(self):
+        source = deepcopy(self.raw_designs)
+        oldest = self.home_ids['men'][-1]
+        for record in source['designs']:
+            if record['id'] == oldest:
+                record.update(published_at='2026-12-02T10:00:00Z',
+                              published_at_evidence='Synthetic publication fixture only')
+        with authority_fixture('collection-designs.json', source):
+            ordered = build_collections.load()[0]
+            self.assertEqual(suit_references.audience_designs('men', ordered)[0]['id'], oldest)
+            section = suit_references.featured_mens_designs(ordered)
+            self.assertEqual(re.findall(r'data-design-id="(MS-\d+)"', section)[0], oldest)
+            self.assertEqual(len(re.findall(r'data-design-id="(MS-\d+)"', section)), 3)
+            self.assertEqual({r['id']: r['images'] for r in ordered}, {r['id']: r['images'] for r in self.designs})
+
+    def test_catalogue_placement_does_not_turn_proposals_or_held_uploads_into_publication(self):
+        source = deepcopy(self.raw_designs)
+        held = next(record for record in source['designs'] if record['id'] == 'MS-152')
+        held.update(categoryId='men-double-breasted',
+                    categoryPlacementEvidence='Synthetic held placement fixture only')
+        with authority_fixture('collection-designs.json', source):
+            self.assertIsNone(suit_references.assignment(held['id']))
+            self.assertNotIn(held['id'], [r['id'] for r in build_collections.load()[0]])
+        held.pop('categoryId');held.pop('categoryPlacementEvidence')
+        held.update(proposedCategoryId='men-double-breasted', published=True,
+                    metadataReviewStatus='approved', publicationBlockers=[])
+        with authority_fixture('collection-designs.json', source):
+            self.assertIsNone(suit_references.assignment(held['id']))
+            with self.assertRaisesRegex(AssertionError, 'deliberate published category placement'):
+                build_collections.load()
+
+    def test_live_catalogue_placement_rejects_wrong_audience_unknown_conflicts_or_unreviewed_metadata(self):
+        mutations = [
+            {'categoryId': 'unregistered-category'},
+            {'categoryId': 'men-single-breasted'},
+            {'metadataReviewStatus': 'pending'},
+            {'categoryPlacementEvidence': ''},
+            {'rightsStatus': 'restricted'},
+            {'publicationPermission': {'approved': False}},
+        ]
+        for mutation in mutations:
+            with self.subTest(mutation=mutation):
+                source = deepcopy(self.raw_designs)
+                record = next(r for r in source['designs'] if r['id'] == 'MS-174')
+                record.update(mutation)
+                with authority_fixture('collection-designs.json', source):
+                    with self.assertRaises(AssertionError):suit_references.categories()
+
+
+    def test_explicit_future_placement_reaches_home_without_reviving_legacy_exclusions(self):
+        source = deepcopy(self.raw_designs)
+        target = next(record for record in source['designs'] if record['id'] == 'MS-036')
+        target.update(categoryId='men-kaunda',
+                      categoryPlacementEvidence='Synthetic reviewed future placement fixture only',
+                      metadataReviewStatus='approved', publicationBlockers=[])
+        target['publicationPermission'] = {'approved': True, 'evidenceRef': 'Synthetic permission fixture only'}
+        with authority_fixture('collection-designs.json', source):
+            home = list(dict.fromkeys(row['id'] for row in homepage_galleries.collection_items('men')))
+            self.assertIn('MS-036', home)
+            self.assertNotIn('MS-035', home)
+        self.assertNotIn('MS-036', self.home_ids['men'])
+
+    def test_verified_ties_dates_and_edits_remain_stable_before_projection(self):
+        fixtures = [
+            {'id': 'b', 'published_at': '2026-12-02T10:00:00Z', 'published_at_evidence': 'Fixture'},
+            {'id': 'a', 'published_at': '2026-12-02T12:00:00+02:00', 'published_at_evidence': 'Fixture'},
+            {'id': 'unknown-first', 'updated_at': '2099-01-01T10:00:00Z'},
+            {'id': 'unknown-second', 'published_at': '2099-01-01T10:00:00Z', 'published_at_evidence': ''},
+        ]
+        self.assertEqual([r['id'] for r in newest_first(fixtures)],
+                         ['a', 'b', 'unknown-first', 'unknown-second'])
 
 
 if __name__ == '__main__':

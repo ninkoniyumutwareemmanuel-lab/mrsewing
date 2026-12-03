@@ -8,6 +8,7 @@ from site_seo import finalize
 import argparse
 from html import unescape
 from html.parser import HTMLParser
+from urllib.parse import unquote, urlsplit
 from pathlib import Path
 import re
 import struct
@@ -58,10 +59,20 @@ class Section(HTMLParser):
 
 
 def image_size(path):
-    """Read intrinsic PNG/JPEG dimensions without re-encoding or dependencies."""
+    """Read intrinsic PNG/JPEG/WebP dimensions without altering originals."""
     data = path.read_bytes()
     if data[:8] == b'\x89PNG\r\n\x1a\n':
         return struct.unpack('>II', data[16:24])
+    if data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+        kind = data[12:16]
+        if kind == b'VP8X' and len(data) >= 30:
+            return 1 + int.from_bytes(data[24:27], 'little'), 1 + int.from_bytes(data[27:30], 'little')
+        if kind == b'VP8L' and len(data) >= 25 and data[20] == 0x2f:
+            bits = int.from_bytes(data[21:25], 'little')
+            return (bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1
+        if kind == b'VP8 ' and len(data) >= 30 and data[23:26] == b'\x9d\x01\x2a':
+            return int.from_bytes(data[26:28], 'little') & 0x3fff, int.from_bytes(data[28:30], 'little') & 0x3fff
+        raise ValueError(f'Unsupported WebP dimensions: {path.name}')
     if data[:2] != b'\xff\xd8':
         raise ValueError(f'Expected PNG or JPEG: {path.name}')
     pos = 2
@@ -86,7 +97,10 @@ def reserve_image_space(match):
     src = re.search(r'\bsrc="([^"]+)"', tag)
     if not src:
         raise ValueError('Homepage image needs an explicit src')
-    path = ROOT / unescape(src[1]).lstrip('/')
+    image_url = urlsplit(unescape(src[1]))
+    if image_url.scheme or image_url.netloc:
+        raise ValueError('Homepage image must use a local asset URL')
+    path = ROOT / unquote(image_url.path).lstrip('/')
     if not path.resolve().is_relative_to(ROOT):
         raise ValueError('Image must belong to this repository')
     if not path.is_file():
@@ -103,68 +117,29 @@ def render():
     template = (ROOT / '_templates/homepage.html').read_text().replace('{{agent_discovery}}', DISCOVERY_LINKS)
     from homepage_content import render_sections
     from homepage_metadata import render_head
-    homepage_sections = render_sections()
+    from phase_one_presentation import styletext
+    from custom_tailoring import component
+    sections = render_sections()
     template = template.replace('{{head_metadata}}', render_head())
-    for retired_section in ('customers',):
-        template = template.replace('{{'+retired_section+'}}', '')
-    styles = []
-    for key in ('header', 'hero', 'services', 'information', 'process', 'benefits', 'options', 'programs', 'final', 'contact', 'footer'):
-        if key in homepage_sections:
-            filename = '_data/homepage-content.json'
-            source = ''
-            markup = homepage_sections[key]
-        else:
-            filename, tag, identifier = SECTIONS[key]
-            source = (ROOT / filename).read_text()
-            parser = Section(source, tag, identifier)
-            parser.feed(source)
-            if parser.markup is None:
-                raise ValueError(f'Missing homepage section: {filename}')
-            markup = parser.markup
-        if key in ('header', 'footer'):
-            # Same authoritative header/footer expansion as every generated page.
-            from custom_tailoring import component
-            markup = component(key, '/')
-        if key == 'contact':
-            from homepage_content import support
-            markup = support(markup)
-        if key == 'footer':
-            markup = markup.replace('2026 Mr Sewing Fashion. All Rights Reserved.', '2026 NINKONIYUMUTWARE NEXUS LTD. All Rights Reserved.')
-        if key == 'header':
-            markup = markup.replace('<a href="/">Home</a>', '<a href="/" aria-current="page" class="active">Home</a>', 1)
-        if re.search(r'<(?:head|meta|link|script|style)\b', markup, re.I):
-            raise ValueError(f'Unexpected document metadata/script in section: {filename}')
+    for key,markup in sections.items():
+        # The initial photography stays server rendered; enhancement never
+        # reconstructs it or demotes loading priority.
         markup = re.sub(r'<img\b[^>]*>', reserve_image_space, markup)
-        if key != 'header':
-            markup = re.sub(r'<img\b(?![^>]*\bloading=)', '<img loading="lazy"', markup)
-        markup = delivery(markup, key)
-        template = template.replace('{{' + key + '}}', markup)
-        section_styles = re.findall(r'<style[^>]*>(.*?)</style>', source, re.S)
-        styles.extend(section_styles)
-    from content_offers import render as offers
-    template = template.replace('{{content_offers}}', offers('H01'))
-    from payment_methods import payment_methods
-    template=template.replace('{{payment_methods}}','<section id="payment-methods" class="home-section home-payments"><div class="home-shell"><div class="section-heading centered"><p class="home-eyebrow">Pay with confidence</p><h2>Payment Methods</h2><p>We accept Mobile Money, Bank Transfer and Cryptocurrency. Our team provides payment instructions after reviewing your request.</p></div>'+payment_methods()+'</div></section>')
-    styles.append((ROOT/'_templates/payment-methods.css').read_text())
-    from homepage_galleries import suit_section,moments_gallery,recent_work
-    template=template.replace('{{suit_collections}}',suit_section()).replace('{{moments_gallery}}',moments_gallery())
-    template=template.replace('{{recent_work}}',recent_work())
-    styles.append((ROOT/'_templates/homepage-galleries.css').read_text())
-    styles.append((ROOT/'_templates/homepage-tailoring.css').read_text())
-    styles.append(RESOURCE_CSS)
-    styles.append(shared.site_css())
-    styles.append((ROOT/'_templates/homepage-motion.css').read_text())
-    styles.append((ROOT/'_templates/homepage-phase1.css').read_text())
-    styles.append((ROOT/'_templates/homepage-architecture.css').read_text())
-    template = template.replace('{{hero_preloads}}', hero_preloads(homepage_sections['hero']))
-    template = template.replace('{{section_styles}}', '\n'.join(styles))
-    if re.search(r'{{\w+}}', template):
-        raise ValueError('Unexpanded homepage template placeholder')
+        template = template.replace('{{'+key+'}}', delivery(markup,key))
+    for key in ('header','footer'):
+        markup=component(key,'/' if key=='header' else None)
+        markup=re.sub(r'<img\b[^>]*>',reserve_image_space,markup)
+        template=template.replace('{{'+key+'}}',delivery(markup,key))
+    styles=[shared.site_css(),RESOURCE_CSS,(ROOT/'_templates/homepage-phase1.css').read_text(),
+            (ROOT/'_templates/homepage-tailoring.css').read_text(),
+            (ROOT/'_templates/homepage-motion.css').read_text(),styletext()]
+    template=template.replace('{{hero_preloads}}',hero_preloads(sections['hero']))
+    template=template.replace('{{section_styles}}','\n'.join(styles))
+    if re.search(r'{{\w+}}',template):raise ValueError('Unexpanded Phase One homepage placeholder')
     if HOMEPAGE_VISUAL_REVIEW:
         from homepage_preview import disconnect
-        template = disconnect(template)
-    template = '\n'.join(line.rstrip() for line in template.splitlines()) + '\n'
-    return '<!-- Generated by scripts/build_homepage.py; edit the template or source sections. -->\n<!-- Icons: Font Awesome Free 6.4.0, CC BY 4.0, Fonticons Inc.; assets/fontawesome-LICENSE.txt -->\n' + template
+        template=disconnect(template)
+    return '<!-- Generated by scripts/build_homepage.py; edit approved shared Phase One sources. -->\n'+'\n'.join(line.rstrip() for line in template.splitlines())+'\n'
 
 
 def main():
@@ -173,7 +148,7 @@ def main():
     args = parser.parse_args()
     output = finalize(render(), ROOT/'index.html')
     destination = ROOT / 'index.html'
-    navigation = (shared.menu_script() + (ROOT/'_templates/homepage-preview.js').read_text() if HOMEPAGE_VISUAL_REVIEW else shared.menu_script() + (ROOT/'_templates/homepage-corrective.js').read_text() + (ROOT/'_templates/order-carousel.js').read_text() + (ROOT/'_templates/homepage-galleries.js').read_text())
+    navigation = (shared.menu_script() + (ROOT/'_templates/homepage-preview.js').read_text() if HOMEPAGE_VISUAL_REVIEW else shared.menu_script() + (ROOT/'_templates/homepage-corrective.js').read_text() + (ROOT/'_templates/order-carousel.js').read_text() + (ROOT/'_templates/homepage-galleries.js').read_text() + (ROOT/'_templates/phase-one-pages.js').read_text())
     navigation_path = ROOT / 'assets/homepage.js'
     if args.check:
         if navigation_path.read_text() != navigation:

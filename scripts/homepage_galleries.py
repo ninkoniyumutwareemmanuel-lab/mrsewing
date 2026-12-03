@@ -4,15 +4,13 @@ import math,re
 
 def collection_items(gender):
  from build_collections import load
- from suit_references import categories,references,model
+ from suit_references import categories,audience_designs,model
  designs=load()[0];labels=model()['references'];items=[];seen=set();eligible={}
  for category in categories():
-  if category['gender']!=gender or category.get('homepagePreview') is False:continue
-  for design in references(category,designs):
-   eligible.setdefault(design['id'],category['title'])
- # Maintain the one source-driven verified-date order across categories. Photos within a design remain grouped.
- for design in designs:
-  if design['id'] not in eligible:continue
+  if category['gender']!=gender:continue
+  for ident in category['designIds']:eligible.setdefault(ident,category['title'])
+ # Shared publication order precedes the full-family photo projection.
+ for design in audience_designs(gender,designs,homepage=True):
   for photo in design['images']:
    if photo['src'] in seen:continue
    seen.add(photo['src']);items.append({'id':design['id'],'photo':photo,'caption':labels.get(design['id'],{}).get('label') or design['name'],'category':eligible[design['id']],'kind':'design'})

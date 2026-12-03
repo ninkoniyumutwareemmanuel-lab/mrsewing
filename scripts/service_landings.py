@@ -85,6 +85,8 @@ def content(service, hero, link):
     from service_information import destination, service_layout
 
     ident = service['id']
+    if ident in {'alterations', 'garment-care'}:
+        return principal_content(service, hero, link)
     record = configuration()[ident]
     cover, updated = re.subn(r'(<div class="service-hero-actions">).*?(</div>)', lambda match: match[1] + _actions(ident, link) + match[2], hero(ident), count=1, flags=re.S)
     if updated != 1:
@@ -123,3 +125,57 @@ def content(service, hero, link):
     body += faq_section(record['faqIds'], record['faqTitle'], 'service-faqs-' + ident)
     body += _section('Discuss Your Request', _paragraph('Share your requirements with our team or open the service request form for review.') + '<div class="service-contact-actions">' + _actions(ident, link) + '</div>' + '<p class="service-small">Opening WhatsApp lets you review and send a message. An enquiry does not confirm an accepted order or appointment.</p>' + '<p class="service-policy-links"><a href="/faq/">FAQs</a><a href="/terms-and-conditions/current/">Current Terms &amp; Conditions</a><a href="/refund-policy/">Refunds &amp; Cancellations</a><a href="/privacy-policy/">Privacy Policy</a></p>', 'service-enquiry')
     return '<div class="service-overview service-homepage">' + cover + service_layout(ident, body) + '</div>'
+
+
+def principal_content(service, hero, link):
+    """Approved Phase One simple layouts; the existing request contracts stay intact."""
+    from customer_policies import facts
+    from public_content import public_texts
+    from service_experience import service_tools, onsite, pricing
+    from phase_one_presentation import section, service_cards, our_work, outfit_inspiration
+    from service_homepages import faq_section, page_link
+
+    ident = service['id']
+    record = configuration()[ident]
+    cover, changed = re.subn(r'(<div class="service-hero-actions">).*?(</div>)', lambda match: match[1] + _actions(ident, link) + match[2], hero(ident), count=1, flags=re.S)
+    if changed != 1:
+        raise ValueError('Principal service hero needs its existing action container')
+    cover = cover.replace('<section class="service-hero"', '<section data-phase-section="hero" class="service-hero"', 1)
+    categories = '<div class="p1-options-grid">' + ''.join('<article><h3>' + escape(row['title']) + '</h3>' + _paragraph(row['description']) + '</article>' for row in record['categories']) + '</div>'
+    process = '<ol class="p1-process">' + ''.join('<li><h3>' + escape(row['title']) + '</h3>' + _paragraph(row['description']) + '</li>' for row in record['steps']) + '</ol>'
+    requirements = _paragraph(record['requirementsIntro']) + '<ul class="p1-compact-list">' + ''.join('<li>' + escape(value) + '</li>' for value in record['requirements']) + '</ul>'
+    receipt = '<span id="service-garment-receipt" class="service-anchor" aria-hidden="true"></span>' + _paragraph(record['receipt']) + '<div class="p1-handover"><h3>' + escape(record['handoverTitle']) + '</h3>' + _paragraph(record['handover']) + '</div><p>' + page_link('/delivery-and-collection/', 'Shipping & Delivery') + '</p>'
+    policy = facts()
+    timing_record = policy['services'][ident]
+    timing = '<span id="service-info-timing" class="service-anchor" aria-hidden="true"></span><div class="p1-timing"><article><h3>Standard service estimate</h3><strong>' + escape(timing_record['standardTurnaround']) + '</strong></article><article><h3>Express service estimate</h3><strong>' + escape(timing_record['expressTurnaround']) + '</strong></article></div>'
+    timing += _paragraph(public_texts(policy['texts'])[timing_record['timingTextKey']]) + '<p>' + page_link('/payments/', 'Payments & Express Service') + '</p>'
+    combined = combined_card(ident)
+    combined += '<details class="p1-inline-faq"><summary>' + escape(record['faqTitle']) + '</summary>' + faq_section(record['faqIds'], record['faqTitle'], 'service-faqs-' + ident) + '</details>'
+    if ident == 'garment-care':
+        combined += '<p class="service-small">For included suit-cleaning eligibility, ' + page_link('/benefits/', 'read Offers, Discounts & Benefits') + '. An included initial standard cleaning is not charged twice.</p>'
+
+    body = '<div class="phase-one-page p1-principal-service service-overview" data-principal-service="' + ident + '">' + cover
+    if ident == 'alterations':
+        body += section('how-it-works', 'How It Works', process + '<details class="p1-inline-faq"><summary>Alteration and repair options</summary>' + categories + '</details>', record['scopeIntro'])
+        body += section('garment-assessment', 'Garment Assessment', '<span id="service-assessment" class="service-anchor" aria-hidden="true"></span>' + _paragraph(record['assessment']))
+        body += section('collection-dropoff', 'Collection & Drop-off', receipt)
+        fittings = '<span id="service-requirements" class="service-anchor" aria-hidden="true"></span>' + requirements + '<p>' + page_link('/measurements/', 'Measurement Guide') + ' · ' + page_link('/terms-and-conditions/current/', 'Read Terms & Conditions') + '</p>'
+        body += section('measurements-fittings', 'Measurements & Fittings', fittings)
+    else:
+        educational = '<details class="p1-inline-faq"><summary>About dry cleaning</summary><p>Dry cleaning is a specialist process that uses a cleaning solvent rather than water as its main cleaning medium. Ask the team whether that process or another care arrangement is available and suitable for your garment. A dry-cleaning service is not confirmed by this guide.</p></details>'
+        body += section('garment-care-services', 'Garment Care Services', categories + educational, record['scopeIntro'])
+        body += section('how-to-request', 'How to Request', process + '<details class="p1-inline-faq"><summary>Prepare your care request</summary>' + requirements + '</details>')
+        body += section('collection-dropoff', 'Collection & Drop-off', receipt)
+        body += section('garment-assessment', 'Garment Assessment', '<span id="service-assessment" class="service-anchor" aria-hidden="true"></span>' + _paragraph(record['assessment']))
+    body += section('standard-express', 'Standard & Express', timing)
+    body += '<span id="service-quotation" class="service-anchor" aria-hidden="true"></span>' + pricing(ident)
+    body += section('combined-arrangements', 'Alterations Alone or Combined Cleaning' if ident == 'alterations' else 'Cleaning Alone or Combined Alterations', combined)
+    body += onsite(ident) + service_cards(exclude=ident, ident='other-services', title='Our Other Services') + our_work() + outfit_inspiration()
+    body += '<span id="service-process" class="service-anchor" aria-hidden="true"></span><span id="service-handover" class="service-anchor" aria-hidden="true"></span><span id="service-enquiry" class="service-anchor" aria-hidden="true"></span>'
+    from customer_policies import sections as legacy_sections
+    for anchor, _title, _text in legacy_sections(ident):
+        if 'id="service-info-' + anchor + '"' not in body:
+            body += '<span id="service-info-' + escape(anchor, quote=True) + '" class="service-anchor" aria-hidden="true"></span>'
+    body += '<span id="service-requirements" class="service-anchor" aria-hidden="true"></span>' if ident == 'garment-care' else ''
+    body += '</div>' + service_tools(ident)
+    return body

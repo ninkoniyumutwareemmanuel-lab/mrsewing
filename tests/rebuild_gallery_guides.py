@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Private rebuild source contracts; render in memory without generating pages."""
 from html.parser import HTMLParser
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -78,10 +79,10 @@ class GalleryGuideContracts(unittest.TestCase):
             self.assertTrue(any('/special-order/?category=' in url for url in document.links))
             for route in ('/guides/fabrics/', '/measurements/', '/customer-information/'):
                 self.assertIn(route, document.links)
-            # The owner-approved top service panel links directly to each shared
-            # destination. Existing style-gallery compatibility signposts remain.
+            # Phase One upgrades the shared panel to in-page topic navigation.
+            # Its real dedicated-URL fallbacks remain, as do style signposts.
             shared_routes = (('/services/mobile-fitting/', '/payments/')
-                             if 'data-service-information=' in source
+                             if 'data-service-experience=' in source
                              else ('/customer-information/#on-site', '/customer-information/#payments'))
             for route in shared_routes:
                 self.assertIn(route, document.links)
@@ -93,9 +94,24 @@ class GalleryGuideContracts(unittest.TestCase):
         self.assertEqual(len(catalogue['patterns']), 17)
         colours = json.loads((ROOT / '_data/fabric-colours.json').read_text())['colours']
         self.assertEqual(len(colours), 50)
-        for source in [customer_guides.fabric_guide()] + [fabric_collections.detail_template(c['id']) for c in catalogue['collections']]:
+        guide = customer_guides.fabric_guide()
+        from fabric_classifications import catalogue as evaluation_catalogue, START, END
+        from prepare_release_candidate import without_fabric_evaluation
+        self.assertEqual(guide.count(START), 1)
+        self.assertEqual(guide.count(END), 1)
+        self.assertNotIn('<img ', without_fabric_evaluation(guide),
+                         'Ordinary collection cards must not imply verified fabric stock photos')
+        illustrations = evaluation_catalogue()['illustrations']
+        self.assertEqual(guide.count('<img '), len(illustrations))
+        for image in illustrations:
+            self.assertIn('src="' + image['src'] + '"', guide)
+            self.assertIn('illustration', image['alt'])
+            self.assertIn('not a verified supplier sample', image['caption'])
+            self.assertEqual(hashlib.sha256((ROOT / image['src'].lstrip('/')).read_bytes()).hexdigest(), image['sha256'])
+        for source in [guide] + [fabric_collections.detail_template(c['id']) for c in catalogue['collections']]:
             self.assertIn('/customer-information/#payments', Document(source).links)
-            self.assertNotIn('<img ', source, 'No verified representative collection photograph has been recorded')
+            if source != guide:
+                self.assertNotIn('<img ', source, 'No verified representative collection photograph has been recorded')
         illustrations = customer_guides.measurements()
         self.assertEqual(illustrations.count('class="measurement-photo"'), 11)
         self.assertIn('/customer-information/#on-site', Document(illustrations).links)
