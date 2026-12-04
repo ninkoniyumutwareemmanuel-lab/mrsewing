@@ -100,7 +100,7 @@
     },
     {
       "id": "on-site",
-      "title": "Visits & Mobile Assistance",
+      "title": "On-site Service",
       "policyKeys": [
         "policyMobileMeasurement",
         "policyMobileConsultation",
@@ -112,7 +112,7 @@
       "links": [
         [
           "/services/mobile-fitting/",
-          "Read Visits & Mobile Assistance"
+          "Read On-site Service"
         ]
       ],
       "destination": "/services/mobile-fitting/",
@@ -318,7 +318,7 @@
     },
     {
       "topic": "on-site",
-      "label": "Visits & Mobile Assistance",
+      "label": "On-site Service",
       "services": [
         "custom-tailoring",
         "suits",

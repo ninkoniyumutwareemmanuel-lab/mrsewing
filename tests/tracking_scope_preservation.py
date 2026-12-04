@@ -34,16 +34,93 @@ def block(source, start, end):
     return source[first:source.index(end, first)]
 
 
+def assert_universal_measurement_extension(case):
+    """Permit only the explicitly approved in-page adapters over Phase One."""
+    baseline = '6425ad0efee8cff6e40f8d140c344c03634bea92'
+    def prior(name):
+        return subprocess.check_output(['git', 'show', baseline + ':' + name], cwd=ROOT, text=True)
+    name = '_templates/enquiry-measurement.js'
+    expected = prior(name)
+    changes = [
+        ('function providerAccepted(form,kind,service){', 'function providerAccepted(form,kind,service,options={}){'),
+        ("  if(!form||form.id!=='customerRequestForm'||!kinds.has(kind)||!services.has(service))return false;",
+         "  const universal=form?.matches?.('form[data-universal-quotation-form]')===true;\n  if(!form||(form.id!=='customerRequestForm'&&!universal)||!kinds.has(kind)||!services.has(service))return false;"),
+        ("...(window.top!==window?{embedded:true}:{})}", "...(window.top!==window?{embedded:true}:{}),...(universal&&options.inline===true?{inline:true}:{})}"),
+    ]
+    for before, after in changes:
+        case.assertEqual(expected.count(before), 1, before)
+        expected = expected.replace(before, after)
+    source = (ROOT / name).read_text()
+    case.assertEqual(source, expected, name)
+    # The event is a bounded acceptance signal, never customer/form content.
+    detail = "{eventId,kind,service,outcome:'provider_accepted',...(window.top!==window?{embedded:true}:{}),...(universal&&options.inline===true?{inline:true}:{})}"
+    case.assertIn("emit('mrsewing:enquiry-accepted'," + detail + ')', source)
+    case.assertNotRegex(detail, r'address|phone|email|requirements|amount|reference|FormData')
+    name = '_templates/customer-tracking.js'
+    expected = prior(name)
+    changes = [
+        ('form[data-quotation-form]', 'form[data-quotation-form],[data-quotation-private]'),
+        ('if(signal(value)&&!d.embedded)handoffAccepted(value);', 'if(signal(value)&&!d.embedded&&!d.inline)handoffAccepted(value);'),
+        (' function receiptState(){',
+         " // In-page quotations retain the same consented queue and private-document\n // transport guard. Closing a sensitive panel can retry delivery, but never\n // bypass URL/referrer, consent, withdrawal, event-ID or duplicate checks.\n window.addEventListener('mrsewing:quotation-safe-view',()=>{if(!privateDocument())flush();});\n function receiptState(){"),
+    ]
+    for before, after in changes:
+        case.assertEqual(expected.count(before), 1, before)
+        expected = expected.replace(before, after)
+    case.assertEqual((ROOT / name).read_text(), expected, name)
+    case.assertIn("()=>{if(!privateDocument())flush();}", expected)
+    # New marked controls skip the old popup; every unmarked legacy path stays.
+    name = '_templates/customer-interactions.js'
+    expected = prior(name)
+    before = "   let url;try{url=new URL(link.href,location.href);}catch{return;}"
+    after = "   if(link.matches('[data-quotation-open],[data-quotation-design],[data-quotation-view]'))return;\n" + before
+    case.assertEqual(expected.count(before), 1)
+    case.assertEqual((ROOT / name).read_text(), expected.replace(before, after), name)
+    # A new configurator action must not also acquire the old selection
+    # handler or have its explicit Request This Design label overwritten.
+    name = '_templates/design-selections.js'
+    expected = prior(name)
+    before = "document.querySelectorAll('[data-select-design]')"
+    case.assertEqual(expected.count(before), 2)
+    expected = expected.replace(before, "document.querySelectorAll('[data-select-design]:not([data-quotation-design])')")
+    before = 'if(button){button.dataset.selectDesign=d.id;'
+    case.assertEqual(expected.count(before), 1)
+    expected = expected.replace(before, "if(button&&!button.hasAttribute('data-quotation-design')){button.dataset.selectDesign=d.id;")
+    case.assertEqual((ROOT / name).read_text(), expected, name)
+
+
+def assert_finite_public_reporting_routes(case):
+    """Only source-published category/FAQ identities extend the safe route set."""
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    from tracking_reporting import public_referrer_paths, reporting_config
+    advertising = json.loads((ROOT / '_data/advertising-measurement.json').read_text())
+    # The stored authority, identifiers and original allowlist stay frozen;
+    # generated configuration may only append the finite new public routes.
+    original_paths = advertising['publicReferrerPaths']
+    config = json.loads((ROOT / '_data/universal-service-configuration.json').read_text())
+    categories = [row['route'] for row in config['categories']]
+    faq = json.loads((ROOT / '_data/customer-faqs.json').read_text())
+    topics = ['/faq/' + row['slug'] + '/' for row in faq['topics'] if row.get('published', True)]
+    expected = list(dict.fromkeys([*original_paths, *categories, *topics]))
+    case.assertEqual(public_referrer_paths(original_paths), expected)
+    case.assertEqual(len(categories), 9)
+    case.assertEqual(len(topics), 21)
+    for route in set(expected) - set(original_paths):
+        case.assertRegex(route, r'^/(?:clothing/[a-z-]+|uniforms-group-orders|faq/[a-z-]+)/$')
+        case.assertNotRegex(route, r'\?|#|^/(?:request|booking|payment|staff|shop)(?:/|$)')
+    reporting = reporting_config()
+    case.assertEqual(reporting['services']['mobile-fitting'], 'On-site Service')
+    for category in config['categories']:
+        if category['route'].startswith('/clothing/'):
+            case.assertEqual(reporting['pages'][category['route']]['id'], category['id'])
+            case.assertEqual(reporting['pages'][category['route']]['service'], 'custom-tailoring')
+
+
 def assert_tracking_authorities_preserved(case):
     for name in AUTHORITIES:
         case.assertEqual((ROOT / name).read_bytes(), original(name), name)
-    # The only integration-signal addition identifies embedded same-origin
-    # journeys, preventing the new standalone acknowledgement navigation there.
-    name='_templates/enquiry-measurement.js'
-    old=original(name).decode()
-    expected=old.replace("{eventId,kind,service,outcome:'provider_accepted'}", "{eventId,kind,service,outcome:'provider_accepted',...(window.top!==window?{embedded:true}:{})}")
-    case.assertNotEqual(expected,old)
-    case.assertEqual((ROOT/name).read_text(),expected,name)
+    assert_universal_measurement_extension(case)
+    assert_finite_public_reporting_routes(case)
     # CONTENT004–007 moves recorded programme values into the existing facts
     # authority. All pre-existing facts and effective Terms stay identical;
     # only the new, shared programme placeholders may replace release prose.
@@ -83,7 +160,10 @@ def assert_tracking_authorities_preserved(case):
         (' function googleDebugMarker(', ' function safeURL('),
         (' function safeURL(', ' function canTrack('),
     ):
-        case.assertEqual(block(source, start, end), block(before, start, end), start)
+        expected = block(before, start, end)
+        if start == ' function privateDocument(':
+            expected = expected.replace('form[data-quotation-form]', 'form[data-quotation-form],[data-quotation-private]')
+        case.assertEqual(block(source, start, end), expected, start)
     case.assertEqual(block(source,' function minimal(',' const successEvents='),block(before,' function minimal(',' function deliver('),'unchanged minimal event sanitizer')
     validation="  const d=e.detail;if(d?.outcome!=='provider_accepted'||!['quotation','consultation','product'].includes(d.kind)||!allowedServices.has(d.service))return;"
     case.assertIn(validation,source)

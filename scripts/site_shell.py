@@ -2,8 +2,7 @@
 
 Navigation presentation belongs to site-shell.json. Contacts/social/location,
 hours, service/action labels and guides retain their existing source owners.
-The Suits link deliberately uses the current useful category section until the
-independent information hub is reviewed. The combined service uses its existing
+Suits remains a clothing category beside the four independent services. The combined service uses its existing
 WhatsApp enquiry, not a fictitious new form or unpublished page.
 """
 from html import escape

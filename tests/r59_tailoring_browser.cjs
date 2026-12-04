@@ -1,4 +1,4 @@
-/* Current Phase One browser QA; all external traffic and real writes blocked.
+/* Current Phase Two browser QA; four independent principal services; all external traffic and real writes blocked.
  * Prior R59 video/two-row layout snapshots are superseded by the approved
  * photo-led seven-section Home. Media publication gates remain separate tests. */
 'use strict';
@@ -6,7 +6,7 @@ const {chromium}=(()=>{if(process.env.PLAYWRIGHT_MODULE)return require(process.e
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const base=process.env.REVIEW_BASE_URL||'http://127.0.0.1:8020',dest=process.env.REVIEW_ARTIFACTS||'artifacts/r59-browser';
 const shell=require('../_data/site-shell.json'),labels=require('../_data/customer-interface-labels.json');
-assert.deepEqual(shell.serviceNavigation,['custom-tailoring','alterations','garment-care'],'exact approved principal services');
+assert.deepEqual(shell.serviceNavigation,['custom-tailoring','alterations','garment-care','mobile-fitting'],'exact approved principal services');
 const report={scope:'Local Chromium; external requests and real customer submissions blocked',views:[],checks:[],errors:[],realSubmissions:false,realProviderReceipt:'NOT TESTED'};
 (async()=>{fs.mkdirSync(dest,{recursive:true});const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_BINARY?{executablePath:process.env.CHROMIUM_BINARY}:{}),args:['--no-sandbox']});
 try{
@@ -18,7 +18,7 @@ try{
   assert.equal((await page.locator('h1').innerText()).trim(),'Tailored to Your Style');
   assert.deepEqual(await page.locator('main [data-phase-section]').evaluateAll(nodes=>nodes.map(n=>n.dataset.phaseSection)),['hero','clothing','latest-designs','services','onsite','our-work','outfit-inspiration']);
   assert.equal(await page.locator('main video').count(),0,'new photo-led Home does not introduce unrelated video sections');
-  assert.equal(await page.locator('.p1-service-card').count(),3);
+  assert.equal(await page.locator('.p1-service-card').count(),4);
   assert.equal(await page.locator('.p1-service-primary[href="/services/custom-tailoring/"]').count(),1);
   assert.equal(await page.locator('[data-clothing-card]').count(),4);
   assert.deepEqual(await page.locator('.p1-latest-card').evaluateAll(cards=>cards.slice(0,3).map(card=>card.dataset.designId)),['MS-174','MS-175','MS-176']);
@@ -31,7 +31,7 @@ try{
   assert.equal(await page.locator('.homepage-footer a[href*="terms-and-conditions"]').count(),0,'Terms is contextual, not ordinary navigation');
   for(const href of ['/privacy-policy/','/refund-policy/'])assert(await page.locator('.homepage-footer a[href="'+href+'"]').count()>0);
   const menu=page.locator('#home-navigation .services-dropdown'),disclosure=menu.locator('details');
-  assert.equal(await menu.locator('a').count(),3);
+  assert.equal(await menu.locator('a').count(),4);
   for(const [index,key]of shell.serviceNavigation.entries()){
    assert.equal((await menu.locator('a').nth(index).textContent()).trim(),shell.destinations[key].navLabel||labels.services[shell.destinations[key].serviceId]);
    assert.equal(await menu.locator('a').nth(index).getAttribute('href'),shell.destinations[key].href);
@@ -50,11 +50,9 @@ try{
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Home no horizontal overflow '+width);
   if([390,1440].includes(width))await page.screenshot({path:path.join(dest,'homepage-'+width+'.png'),fullPage:true});
   if(width===390){
-   await page.locator('.hero-actions a[href="/services/custom-tailoring/special-order/"]').click();await page.locator('#mrCustomerFormPopup').waitFor({state:'visible'});
-   const quote=page.frameLocator('#mrCustomerFormFrame');await quote.locator('#customerRequestForm').waitFor();
-   assert.equal(await quote.locator('#customerRequestForm').getAttribute('data-kind'),'quotation');assert.equal(await quote.locator('#requestConsent').isChecked(),false);
-   assert.equal(await quote.locator('#site-header').evaluate(n=>getComputedStyle(n).display),'none');assert.equal(await quote.locator('footer').first().evaluate(n=>getComputedStyle(n).display),'none');
-   assert.equal(await quote.locator('#requestReview').count(),1);await page.screenshot({path:path.join(dest,'quotation-popup-390.png')});await page.locator('.mr-customer-popup-close').click();
+   const homeURL=page.url();await page.locator('.hero-actions a[href="/services/custom-tailoring/special-order/"]').click();await page.locator('#mrUniversalQuotation[open]').waitFor();
+   assert.equal(page.url(),homeURL,'Phase Two quotation configuration stays on Home');assert.equal(await page.locator('#mrCustomerFormPopup:visible').count(),0,'One shared quotation interface opens');
+   assert.equal(await page.locator('#mrUniversalQuotation input[type=file]').count(),0);await page.screenshot({path:path.join(dest,'quotation-popup-390.png')});await page.locator('.mr-q-close').click();
    await page.goto(base+'/contact/',{waitUntil:'load'});await page.getByRole('link',{name:/Book a Consultation/}).click();await page.locator('#mrCustomerFormPopup').waitFor({state:'visible'});
    const consult=page.frameLocator('#mrCustomerFormFrame');await consult.locator('#customerRequestForm').waitFor();assert.equal(await consult.locator('#customerRequestForm').getAttribute('data-kind'),'consultation');
    for(const selector of ['#consultationMethod','#requestDate','#requestTime'])assert.equal(await consult.locator(selector).count(),1);

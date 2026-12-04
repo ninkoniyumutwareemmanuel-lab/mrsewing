@@ -65,6 +65,11 @@ INDEXABLE_ROUTES = {
 # A cleared catalogue, never unpublished records, controls its eligibility.
 if _public_reference_routes:
     INDEXABLE_ROUTES.add('/collections/')
+# Distinct, useful category information and own-design quotation destinations.
+# Existing suit and advertising URLs retain their established identities.
+_phase_two = ROOT / '_data/universal-service-configuration.json'
+if _phase_two.is_file():
+    INDEXABLE_ROUTES.update(c['route'] for c in json.loads(_phase_two.read_text())['categories'])
 from shop_release_hold import public_indexing, public_page_navigation
 if not public_indexing():
     INDEXABLE_ROUTES = {route for route in INDEXABLE_ROUTES if not route.startswith('/shop/')}
@@ -215,4 +220,6 @@ def finalize(source,path):
     source=decorate_contextual_terms(source,path)
     from service_experience import decorate as service_experience
     source=service_experience(source,path)
+    from universal_experience import decorate as quotation_experience
+    source=quotation_experience(source,path)
     return '\n'.join(line.rstrip() for line in source.splitlines())+'\n'

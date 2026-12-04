@@ -145,7 +145,7 @@ def card(design,eager=False,priority=False):
     photo=picture(design["images"][0])
     if eager:photo=photo.replace('loading="lazy"','loading="eager"')
     if priority:photo=photo.replace('loading="eager"','loading="eager" fetchpriority="high"',1)
-    return f'<article class="show-card" data-id="{design["id"]}"><a class="design-preview view-details-btn" href="{design_route(design)}">{photo}<span class="show-card-copy">{escape(design_name(design))}</span><span class="show-workmanship">{workmanship_label(design)}</span></a></article>'
+    return f'<article class="show-card" data-id="{design["id"]}"><a class="design-preview view-details-btn" data-quotation-view="{design["id"]}" href="{design_route(design)}">{photo}<span class="show-card-copy">{escape(design_name(design))}</span><span class="show-workmanship">{workmanship_label(design)}</span></a><p class="show-quotation-status">Made to order · quotation required</p><button type="button" class="home-button" data-quotation-design="{design["id"]}">Request This Design</button></article>'
 
 def chrome(route):
     header=delivery(re.sub(r'<img\b[^>]*>',reserve_image_space,shared.header(route)),'header')

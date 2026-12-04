@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 function library(){for(const name of ['playwright','playwright-core','/workspace/tools/phase1/node_modules/playwright-core']){try{return require(name)}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}}throw Error('Install Playwright for the existing browser suites.');}
 const {chromium}=library(),ROOT=path.resolve(__dirname,'..'),BASE=process.env.REVIEW_BASE_URL||'http://127.0.0.1:8020',OUT=process.env.REVIEW_ARTIFACTS||path.join(ROOT,'artifacts/tailoring-dialog');
 const NOW=Date.parse('2026-11-26T10:00:00Z'),DAY=86400000;
+const refs=require('../_data/request-reference-allowlist.json');
 const results={layer:'Local Chromium; real selected-request validator, synthetic records and mocked providers',views:[],scenarios:[],progress:[],errors:[],missing:[],realSubmissions:false};
 let browser,ctx,page,providerAccept=false,providerCalls=0,payload,received;
 (async()=>{fs.mkdirSync(OUT,{recursive:true});browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined),args:['--no-sandbox']});try{
@@ -15,7 +16,20 @@ let browser,ctx,page,providerAccept=false,providerCalls=0,payload,received;
  const at=p=>page.goto(BASE+p,{waitUntil:'load'}),f=()=>page.frameLocator('.tailoring-dialog-frame'),win=()=>page.frames().find(x=>x.parentFrame()),next=()=>f().locator('[data-dialog-continue]').click();
  async function stage(path){await page.waitForFunction(path=>{const node=document.querySelector('.tailoring-dialog-frame');try{return node?.contentWindow.location.pathname===path&&node.contentDocument.readyState==='complete'}catch{return false}},path);}
  async function reset(){await at('/services/custom-tailoring/');await page.evaluate(()=>{sessionStorage.clear();localStorage.clear()});await page.reload();}
- async function choose(id){await at('/collections/designs/'+id.toLowerCase()+'/');await page.locator('[data-select-design]').click();await page.locator('.tailoring-request-dialog').waitFor({state:'visible'});await stage('/services/custom-tailoring/selected-designs/');}
+ // Phase Two cards configure without auto-adding. The retained first-party
+ // adapter prepares allowlisted legacy fixtures; the real visible Review Your
+ // Designs action and original receiving routes remain exercised below.
+ async function choose(id){
+  // The public Phase Two buttons configure via the new shared drawer. Prepare
+  // a legacy compatibility fixture through its retained first-party adapter,
+  // then exercise the actual visible legacy Review/iframe controls below.
+  const previous=page.frames().find(frame=>frame.parentFrame()&&frame.url().startsWith(BASE));
+  const inherited=previous?await previous.evaluate(()=>MrDesignSelections.editSelectionsURL()):await page.evaluate(route=>MrDesignSelections.selectionURL(route),refs[id].route);
+  await at(inherited);
+  assert.equal(await page.evaluate(record=>MrDesignSelections.add(record),{design:id,photo:refs[id].images[0].url,quantity:1,fabricChoice:'advice',fabricRef:''}),true);
+  await page.locator('.selected-design-bar').click();await page.locator('.tailoring-request-dialog').waitFor({state:'visible'});await stage('/services/custom-tailoring/selected-designs/');
+ }
+
  async function screenshot(name){await page.screenshot({path:path.join(OUT,name+'.png'),fullPage:false});}
  async function progress(step,total){
   const prefix='Step '+step+(total?' of '+total:'')+' · ';
@@ -33,7 +47,7 @@ let browser,ctx,page,providerAccept=false,providerCalls=0,payload,received;
  await page.locator('.tailoring-dialog-close').click();assert(await page.locator('.tailoring-request-dialog').isHidden());assert(await page.locator('.tailoring-resume-request').isVisible());
  await choose('MS-143');assert.equal(await f().locator('[data-selection-list] article').count(),2);assert((await f().locator('[data-selection-total]').innerText()).includes('3 garments'));assert(!/\bMS-\d+\b/.test(await f().locator('body').innerText()));
  const axeFile=process.env.AXE_PATH||'/workspace/tools/homepage-qa/node_modules/axe-core/axe.min.js';if(fs.existsSync(axeFile)){await page.addScriptTag({path:axeFile});const parentAxe=await page.evaluate(async()=>(await axe.run('.tailoring-request-dialog',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations);await win().addScriptTag({path:axeFile});const frameAxe=await win().evaluate(async()=>(await axe.run('main',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations);results.axe={parent:parentAxe.map(x=>x.id),frame:frameAxe.map(x=>x.id)};assert.deepEqual(results.axe,{parent:[],frame:[]});}
- results.scenarios.push({name:'actual selection opens one dialog; mixed designs, quantities, exact photo and close/resume',status:'PASS'});
+ results.scenarios.push({name:'compatibility review action opens one dialog; mixed designs, quantities, exact photo and close/resume',status:'PASS'});
  await f().locator('[data-selected-continue]').click();await stage('/services/custom-tailoring/fabric/');await progress(2);assert.equal(await f().locator('[name=sharedFabricChoice]').count(),3);assert.equal(await f().locator('[name=sharedFabricChoice]:checked').count(),0);
  for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:900});await checkNoOverflow();await screenshot('fabric-preference-'+width);results.views.push({page:'fabric-preference-dialog',width,status:'PASS'});}
  await f().locator('[value=advice]').check();await f().locator('#fabricChoiceForm button').click();await stage('/request/');await f().locator('[data-dialog-continue]').waitFor();await progress(3,8);await page.setViewportSize({width:390,height:900});await screenshot('advice-progress-390');

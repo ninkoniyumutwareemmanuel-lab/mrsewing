@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-SERVICES = ('custom-tailoring', 'alterations', 'garment-care')
+SERVICES = ('custom-tailoring', 'alterations', 'garment-care', 'mobile-fitting')
 
 
 def configuration():
@@ -52,7 +52,12 @@ def clothing_cards():
     designs = load()[0]
     cards = []
     used_designs = set()
-    for entry in configuration()['categories']:
+    for original in configuration()['categories']:
+        entry = dict(original)
+        if entry['id'] == 'shirts':
+            entry.update(name='Men’s Shirts', href='/clothing/mens-shirts/', action='Explore Men’s Shirts')
+        elif entry['id'] == 'complete-outfits':
+            entry.update(href='/clothing/complete-outfits/', action='Explore Complete Outfits')
         image = entry.get('illustration')
         if image:
             path = ROOT / image['src'].lstrip('/')
@@ -94,8 +99,9 @@ def service_cards(exclude=None, ident='services', title='Our Services', support=
         'custom-tailoring': 'Clothing made around your design, fabric preferences and measurements, with a personalised quotation.',
         'alterations': 'Fit adjustments, resizing and repairs for the garments you already own, assessed before work is agreed.',
         'garment-care': 'Suitable cleaning, pressing and garment-care arrangements, confirmed after garment assessment.',
+        'mobile-fitting': 'One professional appointment at an agreed location for measurements, fabric guidance, fittings and garment planning.',
     }
-    labels = {'custom-tailoring': 'Custom Tailoring', 'alterations': 'Alterations & Repairs', 'garment-care': 'Garment Care'}
+    labels = {'custom-tailoring': 'Custom Tailoring', 'alterations': 'Alterations & Repairs', 'garment-care': 'Garment Care', 'mobile-fitting': 'On-site Service'}
     cards = []
     for service in SERVICES:
         if service == exclude:
@@ -104,11 +110,10 @@ def service_cards(exclude=None, ident='services', title='Our Services', support=
         from phase_one_image_delivery import attributes
         # Actual card proportions differ from full-width service heroes. Keep
         # native lazy loading and all gallery eager priorities unchanged.
-        mobile_size = '90vw' if service == 'custom-tailoring' and not exclude else '34vw'
-        responsive = attributes(image, '(min-width: 1000px) ' + ('45vw' if exclude else '34vw') + ', (min-width: 600px) 45vw, ' + mobile_size)
+        responsive = attributes(image, '(min-width: 1000px) ' + ('31vw' if exclude else '23vw') + ', (min-width: 600px) 45vw, 34vw')
         photo = '<img src="' + escape(image['src'], quote=True) + '" alt="' + escape(image['alt'], quote=True) + '" width="' + str(image['width']) + '" height="' + str(image['height']) + '"' + responsive + ' loading="lazy" decoding="async">'
         cards.append('<a class="p1-service-card' + (' p1-service-primary' if service == 'custom-tailoring' else '') + '" data-service-card="' + service + '" href="' + service_map()[service]['route'] + '"><figure>' + photo + '<figcaption><h3>' + labels[service] + '</h3><p>' + escape(descriptions[service]) + '</p><span class="p1-card-action">Explore Service <span aria-hidden="true">→</span></span></figcaption></figure></a>')
-    return section(ident, title, '<div class="p1-services-grid' + (' p1-two-services' if exclude else '') + '">' + ''.join(cards) + '</div>' + support, 'Three independent services, with optional On-site assistance where suitable.' if not exclude else '')
+    return section(ident, title, '<div class="p1-services-grid p2-four-services' + (' p2-related-services' if exclude else '') + '">' + ''.join(cards) + '</div>' + support, 'Four independent services, tailored to your clothing and appointment requirements.' if not exclude else '')
 
 
 def our_work():
@@ -135,7 +140,8 @@ def outfit_inspiration():
 
 
 def styletext():
-    return (ROOT / '_templates/phase-one-pages.css').read_text()
+    from phase_two_pages import service_card_styles
+    return (ROOT / '_templates/phase-one-pages.css').read_text() + service_card_styles()
 
 
 def outputs():

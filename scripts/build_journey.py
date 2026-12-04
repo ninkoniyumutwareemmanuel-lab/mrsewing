@@ -54,6 +54,9 @@ def service_picture(service,eager=False):
     return '<img class="service-card-image" src="/'+src+'" srcset="'+srcset+'" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 90vw" alt="'+alt+'" width="'+str(width)+'" height="'+str(height)+'" loading="'+('eager' if eager else 'lazy')+'" decoding="async">'
 
 def overview(data):
+    return __import__('phase_two_pages').render_services()
+
+def phase_one_overview(data):
     from customer_site import overview as release_overview
     return release_overview()
 
@@ -65,6 +68,8 @@ def legacy_overview(data):
     return page('/services/',title,desc,content,'CollectionPage')
 
 def service_page(service):
+    if service['id']=='mobile-fitting':
+        return __import__('phase_two_pages').render_onsite()
     if service['id']=='custom-tailoring':
         from custom_tailoring import render
         return render()

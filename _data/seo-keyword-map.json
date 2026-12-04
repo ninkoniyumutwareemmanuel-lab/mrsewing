@@ -16,6 +16,62 @@
     "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
   },
   {
+    "route": "/benefits/",
+    "intent": "check eligibility for approved suit inclusions and programmes",
+    "kigali": "suit benefits Kigali",
+    "rwanda": "Mr Sewing customer benefits Rwanda",
+    "global": "custom suit inclusions and programme eligibility",
+    "method": "Approved source-backed information architecture, 1 December 2026. Editorial search intent only; no measured demand or ranking."
+  },
+  {
+    "route": "/clothing/complete-outfits/",
+    "intent": "quotation for coordinated garment pieces",
+    "kigali": "coordinated custom outfits in Kigali",
+    "rwanda": "coordinated tailored outfits in Rwanda",
+    "global": "coordinated custom clothing",
+    "method": "Owner-approved Phase Two category ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/clothing/jackets-separates/",
+    "intent": "individual jacket or separate garment quotation",
+    "kigali": "custom jackets and separates in Kigali",
+    "rwanda": "tailored jackets and separates in Rwanda",
+    "global": "custom jacket and separates tailoring",
+    "method": "Owner-approved Phase Two category ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/clothing/mens-shirts/",
+    "intent": "individual men’s shirt design and fabric quotation",
+    "kigali": "men's custom shirts in Kigali",
+    "rwanda": "men's tailored shirts in Rwanda",
+    "global": "men's custom shirt tailoring",
+    "method": "Owner-approved Phase Two category ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/clothing/mens-trousers/",
+    "intent": "individual men’s trouser design and fit quotation",
+    "kigali": "men's custom trousers in Kigali",
+    "rwanda": "men's tailored trousers in Rwanda",
+    "global": "men's custom trouser tailoring",
+    "method": "Owner-approved Phase Two category ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/clothing/womens-shirts-blouses/",
+    "intent": "individual women’s shirt or blouse quotation",
+    "kigali": "women's custom shirts and blouses in Kigali",
+    "rwanda": "women's tailored shirts and blouses in Rwanda",
+    "global": "women's custom shirts and blouses",
+    "method": "Owner-approved Phase Two category ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/clothing/womens-trousers/",
+    "intent": "individual women’s trouser design and fit quotation",
+    "kigali": "women's custom trousers in Kigali",
+    "rwanda": "women's tailored trousers in Rwanda",
+    "global": "women's custom trouser tailoring",
+    "method": "Owner-approved Phase Two category ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
     "route": "/collections/",
     "intent": "reference design discovery and quotation context",
     "kigali": "suit design references in Kigali",
@@ -24,12 +80,36 @@
     "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
   },
   {
+    "route": "/collections/designs/classic-brown-executive-suit/",
+    "intent": "view this named women’s suit reference and request an assessed custom tailoring quotation",
+    "kigali": "Classic Brown Executive Suit design reference in Kigali",
+    "rwanda": "Classic Brown Executive Suit tailoring inspiration Rwanda",
+    "global": "Classic Brown Executive Suit women’s suit inspiration",
+    "method": "Owner-approved named design reference1December2026; unmeasured editorial search intent, not search-volume or ranking evidence."
+  },
+  {
+    "route": "/collections/designs/elegant-white-power-suit/",
+    "intent": "view this named women’s suit reference and request an assessed custom tailoring quotation",
+    "kigali": "Elegant White Power Suit design reference in Kigali",
+    "rwanda": "Elegant White Power Suit tailoring inspiration Rwanda",
+    "global": "Elegant White Power Suit women’s suit inspiration",
+    "method": "Owner-approved named design reference1December2026; unmeasured editorial search intent, not search-volume or ranking evidence."
+  },
+  {
     "route": "/collections/designs/ivory-elegance-shawl-tuxedo-black-tie/",
     "intent": "exact named reference design and selection",
     "kigali": "Ivory Elegance Shawl-Lapel Tuxedo – Black Tie Edition design reference in Kigali",
     "rwanda": "Ivory Elegance Shawl-Lapel Tuxedo – Black Tie Edition tailoring reference in Rwanda",
     "global": "Ivory Elegance Shawl-Lapel Tuxedo – Black Tie Edition design inspiration",
     "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/lavender-elegance-suit/",
+    "intent": "view this named women’s suit reference and request an assessed custom tailoring quotation",
+    "kigali": "Lavender Elegance Suit design reference in Kigali",
+    "rwanda": "Lavender Elegance Suit tailoring inspiration Rwanda",
+    "global": "Lavender Elegance Suit women’s suit inspiration",
+    "method": "Owner-approved named design reference1December2026; unmeasured editorial search intent, not search-volume or ranking evidence."
   },
   {
     "route": "/collections/designs/midnight-black-double-breasted-gold/",
@@ -448,6 +528,14 @@
     "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
   },
   {
+    "route": "/payments/",
+    "intent": "understand service payment and priority-work requirements",
+    "kigali": "tailoring payment arrangements Kigali",
+    "rwanda": "custom tailoring payments Rwanda",
+    "global": "tailoring payment and Express conditions",
+    "method": "Approved source-backed information architecture, 1 December 2026. Editorial search intent only; no measured demand or ranking."
+  },
+  {
     "route": "/privacy-policy/",
     "intent": "branded privacy and data handling guidance",
     "kigali": "Mr Sewing privacy guidance in Kigali",
@@ -520,6 +608,14 @@
     "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
   },
   {
+    "route": "/uniforms-group-orders/",
+    "intent": "assessed organization or group garment enquiry",
+    "kigali": "uniform and group tailoring enquiries in Kigali",
+    "rwanda": "uniform and group clothing enquiries in Rwanda",
+    "global": "group tailoring quotation",
+    "method": "Owner-approved Phase Two category ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
     "route": "/womensuits/",
     "intent": "women’s suit category and design selection",
     "kigali": "women's suits in Kigali",
@@ -558,45 +654,5 @@
     "rwanda": "women's three-piece suits in Rwanda",
     "global": "women's three-piece suits design references",
     "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
-  },
-  {
-    "route": "/payments/",
-    "intent": "understand service payment and priority-work requirements",
-    "kigali": "tailoring payment arrangements Kigali",
-    "rwanda": "custom tailoring payments Rwanda",
-    "global": "tailoring payment and Express conditions",
-    "method": "Approved source-backed information architecture, 1 December 2026. Editorial search intent only; no measured demand or ranking."
-  },
-  {
-    "route": "/benefits/",
-    "intent": "check eligibility for approved suit inclusions and programmes",
-    "kigali": "suit benefits Kigali",
-    "rwanda": "Mr Sewing customer benefits Rwanda",
-    "global": "custom suit inclusions and programme eligibility",
-    "method": "Approved source-backed information architecture, 1 December 2026. Editorial search intent only; no measured demand or ranking."
-  },
-  {
-    "route": "/collections/designs/elegant-white-power-suit/",
-    "intent": "view this named women’s suit reference and request an assessed custom tailoring quotation",
-    "kigali": "Elegant White Power Suit design reference in Kigali",
-    "rwanda": "Elegant White Power Suit tailoring inspiration Rwanda",
-    "global": "Elegant White Power Suit women’s suit inspiration",
-    "method": "Owner-approved named design reference1December2026; unmeasured editorial search intent, not search-volume or ranking evidence."
-  },
-  {
-    "route": "/collections/designs/classic-brown-executive-suit/",
-    "intent": "view this named women’s suit reference and request an assessed custom tailoring quotation",
-    "kigali": "Classic Brown Executive Suit design reference in Kigali",
-    "rwanda": "Classic Brown Executive Suit tailoring inspiration Rwanda",
-    "global": "Classic Brown Executive Suit women’s suit inspiration",
-    "method": "Owner-approved named design reference1December2026; unmeasured editorial search intent, not search-volume or ranking evidence."
-  },
-  {
-    "route": "/collections/designs/lavender-elegance-suit/",
-    "intent": "view this named women’s suit reference and request an assessed custom tailoring quotation",
-    "kigali": "Lavender Elegance Suit design reference in Kigali",
-    "rwanda": "Lavender Elegance Suit tailoring inspiration Rwanda",
-    "global": "Lavender Elegance Suit women’s suit inspiration",
-    "method": "Owner-approved named design reference1December2026; unmeasured editorial search intent, not search-volume or ranking evidence."
   }
 ]

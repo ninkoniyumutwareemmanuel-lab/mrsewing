@@ -17,11 +17,11 @@
   const el=(tag,text,attrs={})=>{const e=document.createElement(tag);if(text!==null)e.textContent=text;for(const [k,v]of Object.entries(attrs))e.setAttribute(k,v);return e;};
   function card(d){
     if(cards.has(d.id))return cards.get(d.id);
-    const a=el('a',null,{class:'design-preview view-details-btn',href:d.url}),i=d.images[0],p=el('picture',null);
+    const a=el('a',null,{class:'design-preview view-details-btn',href:d.url,'data-quotation-view':d.id}),i=d.images[0],p=el('picture',null);
     const sizes='(min-width: 1100px) 280px, (min-width: 600px) 30vw, calc((100vw - 52px) / 2)';
     if(i.avif)p.append(el('source',null,{type:'image/avif',srcset:i.avif,sizes}));
     const img=el('img',null,{src:i.thumb,srcset:i.srcset,sizes,alt:i.alt,width:i.width,height:i.height,loading:'lazy',decoding:'async'});img.style.objectPosition=i.position;if(i.fit==='contain'){img.style.objectFit='contain';img.style.backgroundColor='#000';}p.append(img);
-    a.append(p,el('span',d.name,{class:'show-card-copy'}),el('span',d.workmanship||'Design Inspiration',{class:'show-workmanship'}));const article=el('article',null,{class:'show-card','data-id':d.id});article.append(a);cards.set(d.id,article);return article;
+    a.append(p,el('span',d.name,{class:'show-card-copy'}),el('span',d.workmanship||'Design Inspiration',{class:'show-workmanship'}));const article=el('article',null,{class:'show-card','data-id':d.id});article.append(a,el('p','Made to order · quotation required',{class:'show-quotation-status'}),el('button','Request This Design',{type:'button',class:'home-button','data-quotation-design':d.id}));cards.set(d.id,article);return article;
   }
   function render(append=false){
     if(!append){shown=12;const q=compact(state.q),tokens=normalize(state.q).split(/[^a-z0-9]+/).filter(Boolean);matches=designs.filter(d=>(gender==='all'||d.gender===gender)&&(!garment||String(d.garmentType||'').toLowerCase()===garment.toLowerCase())&&(!state.style||d.styles.includes(state.style))&&(!state.occasion||d.occasions.includes(state.occasion))&&(!q||compact(d.id)===q||tokens.every(t=>words.get(d.id).some(word=>word.startsWith(t)))));}

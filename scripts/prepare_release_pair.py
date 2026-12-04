@@ -17,14 +17,18 @@ import subprocess
 from prepare_release_candidate import INTERNAL, ROOT, prepare
 
 CONTRACT = {
-    'id': 'mrsewing-public-enquiry-v2-service1',
+    'id': 'mrsewing-public-enquiry-v3-universal1',
     'frontendOrigin': 'https://mrsewingfashion.com',
     'apiOrigin': 'https://main.mrsewing-staging.pages.dev',
     'endpoints': ['/api/selected-design-request', '/api/shop-request'],
-    'supportedRequestModes': ['selected-suit', 'special', 'direct-suit', 'alterations', 'garment-care'],
+    'supportedRequestModes': ['selected-suit', 'special', 'direct-suit', 'alterations', 'garment-care',
+                              'universal-garment', 'universal-alterations', 'universal-garment-care',
+                              'universal-onsite', 'universal-mixed'],
     'submission': 'provider-accepted enquiry only; never an order, payment or appointment confirmation',
 }
 REQUIRED_PROOFS = set(CONTRACT['supportedRequestModes'])
+MAIN_CONTROL_COMMIT = 'd69023f5d6b1aa240696dbf98cb82517b0bc3964'
+MAIN_CONTROL_SUPPORTED_MODES = {'selected-suit', 'special'}
 TOP_FILES = {'manifest.json', 'pair-manifest.json', 'compatibility-report.json'}
 
 
@@ -59,6 +63,8 @@ def runtime_hashes(root=ROOT):
 
 
 def check_proof(proof, runtime):
+    if proof.get('contract') != CONTRACT['id'] or proof.get('mainSourceCommit') != MAIN_CONTROL_COMMIT:
+        raise ValueError('Compatibility proof must use the current contract and exact recorded Main control')
     if proof.get('status') != 'PASS' or proof.get('realSubmissions') is not False:
         raise ValueError('Passing isolated compatibility evidence is required')
     if proof.get('realAdvertisingEvents') is not False or proof.get('networkRequests') != 0:
@@ -72,6 +78,9 @@ def check_proof(proof, runtime):
         row = outcomes[mode]
         if row.get('staging', {}).get('http') != 200 or row['staging'].get('providerCalls') != 1:
             raise ValueError('The paired backend does not support ' + mode)
+        supported = mode in MAIN_CONTROL_SUPPORTED_MODES
+        if row.get('mainSnapshot', {}).get('http') != (200 if supported else 400) or row['mainSnapshot'].get('providerCalls') != (1 if supported else 0):
+            raise ValueError('The recorded Main control does not match ' + mode)
     if proof.get('failureChecks') != 'PASS':
         raise ValueError('Provider/validation failure regression proof is required')
 

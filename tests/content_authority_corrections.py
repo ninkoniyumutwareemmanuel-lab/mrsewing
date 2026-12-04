@@ -40,7 +40,14 @@ class ContentAuthorityCorrectionTests(unittest.TestCase):
         historical['topics']=[item for item in historical['topics'] if item['slug'] in original_slugs]
         for item in historical['topics']:item.pop('questionGroups',None)
         historical['questions']={key:actual['questions'][key] for key in old['questions']}
-        self.assertEqual(historical, expected, 'Original IDs, links, eligibility and commercial answers must remain unchanged')
+        from ia_scope_preservation import assert_faq_records_preserved, current_onsite_topic, ONSITE_FAQ_REVISED
+        # Compare the already approved CONTENT correction projection: the two
+        # explicit historical Cotton-wording corrections above are retained.
+        assert_faq_records_preserved(self, expected, actual)
+        expected['topics'] = [current_onsite_topic(item) for item in expected['topics']]
+        for ident in ONSITE_FAQ_REVISED:
+            expected['questions'][ident] = actual['questions'][ident]
+        self.assertEqual(historical, expected, 'Only latest approved On-site records may supersede historical answers')
         self.assertNotIn('Cotton base prices', actual_topic)
         self.assertNotIn('Cotton prices', actual['questions']['tailoring-next']['answer'])
         self.assertNotIn('fabric tiers and photographs', actual['questions']['cotton-prices']['answer'])

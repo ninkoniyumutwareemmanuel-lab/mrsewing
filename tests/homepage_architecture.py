@@ -48,12 +48,12 @@ class HomepageArchitectureTests(unittest.TestCase):
         self.assertNotIn('Fixture copy', render())
         self.assertNotIn(data['hero']['description'], (ROOT / '_templates/homepage-tailoring.html').read_text())
 
-    def test_three_principal_service_cards_and_separate_suits_navigation(self):
+    def test_four_principal_service_cards_and_separate_suits_navigation(self):
         sections = homepage_content.render_sections()
         doc = Elements(sections['services'])
         cards = [a for t, a in doc.elements if t == 'a' and 'p1-service-card' in a.get('class', '').split()]
-        self.assertEqual(len(cards), 3)
-        self.assertEqual([a['href'] for a in cards], ['/services/custom-tailoring/', '/services/alterations/', '/services/garment-care/'])
+        self.assertEqual(len(cards), 4)
+        self.assertEqual([a['href'] for a in cards], ['/services/custom-tailoring/', '/services/alterations/', '/services/garment-care/', '/services/mobile-fitting/'])
         self.assertNotIn('home-suits-entry', sections['services'])
         self.assertNotIn('href="/shop/', sections['services'])
         self.assertTrue(private_review_navigation())

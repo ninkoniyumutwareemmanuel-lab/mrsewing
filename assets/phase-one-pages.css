@@ -18,3 +18,12 @@
    principal pages deliberately use the approved dark hero instead. */
 .p1-principal-service .service-hero-copy>p:not(.home-eyebrow):not(.service-breadcrumb),.p1-principal-service .service-features{color:#e1d8c9}
 .p1-principal-service .service-features span{color:#eed294}
+
+.p1-services-grid.p2-four-services{grid-template-columns:repeat(4,minmax(0,1fr))}
+.p1-services-grid.p2-related-services{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p2-four-services .p1-service-primary{border-color:#4b402b;background:#161513;grid-column:auto}
+.p2-four-services .p1-service-primary h3{color:#f5f0e8!important}
+.p2-four-services .p1-service-primary figure{display:block}
+.p2-four-services .p1-service-primary img{height:auto;aspect-ratio:4/3}
+@media(max-width:1000px){.p1-services-grid.p2-four-services,.p1-services-grid.p2-related-services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.p1-services-grid.p2-four-services,.p1-services-grid.p2-related-services{grid-template-columns:1fr}.p2-four-services .p1-service-primary figure{display:grid;grid-template-columns:36% 1fr}.p2-four-services .p1-service-primary img{height:100%;aspect-ratio:auto}}

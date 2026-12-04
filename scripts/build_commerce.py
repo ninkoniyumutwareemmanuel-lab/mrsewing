@@ -82,7 +82,12 @@ def draft_page(p,products):
  related=[x for x in ordered(products) if x['id']!=p['id'] and x['category']==p['category']][:4]
  body=body.replace('<section><h2>You May Also Like</h2><div class="shop-grid"></div></section>',('<section><h2>You May Also Like</h2><div class="shop-grid">'+''.join(card(x) if x.get('availability') in STATUSES and not reference_enquiry(x) else draft_card(x) for x in related)+'</div></section>') if related else '')
  body+=enquiry_terms().replace('<a href=', '<a target="_blank" rel="noopener" href=')
- if ref:body=body.replace('Review Your Product Enquiry','Review Your Quotation Enquiry')
+ if ref:
+  body=body.replace('Review Your Product Enquiry','Review Your Quotation Enquiry')
+  # Approved tailoring references share the universal configuration engine.
+  # Legacy merchandise forms/validation remain intact for their own records.
+  body=re.sub(r'<form data-shop-whatsapp-form\b.*?</form>', '<p><button type="button" class="home-button home-button-gold" data-quotation-design="'+e(p['id'])+'">Request This Design</button></p><p>Configure this made-to-order reference in My Quotation. Fabric, measurements, customisation and the final amount require confirmation.</p>',body,flags=re.S)
+  body=body.replace('class="product-photo-link"','class="product-photo-link" data-quotation-view="'+e(p['id'])+'"')
  return noindex(page(route(p),p['name']+' | Mr Sewing Fashion Shop',p['description']+' '+('Request a custom-tailoring quotation; no ready-made stock is confirmed.' if ref else 'Enquire on WhatsApp for confirmed options and pricing.'),body))
 
 def noindex(source):

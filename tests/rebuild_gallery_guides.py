@@ -70,9 +70,26 @@ class GalleryGuideContracts(unittest.TestCase):
                     self.assertIn(image['src'], document.links)
 
     def test_category_and_style_can_start_direct_or_own_design_requests(self):
-        pages = [suit_references.landing(gender, self.designs) for gender in ('men', 'women')]
-        pages += [suit_references.gallery(c, self.designs) for c in suit_references.categories()]
-        for source in pages:
+        # The new canonical audience pages configure in place; legacy style
+        # detail destinations retain their existing URL fallback journey.
+        from universal_quotation import catalogue
+        aliases = catalogue()['designAliases']
+        self.assertEqual(aliases, {'MS-006': 'MS-005', 'MS-007': 'MS-005'})
+        for gender in ('men', 'women'):
+            source = suit_references.landing(gender, self.designs)
+            document = Document(source)
+            self.assertEqual(document.h1, 1)
+            self.assertIn('data-quotation-open="garment"', source)
+            self.assertIn('Use My Own Design or Request Advice', source)
+            for route in ('/guides/fabrics/', '/measurements/', '/services/mobile-fitting/', '/payments/'):
+                self.assertIn(route, document.links)
+            for design in suit_references.audience_designs(gender, self.designs):
+                if design['id'] in aliases:
+                    self.assertIn('data-quotation-design="' + aliases[design['id']] + '"', source)
+                    continue  # All31 exact legacy detail URLs are checked above.
+                self.assertIn('data-quotation-design="' + design['id'] + '"', source)
+                self.assertIn(build_collections.design_route(design), document.links)
+        for source in [suit_references.gallery(c, self.designs) for c in suit_references.categories()]:
             document = Document(source)
             self.assertEqual(document.h1, 1)
             self.assertIn('/request/custom-tailoring/?suit=1', document.links)

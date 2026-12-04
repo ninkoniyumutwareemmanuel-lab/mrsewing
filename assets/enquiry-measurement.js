@@ -17,12 +17,13 @@
    return true;
   }catch{return false;} // Measurement must never break a customer action.
  }
- function providerAccepted(form,kind,service){
-  if(!form||form.id!=='customerRequestForm'||!kinds.has(kind)||!services.has(service))return false;
+ function providerAccepted(form,kind,service,options={}){
+  const universal=form?.matches?.('form[data-universal-quotation-form]')===true;
+  if(!form||(form.id!=='customerRequestForm'&&!universal)||!kinds.has(kind)||!services.has(service))return false;
   if(forms.has(form))return false;
   const eventId=id();if(!eventId)return false;
   forms.set(form,eventId);
-  return emit('mrsewing:enquiry-accepted',{eventId,kind,service,outcome:'provider_accepted',...(window.top!==window?{embedded:true}:{})});
+  return emit('mrsewing:enquiry-accepted',{eventId,kind,service,outcome:'provider_accepted',...(window.top!==window?{embedded:true}:{}),...(universal&&options.inline===true?{inline:true}:{})});
  }
  function whatsappClick(event,onGoogleComplete){
   if(event&&typeof event==='object'){

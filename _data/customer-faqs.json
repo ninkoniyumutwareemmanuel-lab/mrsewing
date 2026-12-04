@@ -83,7 +83,7 @@
     {
       "slug": "mobile-fitting",
       "title": "On-site Service",
-      "description": "Request a fitting visit in Kigali and understand what to prepare and confirm.",
+      "description": "Compare the complete independent appointment package, reserved time and fees, and request an individually confirmed visit.",
       "destination": "/services/mobile-fitting/",
       "icon": "pin",
       "questions": [
@@ -96,7 +96,9 @@
         "vip-price",
         "mobile-visit-cost",
         "event-assistance-cost",
-        "vip-cost"
+        "vip-cost",
+        "onsite-package",
+        "onsite-payment"
       ],
       "related": [
         "booking-visiting",
@@ -715,19 +717,22 @@
       "keywords": []
     },
     "mobile-how": {
-      "question": "How do mobile fittings work?",
-      "answer": "{{policyMobileMeasurement}} {{policyMobileConsultation}} Arrange the appropriate service and confirm the location, time and scope before the visit.",
+      "question": "Can I request On-site Service independently?",
+      "answer": "Yes. On-site Service is an independent service and can also be requested in connection with Custom Tailoring, Alterations &amp; Repairs or Garment Care. The team confirms the location, workload, availability and agreed appointment scope. <a href=\"/services/mobile-fitting/\">Explore the complete package</a>.",
       "keywords": [
         "visit"
       ],
-      "approvalSource": "Owner Complete Customer Information & Policy Correction,7November2026",
-      "approvalDate": "2026-11-07",
+      "approvalSource": "Owner Phase Two directive revised 2 December 2026, sections25–33; protected staging only",
+      "approvalDate": "2026-12-02",
       "source": "/services/mobile-fitting/#service-info-mobile"
     },
     "mobile-location": {
-      "question": "Where can I request a mobile fitting?",
-      "answer": "Request measurements or fitting support at a home, office or hotel in Kigali. Share the address and access details. The team must confirm coverage, availability and the appointment; a request is not a promise of a visit.",
-      "keywords": []
+      "question": "Where can I request an On-site appointment?",
+      "answer": "Discuss assistance at an agreed home, office or other location within or outside Kigali. Share the location and access requirements through the enquiry. Coverage, feasibility and availability require team confirmation; a request does not confirm a visit.",
+      "keywords": [],
+      "approvalSource": "Owner Phase Two directive revised 2 December 2026, sections25–33; protected staging only",
+      "approvalDate": "2026-12-02",
+      "source": "/services/mobile-fitting/#service-info-mobile"
     },
     "mobile-prepare": {
       "question": "What should I prepare for the visit?",
@@ -735,23 +740,26 @@
       "keywords": []
     },
     "mobile-fees": {
-      "question": "What is the difference between the 10,000, 35,000 and 50,000 RWF mobile services?",
-      "answer": "{{policyMobileMeasurement}} {{policyMobileConsultation}} {{policyMobileAssistance}}",
+      "question": "How is the independent On-site appointment base fee calculated?",
+      "answer": "The approved base appointment fee depends on region and reserved duration, with all seven activities included and no activity or personnel surcharge. Compare all twelve amounts on the <a href=\"/services/mobile-fitting/#service-info-mobile\">On-site Service page</a>. Complete charges and tax treatment require confirmation; older ordinary mobile consultation or assistance fees are not added to the package.",
       "keywords": [
-        "measurement visit",
-        "consultation",
-        "50000",
-        "10000",
-        "35000"
+        "on-site",
+        "appointment",
+        "base fee",
+        "duration",
+        "Kigali"
       ],
-      "approvalSource": "Owner Final Custom Tailoring Completion & Production Release,13November2026",
-      "approvalDate": "2026-11-13",
+      "approvalSource": "Owner Phase Two directive revised 2 December 2026, sections25–33; protected staging only",
+      "approvalDate": "2026-12-02",
       "source": "/services/mobile-fitting/#service-info-mobile"
     },
     "mobile-confirm": {
-      "question": "When is my requested visit confirmed?",
-      "answer": "Wait for the team to confirm the location, date, time, scope and any charges. Submitting a form or opening WhatsApp does not confirm an appointment. If you need to reschedule, contact the team as early as possible.",
-      "keywords": []
+      "question": "When is my requested appointment confirmed?",
+      "answer": "The team must confirm the location, date, time, scope, workload, availability and complete quotation. Standard appointment requests are assessed within 10:00–16:00 Africa/Kigali for one to six reserved hours, excluding travel. Submitting an enquiry or opening WhatsApp does not confirm an appointment.",
+      "keywords": [],
+      "approvalSource": "Owner Phase Two directive revised 2 December 2026, sections25–33; protected staging only",
+      "approvalDate": "2026-12-02",
+      "source": "/services/mobile-fitting/#service-info-mobile"
     },
     "alter-existing": {
       "question": "Can you alter clothes I already own?",
@@ -1234,7 +1242,7 @@
     },
     "workplace-measurement": {
       "question": "Can someone visit my workplace for measurements?",
-      "answer": "{{policyMobileMeasurement}} If you have not confirmed a garment order, a separately quoted Independent Consultation & Fitting may suit your needs. Share your visit address and preferred date/time; the team must confirm location eligibility, feasibility and arrangements.",
+      "answer": "You may request an On-site appointment at an agreed workplace. Measurement taking is one of the seven included activities within the reserved package time. Share the proposed location, duration, participants and workload for assessment. Any order-linked benefit requires verification and confirmation; it is not granted by self-declaration.",
       "keywords": [
         "office",
         "workplace",
@@ -1242,9 +1250,9 @@
         "home",
         "measurements"
       ],
-      "approvalSource": "Owner Final Custom Tailoring Completion & Production Release,13November2026",
-      "approvalDate": "2026-11-13",
-      "source": "/terms-and-conditions/current/#mobile-fees"
+      "approvalSource": "Owner Phase Two directive revised 2 December 2026, sections25–33; protected staging only",
+      "approvalDate": "2026-12-02",
+      "source": "/services/mobile-fitting/#service-info-mobile"
     },
     "vip-price": {
       "question": "How are VIP services priced?",
@@ -1402,11 +1410,11 @@
       ]
     },
     "mobile-visit-cost": {
-      "question": "How much is a measurement visit or consultation?",
-      "answer": "{{policyMobileMeasurement}} {{policyMobileConsultation}}",
+      "question": "Where can I check On-site measurement and consultation fees?",
+      "answer": "Measurement taking and garment design consultation are included activities within the independent On-site package. Its base fee is determined by region and reserved duration. See the <a href=\"/services/mobile-fitting/#service-info-mobile\">complete appointment fee table and confirmation conditions</a>. Order-linked eligibility and complete payable charges require individual verification.",
       "source": "/services/mobile-fitting/#service-info-mobile",
-      "approvalSource": "Owner collected staging adjustments,11November2026",
-      "approvalDate": "2026-11-11",
+      "approvalSource": "Owner Phase Two directive revised 2 December 2026, sections25–33; protected staging only",
+      "approvalDate": "2026-12-02",
       "keywords": [
         "how much",
         "visit",
@@ -1414,11 +1422,11 @@
       ]
     },
     "event-assistance-cost": {
-      "question": "How much is tailoring, styling or event assistance?",
-      "answer": "{{policyMobileAssistance}} {{policyVIP}}",
+      "question": "Does the standard On-site package cover specialist event or styling work?",
+      "answer": "Describe your event or specialist requirements so the team can assess scope and feasibility. Do not assume every event, styling or VIP task is included in the standard seven-activity appointment package. <a href=\"/services/vip/\">Specialist VIP assistance</a> remains individually assessed and quoted.",
       "source": "/services/mobile-fitting/#service-info-mobile",
-      "approvalSource": "Owner collected staging adjustments,11November2026",
-      "approvalDate": "2026-11-11",
+      "approvalSource": "Owner Phase Two directive revised 2 December 2026, sections25–33; protected staging only",
+      "approvalDate": "2026-12-02",
       "keywords": [
         "how much",
         "event",
@@ -1997,6 +2005,22 @@
       "source": "/terms-and-conditions/current/",
       "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",
       "approvalDate": "2026-12-02"
+    },
+    "onsite-package": {
+      "keywords": [],
+      "question": "What does one standard On-site package include?",
+      "answer": "Within the agreed reserved time, the package includes measurement taking, fabric sample collection, fabric guidance and selection, garment design consultation, fitting and garment assessment, corporate uniform consultation, and garment order assessment. Workload and participants require confirmation. Production, fabric purchase, actual alterations or cleaning, extra hours and repeat visits are separate agreed work.",
+      "approvalSource": "Owner Phase Two directive revised 2 December 2026, sections25–33; protected staging only",
+      "approvalDate": "2026-12-02",
+      "source": "/services/mobile-fitting/#service-info-mobile"
+    },
+    "onsite-payment": {
+      "keywords": [],
+      "question": "When is an independent appointment fee paid?",
+      "answer": "An independent appointment requires 100% of the agreed appointment fee before attendance or dispatch, after confirmation of scope, availability, complete charges and acceptance arrangements. This is separate from garment production payment stages. Payment instructions await a confirmed payable amount and verified approved payment details; submitting an enquiry does not confirm an appointment.",
+      "approvalSource": "Owner Phase Two directive revised 2 December 2026, sections25–33; protected staging only",
+      "approvalDate": "2026-12-02",
+      "source": "/services/mobile-fitting/#service-info-mobile"
     }
   },
   "synonyms": [

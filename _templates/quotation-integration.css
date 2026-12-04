@@ -1,0 +1,8 @@
+/* Keep essential contact/consent/reader actions above optional page widgets. */
+body:has([data-service-contact-bar]) .mr-quotation-launcher{bottom:calc(76px + env(safe-area-inset-bottom))}
+body.mr-quotation-open .mr-service-tools,body.mr-quotation-open .mr-service-contact-bar,body.mr-quotation-open .selected-designs-bar{visibility:hidden!important}
+body.mr-terms-context-open .mr-quotation-launcher,body.mr-service-info-open .mr-quotation-launcher,body.mr-navigation-open .mr-quotation-launcher,body:has(.mr-tracking-consent) .mr-quotation-launcher,body:has(#mrCustomerFormPopup[open]) .mr-quotation-launcher{visibility:hidden!important}
+body.mr-terms-context-open .mr-q-assistance{visibility:hidden!important}
+.show-card .show-quotation-status{font-size:13px;line-height:1.5;margin:10px 0;color:#e3dac6}
+.show-card>[data-quotation-design]{margin:0 0 14px;min-height:44px;width:100%;box-sizing:border-box}
+@media(max-width:599px){.mr-quotation-launcher{right:12px;max-width:calc(100vw - 24px);font-size:13px;padding:10px 14px}}

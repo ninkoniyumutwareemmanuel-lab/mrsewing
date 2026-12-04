@@ -13,11 +13,13 @@ from service_landings import combined_card, configuration, contact_actions, what
 from service_information import destination
 from customer_policies import facts, sections
 from public_content import public_texts
+import unittest
+from ia_scope_preservation import assert_approved_onsite_tariffs_only
 
 business = json.loads((ROOT / '_data/business.json').read_text())
 phone = ''.join(c for c in business['telephone'] if c.isdigit())
 actions = contact_actions()
-for ident in ['alterations', 'garment-care', 'mobile-fitting', 'vip']:
+for ident in ['alterations', 'garment-care', 'vip']:
     url = urlsplit(whatsapp_url(ident))
     assert url.scheme == 'https' and url.netloc == 'wa.me'
     assert url.path == '/' + phone
@@ -34,7 +36,7 @@ for ident in ['alterations', 'garment-care', 'mobile-fitting', 'vip']:
     assert 'data-service-topic="policies"' in page
     assert '/terms-and-conditions/current/' in __import__('service_experience').topic_content('policies'), 'lazy policy topic must retain contextual effective Terms access'
     assert 'Submit Request' not in header, 'a conversation is not a submission'
-    assert not re.search(r'\b[\d,]+\s+RWF\b', page), 'quotation-first public tariff rule'
+    assert_approved_onsite_tariffs_only(unittest.TestCase(), page)
     rendered_hero = re.search(r'<div class="service-hero-actions">(.*?)</div>', page, re.S)[1]
     assert rendered_hero.count('<a ') == 2
     assert 'href="/request/' + ident + '/"' in rendered_hero
@@ -97,8 +99,22 @@ facts = json.loads((ROOT / '_data/customer-policy-facts.json').read_text())
 assert '35,000 RWF' in facts['texts']['policyMobileConsultation']
 assert '10,000 RWF' in facts['texts']['policyMobileMeasurement']
 assert '50,000 RWF' in facts['texts']['policyMobileAssistance']
-assert 'Independent Tailoring Assistance' in service_page('mobile-fitting')
-assert 'service-info-mobile' in service_page('mobile-fitting')
-assert len(configuration()['mobile-fitting']['categories']) == 3
+# The existing Mobile build destination now delegates to the one independently
+# bookable On-site renderer; the old service-landings helper is historical.
+from phase_two_pages import render_onsite
+from universal_quotation import configuration as universal_configuration
+onsite = render_onsite()
+assert onsite.count('<h1>On-site Service</h1>') == 1
+assert 'data-service-experience="mobile-fitting"' in onsite
+assert 'data-quotation-open="onsite"' in onsite
+assert 'service-info-mobile' in onsite
+assert len(universal_configuration()['onsite']['activities']) == 7
+assert '100% of the agreed appointment fee' in onsite
+assert 'payment claim or screenshot does not establish eligibility' in onsite
+assert 'remain under review and are not automatically applied' in onsite
+assert 'payment is not active' in onsite
+assert 'not treated as zero' in onsite
+assert not re.search(r'(?<![\d,])(?:35,000|50,000)(?![\d,])|Independent Tailoring Assistance|up to five people and three hours', onsite)
+assert_approved_onsite_tariffs_only(unittest.TestCase(), onsite)
 assert '25,000 RWF' not in facts['texts']['policyMobileConsultation']
-print('PASS four scoped service landings: two hero actions, official service messages, preserved forms/anchors/media, garment categories/assessment/turnaround, shared information links, coordinated Combined request from both departments, scoped top panel with dedicated destinations, source-backed mobile conditions and no numeric tariffs')
+print('PASS scoped service landings: preserved forms/media/Combined rules; independent shared On-site package with seven activities, twelve approved base fees and pending payment/eligibility/tax safeguards; garment tariff hold retained')

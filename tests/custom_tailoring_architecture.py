@@ -135,7 +135,8 @@ class CustomTailoringTests(unittest.TestCase):
         self.assertIn('href="/suits/"', markup)
         image = json.loads((ROOT / '_data/service-hero-images.json').read_text())['images']['custom-tailoring']
         self.assertIn('src="' + image['src'] + '"', markup)
-        self.assertNotRegex(markup, r'\b\d[\d,]*\s+RWF\b')
+        from ia_scope_preservation import assert_approved_onsite_tariffs_only
+        assert_approved_onsite_tariffs_only(self, markup)
         self.assertNotIn('name="keywords"', markup)
         sitemap = (ROOT / 'sitemap.xml').read_text()
         self.assertIn('<loc>https://mrsewingfashion.com/services/custom-tailoring/</loc>', sitemap)

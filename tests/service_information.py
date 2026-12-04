@@ -180,8 +180,11 @@ class ServiceInformationTests(unittest.TestCase):
                     commission = format(customer_policies.facts()['programmes']['referral']['commissionPerQualifyingSuitRwf'], ',') + ' RWF'
                     self.assertLessEqual(set(re.findall(r'\b[\d,]+\s+RWF\b', output)), {commission}, 'Hidden service tariffs must not leak; the approved referrer benefit is not a service tariff.')
             if visible:
-                for value in ('10,000 RWF', '35,000 RWF', '50,000 RWF', '5,000 RWF'):
+                for value in ('10,000 RWF', '5,000 RWF'):
                     self.assertIn(value, answers)
+                self.assertNotIn('35,000 RWF', answers)
+                self.assertNotIn('50,000 RWF', answers)
+                self.assertIn('no separate task or personnel surcharge', answers)
         self.assertEqual((self.fixture / '_data/customer-policy-facts.json').read_bytes(), before)
 
     def test_service_estimate_directory_and_transport_preserve_exact_scopes(self):

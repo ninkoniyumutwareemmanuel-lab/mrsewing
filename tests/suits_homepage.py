@@ -126,11 +126,11 @@ class SuitHomepageTests(unittest.TestCase):
         self.assertTrue(any(n.get('@type') == 'Service' and n.get('name') == 'Suit Tailoring' for n in nodes))
         self.assertIn('property="og:image" content="https://mrsewingfashion.com/hero-custom-tailoring.webp"', markup)
 
-    def test_three_principal_services_keep_suits_and_business_authorities(self):
+    def test_four_principal_services_keep_suits_and_business_authorities(self):
         shell = json.loads((ROOT / '_data/site-shell.json').read_text())
-        self.assertEqual(shell['serviceNavigation'], ['custom-tailoring', 'alterations', 'garment-care'])
+        self.assertEqual(shell['serviceNavigation'], ['custom-tailoring', 'alterations', 'garment-care', 'mobile-fitting'])
         self.assertIn('suits', shell['primaryNavigation'])
-        self.assertNotIn('mobile-fitting', shell['serviceNavigation'])
+        self.assertIn('mobile-fitting', shell['serviceNavigation'])
         self.assertNotIn('vip', shell['serviceNavigation'])
         self.assertEqual(shell['destinations']['suits']['href'], '/suits/')
         for path in ['_data/customer-policy-facts.json', '_data/suit-package-prices.json', '_data/tuxedo-package-prices.json', '_data/policy-documents.json', '_data/customer-request-backend.json', '_data/shop-products.json', '_data/meta-pixel.json', '_templates/enquiry-measurement.js']:
@@ -144,11 +144,8 @@ class SuitHomepageTests(unittest.TestCase):
                     current.pop('programmes', None)  # Programme parity has its own focused regression.
                     self.assertEqual(current, json.loads(before))
                 elif path == '_templates/enquiry-measurement.js':
-                    # The approved standalone handoff adds only an embedded
-                    # flag, preserving the original accepted-event contract.
-                    expected=before.decode().replace("{eventId,kind,service,outcome:'provider_accepted'}", "{eventId,kind,service,outcome:'provider_accepted',...(window.top!==window?{embedded:true}:{})}")
-                    self.assertNotEqual(expected,before.decode())
-                    self.assertEqual((ROOT/path).read_text(),expected)
+                    from tracking_scope_preservation import assert_universal_measurement_extension
+                    assert_universal_measurement_extension(self)
                 else:
                     self.assertEqual((ROOT / path).read_bytes(), before)
 

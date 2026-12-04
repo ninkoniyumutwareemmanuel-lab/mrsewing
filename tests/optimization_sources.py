@@ -26,8 +26,8 @@ class OptimizationSources(unittest.TestCase):
         path='_data/customer-faqs.json'
         old=json.loads(subprocess.check_output(['git','show',BASE+':'+path],cwd=ROOT))
         current=json.loads((ROOT/path).read_text())
-        for ident,record in old['questions'].items():
-            self.assertEqual(current['questions'].get(ident),record,ident)
+        from ia_scope_preservation import assert_faq_records_preserved
+        assert_faq_records_preserved(self, old, current)
         self.assertEqual(current['legacyFragments'],old['legacyFragments'])
 
     def test_authorized_information_changes_preserve_all_other_authorities(self):

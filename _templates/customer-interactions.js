@@ -125,6 +125,7 @@ document.addEventListener('click',e=>{
    if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
    const link=event.target.closest?.('a[href]');
    if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
+   if(link.matches('[data-quotation-open],[data-quotation-design],[data-quotation-view]'))return;
    let url;try{url=new URL(link.href,location.href);}catch{return;}
    if(url.origin!==location.origin||!supported(url.pathname))return;
    event.preventDefault();

@@ -24,7 +24,7 @@ if(!axePath){try{axePath=require.resolve('axe-core/axe.min.js')}catch{}}
   assert(originals.some(src=>decodeURIComponent(urls).includes(src)),'original approved project photograph remains available');
   assert(await photo.getAttribute('alt'),'source photograph retains meaningful alt text');
   assert.equal(await photo.evaluate(i=>getComputedStyle(i).objectFit),'contain','whole approved work photograph stays visible');
-  assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('.p1-service-card').count(),3);
+  assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('.p1-service-card').count(),4);
   assert.equal(await page.locator('[data-phase-gallery]').count(),1);
   assert.equal((await page.locator('.hero-actions a').first().innerText()).trim(),'Request a Quotation');
   assert.deepEqual(await page.locator('main [data-phase-section]').evaluateAll(nodes=>nodes.map(n=>n.dataset.phaseSection)),['hero','clothing','latest-designs','services','onsite','our-work','outfit-inspiration']);
@@ -43,7 +43,7 @@ if(!axePath){try{axePath=require.resolve('axe-core/axe.min.js')}catch{}}
   const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());assert(!JSON.stringify(schema).match(/foundingDate|"founder"|aggregateRating/));
   const logo=page.locator('.about-company-mark img');await logo.scrollIntoViewIfNeeded();await logo.evaluate(i=>i.decode());assert((await logo.boundingBox()).width<=141,'operating-company logo is subordinate');
   const picker=page.locator('[data-service-picker]');assert.equal(await picker.count(),1);await picker.locator('summary').focus();await page.keyboard.press('Enter');assert(await picker.evaluate(e=>e.open));
-  assert.equal(await picker.locator('a').count(),3);await page.keyboard.press('ArrowDown');assert(await picker.locator('a').first().evaluate(e=>e===document.activeElement));await page.keyboard.press('Escape');assert(!(await picker.evaluate(e=>e.open)));
+  assert.equal(await picker.locator('a').count(),4);await page.keyboard.press('ArrowDown');assert(await picker.locator('a').first().evaluate(e=>e===document.activeElement));await page.keyboard.press('Escape');assert(!(await picker.evaluate(e=>e.open)));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'About overflow '+width);
   if([390,1440].includes(width)){await page.screenshot({path:path.join(OUT,'about-'+width+'.png'),fullPage:true});if(axePath){await page.addScriptTag({path:axePath});const violations=await page.evaluate(async()=>{const r=await axe.run(document.querySelector('main'),{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}});return r.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}))});results.axe.push({page:'About',width,violations});assert.equal(violations.length,0,JSON.stringify(violations));}}
   results.views.push({page:'About',width,status:'PASS'});

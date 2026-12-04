@@ -134,6 +134,7 @@ async function headerChecks(width) {
     {label:'Custom Tailoring',href:'/services/custom-tailoring/'},
     {label:'Alterations & Repairs',href:'/services/alterations/'},
     {label:'Garment Care',href:'/services/garment-care/'},
+    {label:'On-site Service',href:'/services/mobile-fitting/'},
   ]);
   for (const link of await services.locator('a').all()) {
     const b=await link.boundingBox();assert(b && b.width >= 44 && b.height >= 32, 'Readable Services item');
@@ -152,7 +153,7 @@ async function headerChecks(width) {
     const mainLinks=await nav.locator(':scope>ul>li').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return{x:r.x,y:r.y,w:r.width,h:r.height}}));
     assert(mainLinks.every(b=>b.x>=0&&b.x+b.w<=width+1), 'Desktop navigation must not clip.');
   }
-  report.navigation.push({width,services:3,guides:4,ordinaryTerms:0,OutfitsRoutePreserved:true,status:'PASS'});
+  report.navigation.push({width,services:4,guides:4,ordinaryTerms:0,OutfitsRoutePreserved:true,status:'PASS'});
 }
 async function pageChecks(item,width) {
   await visit(item.route);await noOverflow();
@@ -182,7 +183,7 @@ async function pageChecks(item,width) {
     assert(await footer.locator('a').count()>=1,'Social links remain');
     assert((await footer.innerText()).includes('2026'));
     const others=await page.locator('[data-phase-section="other-services"] [data-service-card]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceCard));
-    assert.deepEqual(others.filter(id=>id!==item.service).sort(),['custom-tailoring','alterations','garment-care'].filter(id=>id!==item.service).sort());
+    assert.deepEqual(others.filter(id=>id!==item.service).sort(),['custom-tailoring','alterations','garment-care','mobile-fitting'].filter(id=>id!==item.service).sort());
   }
   const first=page.locator('[data-phase-gallery-track] [data-design-id]').first();
   if(await first.count()) {
@@ -196,23 +197,36 @@ async function pageChecks(item,width) {
 }
 async function pricingAndOnsite(item,width) {
   if(!item.service)return;
-  const price=page.locator('details[data-service-pricing]');assert.equal(await price.count(),1);
+  const price=page.locator('[data-phase-section="pricing"] details[data-service-pricing]');assert.equal(await price.count(),1);
   assert.equal(await price.evaluate(n=>n.open),false);
   await price.locator('summary').click();assert(await price.evaluate(n=>n.open));
   const pricingText=await price.innerText();assert(pricingText.includes('Request a Quotation'));
   if(publicPolicy.servicePricesVisible===false)assert(!/[\d,]+\s*RWF\b/.test(pricingText),'Current service-rate publication hold remains');
   const onsite=page.locator('details[data-service-onsite]');assert.equal(await onsite.count(),1);
-  await onsite.locator('summary').click();assert(await onsite.evaluate(n=>n.open));
+  await onsite.locator(':scope>summary').click();assert(await onsite.evaluate(n=>n.open));
+  for(const details of await onsite.locator('details').all())if(!await details.evaluate(n=>n.open))await details.locator(':scope>summary').click();
+  await noOverflow();
+  assert(await onsite.locator('.mr-onsite-information p,.p2-rate-table').evaluateAll(nodes=>nodes.every(n=>{const r=n.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;})),'Expanded On-site paragraphs and table scroller stay inside the viewport; only the table itself may scroll horizontally');
+  const expandedBounds=await onsite.evaluate(n=>{const grid=n.closest('.mr-onsite-component'),item=grid.querySelector(':scope>div'),table=n.querySelector('.p2-rate-table');const bounds=x=>{const r=x.getBoundingClientRect();return{left:r.left,width:r.width,right:r.right,clientWidth:x.clientWidth,scrollWidth:x.scrollWidth,minWidth:getComputedStyle(x).minWidth,overflowX:getComputedStyle(x).overflowX};};return{viewport:innerWidth,documentScrollWidth:document.documentElement.scrollWidth,grid:bounds(grid),gridItem:bounds(item),tableScroller:bounds(table)};});
   const onsiteText=await onsite.innerText();
-  assert.match(onsiteText,/optional add-on/i);assert.match(onsiteText,/pickup and delivery|collection and delivery/i);
-  assert.match(onsiteText,/quotation|confirmation/i);assert.match(onsiteText,/five|5/);assert.match(onsiteText,/three|3/);
+  assert.match(onsiteText,/independently or in connection/i);
+  assert.match(onsiteText,/All seven activities/i);
+  for(const activity of ['Measurement taking','Fabric sample collection','Fabric guidance and selection','Garment design consultation','Fitting and garment assessment','Corporate uniform consultation','Garment order assessment'])assert(onsiteText.includes(activity),activity);
+  assert.match(onsiteText,/without an activity or personnel surcharge/i);
+  assert.match(onsiteText,/10:00–16:00.*Africa\/Kigali/);
+  assert.match(onsiteText,/100% of the agreed appointment fee before attendance or dispatch/i);
+  assert.match(onsiteText,/Unknown tax.*not treated as zero/i);
+  assert.match(onsiteText,/payment claim or screenshot does not establish eligibility/i);
+  const rows=await onsite.locator('table tbody tr').evaluateAll(nodes=>nodes.map(n=>n.textContent.replace(/\s+/g,' ').trim()));
+  assert.equal(rows.length,6,'All twelve approved regional/duration base fees remain available');
+  for(let i=0;i<6;i++){assert(rows[i].includes((100000+i*10000).toLocaleString('en-US')+' RWF'));assert(rows[i].includes((150000+i*10000).toLocaleString('en-US')+' RWF'));}
   if([390,1440].includes(width)) {
     await price.scrollIntoViewIfNeeded();await shot(item.id+'-pricing-'+width);
     await onsite.scrollIntoViewIfNeeded();await shot(item.id+'-onsite-'+width);
   }
-  await price.locator('summary').click();await onsite.locator('summary').click();
+  await price.locator('summary').click();await onsite.locator(':scope>summary').click();
   report.pricing.push({service:item.service,width,expanded:true,publicRateVisibility:publicPolicy.servicePricesVisible,quotationFallback:true,status:'PASS'});
-  report.onsite.push({service:item.service,width,optional:true,notTransport:true,sourceConditions:true,status:'PASS'});
+  report.onsite.push({service:item.service,width,independentAndLinked:true,sevenActivities:true,twelveBaseFees:true,paymentAndEligibilityAwaitVerification:true,expandedContentWithinViewport:true,expandedBounds,status:'PASS'});
 }
 async function infoAndContactChecks(item,width) {
   await visit(item.route);
@@ -321,7 +335,8 @@ async function guideFaqAndPreservedCatalogues(width) {
   const faq=JSON.parse(fs.readFileSync(path.join(ROOT,'_data/customer-faqs.json'),'utf8'));
   const topics=faq.topics.filter(topic=>topic.published!==false);
   assert.equal(await page.locator('.faq-card').count(),topics.length);
-  assert.equal(topics.length,21);assert.equal(Object.keys(faq.questions).length,154);
+  assert.equal(topics.length,21);assert.equal(Object.keys(faq.questions).length,156);
+  for(const id of ['onsite-package','onsite-payment'])assert(topics.find(topic=>topic.slug==='mobile-fitting').questions.includes(id),'Approved Phase Two On-site FAQ '+id);
   await page.locator('#faq-query').fill('Elegra');
   await page.waitForFunction(()=>document.querySelectorAll('#faq-result-list li').length>0);
   assert.match(await page.locator('#faq-result-list').innerText(),/Elegra/i);
@@ -330,12 +345,12 @@ async function guideFaqAndPreservedCatalogues(width) {
   await visit('/faq/'+fabricTopic.slug+'/');
   const question=page.locator('details.faq-question').first();await question.locator('summary').click();
   assert.equal(await question.evaluate(node=>node.open),true);assert((await question.innerText()).includes('Elegra'));
-  report.guides.push({width,reviewFabricExamples:48,illustrations:2,confirmedStock:false,faqTopics:21,faqQuestions:154,searchAndDisclosure:true,status:'PASS'});
+  report.guides.push({width,reviewFabricExamples:48,illustrations:2,confirmedStock:false,faqTopics:21,faqQuestions:156,searchAndDisclosure:true,status:'PASS'});
   await visit('/mensuits/');
-  const men=await page.locator('.men-featured-designs [data-design-id]').evaluateAll(nodes=>nodes.map(node=>node.dataset.designId));
-  assert.deepEqual(men,['MS-117','MS-029','MS-030']);assert(await page.locator('.suit-category-grid a').count()>0);
+  const men=await page.locator('.p2-design-grid>.p2-design-card').evaluateAll(nodes=>nodes.map(node=>node.dataset.designId));
+  assert.deepEqual(men.slice(0,3),['MS-117','MS-029','MS-030']);assert.equal(men.length,new Set(men).size);assert(await page.locator('[data-quotation-filter]').count()>0);
   await visit('/womensuits/');
-  assert.deepEqual(await page.locator('.women-featured-designs [data-design-id]').evaluateAll(nodes=>nodes.map(node=>node.dataset.designId)),['MS-174','MS-175','MS-176']);
+  assert.deepEqual(await page.locator('.p2-design-grid>.p2-design-card').evaluateAll(nodes=>nodes.slice(0,3).map(node=>node.dataset.designId)),['MS-174','MS-175','MS-176']);
   await visit('/shop/');await noOverflow();
   assert.equal(await page.locator('#shopGrid [data-product-card]').count(),29);
   const references=page.locator('#shopGrid [data-reference-design-id]');
@@ -350,7 +365,10 @@ async function guideFaqAndPreservedCatalogues(width) {
     assert.equal((await page.locator('.product-detail-description').innerText()).trim(),record.description);
     assert.equal((await page.locator('.product-summary [data-reference-availability]').innerText()).trim(),'Available on Backorder');
     assert.equal(await page.locator('[data-reference-design-link]').getAttribute('href'),'/collections/designs/'+record.slug+'/');
-    assert.equal(await page.locator('[data-shop-whatsapp-form][data-enquiry-kind="tailoring-reference"]').count(),1);
+    const configure=page.locator('[data-quotation-design="'+id+'"]');
+    assert.equal(await configure.count(),1,'Approved made-to-order reference uses the shared configurator');
+    assert.equal((await configure.innerText()).trim(),'Request This Design');
+    assert.equal(await page.locator('[data-shop-whatsapp-form][data-enquiry-kind="tailoring-reference"]').count(),0,'The replaced reference-only form is not a second quotation engine');
     assert.equal(await page.locator('#productSelection,[data-commerce-form]').count(),0);
   }
   report.shop.push({width,approvedReferences:['MS-174','MS-175','MS-176'],availability:'Available on Backorder',exactDescriptions:true,actualStockOrCheckout:false,menStableUnknownOrder:men,status:'PASS'});
@@ -376,53 +394,41 @@ async function quoteActionProgress() {
   for(const item of pages.filter(p=>p.service)) {
     await visit(item.route);
     const quote=page.locator('.mr-service-contact-bar [data-service-contact="quote"]');
-    async function opened() {
-      await page.waitForFunction(()=>!!document.querySelector('#mrCustomerFormPopup[open],.tailoring-request-dialog[open]'));
-      await page.waitForFunction(()=>{const f=document.querySelector('#mrCustomerFormFrame,.tailoring-dialog-frame');try{return!!f?.contentDocument?.getElementById('customerRequestForm')&&f.contentDocument.readyState==='complete';}catch{return false;}});
-      const win=page.frames().find(f=>f.parentFrame()===page.mainFrame()&&/\/request\/|special-order/.test(f.url()));assert(win);
-      return win;
-    }
-    await quote.click();const win=await opened();
     const expected=item.service==='custom-tailoring'?'/services/custom-tailoring/special-order/':'/request/'+item.service+'/';
-    assert.equal(new URL(win.url()).pathname,expected);
-    const candidate=win.locator('textarea:not([disabled]),input[type="text"]:not([disabled])').filter({visible:true}).first();
-    if(await candidate.count())await candidate.fill('Synthetic Phase One request progress');
-    const consent=win.locator('#requestConsent');assert.equal(await consent.isChecked(),false);
-    const old=await frameState(win),identity=randomBytes(5).toString('hex');await win.evaluate(v=>window.__phaseOneQaIdentity=v,identity);
-    const termsLink=win.locator('a[href^="/terms-and-conditions/current/"]').filter({visible:true}).last();
-    assert(await termsLink.count(),'Existing request must offer contextual effective Terms.');
+    assert.equal(await quote.getAttribute('href'),expected,'Existing intake compatibility URL remains recoverable');
+    const original=page.url();await quote.click();
+    const shared=page.locator('#mrUniversalQuotation[open]');await shared.waitFor();
+    assert.equal(page.url(),original,'The approved shared quotation stays on the service page');
+    assert.equal(await page.locator('#mrCustomerFormPopup[open],.tailoring-request-dialog[open]').count(),0,'One quotation action opens one shared drawer');
+    assert(!(await page.locator('.mr-service-contact-bar').isVisible()),'Permanent service contacts yield to the shared quotation');
+    await shared.getByRole('button',{name:'Close quotation',exact:true}).click();await shared.waitFor({state:'hidden'});
+    await page.waitForFunction(()=>!history.state?.mrQuotation);
+    // The former contact action now opens the shared Phase Two configurator.
+    // Exercise the retained intake through its genuine existing URL, without
+    // fabricating controls or changing the new customer interaction.
+    await visit(expected);await page.locator('#customerRequestForm').waitFor();
+    const candidate=page.locator('textarea:not([disabled]),input[type="text"]:not([disabled])').filter({visible:true}).first();
+    if(await candidate.count())await candidate.fill('Synthetic compatibility request progress');
+    const consent=page.locator('#requestConsent');assert.equal(await consent.isChecked(),false);
+    const old=await frameState(page),identity=randomBytes(5).toString('hex');await page.evaluate(v=>window.__phaseOneQaIdentity=v,identity);
+    const termsLink=page.locator('a[href^="/terms-and-conditions/current/"]').filter({visible:true}).last();
+    assert(await termsLink.count(),'Existing request retains contextual effective Terms');
     await termsLink.scrollIntoViewIfNeeded();await termsLink.click();
     await page.locator('#mrTermsReader[open][data-document-kind="current"]').waitFor();
     await page.waitForFunction(()=>!document.querySelector('#mrTermsReaderFrame')?.hasAttribute('aria-busy'));
     assert.equal(await page.locator('#mrTermsReader[data-document-kind="error"]').count(),0);
-    assert.equal(await page.frameLocator('#mrTermsReaderFrame').locator('#termsPdfDialog').count(),0,'Review PDF is not substituted for effective agreement.');
-    assert.equal(await consent.isChecked(),false,'Opening Terms does not accept the request.');
+    assert.equal(await page.frameLocator('#mrTermsReaderFrame').locator('#termsPdfDialog').count(),0,'Review PDF never substitutes for the effective agreement');
+    assert.equal(await consent.isChecked(),false,'Opening Terms does not accept the request');
     const closeMethod=item.service==='custom-tailoring'?'button':item.service==='alterations'?'escape':'back';
     if(closeMethod==='escape')await page.frameLocator('#mrTermsReaderFrame').locator('body').press('Escape');
     else if(closeMethod==='back')await page.evaluate(()=>history.back());
     else await page.locator('#mrTermsReader button[aria-label="Close Terms & Conditions"]').click();
-    await page.locator('#mrTermsReader[open]').waitFor({state:'hidden'});
-    await page.waitForFunction(()=>!history.state?.mrTermsReader);
-    assert.deepEqual(await frameState(win),old,'Terms close preserves entered values, explicit choices and validation.');
-    assert.equal(await win.evaluate(()=>window.__phaseOneQaIdentity),identity,'Terms never reloads the live request.');
-    assert(await win.evaluate(()=>document.activeElement?.tagName==='A'&&/terms-and-conditions/.test(document.activeElement.href)),'Focus returns to the request Terms action.');
-    report.terms.push({service:item.service,check:'Actual existing request contextual Terms preserve live values, validity, focus and explicit unchecked consent',closeMethod,effectiveFallback:'preserved-current-HTML',reviewPdfNotActivated:true,status:'PASS'});
-    assert(!(await page.locator('.mr-service-contact-bar').isVisible()),'Service contact bar does not obscure request modal.');
-    report.requestLifecycle.push({service:item.service,point:'before-close',quoteHref:await quote.getAttribute('href'),frameUrl:win.url(),frameSrc:await page.locator('#mrCustomerFormFrame,.tailoring-dialog-frame').first().getAttribute('src'),context:await page.evaluate(()=>window.mrRequestContext?.read())});
-    const retainedSource=await page.locator('#mrCustomerFormFrame,.tailoring-dialog-frame').first().getAttribute('src');
-    let resumedNavigations=0;const navigation=frame=>{if(frame===win)resumedNavigations++;};page.on('framenavigated',navigation);
-    const close=page.locator('#mrCustomerFormPopup[open] [aria-label="Close form"],.tailoring-request-dialog[open] .tailoring-dialog-close');await close.click();
-    await quote.click();const resumed=await opened();
-    assert.equal(await page.locator('#mrCustomerFormFrame,.tailoring-dialog-frame').first().getAttribute('src'),retainedSource,'Resume must not assign a different iframe source.');
-    // Observe beyond the navigation task, so an old complete document cannot
-    // briefly pass while a reset is already pending.
-    await page.waitForTimeout(180);page.off('framenavigated',navigation);
-    assert.equal(resumedNavigations,0,'Resume must not navigate the retained request document.');
-    report.requestLifecycle.push({service:item.service,point:'reopen',quoteHref:await quote.getAttribute('href'),frameUrl:resumed.url(),frameSrc:await page.locator('#mrCustomerFormFrame,.tailoring-dialog-frame').first().getAttribute('src'),context:await page.evaluate(()=>window.mrRequestContext?.read())});
-    assert.deepEqual(await frameState(resumed),old);assert.equal(await resumed.evaluate(()=>window.__phaseOneQaIdentity),identity,'Existing live request is resumed without reload.');
-    assert.equal(await resumed.locator('#requestConsent').isChecked(),false);
-    await close.click();
-    report.terms.push({service:item.service,check:'Persistent quotation opens correct existing form and close/resume keeps live draft',correctRoute:expected,noReload:true,valuesAndValidityRetained:true,explicitAcceptanceUnchecked:true,status:'PASS'});
+    await page.locator('#mrTermsReader[open]').waitFor({state:'hidden'});await page.waitForFunction(()=>!history.state?.mrTermsReader);
+    assert.deepEqual(await frameState(page),old,'Terms close preserves values, explicit choices and validation');
+    assert.equal(await page.evaluate(()=>window.__phaseOneQaIdentity),identity,'Terms never reloads the live compatibility request');
+    assert(await page.evaluate(()=>document.activeElement?.tagName==='A'&&/terms-and-conditions/.test(document.activeElement.href)),'Focus returns to the request Terms action');
+    report.terms.push({service:item.service,check:'Real existing compatibility intake preserves live values, validity, focus and unchecked consent through contextual Terms',closeMethod,effectiveFallback:'preserved-current-HTML',reviewPdfNotActivated:true,status:'PASS'});
+    report.requestLifecycle.push({service:item.service,quoteHref:expected,newSharedDrawerSamePage:true,singleActiveQuotation:true,compatibilityIntakeRoute:expected,liveTermsPreserved:true,status:'PASS'});
   }
 }
 

@@ -46,8 +46,11 @@ let browser,page,current,handleSelected;
    page.on('response',r=>{if(r.url().startsWith(BASE)&&r.status()>=400&&!r.url().includes('/api/'))report.missing.push({case:scenario.id,url:r.url(),status:r.status()});});
    let frame;
    if(scenario.design==='website'){
-    await page.goto(BASE+design.route,{waitUntil:'load'});
-    await page.locator('[data-select-design="'+designId+'"]').click();
+    // Enter the retained original receiver through its supported validated URL;
+    // Phase Two buttons now configure in-page without automatically selecting.
+    const selection=encodeURIComponent(JSON.stringify([[designId,0,null,1,'advice','']]));
+    await page.goto(BASE+design.route+'?selection='+selection,{waitUntil:'load'});
+    await page.locator('.selected-design-bar').click();
     await page.locator('.tailoring-request-dialog').waitFor({state:'visible'});
     const stage=async pathname=>page.waitForFunction(pathname=>{const f=document.querySelector('.tailoring-dialog-frame');try{return f?.contentWindow.location.pathname===pathname&&f.contentDocument.readyState==='complete';}catch{return false;}},pathname);
     frame=page.frameLocator('.tailoring-dialog-frame');
@@ -80,9 +83,9 @@ let browser,page,current,handleSelected;
     await frame.locator('[data-dialog-continue]').click();
    }else{
     await page.goto(BASE+'/services/custom-tailoring/',{waitUntil:'load'});
-    await page.locator('.service-hero-actions a').first().click();
-    await page.locator('#mrCustomerFormPopup').waitFor({state:'visible'});
-    frame=page.frameLocator('#mrCustomerFormFrame');await frame.locator('#customerRequestForm').waitFor();
+    const compatibilityHref=await page.locator('.service-hero-actions a').first().getAttribute('href');
+    await page.goto(new URL(compatibilityHref,BASE).href,{waitUntil:'load'});
+    frame=page;await frame.locator('#customerRequestForm').waitFor();
     assert.equal(await frame.locator('#customerRequestForm').getAttribute('data-special'),'true');
     await frame.locator('#requestGarment').selectOption('shirt');
     await frame.locator('#requestQuantity').fill('1');
@@ -130,7 +133,7 @@ let browser,page,current,handleSelected;
    if(scenario.fabric==='now'){assert(provider['Fabric Reference']);assert(provider['Selected Fabric']);}
    else{assert.equal(provider['Fabric Reference'],undefined);assert.match(provider['Fabric Availability'],/suitability requires assessment/);}
    const signals=await page.evaluate(()=>__enquirySignals);
-   assert.equal(signals.length,1);assert.equal(signals[0].outcome,'provider_accepted');assert.equal(signals[0].embedded,true);
+   assert.equal(signals.length,1);assert.equal(signals[0].outcome,'provider_accepted');assert.equal(signals[0].embedded===true,scenario.design==='website');assert.deepEqual(Object.keys(signals[0]).sort(),scenario.design==='website'?['embedded','eventId','kind','outcome','service']:['eventId','kind','outcome','service']);
    assert(!JSON.stringify(signals).includes('Synthetic'),'Enquiry signals may not carry customer fields.');
    acceptedIds.push(signals[0].eventId);
    assert(!/inbox receipt|order confirmed|appointment confirmed/i.test(await frame.locator('#requestSuccess').innerText()));

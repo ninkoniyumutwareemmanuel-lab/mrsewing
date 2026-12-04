@@ -87,7 +87,7 @@ def render(service, hero):
     timing += ''.join('<span class="service-anchor" id="' + text(item['id']) + '" aria-hidden="true"></span>' for item in data['conditions']['details'] if item['id'] != 'service-info-timing')
 
     body = '<div class="phase-one-page p1-principal-service" data-principal-service="custom-tailoring">' + cover
-    body += '<span id="tailoring-hub-categories" class="service-anchor" aria-hidden="true"></span>' + clothing_cards() + latest_designs()
+    body += '<span id="tailoring-hub-categories" class="service-anchor" aria-hidden="true"></span>' + clothing_cards() + __import__('phase_two_pages').category_links() + latest_designs()
     body += approved_section('fabric-design', 'Fabric & Design Options', fabric, data['scope']['description'])
     body += approved_section('order-process', 'How to Place an Order', order)
     body += approved_section('standard-express', 'Standard & Express', timing)

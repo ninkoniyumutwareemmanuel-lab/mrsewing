@@ -15,7 +15,7 @@ from urllib.parse import urlencode, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVICES = ('custom-tailoring', 'suits', 'alterations', 'garment-care', 'mobile-fitting', 'vip')
-PRIMARY = ('custom-tailoring', 'alterations', 'garment-care')
+PRIMARY = ('custom-tailoring', 'alterations', 'garment-care', 'mobile-fitting')
 TOPICS = (
     ('payments', 'Payments & Express Service', '/payments/'),
     ('benefits', 'Offers, Discounts & Benefits', '/benefits/'),
@@ -136,20 +136,9 @@ def service_tools(service, contacts=True):
 
 
 def onsite_information():
-    """Full approved visit scope, including the existing public-price projection."""
-    from customer_policies import facts
-    from public_content import public_texts
-    texts = public_texts(facts()['texts'])
-    keys = ('policyMobileMeasurement', 'policyMobileConsultation', 'policyMobileAssistance',
-            'policyMeasurementAppointments', 'policyMeasurementLocations', 'policyOnlineMeasurements', 'policyVIP')
-    return ('<div class="mr-onsite-information"><p>On-site Service is an optional add-on to an applicable principal service. '
-            'Discuss assistance at an agreed home, office or other location. Location, scope, availability and quotation require confirmation.</p>'
-            '<p>Professional measurements, fittings, design consultation or garment assessment are different from ordinary garment pickup and delivery. '
-            'An agreed visit does not mean that all tailoring, repair or cleaning work can be performed at the customer’s location.</p>'
-            + ''.join('<section><h3>' + escape(label) + '</h3><p>' + escape(texts[key]) + '</p></section>' for key, label in zip(keys, (
-                'Order-related measurement visits', 'Independent consultation & fitting', 'Independent tailoring assistance',
-                'Requesting and confirming a visit', 'Approved consultation locations', 'Online measurement guidance', 'Complex or extended assistance')))
-            + '<p><a href="/payments/">Payment and Express arrangements</a> · <a href="/delivery-and-collection/">Shipping & Delivery</a></p></div>')
+    """One shared full projection for page, component and information panel."""
+    from phase_two_pages import onsite_information as information
+    return information()
 
 
 def onsite(service='custom-tailoring'):
@@ -158,8 +147,8 @@ def onsite(service='custom-tailoring'):
     return ('<section class="mr-onsite-component" data-onsite-component data-phase-section="onsite" aria-labelledby="onsite-heading">'
             '<img src="' + escape(image['src'], quote=True) + '" width="' + str(image['width']) + '" height="' + str(image['height'])
             + '" alt="' + escape(image['alt'], quote=True) + '" loading="lazy" decoding="async">'
-            '<div><p class="home-eyebrow">Optional service add-on</p><h2 id="onsite-heading">On-site Service</h2>'
-            '<p>Request applicable assistance at an agreed home, office or other location, subject to availability, service conditions and quotation.</p>'
+            '<div><p class="home-eyebrow">Independent or order-linked appointment</p><h2 id="onsite-heading">On-site Service</h2>'
+            '<p>One complete professional appointment package at your agreed location, including seven activities within the reserved time. Scope, workload, availability and complete charges require confirmation.</p>'
             '<details data-service-onsite><summary>Explore On-site Service</summary>' + onsite_information()
             + '</details></div></section>')
 
@@ -294,8 +283,9 @@ def topic_content(key):
 
 
 def outputs():
+    from phase_two_pages import onsite_styles
     result = {ROOT / 'assets/service-experience.js': (ROOT / '_templates/service-experience.js').read_text(),
-              ROOT / 'assets/service-experience.css': (ROOT / '_templates/service-experience.css').read_text()}
+              ROOT / 'assets/service-experience.css': (ROOT / '_templates/service-experience.css').read_text() + onsite_styles()}
     for key, label, route in TOPICS:
         result[ROOT / 'assets/service-information' / (key + '.json')] = _json({
             'schemaVersion': 1, 'id': key, 'title': label, 'route': route, 'html': topic_content(key)}) + '\n'

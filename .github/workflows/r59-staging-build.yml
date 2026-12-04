@@ -74,6 +74,8 @@ jobs:
           python tests/shop_reference_projection.py
           python tests/reference_seo_projection.py
           python tests/phase_one_image_delivery.py
+          python tests/universal_quotation_catalogue.py
+          python tests/phase_two_pages.py
           python tests/seo_preservation.py
           python tests/sitemap_discovery.py
           python tests/terms_reader_main_base.py
@@ -115,6 +117,9 @@ jobs:
           node tests/service-request-validation.mjs
           node tests/validation-consistency.mjs
           node tests/release-pair-compatibility.mjs
+          node tests/universal_quotation_engine.mjs
+          node tests/universal_quotation_backend.mjs
+          node tests/universal_quotation_tracking.cjs
           node tests/gallery_render_priority.cjs
           node tests/gallery_preload_priority.cjs
           node tests/homepage_video_scheduling.cjs
@@ -188,6 +193,7 @@ jobs:
             artifacts/nav-pay-corrections/
             artifacts/contextual-terms/
             artifacts/phase-one-acceptance/
+            artifacts/phase-two/
           if-no-files-found: ignore
       - name: Verify generated outputs are committed for this exact event
         run: |

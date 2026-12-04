@@ -50,6 +50,8 @@ class Cards(HTMLParser):
         attrs = dict(attrs)
         if tag == 'article' and attrs.get('class') == 'show-card':
             self.ids.append(attrs['data-id'])
+        if tag == 'article' and attrs.get('class') == 'p2-design-card':
+            self.ids.append(attrs['data-design-id'])
 
 
 class GalleryPublicationProjectionTests(unittest.TestCase):
@@ -136,23 +138,34 @@ class GalleryPublicationProjectionTests(unittest.TestCase):
                             work.index('/our-work/' + ordered[1]['slug'] + '/'))
 
 
-    def test_both_audience_landings_feature_ordered_designs_before_style_navigation(self):
+    def test_both_universal_audience_landings_keep_all_authoritative_ordered_designs(self):
+        from universal_quotation import catalogue
+        model = catalogue()
+        aliases = model['designAliases']
+        self.assertEqual(aliases, {'MS-006': 'MS-005', 'MS-007': 'MS-005'})
+        self.assertEqual(len(self.designs), 31, 'Raw compatibility records remain intact')
+        self.assertEqual(len(model['designs']), 29, 'Verified angles are not separate quotable designs')
+        by_id = {record['id']: record for record in model['designs']}
+        for alias, canonical in aliases.items():
+            raw = next(record for record in self.designs if record['id'] == alias)
+            self.assertTrue({image['src'] for image in raw['images']} <=
+                            {image['src'] for image in by_id[canonical]['images']},
+                            'Each preserved source angle remains in the shared viewer')
         for gender in ('men', 'women'):
             with self.subTest(gender=gender):
                 ordered = suit_references.audience_designs(gender, self.designs)
+                ordered = [design for design in ordered if design['id'] not in aliases]
                 html = suit_references.landing(gender, self.designs)
-                start = html.index('class="' + gender + '-featured-designs suit-featured-designs"')
-                end = html.index('</section>', start)
-                section = html[start:end]
-                expected = [design['id'] for design in ordered[:3]]
-                actual = re.findall(r'data-design-id="(MS-\d+)"', section)
-                self.assertEqual(actual, expected)
-                self.assertLess(start, html.index('id="suit-styles-heading"'))
-                self.assertIn('loading="eager" fetchpriority="high"', section)
-                self.assertNotIn('stock availability', section)
+                self.assertEqual(Cards(html).ids, [design['id'] for design in ordered])
+                self.assertLess(html.index('data-quotation-filter="all"'), html.index('class="p2-design-card"'))
+                self.assertIn('only Add to My Quotation saves', html)
+                for design in ordered:
+                    self.assertIn('data-quotation-view="' + design['id'] + '"', html)
+                    self.assertIn(design['images'][0]['src'], html)
+                self.assertNotIn('Available in Stock', html)
                 for category in suit_references.categories():
                     if category['gender'] == gender:
-                        self.assertIn(category['route'] + '?category=' + gender, html)
+                        self.assertIn('data-quotation-filter="' + category['id'] + '"', html)
 
     def test_future_approved_catalogue_relationship_projects_without_page_lists(self):
         source = deepcopy(self.raw_designs)
@@ -172,8 +185,7 @@ class GalleryPublicationProjectionTests(unittest.TestCase):
             self.assertEqual(suit_references.audience_designs('men', ordered)[0]['id'], record['id'])
             self.assertEqual(homepage_galleries.collection_items('men')[0]['id'], record['id'])
             landing = suit_references.landing('men', ordered)
-            feature = landing[landing.index('class="men-featured-designs'):]
-            self.assertEqual(re.findall(r'data-design-id="(MS-\d+)"', feature)[0], record['id'])
+            self.assertEqual(Cards(landing).ids[0], record['id'])
             self.assertEqual(Cards(build_collections.render('collections.html', 'all', 'Showroom', ordered)).ids[0], record['id'])
             self.assertIn(build_collections.design_route(record), build_collections.render_design(ordered[0], ordered))
         # The existing category authority was never edited to create a page-specific list.

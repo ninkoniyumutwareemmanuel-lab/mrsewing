@@ -44,13 +44,23 @@ for key in ['policyDomesticPayment', 'policyInternationalPayment', 'policyFlexib
 for key in ['policyMobileMeasurement', 'policyMobileConsultation', 'policyMobileAssistance',
             'policyTransport', 'policyCustomDelivery', 'policyOutsideKigaliDelivery', 'policySuitPrices']:
     assert not re.search(r'\b[\d,]+\s*RWF\b', projected[key]), key
-    assert 'quot' in projected[key].lower(), key
+    if key not in {'policyMobileMeasurement', 'policyMobileConsultation', 'policyMobileAssistance'}:
+        assert 'quot' in projected[key].lower(), key
+assert 'staff verification' in projected['policyMobileMeasurement']
+assert 'customer declaration alone does not qualify' in projected['policyMobileMeasurement']
+assert 'no separate task or personnel surcharge' in projected['policyMobileConsultation']
+assert 'tax treatment and the final payable amount require confirmation' in projected['policyMobileConsultation']
+assert '1 to 6 hours within 10:00–16:00 Africa/Kigali' in projected['policyMobileAssistance']
+assert 'Additional hours, visits, garment work and other services require separate agreement' in projected['policyMobileAssistance']
 assert '35%' in projected['policyCharges'] and '25%' in projected['policyCharges'] and '60%' in projected['policyCharges']
 assert '10,000 RWF' in before['policyMobileMeasurement']
 assert '35,000 RWF' in before['policyMobileConsultation']
 assert '5,000 RWF per garment' in before['policyCustomDelivery']
 with patch('public_content.policy', return_value={**policy(), 'servicePricesVisible': True}):
-    assert public_texts(before) == before, 'Projection cannot recover original approved text'
+    current = public_texts(before)
+    latest = {'policyMobileMeasurement', 'policyMobileConsultation', 'policyMobileAssistance'}
+    assert {k:v for k,v in current.items() if k not in latest} == {k:v for k,v in before.items() if k not in latest}
+    assert {k:current[k] for k in latest} == {k:projected[k] for k in latest}, 'The superseded public products must not return when legacy garment price visibility changes'
 
 # Internal selling records, sale inventory and provider fee inputs are unchanged.
 for filename in ['_data/suit-package-prices.json', '_data/tuxedo-package-prices.json',

@@ -42,6 +42,7 @@ CHECKS = [
     ('shop-email-parity', 'tests/shop-email-parity.spec.cjs', 'artifacts/shop-email-parity'),
     ('contextual-terms', 'tests/contextual_terms_browser.cjs', 'artifacts/contextual-terms'),
     ('phase-one-acceptance', 'tests/phase_one_acceptance.cjs', 'artifacts/phase-one-acceptance'),
+    ('phase-two', 'tests/phase_two_browser.cjs', 'artifacts/phase-two'),
 ]
 
 

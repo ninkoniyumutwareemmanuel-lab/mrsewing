@@ -24,11 +24,12 @@ class PhaseOneNavigationFaq(unittest.TestCase):
         original = json.loads(before('_data/customer-faqs.json'))
         actual, topics, questions, owners = faq_help.catalogue()
         self.assertEqual(len(topics), 21)
-        self.assertEqual(len(owners), 154)
-        for ident, record in original['questions'].items():
-            self.assertEqual(questions[ident], record, ident)
+        self.assertEqual(len(owners), 156)
+        from ia_scope_preservation import assert_faq_records_preserved, current_onsite_topic
+        assert_faq_records_preserved(self, original, actual)
         actual_topics = {t['slug']: t for t in topics}
         for topic in original['topics']:
+            topic = current_onsite_topic(topic)
             current = actual_topics[topic['slug']]
             for field in ('questions', 'related', 'destination', 'icon', 'keywords', 'description'):
                 self.assertEqual(current[field], topic[field], (topic['slug'], field))
@@ -38,7 +39,7 @@ class PhaseOneNavigationFaq(unittest.TestCase):
     def test_new_guidance_uses_existing_shared_policy_and_fabric_sources(self):
         actual, topics, questions, owners = faq_help.catalogue()
         additions = set(questions) - set(json.loads(before('_data/customer-faqs.json'))['questions'])
-        self.assertEqual(len(additions), 23)
+        self.assertEqual(len(additions), 25)
         expected_tokens = {'{{fabricClassElegra}}', '{{fabricClassClassification}}',
                            '{{fabricClassPatternedSpecial}}', '{{fabricClassPricing}}',
                            '{{fabricClassAvailability}}', '{{policyProgrammeLoyalty}}',
@@ -64,14 +65,14 @@ class PhaseOneNavigationFaq(unittest.TestCase):
 
     def test_principal_and_custom_guide_navigation_contracts(self):
         config = site_shell.configuration()
-        self.assertEqual(config['serviceNavigation'], ['custom-tailoring', 'alterations', 'garment-care'])
+        self.assertEqual(config['serviceNavigation'], ['custom-tailoring', 'alterations', 'garment-care', 'mobile-fitting'])
         self.assertEqual(config['guideNavigation'], ['measurements', 'fabrics', 'loyalty', 'referral'])
         header = site_shell.render('header')
         self.assertIn('Custom Guides', header)
         for route in ('/privacy-policy/', '/refund-policy/', '/about/', '/contact/', '/faq/'):
             self.assertIn('href="' + route + '"', header)
         self.assertNotIn('/terms-and-conditions/', header)
-        self.assertNotIn('/services/mobile-fitting/', header)
+        self.assertIn('/services/mobile-fitting/', header)
         self.assertNotIn('/services/vip/', header)
         self.assertEqual(site_shell.destination('showroom')['label'], 'Outfits')
         self.assertEqual(site_shell.destination('showroom')['href'], '/collections/')

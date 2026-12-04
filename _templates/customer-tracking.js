@@ -78,7 +78,7 @@
   if(/^\/(?:request|booking(?:-[a-z-]+)?|privacy-policy|terms-and-conditions|refund-policy|customer-support|measurement-submission|referral-program|staff|whatsapp|shop)(?:\/|$)/.test(route)||
      /\/(?:selected-designs|fabric|measurements)(?:\/|$)/.test(route)||
      /^\/services\/(?:custom-tailoring\/(?:special-order|standard-order|design-choice)|vip\/subscription)(?:\/|$)/.test(route))return true;
-  try{return !!document.querySelector('#customerRequestForm,#submissionForm,#bookingForm,form[data-commerce-form],form[data-shop-whatsapp-form],form[data-request-form],form[data-quotation-form]');}catch{return true;}
+  try{return !!document.querySelector('#customerRequestForm,#submissionForm,#bookingForm,form[data-commerce-form],form[data-shop-whatsapp-form],form[data-request-form],form[data-quotation-form],[data-quotation-private]');}catch{return true;}
  }
  // Only a bounded, non-personal Tag Assistant marker is eligible for Google debugging.
  function googleDebugMarker(k,v,vendor){return vendor==='google'&&k==='gtm_debug'&&(v==='x'||/^\d{13}$/.test(v));}
@@ -258,8 +258,12 @@
  window.addEventListener('mrsewing:enquiry-accepted',e=>{
   const d=e.detail;if(d?.outcome!=='provider_accepted'||!['quotation','consultation','product'].includes(d.kind)||!allowedServices.has(d.service))return;
   const value={eventName:d.kind==='quotation'&&d.service==='custom-tailoring'?'quote_request_success':'lead_form_success',eventId:d.eventId,service:d.service,kind:d.kind};
-  if(signal(value)&&!d.embedded)handoffAccepted(value);
+  if(signal(value)&&!d.embedded&&!d.inline)handoffAccepted(value);
  });
+ // In-page quotations retain the same consented queue and private-document
+ // transport guard. Closing a sensitive panel can retry delivery, but never
+ // bypass URL/referrer, consent, withdrawal, event-ID or duplicate checks.
+ window.addEventListener('mrsewing:quotation-safe-view',()=>{if(!privateDocument())flush();});
  function receiptState(){
   const row=read(sessionStore,receiptKey),value=minimal(row?.value);
   return row?.accepted===true&&sameConsent(row)&&row.time<=Date.now()&&Date.now()-row.time<pendingTtl&&value&&successEvents.has(value.eventName)?{...row,value}:null;

@@ -100,7 +100,8 @@ class ServiceInformationCoverage(unittest.TestCase):
                 self.assertNotIn('class="service-option"', markup)
                 self.assertIn('Request a Quotation', markup)
                 self.assertNotIn('type="file"', markup)
-                self.assertNotRegex(markup, r'\b[\d,]+\s+RWF\b')
+                from ia_scope_preservation import assert_approved_onsite_tariffs_only
+                assert_approved_onsite_tariffs_only(self, markup)
 
     def test_alterations_and_care_have_receipt_assessment_work_and_handover(self):
         for ident in ['alterations', 'garment-care']:
@@ -116,29 +117,36 @@ class ServiceInformationCoverage(unittest.TestCase):
                 timing = public_texts(facts()['texts'])[facts()['services'][ident]['timingTextKey']]
                 self.assertIn(timing, unescape(markup))
 
-    def test_mobile_eligibility_and_limits_use_the_existing_authority(self):
-        source = facts()
-        for key in ['policyMobileMeasurement', 'policyMobileConsultation', 'policyMobileAssistance']:
-            with self.subTest(key=key):
-                fixture = copy.deepcopy(source)
-                fixture['texts'][key] = 'Source-specific marker ' + key
-                with patch('customer_policies.facts', return_value=fixture):
-                    markup = landings.content(service_map()['mobile-fitting'], hero, suits.page_link)
-                self.assertIn('Source-specific marker ' + key, markup)
-        markup = landings.content(service_map()['mobile-fitting'], hero, suits.page_link)
-        self.assertIn('up to five people and three hours', markup)
-        self.assertIn('required 70% garment advance', markup)
-        self.assertIn('separately purchased service', markup)
-        for ident in ['mobile-fitting', 'vip']:
-            markup = landings.content(service_map()[ident], hero, suits.page_link)
-            self.assertIn('individually', markup)
-            self.assertIn('id="service-info-timing"', markup)
-            self.assertNotIn('Standard estimate:', markup)
-            self.assertNotIn('VIP Subscription', markup)
+    def test_onsite_scope_and_rates_propagate_from_one_current_authority(self):
+        from universal_quotation import configuration
+        from phase_two_pages import render_onsite
+        from service_experience import onsite_information, topic_content
+        source = copy.deepcopy(configuration())
+        source['onsite']['activities'][0]['name'] = 'Private authoritative activity fixture'
+        source['onsite']['rates']['kigali'][0] = 123456
+        before = copy.deepcopy(source)
+        with patch('universal_quotation.configuration', return_value=source):
+            projections = (render_onsite(), onsite_information(), topic_content('onsite'))
+        for markup in projections:
+            self.assertIn('Private authoritative activity fixture', markup)
+            self.assertIn('123,456 RWF', markup)
+            self.assertIn('100% of the agreed appointment fee', markup)
+            self.assertIn('verified paid', markup)
+            self.assertIn('payment claim or screenshot does not establish eligibility', markup)
+            self.assertIn('remain under review and are not automatically applied', markup)
+            self.assertNotRegex(markup, r'(?<![\d,])(?:35,000|50,000)(?![\d,])|up to five people and three hours')
+        self.assertEqual(source, before, 'Rendering must not mutate the authority')
+        vip = landings.content(service_map()['vip'], hero, suits.page_link)
+        self.assertIn('individually', vip)
+        self.assertIn('id="service-info-timing"', vip)
+        self.assertNotIn('Standard estimate:', vip)
+        self.assertNotIn('VIP Subscription', vip)
 
     def test_authorities_backend_and_tracking_are_unchanged(self):
         baseline = '732907ff5bd15429855ec7a55bc1922012928efa'
-        for path in ['_data/customer-policy-facts.json', '_data/suit-package-prices.json', '_data/tuxedo-package-prices.json', '_data/customer-request-backend.json', '_data/policy-documents.json', '_data/advertising-measurement.json', '_data/meta-pixel.json', '_templates/customer-tracking.js', '_templates/meta-event-adapter.js', '_templates/enquiry-measurement.js']:
+        from tracking_scope_preservation import assert_universal_measurement_extension
+        assert_universal_measurement_extension(self)
+        for path in ['_data/customer-policy-facts.json', '_data/suit-package-prices.json', '_data/tuxedo-package-prices.json', '_data/customer-request-backend.json', '_data/policy-documents.json', '_data/advertising-measurement.json', '_data/meta-pixel.json', '_templates/meta-event-adapter.js']:
             with self.subTest(path=path):
                 original = subprocess.check_output(['git', 'show', baseline + ':' + path], cwd=ROOT)
                 self.assertEqual((ROOT / path).read_bytes(), original)

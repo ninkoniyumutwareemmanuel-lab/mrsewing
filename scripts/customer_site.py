@@ -251,6 +251,7 @@ def outputs():
  out[ROOT/'assets/enquiry-measurement.js']=(ROOT/'_templates/enquiry-measurement.js').read_text()
  tracking=json.loads((ROOT/'_data/advertising-measurement.json').read_text())
  public_tracking={k:tracking[k] for k in ['externalEventsEnabled','attribution','contact','publicReferrerPaths']}
+ public_tracking['publicReferrerPaths']=__import__('tracking_reporting').public_referrer_paths(tracking['publicReferrerPaths'])
  public_tracking['gtm']={k:tracking['gtm'][k] for k in ['containerId','productionEnabled']}
  public_tracking['googleAds']={'enabled':tracking['googleAds']['enabled']}
  public_tracking['conversions']=[{k:c[k] for k in ['event','enabled']} for c in tracking['conversions']]
@@ -310,4 +311,12 @@ def outputs():
  out.update(__import__('service_experience').outputs())
  out.update(__import__('phase_one_presentation').outputs())
  out.update(__import__('fabric_classifications').assets())
+ out.update(__import__('universal_quotation').outputs())
+ out.update(__import__('universal_experience').outputs())
+ # Existing legacy-root builders own the suit/Services canonical copies.
+ # New category pages have one generator; the existing Mobile builder owns its
+ # compatibility aliases and delegates to the same new On-site renderer.
+ for path,value in __import__('phase_two_pages').outputs().items():
+  if path not in {ROOT/'mensuits/index.html',ROOT/'womensuits/index.html',ROOT/'services/index.html',ROOT/'services/mobile-fitting/index.html'}:
+   out[path]=value
  return out

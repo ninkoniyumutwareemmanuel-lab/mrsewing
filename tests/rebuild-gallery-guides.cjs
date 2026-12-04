@@ -49,9 +49,14 @@ const results = {layer:'Local Chromium; all external traffic blocked', views:[],
         await page.goto(BASE + route);
         assert.equal(await page.locator('main h1').count(), 1);
         const genderLanding=['/mensuits/','/womensuits/'].includes(route);
-        assert.equal(await page.locator('main a[href="/request/custom-tailoring/?suit=1"]:visible').count(), genderLanding ? 2 : 1, 'Visible gender landing actions remain distinct from the unopened information-panel contact action');
         if(genderLanding){
-          const tools=page.locator('main [data-service-experience="suits"]');assert.equal(await tools.count(),1);
+          assert.equal(await page.locator('.p2-category-hero [data-quotation-open="garment"]:visible').count(),1,'Category hero opens the approved shared in-page quotation');
+          const designRequests=page.locator('main [data-quotation-design]:visible');
+          assert(await designRequests.count()>0,'Published category designs retain explicit configuration actions');
+          assert((await designRequests.allTextContents()).every(label=>label.trim()==='Request This Design'));
+        }else assert.equal(await page.locator('main a[href="/request/custom-tailoring/?suit=1"]:visible').count(),1,'The existing subcategory compatibility quotation route remains available');
+        if(genderLanding){
+          const tools=page.locator('main [data-service-experience="custom-tailoring"]');assert.equal(await tools.count(),1);
           const originalURL=page.url();await tools.locator('[data-service-information-open]').click();
           const panel=page.locator('#mrServiceInformation[open]');await panel.waitFor();
           await panel.locator('[data-service-info-home] [data-service-topic="payments"]').click();

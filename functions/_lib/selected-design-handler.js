@@ -5,6 +5,7 @@ import {fabrics} from '../../scripts/edge/request-data.mjs';
 import {colours,patterns} from './fabric-preferences.js';
 import {validateQuotationDetails,applyQuotationDetails,specialOrderFields,directSuitOrderFields} from './quotation-details.js';
 import {serviceRequestFields} from './service-details.js';
+import {prepareUniversalQuotation,submitUniversalQuotation} from './universal-quotation.js';
 const TIME_ZONE='Africa/Kigali (UTC+02:00)';
 const friendly=name=>String(name).replace(/\s*[—·-]\s*MS-\d+\b/g,'').trim();
 const reply=(status,body)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'}});
@@ -60,12 +61,14 @@ function selectedFields(raw){
  for(const key of ['Order Priority','After-hours Request','Garment Type','Other Garment','Fabric Preferences','Preferred Date','Preferred Time'])delete fields[key];
  return checkFabric(fields);
 }
-export async function handleSelected(request,key,fetcher=fetch,now=Date.now()){
+export async function handleSelected(request,key,fetcher=fetch,now=Date.now(),developmentContext){
  const url=new URL(request.url),host=url.hostname;if(!['mrsewingfashion.com','mrsewing-staging.pages.dev','localhost','127.0.0.1'].includes(host)&&!host.endsWith('.mrsewing-staging.pages.dev'))return reply(403,{success:false,error:'Unrecognised website.'});
  if(request.method!=='POST')return reply(405,{success:false,error:'POST required.'});if(request.headers.get('Origin')&&request.headers.get('Origin')!==url.origin)return reply(403,{success:false,error:'Submit from this website.'});
  if(request.headers.get('Content-Type')?.split(';')[0]!=='application/json')return reply(415,{success:false,error:'Only a text-based JSON request is supported. No photograph files are accepted.'});
- let fields;try{const reader=request.body?.getReader();if(!reader)throw Error('Request required.');let total=0;const parts=[];while(true){const chunk=await reader.read();if(chunk.done)break;total+=chunk.value.length;if(total>30000){await reader.cancel();return reply(413,{success:false,error:'Request too large.'});}parts.push(chunk.value);}const bytes=new Uint8Array(total);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length;}const body=JSON.parse(new TextDecoder().decode(bytes));if(!body||typeof body!=='object'||Array.isArray(body))throw Error('Invalid request.');if(body.termsAccepted!==true||body.botcheck)throw Error('Terms acceptance and valid request required.');
- if(body.serviceDetails!==undefined){
+ let fields,universal;try{const reader=request.body?.getReader();if(!reader)throw Error('Request required.');let total=0;const parts=[];while(true){const chunk=await reader.read();if(chunk.done)break;total+=chunk.value.length;if(total>30000){await reader.cancel();return reply(413,{success:false,error:'Request too large.'});}parts.push(chunk.value);}const bytes=new Uint8Array(total);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length;}const body=JSON.parse(new TextDecoder().decode(bytes));if(!body||typeof body!=='object'||Array.isArray(body))throw Error('Invalid request.');if(body.termsAccepted!==true||body.botcheck)throw Error('Terms acceptance and valid request required.');
+ if(body.universalQuotation!==undefined){
+  universal=prepareUniversalQuotation(body,{host,developmentContext,now});fields=universal.fields;
+ }else if(body.serviceDetails!==undefined){
   fields=serviceRequestFields(body);
  }else{
  const v2=body.quotationDetails===undefined?null:validateQuotationDetails(body.quotationDetails,body.fields||{},now),special=v2?.mode==='special',direct=v2?.mode==='direct-suit';
@@ -127,5 +130,8 @@ export async function handleSelected(request,key,fetcher=fetch,now=Date.now()){
  applyEffectiveTerms(fields);
  }catch(error){return reply(400,{success:false,error:error instanceof SyntaxError?'Invalid request.':error.message});}
  if(!key)return reply(503,{success:false,error:'Submission is not configured. No request was confirmed.'});
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const r=await fetcher('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:key,subject:fields['Service Request Scope']?(fields.Service==='Clothing Alterations & Repairs'?'Alterations & Repairs':'Garment Care')+' Quotation Request - Mr Sewing':fields['Design Order Type']==='Direct Suit Enquiry'?'Direct Suit Quotation Request - Mr Sewing':fields['Design Order Type']==='Special Order'?'Special Tailoring Quotation Request - Mr Sewing':'Selected Design Quotation Request - Mr Sewing',from_name:'Mr Sewing Website',...fields,...(fields['Email Address']?{replyto:fields['Email Address']}:{}),botcheck:''}),signal:controller.signal});const result=await r.json();if(!r.ok||result.success!==true)return reply(502,{success:false,error:'The submission service did not confirm acceptance.'});return reply(200,{success:true});}catch{return reply(502,{success:false,error:'We could not confirm submission. It may have arrived; contact Customer Support before retrying.'});}finally{clearTimeout(timer);}
+ const send=async(providerFields,acknowledgement)=>{
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const r=await fetcher('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:key,subject:universal?'My Quotation Request - Mr Sewing':providerFields['Service Request Scope']?(providerFields.Service==='Clothing Alterations & Repairs'?'Alterations & Repairs':'Garment Care')+' Quotation Request - Mr Sewing':providerFields['Design Order Type']==='Direct Suit Enquiry'?'Direct Suit Quotation Request - Mr Sewing':providerFields['Design Order Type']==='Special Order'?'Special Tailoring Quotation Request - Mr Sewing':'Selected Design Quotation Request - Mr Sewing',from_name:'Mr Sewing Website',...providerFields,...(providerFields['Email Address']?{replyto:providerFields['Email Address']}:{}),botcheck:''}),signal:controller.signal});const result=await r.json();if(!r.ok||result.success!==true)return {status:502,body:{success:false,error:'The submission service did not confirm acceptance.'}};return {status:200,body:acknowledgement||{success:true}};}catch{return {status:502,body:{success:false,error:'We could not confirm submission. It may have arrived; contact Customer Support before retrying.'}};}finally{clearTimeout(timer);}
+ };
+ const result=universal?await submitUniversalQuotation(universal,send,now):await send(fields);return reply(result.status,result.body);
 }

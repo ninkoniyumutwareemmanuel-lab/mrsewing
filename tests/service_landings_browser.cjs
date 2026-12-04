@@ -11,6 +11,7 @@ const base = process.env.REVIEW_BASE_URL || 'http://127.0.0.1:8020';
 const out = process.env.REVIEW_ARTIFACTS || '/tmp/mrsewing-service-landings';
 const cfg = JSON.parse(fs.readFileSync(path.join(root, '_data/service-contact-actions.json')));
 const business = JSON.parse(fs.readFileSync(path.join(root, '_data/business.json')));
+const onsite = require('../_data/universal-service-configuration.json').onsite;
 const phone = business.telephone.replace(/\D/g, '');
 const whatsappLabel = require('../_data/customer-interface-labels.json').actions.whatsapp;
 const widths = [320, 390, 768, 1440];
@@ -41,6 +42,19 @@ const result = {layer: 'local Chromium, external handoffs mocked', widths, pages
       await page.setViewportSize({width, height:900});
       for (const id of ['alterations', 'garment-care', 'mobile-fitting', 'vip']) {
         await visit('/services/' + id + '/');
+        if (id === 'mobile-fitting') {
+          assert.equal(await page.locator('main h1').innerText(), 'On-site Service');
+          assert.deepEqual(await page.locator('.p2-onsite-activities li').allTextContents(), onsite.activities.map(row=>row.name));
+          const rates=page.locator('.p2-onsite-information details[data-service-pricing]');await rates.locator('summary').click();
+          const cells=await rates.locator('tbody tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(cell=>cell.textContent)));
+          assert.deepEqual(cells,onsite.rates.kigali.map((fee,index)=>[(index+1)+' '+(index?'hours':'hour'),fee.toLocaleString('en-US')+' RWF',onsite.rates.outside[index].toLocaleString('en-US')+' RWF']));
+          const packageText=await page.locator('.p2-onsite-information').innerText();for(const word of ['10:00–16:00','Africa/Kigali','100%','before','not charged per activity'])assert(packageText.includes(word),word);
+          await overflow();await page.screenshot({path:path.join(out,id+'-'+width+'.png'),fullPage:true});
+          const current=page.url();await page.locator('[data-quotation-open=onsite]').first().click();await page.locator('#mrUniversalQuotation[open]').waitFor();assert.equal(page.url(),current);assert.equal(await page.locator('#mrCustomerFormPopup:visible').count(),0);await page.locator('.mr-q-close').click();
+          // The existing request route remains a compatibility intake, independently of the new configurator.
+          await visit('/request/mobile-fitting/');await page.locator('#customerRequestForm').waitFor();assert.equal(await page.locator('input[type=file]').count(),0);assert.equal(await page.locator('#requestConsent').isChecked(),false);await overflow();
+          result.pages.push({id,width,status:'PASS',sevenIncludedActivities:true,all12BaseRates:true,samePageConfiguration:true,retainedForm:true});continue;
+        }
         await page.locator('.service-overview').waitFor();
         await overflow();
         assert.equal(await page.locator('main h1').count(), 1);
@@ -71,7 +85,7 @@ const result = {layer: 'local Chromium, external handoffs mocked', widths, pages
         assert.equal(await page.locator('.service-hero-actions a[href="/request/' + id + '/"]').innerText(), 'Request a Quotation');
         if (id === 'alterations' || id === 'garment-care') {
           const other=id==='alterations'?'garment-care':'alterations';
-          assert.deepEqual(await page.locator('[data-phase-section="other-services"] [data-service-card]').evaluateAll(ns=>ns.map(n=>n.dataset.serviceCard)),['custom-tailoring',other]);
+          assert.deepEqual(await page.locator('[data-phase-section="other-services"] [data-service-card]').evaluateAll(ns=>ns.map(n=>n.dataset.serviceCard)),['custom-tailoring',other,'mobile-fitting']);
           assert(await page.locator('[data-phase-section="standard-express"] a[href="/payments/"]').count());
           assert.equal(await page.locator('.footer-col').count(),0,'principal service footer is minimal');
         } else {
@@ -115,13 +129,14 @@ const result = {layer: 'local Chromium, external handoffs mocked', widths, pages
         assert.equal(target.searchParams.get('text'), cfg.messages[id]);
         await visit('/services/' + id + '/');
         const form = page.locator('.service-hero-actions a[href="/request/' + id + '/"]');
-        await form.click();
-        await page.locator('#mrCustomerFormPopup').waitFor({state:'visible'});
-        const existingForm=page.frameLocator('#mrCustomerFormFrame');
+        const compatibilityHref=await form.getAttribute('href');await form.click();
+        let existingForm;
+        if(id==='vip'){await page.locator('#mrCustomerFormPopup').waitFor({state:'visible'});existingForm=page.frameLocator('#mrCustomerFormFrame');}
+        else{await page.locator('#mrUniversalQuotation[open]').waitFor();assert.equal(new URL(page.url()).pathname,'/services/'+id+'/');await page.locator('.mr-q-close').click();await visit(compatibilityHref);existingForm=page;}
         await existingForm.locator('#customerRequestForm').waitFor();
         assert.equal(await existingForm.locator('#customerRequestForm').count(), 1);
         assert(await existingForm.locator('body').evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'existing form overflow');
-        await page.locator('.mr-customer-popup-close').click();
+        if(id==='vip')await page.locator('.mr-customer-popup-close').click();else await visit('/services/'+id+'/');
         await overflow();
         result.pages.push({id, width, status:'PASS', exactMessage:true, officialDestination:true, retainedForm:true, overflowing:false});
       }
@@ -134,11 +149,10 @@ const result = {layer: 'local Chromium, external handoffs mocked', widths, pages
         assert.equal(await card.locator('a.service-chat-button').innerText(), whatsappLabel);
         const quote = card.locator('a[href="/request/' + id + '/?combined=1"]');
         assert.equal(await quote.count(), 1);
-        await quote.click();
-        await page.locator('#mrCustomerFormPopup').waitFor({state:'visible'});
-        const combinedForm = page.frameLocator('#mrCustomerFormFrame');
+        const compatibilityHref=await quote.getAttribute('href');await quote.click();await page.locator('#mrUniversalQuotation[open]').waitFor();assert.equal(new URL(page.url()).pathname,'/services/'+id+'/');await page.locator('.mr-q-close').click();
+        await visit(compatibilityHref);const combinedForm = page;
         await combinedForm.locator('#customerRequestForm').waitFor();
-        assert.equal(new URL(await page.locator('#mrCustomerFormFrame').getAttribute('src'), base).searchParams.get('combined'), '1');
+        assert.equal(new URL(page.url()).searchParams.get('combined'), '1');
         await combinedForm.locator('#combinedRequestNote').waitFor({state:'visible'});
         assert.equal(await combinedForm.locator('#serviceRequestFields').count(), 1);
         if (id === 'alterations') {
@@ -148,7 +162,7 @@ const result = {layer: 'local Chromium, external handoffs mocked', widths, pages
           assert.equal(await combinedForm.locator('[data-service-field="repairs"]').inputValue(), '');
         }
         assert(await combinedForm.locator('body').evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1), 'combined request overflow');
-        await page.locator('.mr-customer-popup-close').click();
+        await visit('/services/'+id+'/');
         const openedCombined = context.waitForEvent('request', {predicate:r=>new URL(r.url()).hostname==='wa.me'});
         await card.locator('a.service-chat-button').click();
         const combinedRequest = await openedCombined;

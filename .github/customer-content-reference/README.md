@@ -1,10 +1,14 @@
+## Current Phase Two authority — received 3 December 2026
+
+Read [Phase Two owner directive](versions/2026-12-03-01/PHASE_TWO_OWNER_DIRECTIVE_2026-12-02.md), [commercial status register](versions/2026-12-03-01/PHASE_TWO_COMMERCIAL_CONFIGURATION_REGISTER.md), [activation gates](versions/2026-12-03-01/PHASE_TWO_APPROVAL_GATES.md) and [consolidated page brief](versions/2026-12-03-01/PHASE_TWO_PAGE_BRIEF.md). Owner revised2December2026 authorizes controlled Phase Two from completed6425ad0e on protected staging only. Four independent services, one universal shared configuration/quotation architecture, approved standalone On-site basefees and explicitly staging-only quantity discounts replace older conflicting presentation decisions. Pending linked-benefit, tax/payment, cancellation, CheckFix and legal matters remain inactive/manual. Source coverage is incomplete; no Main/production/account/budget/cost permission. All prior dated versions remain intact.
+
 ## Latest approved Phase One — 2 December2026
 
-Read [the Phase One directive](versions/2026-12-02-02/PHASE_ONE_APPROVED_OWNER_DIRECTIVE.md) and [implementation/reconciliation](../../docs/PHASE_ONE_APPROVED_IMPLEMENTATION_2026-12-02.md). Latestownerfaithfullayout/sequences/sharedinteractionsareimplementationrequirements. Preservepriorcorrections,commercialfacts/pricepublicationhold,effectiveTerms/auth/SEO/forms/tracking;protectedstagingonly,noPhaseTwodetaillayoutorproduction. Previousscopesbelowarehistoricalwherepresentationdiffers.
+Read [the Phase One directive](versions/2026-12-03-01/PHASE_ONE_APPROVED_OWNER_DIRECTIVE.md) and [implementation/reconciliation](../../docs/PHASE_ONE_APPROVED_IMPLEMENTATION_2026-12-02.md). Latestownerfaithfullayout/sequences/sharedinteractionsareimplementationrequirements. Preservepriorcorrections,commercialfacts/pricepublicationhold,effectiveTerms/auth/SEO/forms/tracking;protectedstagingonly,noPhaseTwodetaillayoutorproduction. Previousscopesbelowarehistoricalwherepresentationdiffers.
 
 ## Current final corrections — 2 December 2026
 
-Read [the latest owner directive](versions/2026-12-02-02/CONSOLIDATED_FINAL_CORRECTIONS_OWNER_DIRECTIVE.md) and [implementation/source record](../../docs/FINAL_CORRECTIONS_IMPLEMENTATION_2026-12-02.md). Baseline5a65372c, protected staging only. Restore exact Main reader presentation/contextual use without activating review-onlyPDF; preserve effective contract fallback and report missing effectivePDF blocker. Add approved174–176 Backorder tailoring enquiries through existing catalogue, finish newest projections and prepare template inventory; no general redesign. Preserve all commercial/technical safeguards. Commit/push testedstaging, private review link/register and STOP. Older scope notes below remain historical.
+Read [the latest owner directive](versions/2026-12-03-01/CONSOLIDATED_FINAL_CORRECTIONS_OWNER_DIRECTIVE.md) and [implementation/source record](../../docs/FINAL_CORRECTIONS_IMPLEMENTATION_2026-12-02.md). Baseline5a65372c, protected staging only. Restore exact Main reader presentation/contextual use without activating review-onlyPDF; preserve effective contract fallback and report missing effectivePDF blocker. Add approved174–176 Backorder tailoring enquiries through existing catalogue, finish newest projections and prepare template inventory; no general redesign. Preserve all commercial/technical safeguards. Commit/push testedstaging, private review link/register and STOP. Older scope notes below remain historical.
 
 ## Current media and Terms presentation addendum
 
@@ -12,32 +16,32 @@ The owner’s1December request adds three exact women’s suit references from u
 
 ## Current owner scope — 1 December 2026 information architecture
 
-Read [the current owner directive](versions/2026-12-02-02/INFORMATION_ARCHITECTURE_OWNER_DIRECTIVE.md). Continue from reviewed732907ff on protected staging only. Independent service processes/timing, dedicated shared information and one top/side component; preserve all technical/commercial/legal protections. Test, commit/push protected staging, provide complete private preview/evidence and stop for owner review. Older scope statements below are historical where this directive supersedes them.
+Read [the current owner directive](versions/2026-12-03-01/INFORMATION_ARCHITECTURE_OWNER_DIRECTIVE.md). Continue from reviewed732907ff on protected staging only. Independent service processes/timing, dedicated shared information and one top/side component; preserve all technical/commercial/legal protections. Test, commit/push protected staging, provide complete private preview/evidence and stop for owner review. Older scope statements below are historical where this directive supersedes them.
 
 ## Latest owner scope — final technical optimization implementation
 
-Read [current optimization directive](versions/2026-12-02-02/TECHNICAL_OPTIMIZATION_OWNER_DIRECTIVE.md) and [implementation register](../../docs/TECHNICAL_OPTIMIZATION_IMPLEMENTATION.md). Protected staging only from9cb4a07b; no new commercial decisions or production/account release. Historical scopes below remain historical.
+Read [current optimization directive](versions/2026-12-03-01/TECHNICAL_OPTIMIZATION_OWNER_DIRECTIVE.md) and [implementation register](../../docs/TECHNICAL_OPTIMIZATION_IMPLEMENTATION.md). Protected staging only from9cb4a07b; no new commercial decisions or production/account release. Historical scopes below remain historical.
 
 ## Current owner scope — controlled technical corrections only
 
-Read [the approved correction directive](versions/2026-12-02-02/CONTROLLED_TECHNICAL_CORRECTIONS_OWNER_DIRECTIVE.md) and [sanitized correction register](../../docs/CONTROLLED_TECHNICAL_CORRECTIONS_REGISTER.md). Only NAV001/PAY001-003/TS-CONSENT001/TECH005 and the CONTENT001–007 dated benefit-authority reconciliation may be implemented on protected staging from6936bbad. No Main/live/account changes or unrelated audit corrections. Historical broader permissions below remain scoped to their own completed tasks.
+Read [the approved correction directive](versions/2026-12-03-01/CONTROLLED_TECHNICAL_CORRECTIONS_OWNER_DIRECTIVE.md) and [sanitized correction register](../../docs/CONTROLLED_TECHNICAL_CORRECTIONS_REGISTER.md). Only NAV001/PAY001-003/TS-CONSENT001/TECH005 and the CONTENT001–007 dated benefit-authority reconciliation may be implemented on protected staging from6936bbad. No Main/live/account changes or unrelated audit corrections. Historical broader permissions below remain scoped to their own completed tasks.
 
 ## Current owner direction — complete remaining rebuild,29November2026
 
-All remaining rebuild work is authorized on protected staging for one consolidated review. This supersedes older per-phase holds below. Read [the current completion directive](versions/2026-12-02-02/REBUILD_COMPLETION_OWNER_DIRECTIVE_2026-11-29.md). Main/live, policies, prices, account settings and budgets remain protected.
+All remaining rebuild work is authorized on protected staging for one consolidated review. This supersedes older per-phase holds below. Read [the current completion directive](versions/2026-12-03-01/REBUILD_COMPLETION_OWNER_DIRECTIVE_2026-11-29.md). Main/live, policies, prices, account settings and budgets remain protected.
 
 ## Latest owner direction — service architecture,28November2026
-Complete Phase2B independentSuits plus necessaryshared/navigation/S01corrections, then protectedreview andSTOP. Four servicehomepages; Combined is an option, Shop is in the development schedule. See [current clarification](versions/2026-12-02-02/SERVICE_ARCHITECTURE_OWNER_DIRECTIVE_2026-11-28.md). This supersedes conflicting historical architecture and priorPhase2A gate only forPhase2B. No Main/live/advertising change.
+Complete Phase2B independentSuits plus necessaryshared/navigation/S01corrections, then protectedreview andSTOP. Four servicehomepages; Combined is an option, Shop is in the development schedule. See [current clarification](versions/2026-12-03-01/SERVICE_ARCHITECTURE_OWNER_DIRECTIVE_2026-11-28.md). This supersedes conflicting historical architecture and priorPhase2A gate only forPhase2B. No Main/live/advertising change.
 
 ## Latest owner direction —28November2026
 
-The V1 architecture rebuild governs current work. Phase1 homepage reviewed and approved; complete acceptance and Phase2A Custom Tailoring only, then protected staging review and stop. See [current scope and permanent reporting requirement](versions/2026-12-02-02/REBUILD_PHASE2A_OWNER_DIRECTIVE_2026-11-28.md). Historical release authorizations below do not authorize this rebuild on Main.
+The V1 architecture rebuild governs current work. Phase1 homepage reviewed and approved; complete acceptance and Phase2A Custom Tailoring only, then protected staging review and stop. See [current scope and permanent reporting requirement](versions/2026-12-03-01/REBUILD_PHASE2A_OWNER_DIRECTIVE_2026-11-28.md). Historical release authorizations below do not authorize this rebuild on Main.
 
 ## Latest tracking and conditional release —27November2026
 Owner26Nov suppliesconfirmedGoogleIDs/labels and conditionally authorizesproduction only aftermandatoryactualwebsite/provider/hostinggates. Readcurrent2026-11-27-01 and docs/TRACKING_IMPLEMENTATION_2026-11-27.md. Prior staging-only/release paragraphs below are historical for their own scopes. No missingcheck is waived.
 
 ## Current final release preparation — 26 November 2026
-Read current **versions/2026-12-02-02** and [final release brief](../../docs/FINAL_RELEASE_PREPARATION_2026-11-26.md). Latest owner authorizes the temporary Shop navigation/production-projection hold and targeted staging tests/measurement preparation only. Preserve tailoring hero, service navigation, current effective Terms and all Shop development code. No Main/production or external Ads-account change. Earlier scoped release authorities below remain historical for their own candidates.
+Read current **versions/2026-12-03-01** and [final release brief](../../docs/FINAL_RELEASE_PREPARATION_2026-11-26.md). Latest owner authorizes the temporary Shop navigation/production-projection hold and targeted staging tests/measurement preparation only. Preserve tailoring hero, service navigation, current effective Terms and all Shop development code. No Main/production or external Ads-account change. Earlier scoped release authorities below remain historical for their own candidates.
 
 ## 22 November 2026 — R61 owner media authorization (latest; staging only)
 
@@ -50,7 +54,7 @@ Permanent repository reference for future Codex website tasks. Read the root AGE
 **Current26November2026customer-experience assignment:** comprehensive audited staging improvements only, following the recovered baseline. Read [the implementation brief](../../docs/CUSTOMER_EXPERIENCE_IMPLEMENTATION_BRIEF_2026-11-26.md). Read [master reconciliation register](../../docs/WEBSITE_RECONCILIATION_2026-11-25.md) and the latest dated sources; preserveR61media/R63–R67design/forms/SEO and text-firstfabric decisions. NewestPDFupload must retain its actualversion/stagingreview distinction. Main/officialwebsite are read-only.
 
 
-Current reviewed reference: **versions/2026-12-02-02**, preserving prior dated history and appending the controlled technical correction authorization plus CONTENT-001–007 authority-review results. The new Flexible Advance Payment proposal remains inactive and does not supersede the existing approved Standard-only exception. No new customer financial or legal terms are approved by the version change. Policy approval remains rule-specific; this label does not approve incomplete policies. Original company Sources remain unavailable as recorded in the matrix. This is a sanitised customer-information development reference, not a confidential document store, final legal policy, or authorisation to publish.
+Current reviewed reference: **versions/2026-12-03-01**, preserving prior dated history and appending the controlled technical correction authorization plus CONTENT-001–007 authority-review results. The new Flexible Advance Payment proposal remains inactive and does not supersede the existing approved Standard-only exception. No new customer financial or legal terms are approved by the version change. Policy approval remains rule-specific; this label does not approve incomplete policies. Original company Sources remain unavailable as recorded in the matrix. This is a sanitised customer-information development reference, not a confidential document store, final legal policy, or authorisation to publish.
 
 **Current R49 release authority:** The owner's13November2026 instruction authorizes the complete approved R35–R49 release after critical staging verification. Earlier staging-only paragraphs below are historical for that verified scope; unresolved/private/unapproved features and future unfinished work remain held. This reference does not claim production has been deployed. See [R49 release brief](R49_RELEASE_BRIEF_2026-11-13.md), [full branch reconciliation](R49_RELEASE_RECONCILIATION_2026-11-13.md) and [policy reconciliation](R49_POLICY_RECONCILIATION_2026-11-13.md).
 
@@ -60,11 +64,11 @@ Current reviewed reference: **versions/2026-12-02-02**, preserving prior dated h
 
 Read in order:
 
-1. [Customer information master](versions/2026-12-02-02/MR_SEWING_CUSTOMER_INFORMATION_MASTER.md)
-2. [Policy source matrix](versions/2026-12-02-02/MR_SEWING_POLICY_SOURCE_MATRIX.md)
-3. [Unresolved register](versions/2026-12-02-02/MR_SEWING_UNRESOLVED_POLICY_REGISTER.md)
-4. [Page content map](versions/2026-12-02-02/MR_SEWING_PAGE_CONTENT_MAP.md)
-5. [Communication drafts](versions/2026-12-02-02/MR_SEWING_CUSTOMER_COMMUNICATION_LIBRARY.md)
+1. [Customer information master](versions/2026-12-03-01/MR_SEWING_CUSTOMER_INFORMATION_MASTER.md)
+2. [Policy source matrix](versions/2026-12-03-01/MR_SEWING_POLICY_SOURCE_MATRIX.md)
+3. [Unresolved register](versions/2026-12-03-01/MR_SEWING_UNRESOLVED_POLICY_REGISTER.md)
+4. [Page content map](versions/2026-12-03-01/MR_SEWING_PAGE_CONTENT_MAP.md)
+5. [Communication drafts](versions/2026-12-03-01/MR_SEWING_CUSTOMER_COMMUNICATION_LIBRARY.md)
 6. [R59 approved design scope](versions/2026-11-22-01/R59_TAILORING_FIRST_OWNER_DIRECTIVE.md)
 7. [Required page brief](PAGE_BRIEF_TEMPLATE.md)
 

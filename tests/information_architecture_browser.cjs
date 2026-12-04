@@ -19,7 +19,7 @@ const script=compiled.replace(config.tokenSha256,createHash('sha256').update(key
 assert(!script.includes(key));
 const scopes=[
  ['custom-tailoring','/services/custom-tailoring/'],['suits','/suits/'],
- ['suits','/mensuits/'],['suits','/womensuits/'],
+ ['custom-tailoring','/mensuits/'],['custom-tailoring','/womensuits/'],
  ['alterations','/services/alterations/'],['garment-care','/services/garment-care/'],
  ['mobile-fitting','/services/mobile-fitting/'],['vip','/services/vip/'],
 ];
@@ -128,7 +128,7 @@ async function assets(request){assert(['GET','HEAD'].includes(request.method));l
     const summary=panel.locator('[data-service-information-open]');
     assert((await summary.getAttribute('aria-label')).includes('Service Information & Options'));
     assert((await panel.textContent()).includes('Everything you need to know before ordering.'));
-    const intro=page.locator('main .service-hero, main .suit-intro').first();assert.equal(await intro.count(),1);
+    const intro=page.locator('main .service-hero, main .suit-intro, main .p2-category-hero, main .p2-onsite-hero').first();assert.equal(await intro.count(),1);
     assert(await intro.evaluate((node,aside)=>!!(node.compareDocumentPosition(aside)&Node.DOCUMENT_POSITION_FOLLOWING),await panel.elementHandle()),'The persistent component follows the service introduction in source order.');
     const rows=await page.locator('[data-service-experience-config]').evaluate(node=>JSON.parse(node.textContent).topics);
     const ids=rows.map(row=>row.id),hrefs=rows.map(row=>row.route);
@@ -146,7 +146,7 @@ async function assets(request){assert(['GET','HEAD'].includes(request.method));l
     if([390,1440].includes(width)){
      if(['/services/custom-tailoring/','/mensuits/','/womensuits/'].includes(route)){
       const notice=page.locator('.tailoring-payment-notice');assert.equal(await notice.count(),1);
-      const text=await notice.innerText();for(const value of ['70%','30%','individually approved','three calendar days','Express'])assert(text.includes(value),route+' approved payment exception '+value);
+      const text=await notice.innerText();const expected=['70%','30%','individually approved','Express'];for(const value of expected)assert(text.includes(value),route+' approved payment exception '+value);assert(/(?:3|three) calendar days/.test(text),route+' approved three-calendar-day settlement deadline');
       assert.equal(await notice.locator('a').getAttribute('href'),'/payments/#advance');report.paymentNotices.push({route,width,status:'PASS'});
      }
      const name=route.split('/').filter(Boolean).join('-');await page.screenshot({path:path.join(OUT,name+'-'+width+'.png'),fullPage:false});

@@ -46,6 +46,7 @@
     },
     "mobile-fitting": {
       "serviceId": "mobile-fitting",
+      "navLabel": "On-site Service",
       "href": "/services/mobile-fitting/"
     },
     "vip": {
@@ -115,7 +116,8 @@
   "serviceNavigation": [
     "custom-tailoring",
     "alterations",
-    "garment-care"
+    "garment-care",
+    "mobile-fitting"
   ],
   "footerServices": [
     "custom-tailoring",

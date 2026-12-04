@@ -1,3 +1,11 @@
+## 3December2026 — Express assessment clarification
+
+Owner approves universal website Express assessment requests for Alterations/Care alongside WhatsApp; no confirmed deadline, unverified price or payment activation.
+
+## 2026-12-03-01 — consolidated Phase Two authorization
+
+Preserved `2026-12-02-02` verbatim in its original directory and carried all files into the new dated snapshot. Prepended latest scope/authority/status/page/communication notes, added explicit57-section instruction summary, customer-safe commercial configuration and activation registers and pre-writing brief. Four independent services and approved standalone12rate/sevenactivity package supersede add-on-only/oldordinarymobile presentation; staging-only identical-design5%/10% experiment is distinct from effective bulk/loyalty/referral rules. Conditional linkedcomplimentary/100k/10k/extended rates, CheckFix scope/prices, tax/payment verification and cancellation/legal changes remain inactive. Exact effectivePDF still unavailable; no policy/runtime/legal/source facts were silently overwritten. New assignment authorizes continuation from completed6425ad0e without inventing separate owner-review evidence. Root will checkpoint, implement, test and hand off protected staging; this documentation does not claim implementation/deployment/receipt/indexing.
+
 ## 2026-12-02-02 — owner-approved Phase One layouts and shared experience
 
 Newapproved3service/Home/Custom/AlterCaresequences,contextualin-panelinformation/permanentcontacts/Pricing/On-site/fabricreview/FAQ/photography/minimalfooter. ExistingcommercialpriceholdandTermsPDFstatuspreserved;categorydetailedredesignreservedPhaseTwo. Pre-phase61WIPfilesbackedup; noMain/live/accountschange. Previousdatedsnapshotsretained.

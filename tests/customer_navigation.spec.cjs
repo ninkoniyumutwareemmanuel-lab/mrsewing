@@ -8,7 +8,7 @@ const shell=require('../_data/site-shell.json'),labels=require('../_data/custome
 const guides=require('../_data/homepage-guides.json').filter(item=>item.href);
 const messages=require('../_data/service-contact-actions.json').messages;
 const serviceNames=shell.serviceNavigation.map(key=>{const item=shell.destinations[key];return item.navLabel||labels.services[item.serviceId]||item.label;});
-assert.deepEqual(shell.serviceNavigation,['custom-tailoring','alterations','garment-care'],'Phase1 approved primary service projection');
+assert.deepEqual(shell.serviceNavigation,['custom-tailoring','alterations','garment-care','mobile-fitting'],'Phase Two approved independent service projection');
 const out = path.resolve(process.env.REVIEW_ARTIFACTS || 'artifacts/customer-navigation');
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
@@ -63,7 +63,7 @@ fs.mkdirSync(out,{recursive:true});
    assert.equal(await page.locator('.fg-card a').allTextContents().then(labels=>labels.every(label=>label.includes('Explore Collection'))),true);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
    await page.screenshot({path:path.join(out,'fabric-navigation-'+width+'.png'),fullPage:true});
-   assert.deepEqual(errors,[]);result.views.push({width,status:'PASS',mainInertAndFocusLoop:width<1100?'PASS':'not applicable',threeServicesFourGuidesAndCompanyPolicies:'PASS',compactFabricGrid:'PASS',errors});
+   assert.deepEqual(errors,[]);result.views.push({width,status:'PASS',mainInertAndFocusLoop:width<1100?'PASS':'not applicable',fourServicesFourGuidesAndCompanyPolicies:'PASS',compactFabricGrid:'PASS',errors});
    await context.close();
   }
   const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:900}});await nojs.route('https://**/*',route=>route.abort());
@@ -71,6 +71,6 @@ fs.mkdirSync(out,{recursive:true});
   await page.locator('#home-navigation .services-dropdown summary').click();assert.equal(await page.locator('#home-navigation .services-dropdown a:visible').count(),shell.serviceNavigation.length);
   for(const guide of guides)assert(await page.locator('.homepage-footer a[href="'+guide.href+'"]').isVisible(),'guide remains usable without JavaScript');
   result.noJavaScript='PASS';await nojs.close();
-  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(result,null,2));console.log('PASS shared navigation: 6widths, three principal services/four custom guides/company policy disclosure, mobile focus/inert/Escape/backdrop, current guide identification, noJS links and compact7collection grid.');
+  fs.writeFileSync(path.join(out,'results.json'),JSON.stringify(result,null,2));console.log('PASS shared navigation: 6widths, four principal services/four custom guides/company policy disclosure, mobile focus/inert/Escape/backdrop, current guide identification, noJS links and compact7collection grid.');
  }finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exit(1);});

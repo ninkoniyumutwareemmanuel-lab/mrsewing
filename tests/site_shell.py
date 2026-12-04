@@ -57,7 +57,7 @@ class SiteShellTests(unittest.TestCase):
         header = self.render('header')
         config = shell.configuration(self.fixture)
         self.assertEqual(config['primaryNavigation'], ['home', 'services', 'suits', 'showroom', 'our-work', 'shop', 'guides', 'faq', 'company'])
-        self.assertEqual(config['serviceNavigation'], ['custom-tailoring', 'alterations', 'garment-care'])
+        self.assertEqual(config['serviceNavigation'], ['custom-tailoring', 'alterations', 'garment-care', 'mobile-fitting'])
         self.assertIn('id="home-navigation"', header)
         self.assertIn('class="home-menu-toggle"', header)
         self.assertIn('aria-expanded="false" aria-controls="home-navigation"', header)
@@ -71,7 +71,7 @@ class SiteShellTests(unittest.TestCase):
         from shop_release_hold import public_page_navigation
         self.assertNotIn('/shop/', public_page_navigation(header))
         self.assertNotIn('/services/vip/', header)
-        self.assertNotIn('/services/mobile-fitting/', header)
+        self.assertIn('/services/mobile-fitting/', header)
         current = [a for a in Navigation(header).links if a.get('aria-current') == 'page']
         self.assertEqual([a['href'] for a in current], ['/'])
         current = [a for a in Navigation(self.render('header', '/services/alterations/')).links if a.get('aria-current') == 'page']

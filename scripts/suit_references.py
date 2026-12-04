@@ -101,6 +101,12 @@ def featured_mens_designs(designs):
  return featured_designs('men',designs)
 
 def landing(gender,designs):
+ from phase_two_pages import render_category
+ from universal_quotation import catalogue
+ model=catalogue()
+ return render_category(next(c for c in model['categories'] if c['id']==('mens-suits' if gender=='men' else 'womens-suits')),model)
+
+def phase_one_landing(gender,designs):
  from build_collections import picture,SIZES
  from service_information import service_layout
  from service_homepages import suit_order_information

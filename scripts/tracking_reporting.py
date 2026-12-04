@@ -10,10 +10,23 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def public_referrer_paths(existing):
+    """Extend only approved finite public category/topic identities, never forms."""
+    config=json.loads((ROOT/'_data/universal-service-configuration.json').read_text())
+    routes=[c['route'] for c in config['categories']]
+    for route in routes:
+        if route not in {'/mensuits/','/womensuits/','/uniforms-group-orders/'} and not re.fullmatch(r'/clothing/[a-z-]+/',route):
+            raise ValueError('Unreviewed public category measurement route')
+    topics=json.loads((ROOT/'_data/customer-faqs.json').read_text())['topics']
+    routes += ['/faq/'+topic['slug']+'/' for topic in topics if topic.get('published',True) and re.fullmatch(r'[a-z-]+',topic['slug'])]
+    return list(dict.fromkeys([*existing,*routes]))
+
+
 def reporting_config():
     metadata = json.loads((ROOT / '_data/public-page-seo.json').read_text())
     release = json.loads((ROOT / '_data/customer-release.json').read_text())
     services = {row['id']: row['title'] for row in release['services']}
+    services['mobile-fitting'] = 'On-site Service'
     pages = {}
     private = re.compile(r'^/(?:request|booking|privacy-policy|terms-and-conditions|refund-policy|customer-support|measurement-submission|referral-program|staff|whatsapp|shop)(?:/|$)|/(?:selected-designs|fabric|measurements)(?:/|$)')
     for route, record in metadata.items():
@@ -26,6 +39,9 @@ def reporting_config():
         if len(parts) > 1 and parts[0] == 'services' and parts[1] in services:
             item['service'] = parts[1]
         pages[route] = item
+    for category in json.loads((ROOT/'_data/universal-service-configuration.json').read_text())['categories']:
+        if category['route'] in pages and category['route'].startswith('/clothing/'):
+            pages[category['route']].update(id=category['id'],service='custom-tailoring')
     # The FAQ catalogue already excludes unpublished topics/questions. Only
     # public topic identities/titles are read; answer and search text never is.
     faq = json.loads((ROOT / '_data/customer-faqs.json').read_text())

@@ -38,6 +38,14 @@ class ReleasePairTests(unittest.TestCase):
         self.assertNotIn('functions/api/selected-design-request.js', result['payload']['publicHashes'])
         self.assertIn('functions/api/selected-design-request.js', result['payload']['runtimeHashes'])
         self.assertIn('functions/_lib/selected-design-handler.js', result['payload']['runtimeHashes'])
+        self.assertIn('functions/_lib/universal-quotation.js', result['payload']['runtimeHashes'])
+        self.assertIn('functions/_lib/universal-quotation-data.js', result['payload']['runtimeHashes'])
+        self.assertIn('scripts/edge/universal-quotation-engine.mjs', result['payload']['runtimeHashes'])
+        self.assertEqual(CONTRACT['id'], 'mrsewing-public-enquiry-v3-universal1')
+        self.assertEqual(set(CONTRACT['supportedRequestModes']), {
+            'selected-suit', 'special', 'direct-suit', 'alterations', 'garment-care',
+            'universal-garment', 'universal-alterations', 'universal-garment-care',
+            'universal-onsite', 'universal-mixed'})
         self.assertEqual(result['externalVerification']['providerInboxReceipt'], 'UNVERIFIED')
         if (ROOT / 'CNAME').is_file():
             self.assertEqual((self.output / 'public/CNAME').read_bytes(), (ROOT / 'CNAME').read_bytes())
@@ -58,7 +66,12 @@ class ReleasePairTests(unittest.TestCase):
     def test_compatibility_proof_binds_runtime_and_required_modes(self):
         baseline = json.loads(self.proof.read_text())
         bad_cases = [dict(baseline, realSubmissions=True), dict(baseline, networkRequests=1),
-                     dict(baseline, runtimeHashes={}), dict(baseline, results=baseline['results'][:-1])]
+                     dict(baseline, runtimeHashes={}), dict(baseline, results=baseline['results'][:-1]),
+                     dict(baseline, contract='mrsewing-public-enquiry-v2-service1'),
+                     dict(baseline, mainSourceCommit='0' * 40)]
+        wrong_main = json.loads(json.dumps(baseline))
+        wrong_main['results'][-1]['mainSnapshot'] = {'http': 200, 'providerCalls': 1}
+        bad_cases.append(wrong_main)
         for index, bad in enumerate(bad_cases):
             source = self.base / ('bad-proof-' + str(index) + '.json')
             source.write_text(json.dumps(bad))

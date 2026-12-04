@@ -19,4 +19,4 @@ def enquiry(project):
     d=model()[project['slug']]
     params={'service':'custom-tailoring','order':'standard','project':project['slug'],'design':d['designRef'],'photo':d['images'][0]['url']}
     params.update({k:d[k] for k in ['category','suitCategory'] if k in d})
-    return '<a class="journey-enquiry" href="/services/custom-tailoring/fabric/?'+escape(urlencode(params),quote=True)+'">Inquire About This Design <span class="home-arrow" aria-hidden="true"></span></a>'
+    return '<a class="journey-enquiry" data-quotation-design="'+escape(d['designRef'],quote=True)+'" href="/services/custom-tailoring/fabric/?'+escape(urlencode(params),quote=True)+'">Request Something Similar <span class="home-arrow" aria-hidden="true"></span></a>'

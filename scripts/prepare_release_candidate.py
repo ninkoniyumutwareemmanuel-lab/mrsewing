@@ -74,6 +74,13 @@ def public_review_projection(name, value):
     if name.endswith('.json'):
         data=json.loads(value)
         changed=False
+        if name=='assets/universal-quotation-catalogue.json':
+            # The identical-design schedule and expanded educational inventory
+            # are protected owner-review material, never activated by export.
+            data['rules']['quantityDiscounts']=[]
+            data['educationalFabrics']=[]
+            data['publication']='production-prepared-not-activated'
+            changed=True
         def clean(item):
             nonlocal changed
             if isinstance(item,str):
@@ -135,9 +142,13 @@ def projection(root=ROOT, mode='production'):
             strong.extend(urljoin(base,raw)for raw in re.findall(r'''\bfetch\(\s*["']([^"']+)["']''',text))
         elif name.endswith('.css'):
             strong.extend(re.findall(r'url\(\s*[\"\']?([^\)\"\']+)',text,re.I))
+        if name.endswith(('.js','.mjs')):
+            # Native modules are required dependencies too. A missing dynamic
+            # import must fail packaging rather than become an authenticated404.
+            strong.extend(re.findall(r'''\bimport\(\s*["']([^"']+)["']\s*\)''',text))
         # Embedded catalogue JSON and script-loaded assets must retain exact
         # original photographs. Missing constructed/prefix strings aren't files.
-        literals=re.findall(r'''["']((?:https://mrsewingfashion\.com)?/[^"'<>\s]+\.(?:avif|webp|jpe?g|png|gif|svg|ico|mp4|webm|woff2?|ttf|css|js|json|pdf)(?:\?[^"'<>]*)?)["']''',text,re.I)
+        literals=re.findall(r'''["']((?:https://mrsewingfashion\.com)?/[^"'<>\s]+\.(?:avif|webp|jpe?g|png|gif|svg|ico|mp4|webm|woff2?|ttf|css|js|mjs|json|pdf)(?:\?[^"'<>]*)?)["']''',text,re.I)
         for raw,required in [(x,True)for x in strong]+[(x,False)for x in literals]:
             rel=path_for(raw,name,root)
             if rel is None:continue

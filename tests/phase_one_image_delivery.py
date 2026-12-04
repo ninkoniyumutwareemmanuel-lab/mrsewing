@@ -92,7 +92,7 @@ class PhaseOneImageDelivery(unittest.TestCase):
         self.assertIn('sizes="(min-width: 1000px) 280px, (min-width: 600px) 45vw, 46vw"', shirt)
         cards = phase_one_presentation.service_cards()
         self.assertEqual(cards.count('srcset="'), 3)
-        self.assertEqual(cards.count('loading="lazy"'), 3)
+        self.assertEqual(cards.count('loading="lazy"'), 4)
         gallery = phase_one_presentation.latest_designs()
         self.assertEqual(gallery.count('loading="eager"'), 2)
         self.assertEqual(gallery.count('fetchpriority="auto"'), 2)

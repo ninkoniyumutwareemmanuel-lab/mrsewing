@@ -34,14 +34,14 @@ try{
   for(const image of await latest.locator('[data-phase-gallery-track] img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(n=>n.decode());}
   await latest.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(OUT,'home-women-'+width+'.png')});report.views.push({width,page:'Home Latest Designs',ordering:'PASS',prompt:'PASS in Outfit Inspiration',containment:'PASS',initialPriority:'PASS'});
   await page.goto(BASE+'/womensuits/',{waitUntil:'load'});
-  assert.deepEqual(await page.locator('.women-featured-designs [data-design-id]').evaluateAll(ns=>ns.map(n=>n.dataset.designId)),ids);
-  assert((await page.locator('.women-featured-designs').innerText()).includes(prompt));
+  assert.deepEqual(await page.locator('.p2-design-card[data-design-id]').evaluateAll(ns=>ns.slice(0,3).map(n=>n.dataset.designId)),ids);
+  assert((await page.locator('[data-phase-section="outfit-inspiration"]').innerText()).includes(prompt));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  const featured=page.locator('.women-featured-designs');
-  for(const img of await featured.locator('img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(n=>n.decode());assert(await img.evaluate(n=>n.complete&&n.naturalWidth>0),'Every featured original loads when viewed');}
+  const featured=page.locator('#designs');
+  for(const img of await featured.locator(ids.map(id=>'.p2-design-card[data-design-id="'+id+'"] img').join(',')).all()){await img.scrollIntoViewIfNeeded();await img.evaluate(n=>n.decode());assert(await img.evaluate(n=>n.complete&&n.naturalWidth>0),'Every featured original loads when viewed');}
   await featured.evaluate(n=>{const bars=[...document.querySelectorAll('header,.announcement-bar')].map(e=>e.getBoundingClientRect().bottom).filter(v=>v>0&&v<innerHeight/2);const offset=Math.max(110,...bars);window.scrollTo(0,scrollY+n.getBoundingClientRect().top-offset-15);});
   await page.screenshot({path:path.join(OUT,'women-featured-'+width+'.png')});
-  if(width<700){await featured.locator('img').last().evaluate(n=>window.scrollTo(0,scrollY+n.getBoundingClientRect().top-220));await page.screenshot({path:path.join(OUT,'women-featured-lavender-'+width+'.png')});}
+  if(width<700){await featured.locator(ids.map(id=>'.p2-design-card[data-design-id="'+id+'"] img').join(',')).last().evaluate(n=>window.scrollTo(0,scrollY+n.getBoundingClientRect().top-220));await page.screenshot({path:path.join(OUT,'women-featured-lavender-'+width+'.png')});}
   report.views.push({width,page:'Women’s Suits featured references',ordering:'PASS',overflow:'PASS',allOriginalsDecoded:true});
   for(const d of records){
    const route='/collections/designs/'+d.slug+'/';await page.goto(BASE+route,{waitUntil:'load'});

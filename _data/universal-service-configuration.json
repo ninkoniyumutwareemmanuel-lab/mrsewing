@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "authority": "Owner consolidated Phase Two assignment, revised 2 December 2026; protected staging implementation only",
+  "currency": "RWF",
+  "publication": "protected-staging-review",
+  "categories": [
+    {
+      "id": "mens-suits",
+      "name": "Men’s Suits",
+      "route": "/mensuits/",
+      "gender": "men",
+      "garment": "suit",
+      "description": "Discuss a made-to-order suit, its design, fabric, measurements and fittings.",
+      "styleExamples": [
+        "Business",
+        "Wedding",
+        "Two-piece",
+        "Three-piece",
+        "Double-breasted"
+      ]
+    },
+    {
+      "id": "womens-suits",
+      "name": "Women’s Suits",
+      "route": "/womensuits/",
+      "gender": "women",
+      "garment": "suit",
+      "description": "Configure a women’s tailoring reference or discuss your own suit requirements.",
+      "styleExamples": [
+        "Business",
+        "Wedding",
+        "Two-piece",
+        "Three-piece",
+        "Double-breasted"
+      ]
+    },
+    {
+      "id": "mens-trousers",
+      "name": "Men’s Trousers",
+      "route": "/clothing/mens-trousers/",
+      "gender": "men",
+      "garment": "trousers",
+      "description": "Request trousers around your own design or professional design advice.",
+      "styleExamples": [
+        "Classic",
+        "Pleated",
+        "Slim-fit",
+        "Wide-leg",
+        "Linen",
+        "Tuxedo",
+        "Casual"
+      ]
+    },
+    {
+      "id": "womens-trousers",
+      "name": "Women’s Trousers",
+      "route": "/clothing/womens-trousers/",
+      "gender": "women",
+      "garment": "trousers",
+      "description": "Discuss tailored trousers, fabric preferences and your desired fit.",
+      "styleExamples": [
+        "Classic",
+        "Pleated",
+        "Slim-fit",
+        "Wide-leg",
+        "Linen",
+        "Casual"
+      ]
+    },
+    {
+      "id": "mens-shirts",
+      "name": "Men’s Shirts",
+      "route": "/clothing/mens-shirts/",
+      "gender": "men",
+      "garment": "shirt",
+      "description": "Request a custom shirt using your requirements or design advice.",
+      "styleExamples": [
+        "Formal",
+        "Business",
+        "Casual"
+      ]
+    },
+    {
+      "id": "womens-shirts-blouses",
+      "name": "Women’s Shirts & Blouses",
+      "route": "/clothing/womens-shirts-blouses/",
+      "gender": "women",
+      "garment": "shirt",
+      "description": "Discuss a shirt or blouse with individually assessed fabric and design requirements.",
+      "styleExamples": [
+        "Formal",
+        "Business",
+        "Casual"
+      ]
+    },
+    {
+      "id": "complete-outfits",
+      "name": "Complete Outfits",
+      "route": "/clothing/complete-outfits/",
+      "gender": "all",
+      "garment": "outfit",
+      "description": "Bring together coordinated clothing requirements in one quotation.",
+      "styleExamples": [
+        "Coordinated outfits",
+        "Wedding outfits",
+        "Umurenge outfits"
+      ]
+    },
+    {
+      "id": "jackets-separates",
+      "name": "Jackets & Separates",
+      "route": "/clothing/jackets-separates/",
+      "gender": "all",
+      "garment": "jacket",
+      "description": "Discuss jackets and separates suitable for your intended use.",
+      "styleExamples": [
+        "Blazers",
+        "Jackets",
+        "Bomber jackets"
+      ]
+    },
+    {
+      "id": "uniforms-group-orders",
+      "name": "Uniforms & Group Orders",
+      "route": "/uniforms-group-orders/",
+      "gender": "all",
+      "garment": "group",
+      "description": "Request individually assessed clothing for an organization, wedding party or group.",
+      "styleExamples": [
+        "Companies",
+        "Choirs",
+        "Churches",
+        "Wedding groups"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "custom-tailoring",
+      "name": "Custom Tailoring",
+      "route": "/services/custom-tailoring/"
+    },
+    {
+      "id": "alterations",
+      "name": "Alterations & Repairs",
+      "route": "/services/alterations/"
+    },
+    {
+      "id": "garment-care",
+      "name": "Garment Care",
+      "route": "/services/garment-care/"
+    },
+    {
+      "id": "onsite",
+      "name": "On-site Service",
+      "route": "/services/mobile-fitting/"
+    }
+  ],
+  "alterationOptions": [
+    {
+      "id": "shortening",
+      "name": "Shortening",
+      "approvalStatus": "assessment-required"
+    },
+    {
+      "id": "resizing",
+      "name": "Resizing & Fit Adjustment",
+      "approvalStatus": "assessment-required"
+    },
+    {
+      "id": "restyling",
+      "name": "Redesign & Restyling",
+      "approvalStatus": "assessment-required"
+    },
+    {
+      "id": "seams",
+      "name": "Seam & Stitch Repairs",
+      "approvalStatus": "assessment-required"
+    },
+    {
+      "id": "repairs",
+      "name": "Garment Repairs",
+      "approvalStatus": "assessment-required"
+    },
+    {
+      "id": "zip",
+      "name": "Zip Replacement & Repair",
+      "approvalStatus": "assessment-required"
+    },
+    {
+      "id": "other",
+      "name": "Other requirements",
+      "approvalStatus": "assessment-required"
+    }
+  ],
+  "careOptions": [
+    {
+      "id": "cleaning",
+      "name": "Cleaning assessment",
+      "approvalStatus": "assessment-required"
+    },
+    {
+      "id": "pressing",
+      "name": "Pressing / finishing assessment",
+      "approvalStatus": "assessment-required"
+    },
+    {
+      "id": "assessment",
+      "name": "Special fabric and garment suitability assessment",
+      "approvalStatus": "assessment-required"
+    }
+  ],
+  "careEvaluationOptions": [
+    {
+      "id": "dry-cleaning",
+      "name": "Dry cleaning",
+      "approvalStatus": "owner-review; capability-unconfirmed"
+    },
+    {
+      "id": "washing",
+      "name": "Washing and cleaning",
+      "approvalStatus": "owner-review; treatment-assessment-required"
+    },
+    {
+      "id": "stain",
+      "name": "Stain assessment",
+      "approvalStatus": "owner-review"
+    }
+  ],
+  "onsite": {
+    "authority": "Owner standalone On-site Service rate card, 2 December 2026, Phase Two sections26–31",
+    "route": "/services/mobile-fitting/",
+    "name": "On-site Service",
+    "timezone": "Africa/Kigali",
+    "startTime": "10:00",
+    "endTime": "16:00",
+    "durations": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "rates": {
+      "kigali": [
+        100000,
+        110000,
+        120000,
+        130000,
+        140000,
+        150000
+      ],
+      "outside": [
+        150000,
+        160000,
+        170000,
+        180000,
+        190000,
+        200000
+      ]
+    },
+    "activities": [
+      {
+        "id": "measurements",
+        "name": "Measurement taking"
+      },
+      {
+        "id": "sample-collection",
+        "name": "Fabric sample collection"
+      },
+      {
+        "id": "fabric-guidance",
+        "name": "Fabric guidance and selection"
+      },
+      {
+        "id": "design-consultation",
+        "name": "Garment design consultation"
+      },
+      {
+        "id": "fitting-assessment",
+        "name": "Fitting and garment assessment"
+      },
+      {
+        "id": "uniform-consultation",
+        "name": "Corporate uniform consultation"
+      },
+      {
+        "id": "order-assessment",
+        "name": "Garment order assessment"
+      }
+    ],
+    "independentPaymentPercent": 100,
+    "taxTreatment": "confirmation-required",
+    "bindingPaymentEnabled": false,
+    "orderLinkedEligibility": "staff-verification-required",
+    "linkedRatesActivated": false,
+    "cancellationRulesActivated": false,
+    "description": "One complete professional appointment package, priced by region and reserved duration. All seven activities are included; workload and availability require confirmation. Travel time is separate from reserved service duration."
+  },
+  "rules": {
+    "stagingOnly": true,
+    "ordinaryGarmentLimit": 5,
+    "quantityDiscounts": [
+      {
+        "minimum": 2,
+        "maximum": 3,
+        "percent": 5
+      },
+      {
+        "minimum": 4,
+        "maximum": 5,
+        "percent": 10
+      }
+    ],
+    "discountAuthority": "Owner Phase Two section17; approved protected-staging experiment only",
+    "discountStacking": "commercial-review-required",
+    "prices": [],
+    "taxTreatment": "confirmation-required",
+    "paymentEnabled": false,
+    "checkFixActivated": false,
+    "checkFixStatus": "Assessment request only; final scope, included repairs and charges await approval. No repair work is authorized by selection.",
+    "deliveryStatus": "Eligibility and coverage require confirmation; no duplicate charge for an already included standard Custom Tailoring delivery.",
+    "bindingQuotationEnabled": false,
+    "expressWebsiteAssessmentApproved": true,
+    "expressAssessmentAuthority": "Explicit owner response,3December2026; requests only, team confirms availability/finalprice/deadline before acceptance/payment"
+  }
+}

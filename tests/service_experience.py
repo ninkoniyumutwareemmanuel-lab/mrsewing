@@ -81,12 +81,19 @@ class ServiceExperienceTests(unittest.TestCase):
         for key in ['policyFlexibleAdvance', 'policyOverdueAdvance', 'policyOverdueCancellation']:
             self.assertIn(__import__('html').escape(texts[key]), payment)
         onsite = ui.onsite_information()
-        self.assertIn('optional add-on', onsite)
-        self.assertIn('different from ordinary garment pickup and delivery', onsite)
-        self.assertIn('five people and three hours', onsite)
-        self.assertIn(__import__('html').escape(texts['policyMeasurementAppointments']), onsite)
-        if not policy()['servicePricesVisible']:
-            self.assertNotRegex(onsite, r'\b[\d,]+\s+RWF\b')
+        self.assertIn('requested independently or in connection', onsite)
+        self.assertIn('not charged per activity or per team member', onsite)
+        self.assertIn('one to six reserved hours', onsite)
+        self.assertIn('Travel time is excluded', onsite)
+        self.assertIn('100% of the agreed appointment fee', onsite)
+        self.assertIn('at least 70% of its agreed amount verified paid', onsite)
+        self.assertIn('payment claim or screenshot does not establish eligibility', onsite)
+        self.assertIn('remain under review and are not automatically applied', onsite)
+        self.assertIn('payment is not active', onsite)
+        self.assertIn('not treated as zero', onsite)
+        from ia_scope_preservation import assert_approved_onsite_tariffs_only
+        assert_approved_onsite_tariffs_only(self, onsite)
+        self.assertFalse(policy()['servicePricesVisible'], 'Garment schedules remain held')
 
     def test_pricing_and_onsite_order_and_native_expansion(self):
         from service_pricing import pricing_model
@@ -100,7 +107,7 @@ class ServiceExperienceTests(unittest.TestCase):
                 self.assertIn(__import__('html').escape(row['display']), source)
             onsite = ui.onsite(service)
             self.assertIn('data-phase-section="onsite"', onsite)
-            self.assertIn('Optional service add-on', onsite)
+            self.assertIn('Independent or order-linked appointment', onsite)
             self.assertIn('details data-service-onsite', onsite)
             self.assertIn('loading="lazy"', onsite)
 

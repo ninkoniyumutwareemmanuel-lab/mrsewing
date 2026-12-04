@@ -248,8 +248,8 @@
     "description": "Discuss garment care and cleaning in Kigali, Rwanda. Share the garment type, care requirements and condition for service suitability and quotation."
   },
   "/services/mobile-fitting/": {
-    "title": "Mobile Tailoring & Styling in Kigali | Mr Sewing Fashion",
-    "description": "Request mobile tailoring, suit fitting, styling or event assistance in Kigali, Rwanda. Location visits are assessed for availability, feasibility and quotation."
+    "title": "On-site Tailoring Appointments in Kigali | Mr Sewing Fashion",
+    "description": "Arrange an independently assessed On-site appointment for measurements, fabric guidance, fittings and garment planning. Compare reserved-duration base fees and confirmation conditions."
   },
   "/services/vip/": {
     "title": "VIP Styling & Garment Assistance in Kigali | Mr Sewing Fashion",
@@ -298,5 +298,33 @@
   "/collections/designs/lavender-elegance-suit/": {
     "title": "Lavender Elegance Suit — Design Reference | Mr Sewing Fashion",
     "description": "Explore Lavender Elegance Suit as a women’s suit design reference with Mr Sewing Fashion in Kigali, Rwanda. Discuss fabric, measurements, customisation and a quotation."
+  },
+  "/clothing/mens-trousers/": {
+    "title": "Men’s Trousers in Kigali | Mr Sewing Fashion",
+    "description": "Discuss custom men’s trousers in Kigali. Share your design, preferred fit and fabric direction for individual assessment and a tailoring quotation."
+  },
+  "/clothing/womens-trousers/": {
+    "title": "Women’s Trousers in Kigali | Mr Sewing Fashion",
+    "description": "Plan tailored women’s trousers in Kigali. Discuss silhouette, fit, fabric and measurements, share your own reference or request design guidance."
+  },
+  "/clothing/mens-shirts/": {
+    "title": "Men’s Shirts in Kigali | Mr Sewing Fashion",
+    "description": "Request a custom men’s shirt quotation in Kigali. Discuss your design, fit, collar and sleeve preferences, fabric suitability and fitting arrangements."
+  },
+  "/clothing/womens-shirts-blouses/": {
+    "title": "Women’s Shirts & Blouses in Kigali | Mr Sewing Fashion",
+    "description": "Discuss women’s shirts and blouses in Kigali. Share a design reference, fabric preferences and fit requirements for a personalised tailoring assessment."
+  },
+  "/clothing/complete-outfits/": {
+    "title": "Coordinated Custom Outfits in Kigali | Mr Sewing Fashion",
+    "description": "Plan coordinated clothing in Kigali. List the garments, occasion, designs and fabric preferences together for an individually assessed outfit quotation."
+  },
+  "/clothing/jackets-separates/": {
+    "title": "Custom Jackets & Separates in Kigali | Mr Sewing Fashion",
+    "description": "Discuss custom jackets and separates in Kigali. Share the intended use, design, fit and fabric direction for assessment and an individual quotation."
+  },
+  "/uniforms-group-orders/": {
+    "title": "Uniforms & Group Tailoring Enquiries | Mr Sewing Fashion",
+    "description": "Prepare a uniform or group tailoring enquiry in Kigali. Discuss organization requirements, garments, quantities, sizing, fabrics, fittings and a feasible schedule."
   }
 }
