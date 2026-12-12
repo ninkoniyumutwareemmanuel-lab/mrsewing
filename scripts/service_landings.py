@@ -154,7 +154,8 @@ def principal_content(service, hero, link):
     if ident == 'garment-care':
         combined += '<p class="service-small">For included suit-cleaning eligibility, ' + page_link('/benefits/', 'read Offers, Discounts & Benefits') + '. An included initial standard cleaning is not charged twice.</p>'
 
-    body = '<div class="phase-one-page p1-principal-service service-overview" data-principal-service="' + ident + '">' + cover
+    from service_catalogue import service_catalogue
+    body = '<div class="phase-one-page p1-principal-service service-overview" data-principal-service="' + ident + '">' + cover + service_catalogue(ident)
     if ident == 'alterations':
         body += section('how-it-works', 'How It Works', process + '<details class="p1-inline-faq"><summary>Alteration and repair options</summary>' + categories + '</details>', record['scopeIntro'])
         body += section('garment-assessment', 'Garment Assessment', '<span id="service-assessment" class="service-anchor" aria-hidden="true"></span>' + _paragraph(record['assessment']))

@@ -1,0 +1,11 @@
+# Current scoped architecture directive
+
+
+## 28November2026 — Service Page Architecture & Centralized Information Directive
+Owner's complete uploaded directive supplements all4V1masters and supersedes conflicting service, combined andShop architecture. Four independent service homepages: CustomTailoring/services/custom-tailoring/; Suits/suits/; Alterations/services/alterations/; GarmentCare/services/garment-care/. CombinedRepair&Care is a reusable option within Alterations/Care, not a main department. Shop belongs in the development/review schedule; production inclusion remains a release decision, with no real purchases/payments or live customer records during staging tests.
+
+Immediate authorization: retain Home/S01 foundations, fix relevant discrepancies, complete information-first independent/index-eligible Suits homepage and required navigation/shared foundations. No Suitshubgallery, no compulsorydesignselection; preserve men's/women's existing routes and allselection/fabric/state contracts. Add direct suit adaptive enquiry through existing requestsystem and strictservervalidation, not a second form provider/API. Service Options & Convenience references sharedpolicy records with explicitservice scopes. Relatedcards provide brief descriptions and dedicated links. ReusepublishedFAQanswers. No newprices, commercialpolicy, productionpublication, budget/account changes or costs.
+
+Native referencephoto upload is desired but secureprivatebackend remains disabled pending verified database/private storage/staff access/spam/privacy/email prerequisites. Report this technical blocker before affected functionality and do not imply upload works. Existing manualWhatsApp/selectedwebsiteimages and description/reference routes remain usable. Publictariff-hidden policy, currenteffectiveTerms and disabledproposedFlexibleAdvancePayment remain unchanged.
+
+Phase2B explicitapproval supersedes earlier Phase2A-only stop for this phase. Later service pages/phases remain held. Permanentreporting unchanged: testedcommit+pushprotectedstage, repeat completeprivateclickablelink, changes/preservedfunctions/tests/limits/branch+commit/nextphase, updateregister, STOPforreview. Private key/internalmaster originals and confidentialreports outside deployedassets.

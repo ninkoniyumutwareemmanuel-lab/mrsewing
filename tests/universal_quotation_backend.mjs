@@ -51,11 +51,17 @@ for(const item of [alteration,care]){
  assert(sent['Quotation Selection Matrix'].includes('Express requested for staff assessment'));assert(sent['Quotation Selection Matrix'].includes('No completion deadline or turnaround is guaranteed'));assert(!sent['Quotation Selection Matrix'].includes('Known item subtotal: 0 RWF'));
  assert(sent['Express Assessment Status'].includes('before acceptance or payment'));assert(sent['Express Assessment Status'].includes('confirm availability, final pricing and completion'));assert(sent['Estimated Payable Amount'].includes('unknown charge is not a zero charge'));assert(sent['Payment Status'].startsWith('Payment disabled'));
  await reject(body([{...express,price:0}]));await reject(body([{...express,options:{...express.options,finalPrice:0}}]));
+ const knownMaterial=await pass(body([{...express,serviceFabric:{choice:'known',id:catalogue.fabrics[0].id}}]));assert.equal(knownMaterial.quotation.amount,null);assert(sent['Quotation Selection Matrix'].includes('information reference only; composition and treatment suitability require assessment'));
+ const educational=catalogue.educationalFabrics.find(row=>!catalogue.fabrics.some(f=>f.id===row.id));assert(educational);const educationalMaterial=await pass(body([{...express,serviceFabric:{choice:'known',id:educational.id}}]));assert.equal(educationalMaterial.quotation.amount,null);assert(sent['Quotation Selection Matrix'].includes(educational.name+' ['+educational.id+'] — information reference only'));
+ const unknownMaterial=await pass(body([{...express,serviceFabric:{choice:'unknown',description:'Synthetic private material description'}}]));assert(sent['Quotation Selection Matrix'].includes('Not Sure; material assessment requested'));assert(sent['Quotation Selection Matrix'].includes('Synthetic private material description'));assert(!JSON.stringify(unknownMaterial).includes('Synthetic private material description'));
+ for(const serviceFabric of [{choice:'unknown',id:catalogue.fabrics[0].id},{choice:'known',id:'unapproved'},{choice:'unknown',description:'x'.repeat(501)},{choice:'unknown',price:0}])await reject(body([{...express,serviceFabric}]));
 }
+for(const item of [garment,alteration,care])await reject(body([{...clone(item),appointment:clone(appointment.appointment)}]));
+await reject(body([{...clone(garment),serviceFabric:{choice:'unknown'}}]));await reject(body([{...clone(appointment),serviceFabric:{choice:'unknown'}}]));
 
 // Every user price, benefit, final amount and unknown key is rejected, never trusted.
 for(const patch of [{price:0},{unitPrice:1},{discount:100},{finalPrice:1},{freeEligibility:true},{paid:true},{files:[]},{attachments:[]},{staging:true},{serviceDetails:{}},{quotationDetails:{}},{fabricPreference:{}},{termsAccepted:false},{termsAccepted:'true'},{botcheck:'bot'},{botcheck:0},{requestId:''},{requestId:'00000000-0000-0000-0000-000000000000'}])await reject({...body(),...patch});
-for(const patch of [{price:0},{discount:10},{eligible:true},{quantity:0},{quantity:1.2},{quantity:'1'},{quantity:10000},{designId:'constructor'},{categoryId:'womens-shirts-blouses'},{requirements:'\u0000'},{options:{priority:'free'}},{options:{paid:true}},{fabric:{choice:'advice',id:'forged'}},{fabric:{choice:'select',id:'forged'}}]){const item={...clone(garment),...patch};await reject(body([item]));}
+for(const patch of [{price:0},{discount:10},{eligible:true},{quantity:0},{quantity:1.2},{quantity:'1'},{quantity:10000},{designId:'constructor'},{designId:'REVIEW-PHASE-TWO-001'},{categoryId:'womens-shirts-blouses'},{requirements:'\u0000'},{options:{priority:'free'}},{options:{paid:true}},{fabric:{choice:'advice',id:'forged'}},{fabric:{choice:'select',id:'forged'}}]){const item={...clone(garment),...patch};await reject(body([item]));}
 for(const patch of [{'Full Name':'Synthetic\nheader'},{'Phone Number':'123'},{'Email Address':'invalid'},{Country:''},{Location:'Synthetic\nheader'},{'Terms Version':'forged'},{Discount:'100%'},{'Calculated Price':'0'},{'Requested Completion Date':'2027-02-29','Requested Completion Time':'12:00'},{'Requested Completion Date':'2026-12-02','Requested Completion Time':'12:00'},{'Requested Completion Date':'2027-01-15'},{'Requested Completion Date':'2027-01-15','Requested Completion Time':'25:00'},{'Requested Completion Time Zone':'UTC'}])await reject({...body(),fields:{...fields,...patch}});
 for(const patch of [{date:'2027-02-29'},{date:'2026-13-01'},{date:'not-a-date'},{startTime:'09:59'},{startTime:'16:00'},{startTime:'15:30',duration:1},{startTime:'11:00',duration:6},{address:''},{participants:0},{participants:1.5},{duration:7},{purpose:'free'},{region:'all'},{eligible:true},{paidPercent:70},{baseFee:0},{activities:['unsupported']},{activities:['measurements','measurements']}]){const item=clone(appointment);Object.assign(item.appointment,patch);await reject(body([item]));}
 await reject(body([garment,{...garment}]));await reject(body([]));await reject(body(Array.from({length:51},(_,i)=>({...clone(garment),id:'g'+i}))));
@@ -80,15 +86,15 @@ const smallGroup=body([{...clone(garment),options:{groupOrder:true}}]);smallGrou
 
 // Test-only in-memory price fixture proves that suffixes and the production API
 // never activate the staging experiment. No fixture amount is written to source.
-const originalPrices=catalogue.rules.prices,fixtureFabric=catalogue.fabrics.find(row=>!row.suitableCategories.length||row.suitableCategories.includes(garment.categoryId)),originalEligibility=fixtureFabric.quantityDiscountEligible;
+const originalPrices=catalogue.rules.prices,fixtureFabric=catalogue.fabrics.find(row=>!row.suitableCategories.length||row.suitableCategories.includes(garment.categoryId)),originalEligibility=fixtureFabric.quantityDiscountEligible,originalMetadata=fixtureFabric.verifiedCommercialMetadata,originalDesignEligibility=design.quantityDiscountEligible;
 try{
- fixtureFabric.quantityDiscountEligible=true;catalogue.rules.prices=[{kind:'garment',designId:design.id,fabricId:fixtureFabric.id,priority:'standard',unitPrice:100000,approvalStatus:'approved-test',quantityDiscountEligible:true}];
- const fixture=body([{...clone(garment),quantity:4,fabric:{choice:'select',id:fixtureFabric.id}}]);
+ design.quantityDiscountEligible=true;fixtureFabric.quantityDiscountEligible=true;fixtureFabric.verifiedCommercialMetadata={approvalStatus:'approved',approvalReference:'synthetic-private-fixture-only',regularPlain:true,appearance:'plain-solid'};catalogue.rules.prices=[{kind:'garment',designId:design.id,fabricId:fixtureFabric.id,priority:'standard',patternId:'plain',unitPrice:100000,approvalStatus:'approved',approvalReference:'synthetic-private-fixture-only',quantityDiscountEligible:true}];
+ const fixture=body([{...clone(garment),quantity:4,fabric:{choice:'select',id:fixtureFabric.id,patternId:'plain'}}]);
  assert.equal(prepareUniversalQuotation(fixture,{host:'127.0.0.1'}).quotation.discount,40000);
  assert.equal(prepareUniversalQuotation(fixture,{host:'some.mrsewing-staging.pages.dev'}).quotation.discount,0);
  assert.equal(prepareUniversalQuotation(fixture,{host:'review.mrsewing-staging.pages.dev',developmentContext:{stagingExperiment:true,protectedPreviewHostname:'review.mrsewing-staging.pages.dev'}}).quotation.discount,40000);
  for(const host of ['main.mrsewing-staging.pages.dev','mrsewing-staging.pages.dev','mrsewingfashion.com'])assert.equal(prepareUniversalQuotation(fixture,{host,developmentContext:{stagingExperiment:true,protectedPreviewHostname:host}}).quotation.discount,0);
-}finally{catalogue.rules.prices=originalPrices;if(originalEligibility===undefined)delete fixtureFabric.quantityDiscountEligible;else fixtureFabric.quantityDiscountEligible=originalEligibility;}
+}finally{catalogue.rules.prices=originalPrices;if(originalEligibility===undefined)delete fixtureFabric.quantityDiscountEligible;else fixtureFabric.quantityDiscountEligible=originalEligibility;if(originalMetadata===undefined)delete fixtureFabric.verifiedCommercialMetadata;else fixtureFabric.verifiedCommercialMetadata=originalMetadata;if(originalDesignEligibility===undefined)delete design.quantityDiscountEligible;else design.quantityDiscountEligible=originalDesignEligibility;}
 
 // Reordered keys, trimming and defaults share a normalized request fingerprint.
 const retry=body([garment]),beforeRetry=calls,first=await pass(retry);
@@ -103,12 +109,27 @@ const concurrent=body([garment]),p1=pass(concurrent,{transport:slow}),p2=pass(cl
 const concurrentChanged=clone(concurrent);concurrentChanged.universalQuotation.items[0].quantity=2;await reject(concurrentChanged,409);release();
 const pair=await Promise.all([p1,p2]);assert.deepEqual(pair[0],pair[1]);assert.equal(concurrentCalls,1);
 
-// Failure is never cached as accepted. An unchanged request can retry; changed
-// content cannot reuse its token while that token remains in the bounded cache.
-for(const transport of [async()=>new Response('{"success":false}'),async()=>new Response('{"success":true}',{status:500}),async()=>new Response('invalid JSON'),async()=>{throw Error('Synthetic failure');}]){
- const failed=body([garment]),response=await handleSelected(request(failed),'synthetic-only-key',transport,NOW);assert.equal(response.status,502);assert.equal((await response.json()).success,false);
+// Only a definite provider rejection permits an automatic retry. It retains the
+// same token and business reference, including rejected concurrent submissions.
+for(const providerStatus of [200,400,429]){
+ let failureCalls=0,rejectedReference;
+ const transport=async(_url,options)=>{failureCalls++;rejectedReference=JSON.parse(options.body)['Request Reference'];return new Response('{"success":false}',{status:providerStatus});};
+ const failed=body([garment]),response=await handleSelected(request(failed),'synthetic-only-key',transport,NOW);assert.equal(response.status,502);const result=await response.json();assert.equal(result.success,false);assert.equal(result.code,'SUBMISSION_REJECTED');assert.equal(result.retryAllowed,true);assert.equal(result.operatorFollowUp,false);assert.equal(result.reference,rejectedReference);
  const changedFailed=clone(failed);changedFailed.fields.Country='Changed country';await reject(changedFailed,409);
- const retried=await pass(failed);assert.equal(retried.success,true);assert.match(retried.reference,/^MSQ-/);
+ const retried=await pass(failed);assert.equal(retried.success,true);assert.equal(retried.reference,rejectedReference);assert.equal(sent['Request Reference'],rejectedReference);assert.equal(failureCalls,1);
+}
+// Lost acknowledgement, 5xx (even success:true), malformed/empty JSON, network
+// interruption and timeout never masquerade as acceptance or trigger a resend.
+for(const outcome of [()=>new Response('{"success":true}',{status:500}),()=>new Response('{"success":false}',{status:503}),()=>new Response('invalid JSON'),()=>new Response('{}'),()=>new Response('null'),()=>{throw Error('Synthetic failure');},()=>{throw new DOMException('Synthetic abort','AbortError');}]){
+ let failureCalls=0,uncertainReference;
+ const transport=async(_url,options)=>{failureCalls++;uncertainReference=JSON.parse(options.body)['Request Reference'];return outcome();};
+ const failed=body([garment]),response=await handleSelected(request(failed),'synthetic-only-key',transport,NOW);assert.equal(response.status,502);const result=await response.json();assert.equal(result.success,false);assert.equal(result.code,'SUBMISSION_UNCERTAIN');assert.equal(result.retryAllowed,false);assert.equal(result.operatorFollowUp,true);assert.equal(result.reference,uncertainReference);assert(!('quotation' in result));
+ const beforeUncertainRetry=calls;
+ for(const now of [NOW,NOW+31*60*1000]){
+  const retried=await handleSelected(request(failed),'synthetic-only-key',provider,now);assert.equal(retried.status,502);assert.deepEqual(await retried.json(),result);
+ }
+ assert.equal(calls,beforeUncertainRetry);assert.equal(failureCalls,1);
+ for(const privateValue of Object.values(fields))assert(!JSON.stringify(result).includes(privateValue));
 }
 const expired=await pass(retry,{now:NOW+31*60*1000});assert.notEqual(expired.reference,first.reference);
 let response=await handleSelected(request(body()),'',provider,NOW);assert.equal(response.status,503);
@@ -134,8 +155,19 @@ const heldProvider=async()=>{if(++batchCalls===64)allEntered();await batchHeld;r
 const pending=Array.from({length:64},()=>pass(body([garment]),{now:inFlightAt,transport:heldProvider}));await batchReady;
 const beforeBusy=calls;response=await handleSelected(request(body([garment])),'synthetic',provider,inFlightAt);assert.equal(response.status,503);assert.equal(calls,beforeBusy);releaseBatch();const finished=await Promise.all(pending);assert.equal(new Set(finished.map(result=>result.reference)).size,64);assert.equal(batchCalls,64);
 const cacheAt=Date.parse('2028-06-01T12:00:00Z'),cacheBodies=[];let cachedAck;
-for(let i=0;i<256;i++){const value=body([garment]);cacheBodies.push(value);const result=await pass(value,{now:cacheAt});if(i===0)cachedAck=result;}
+// Seven uncertain entries above remain protected for this isolate's lifetime.
+for(let i=0;i<249;i++){const value=body([garment]);cacheBodies.push(value);const result=await pass(value,{now:cacheAt});if(i===0)cachedAck=result;}
 const fullCalls=calls,overflow=body([garment]);response=await handleSelected(request(overflow),'synthetic',provider,cacheAt);assert.equal(response.status,503);assert.equal(calls,fullCalls);assert.deepEqual(await pass(cacheBodies[0],{now:cacheAt}),cachedAck);assert.equal(calls,fullCalls);
 assert.equal((await pass(overflow,{now:cacheAt+31*60*1000})).success,true);
 
-console.log('PASS universal existing-endpoint canonical mixed quotation, twelve On-site rates, manual linked eligibility/payment/tax, accepted Express Alterations/Care staff assessment with unknown pricing and no deadline guarantee, strict schema/price/contact/date/Terms/size/host/CORS checks, transient group details, exact staging gate, accepted-only reference, private response, normalized concurrent/retry/TTL/bounded capacity idempotence and unchanged legacy Express compatibility; zero real submissions. Durable cross-isolate deduplication and provider inbox receipt are unverified.');
+// An approved future service rate is independently reconstructed by intake;
+// no client total, final price or payment eligibility is accepted.
+const savedServiceRates=catalogue.rules.prices;
+try {
+  const item={...clone(alteration),categoryId:'shirt',quantity:2,serviceFabric:{choice:'known',id:catalogue.fabrics[0].id},options:{workCodes:['shortening','seams'],priority:'express'}};
+  catalogue.rules.prices=[{kind:'alterations',categoryId:'shirt',fabricId:catalogue.fabrics[0].id,priority:'express',workCodes:['seams','shortening'],careCodes:[],calculation:'exact-work-set-per-garment',currency:'RWF',unitPrice:12000,approvalStatus:'approved',approvalReference:'synthetic-private-only'}];
+  const rebuilt=prepareUniversalQuotation(body([item]),{host:'127.0.0.1'});
+  assert.equal(rebuilt.quotation.knownSubtotal,24000);assert.equal(rebuilt.quotation.amount,null);assert.equal(rebuilt.quotation.discount,0);assert.equal(rebuilt.quotation.paymentEnabled,false);
+} finally {catalogue.rules.prices=savedServiceRates;}
+
+console.log('PASS universal existing-endpoint canonical mixed quotation, twelve On-site rates, separate appointments, manual linked eligibility/payment/tax, service fabric information, accepted Express Alterations/Care staff assessment with unknown pricing and no deadline guarantee, strict schema/price/contact/date/Terms/size/host/CORS checks, transient group details, exact staging gate, accepted-only acknowledgement, stable reference on definite retry, blocked ambiguous retry beyond TTL, private response, normalized concurrent/retry/TTL/bounded capacity idempotence and unchanged legacy compatibility; zero real submissions. Durable cross-isolate deduplication and provider inbox receipt are unverified.');

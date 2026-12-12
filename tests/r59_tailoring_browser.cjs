@@ -1,11 +1,12 @@
 /* Current Phase Two browser QA; four independent principal services; all external traffic and real writes blocked.
  * Prior R59 video/two-row layout snapshots are superseded by the approved
- * photo-led seven-section Home. Media publication gates remain separate tests. */
+ * original eleven-section Main Home. Media publication gates remain separate tests. */
 'use strict';
 const {chromium}=(()=>{if(process.env.PLAYWRIGHT_MODULE)return require(process.env.PLAYWRIGHT_MODULE);try{return require('playwright');}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;return require('playwright-core');}})();
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const base=process.env.REVIEW_BASE_URL||'http://127.0.0.1:8020',dest=process.env.REVIEW_ARTIFACTS||'artifacts/r59-browser';
 const shell=require('../_data/site-shell.json'),labels=require('../_data/customer-interface-labels.json');
+const restoredHome=require('./homepage_restoration_assertions.cjs');
 assert.deepEqual(shell.serviceNavigation,['custom-tailoring','alterations','garment-care','mobile-fitting'],'exact approved principal services');
 const report={scope:'Local Chromium; external requests and real customer submissions blocked',views:[],checks:[],errors:[],realSubmissions:false,realProviderReceipt:'NOT TESTED'};
 (async()=>{fs.mkdirSync(dest,{recursive:true});const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_BINARY?{executablePath:process.env.CHROMIUM_BINARY}:{}),args:['--no-sandbox']});
@@ -15,18 +16,8 @@ try{
   await context.route('**/*',route=>new URL(route.request().url()).origin===base&&route.request().method()==='GET'?route.continue():route.abort());
   const page=await context.newPage();page.on('pageerror',e=>report.errors.push(e.message));
   const response=await page.goto(base+'/',{waitUntil:'load'});assert.equal(response.status(),200);
-  assert.equal((await page.locator('h1').innerText()).trim(),'Tailored to Your Style');
-  assert.deepEqual(await page.locator('main [data-phase-section]').evaluateAll(nodes=>nodes.map(n=>n.dataset.phaseSection)),['hero','clothing','latest-designs','services','onsite','our-work','outfit-inspiration']);
-  assert.equal(await page.locator('main video').count(),0,'new photo-led Home does not introduce unrelated video sections');
-  assert.equal(await page.locator('.p1-service-card').count(),4);
-  assert.equal(await page.locator('.p1-service-primary[href="/services/custom-tailoring/"]').count(),1);
-  assert.equal(await page.locator('[data-clothing-card]').count(),4);
-  assert.deepEqual(await page.locator('.p1-latest-card').evaluateAll(cards=>cards.slice(0,3).map(card=>card.dataset.designId)),['MS-174','MS-175','MS-176']);
-  for(const image of await page.locator('.p1-latest-card img').all())assert.equal(await image.evaluate(i=>getComputedStyle(i).objectFit),'contain','reference outfit framing retained');
-  for(const image of await page.locator('.p1-latest-card img').all())assert(await image.getAttribute('alt'));
-  assert.equal(await page.locator('.p1-work-card').count(),3);
-  for(const link of await page.locator('.p1-work-card').all())assert((await link.getAttribute('href')).startsWith('/our-work/'),'verified work remains distinct from reference designs');
-  assert.equal(await page.locator('#customer-support form').count(),1,'existing support form retained in its compact disclosure');
+  await restoredHome.structure(page);
+  assert.equal(await page.locator('.tailoring-primary-card[href="/services/custom-tailoring/"]').count(),1);
   assert.equal(await page.locator('.homepage-header a[href="/shop/"]').count(),1,'Shop remains available only within protected-review navigation');
   assert.equal(await page.locator('.homepage-footer a[href*="terms-and-conditions"]').count(),0,'Terms is contextual, not ordinary navigation');
   for(const href of ['/privacy-policy/','/refund-policy/'])assert(await page.locator('.homepage-footer a[href="'+href+'"]').count()>0);
@@ -41,16 +32,11 @@ try{
   await page.keyboard.press('ArrowDown');assert(await menu.locator('a').first().evaluate(n=>n===document.activeElement));
   await page.keyboard.press('Escape');assert(!(await disclosure.evaluate(n=>n.open)));
   if(width<1100)await page.keyboard.press('Escape');
-  const track=page.locator('[data-phase-gallery-track]'),pause=page.locator('[data-phase-gallery-pause]');
-  await track.scrollIntoViewIfNeeded();await pause.click();assert.equal(await pause.getAttribute('aria-pressed'),'true');
-  await pause.click();assert.equal(await pause.getAttribute('aria-pressed'),'false');
-  await track.focus();await page.keyboard.press('ArrowRight');assert.equal(await pause.getAttribute('aria-pressed'),'true');
-  await page.keyboard.press('ArrowLeft');await page.keyboard.press('Escape');assert.equal(await pause.getAttribute('aria-pressed'),'true');
-  assert.deepEqual(await page.locator('.p1-latest-card').evaluateAll(cards=>cards.slice(0,3).map(card=>card.dataset.designId)),['MS-174','MS-175','MS-176'],'manual browsing does not reverse publication order');
+  await restoredHome.motion(page);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Home no horizontal overflow '+width);
   if([390,1440].includes(width))await page.screenshot({path:path.join(dest,'homepage-'+width+'.png'),fullPage:true});
   if(width===390){
-   const homeURL=page.url();await page.locator('.hero-actions a[href="/services/custom-tailoring/special-order/"]').click();await page.locator('#mrUniversalQuotation[open]').waitFor();
+   const homeURL=page.url();await page.locator('.mr-service-contact-bar [data-service-contact="quote"]').click();await page.locator('#mrUniversalQuotation[open]').waitFor();
    assert.equal(page.url(),homeURL,'Phase Two quotation configuration stays on Home');assert.equal(await page.locator('#mrCustomerFormPopup:visible').count(),0,'One shared quotation interface opens');
    assert.equal(await page.locator('#mrUniversalQuotation input[type=file]').count(),0);await page.screenshot({path:path.join(dest,'quotation-popup-390.png')});await page.locator('.mr-q-close').click();
    await page.goto(base+'/contact/',{waitUntil:'load'});await page.getByRole('link',{name:/Book a Consultation/}).click();await page.locator('#mrCustomerFormPopup').waitFor({state:'visible'});
@@ -86,8 +72,8 @@ try{
   report.views.push({width,status:'PASS'});await context.close();
  }
  const reduced=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});await reduced.route('**/*',route=>new URL(route.request().url()).origin===base&&route.request().method()==='GET'?route.continue():route.abort());
- const page=await reduced.newPage();await page.goto(base+'/',{waitUntil:'load'});assert.equal(await page.locator('[data-phase-gallery-pause]').getAttribute('aria-pressed'),'true');
- assert.equal(await page.locator('main video').count(),0);await reduced.close();report.checks.push({name:'Reduced motion starts new gallery paused; no audible/autoplay media added',status:'PASS'});
+ const page=await reduced.newPage();await page.goto(base+'/',{waitUntil:'load'});await restoredHome.structure(page);await restoredHome.motion(page,true);
+ assert.equal(await page.locator('main video').count(),2);assert(await page.locator('main video').evaluateAll(nodes=>nodes.every(n=>n.paused&&n.muted)));await reduced.close();report.checks.push({name:'Reduced motion disables original Main gallery/video motion; only approved silent playback sources retained',status:'PASS'});
  assert.deepEqual(report.errors,[]);report.status='PASS';
 }catch(error){report.status='FAIL';report.failure={message:error.message,stack:error.stack};process.exitCode=1;}finally{await browser.close();fs.writeFileSync(path.join(dest,'results.json'),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));}
 })();

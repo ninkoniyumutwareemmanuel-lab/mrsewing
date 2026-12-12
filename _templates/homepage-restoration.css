@@ -1,0 +1,27 @@
+/* 4 December owner restoration: small extensions of the Main homepage.
+ * Original hero, section layouts, photography and motion keep their own sheets.
+ */
+.home-clothing-destinations{margin-top:52px;padding-top:34px;border-top:1px solid #cbb98e}
+.home-clothing-destinations h3{font:400 clamp(25px,4vw,36px)/1.25 Georgia,serif;margin-bottom:14px}
+.home-clothing-destinations>p{max-width:740px;color:#5b5143;font-size:15px;line-height:1.75}
+.home-clothing-destinations nav ul{display:flex;flex-wrap:wrap;gap:0 30px;list-style:none;margin:20px 0;padding:0}
+.home-clothing-destinations nav a{display:inline-flex;align-items:center;min-height:48px;color:#654710;text-underline-offset:5px;font-size:15px}
+.home-clothing-destinations .home-quotation-invitation{margin-top:22px}
+.home-quotation-invitation .tailor-text-link{margin-top:12px;color:#654710}
+.home-pricing-overview{margin-top:30px;padding-top:22px;border-top:1px solid #cbb98e;color:#30271b}
+.home-pricing-overview summary{min-height:48px;display:flex;align-items:center;gap:12px;cursor:pointer;font-size:16px;font-weight:600}
+.home-pricing-overview summary:after{content:'+';color:#765310;font-size:23px}
+.home-pricing-overview[open] summary:after{content:'−'}
+.home-pricing-overview dl{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin:16px 0}
+.home-pricing-overview dl>div{display:flex;justify-content:space-between;gap:18px;padding:13px 0;border-bottom:1px solid #d7c8a8;font-size:14px}
+.home-pricing-overview dd{margin:0;text-align:right}
+.home-pricing-overview p{margin-top:12px;font-size:14px;line-height:1.7;max-width:850px}
+.home-pricing-overview a{display:inline-flex;align-items:center;min-height:48px;color:#654710;text-underline-offset:4px}
+.homepage-restored .tailor-info-grid small>span{display:inline;margin:0;color:inherit;font:inherit}
+.home-information-action{margin:24px 0 0}
+/* Home keeps the original hero unobstructed. Its information panel opens from
+ * the established planning section; service pages keep their fixed side tab. */
+@media(max-width:699px){.homepage-restored .mr-service-tools{display:none}}
+@media(max-width:760px){.home-clothing-destinations{margin-top:36px;padding-top:26px}.home-clothing-destinations nav ul{gap:0 22px}.home-pricing-overview dl{grid-template-columns:1fr}.home-pricing-overview dl>div{flex-direction:column;gap:7px}.home-pricing-overview dd{text-align:left}}
+
+.homepage-restored #customer-information .home-information-action .home-button-outline{color:#302714;border-color:#78602d;background:transparent}.homepage-restored #customer-information .home-information-action .home-button-outline:focus-visible{outline:3px solid #654710;outline-offset:3px}

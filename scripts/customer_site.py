@@ -60,6 +60,8 @@ def frame(route,title,description,content,kind='WebPage',service=None):
   source=source.replace('</style>',__import__('service_options').styletext()+'\n'+__import__('service_homepages').styletext()+'\n'+__import__('service_information').styletext()+'</style>',1)
  if route in {BASE,'/services/alterations/','/services/garment-care/'}:
   source=source.replace('</head>','<link rel="stylesheet" href="/assets/phase-one-pages.css?v=20261202"><script src="/assets/phase-one-pages.js?v=20261202" defer></script></head>',1)
+ if route in {'/services/alterations/','/services/garment-care/','/services/mobile-fitting/'}:
+  source=source.replace('</style>',__import__('service_catalogue').styletext()+'\n</style>',1)
  if route==BASE:source=__import__('custom_tailoring_mobile').decorate(source)
  if route=='/suits/':source=__import__('announcement_bar').decorate(source)
  return source
@@ -311,6 +313,8 @@ def outputs():
  out.update(__import__('service_experience').outputs())
  out.update(__import__('phase_one_presentation').outputs())
  out.update(__import__('fabric_classifications').assets())
+ out.update(__import__('catalogue_review_fixtures').assets())
+ out.update(__import__('service_catalogue').assets())
  out.update(__import__('universal_quotation').outputs())
  out.update(__import__('universal_experience').outputs())
  # Existing legacy-root builders own the suit/Services canonical copies.

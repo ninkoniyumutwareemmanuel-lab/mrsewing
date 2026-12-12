@@ -123,7 +123,13 @@ class HomepageArchitectureTests(unittest.TestCase):
         previous = json.loads(old('_data/advertising-measurement.json'))
         self.assertEqual(tracking.pop('publicReferrerPaths'), previous.pop('publicReferrerPaths') + ['/suits/', '/customer-information/', '/delivery-and-collection/'] + ['/guides/fabrics/'+slug+'/' for slug in ['super','americano','wool','star','linen','polyester','cotton']])
         self.assertEqual(tracking, previous, 'No tracking identifiers, consent, account or conversion changes')
-        for name in ('Tailored to Your Style', 'Custom-made clothing in Kigali, Rwanda.', 'Explore Our Clothing', 'Latest Designs', 'Our Services', 'On-site Service', 'Our Work', 'Outfit Inspiration', 'Customer <em>Support</em>'):
+        # The 4 December owner instruction restores Main's maintained Home
+        # composition. Its eleven-section order/visual cascade are separately
+        # compared to the exact Main SHA in homepage_main_restoration.py.
+        for name in ('Professional Tailoring <em>&amp; Custom-Made Clothing</em>',
+                     'Custom suits and clothing, made to suit your design, style and measurements.',
+                     'Explore Clothing Designs', 'Professional Tailoring &amp; Personal Service',
+                     'On-site Service', 'Customer <em>Support</em>'):
             self.assertIn(name, output)
 
     def test_homepage_route_metadata_and_no_active_offer(self):

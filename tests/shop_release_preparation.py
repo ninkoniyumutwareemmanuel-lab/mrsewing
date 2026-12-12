@@ -21,7 +21,7 @@ from urllib.parse import parse_qs, urlsplit
 
 
 class ShopReleasePreparationTests(unittest.TestCase):
-    def test_shop_hold_survives_owner_approved_phase_one_hero(self):
+    def test_shop_hold_survives_owner_approved_main_home_restoration(self):
         self.assertFalse(settings()['publicNavigation'])
         self.assertTrue(private_review_navigation())
         self.assertIn('/shop/', component('header'))
@@ -33,15 +33,16 @@ class ShopReleasePreparationTests(unittest.TestCase):
         self.assertNotIn('/shop/', public_navigation('<a class="button" href="https://mrsewingfashion.com/shop/">Shop</a>'))
         masthead = '<header class="shop-masthead"><a href="/shop/">Home</a></header>'
         self.assertEqual(public_page_navigation(masthead), masthead)
-        # The latest Phase One explicitly replaces hero copy/actions while
+        # Owner4December restores the exact Main acquisition composition while
         # retaining the original photograph and all Shop-publication safeguards.
-        reference = subprocess.check_output(['git', 'show', '7808a5a1:_templates/homepage-tailoring.html'], cwd=ROOT, text=True)
+        reference = subprocess.check_output(['git', 'show', 'd69023f5d6b1aa240696dbf98cb82517b0bc3964:_templates/homepage-tailoring.html'], cwd=ROOT, text=True)
         reference = re.search(r'<section class="hero-section.*?</section>', reference, re.S)[0]
         current = render_sections()['hero']
         plain = lambda source: ' '.join(unescape(re.sub(r'<[^>]+>', ' ', source)).split())
         copy=json.loads((ROOT / '_data/homepage-content.json').read_text())['hero']
-        self.assertEqual(copy['title'], 'Tailored to Your Style')
-        self.assertEqual(copy['description'], 'Custom-made clothing in Kigali, Rwanda.')
+        self.assertEqual(copy['title'], 'Professional Tailoring')
+        self.assertEqual(copy['emphasis'], '& Custom-Made Clothing')
+        self.assertEqual(copy['description'], 'Custom suits and clothing, made to suit your design, style and measurements.')
         self.assertIn(copy['title'], plain(current))
         self.assertIn(copy['description'], plain(current))
         self.assertNotIn('/shop/', current)
@@ -56,12 +57,14 @@ class ShopReleasePreparationTests(unittest.TestCase):
                     self.links.append((url.path,parse_qs(url.query),url.fragment,item.get('class')))
         self.assertEqual(Hero(current).images, Hero(reference).images)
         actions=Hero(current).links
-        self.assertEqual(len(actions), 2)
+        self.assertEqual(len(actions), 3)
         self.assertEqual([(item[0],item[1],item[2]) for item in actions], [
-            ('/services/custom-tailoring/special-order/', {}, ''),
-            ('/', {}, 'clothing')])
-        self.assertIn('Request a Quotation', plain(current))
-        self.assertIn('Explore Our Clothing', plain(current))
+            ('/whatsapp/', {'text': ['Hello Mr Sewing Fashion, I would like to discuss my clothing design and a quotation.']}, ''),
+            ('/collections/', {}, ''),
+            ('/services/custom-tailoring/', {}, '')])
+        self.assertIn('Send Your Design on WhatsApp', plain(current))
+        self.assertIn('data-whatsapp-modal', current)
+        self.assertIn('Explore Clothing Designs', plain(current))
 
     def test_sitemap_and_all_direct_staging_pages_are_excluded(self):
         urls = [node.text for node in ET.parse(ROOT / 'sitemap.xml').findall('.//{*}loc')]

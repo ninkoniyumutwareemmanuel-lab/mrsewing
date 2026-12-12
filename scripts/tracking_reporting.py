@@ -51,11 +51,16 @@ def reporting_config():
             pages[route] = {'id': 'faq/' + topic['slug'], 'label': topic['title'],
                             'section': 'faq', 'faq_topic': topic['slug']}
     from build_collections import load, design_route, design_name
+    designs = {}
     for design in load()[0]:
         route = design_route(design)
+        # The publication-gated loader is the same authority used by the
+        # catalogue. No handwritten tracking allowlist, image URLs or options.
+        designs[design['id']] = {'name': design_name(design), 'route': route,
+                                 'photoCount': len(design['images'])}
         if route in pages:
             pages[route].update(garment_id=design['id'], garment_name=design_name(design))
     # This technical acknowledgement has no submitted data or order status.
     pages['/enquiry-received/'] = {'id': 'enquiry-received', 'label': 'Request Status',
                                   'section': 'enquiry-status'}
-    return {'pages': pages, 'services': services}
+    return {'pages': pages, 'services': services, 'designs': designs}

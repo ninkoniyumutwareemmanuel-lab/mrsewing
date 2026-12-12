@@ -43,7 +43,14 @@ CHECKS = [
     ('contextual-terms', 'tests/contextual_terms_browser.cjs', 'artifacts/contextual-terms'),
     ('phase-one-acceptance', 'tests/phase_one_acceptance.cjs', 'artifacts/phase-one-acceptance'),
     ('phase-two', 'tests/phase_two_browser.cjs', 'artifacts/phase-two'),
+    ('phase-two-configuration', 'tests/phase_two_configuration_browser.cjs', 'artifacts/phase-two-configuration'),
+    ('mobile-quotation-controls', 'tests/mobile_quotation_controls.cjs', 'artifacts/mobile-quotation-controls'),
+    ('phase-two-visual', 'tests/phase_two_visual_browser.cjs', 'artifacts/phase-two-visual'),
+    ('meta-transport', 'tests/meta_transport_browser.cjs', 'artifacts/meta-transport'),
 ]
+# Full-page captures cover every declared route at four widths, including
+# decoding lazy images and writing mobile/desktop screenshots.
+TIMEOUTS = {'phase-two-visual': 1200}
 
 
 def main():
@@ -59,14 +66,15 @@ def main():
         env.setdefault('BASE_URL', base_url)
         env.setdefault('REVIEW_BASE_URL', base_url)
         start = time.monotonic()
+        timeout = TIMEOUTS.get(name, 240)
         try:
             result = subprocess.run(['node', script], cwd=ROOT, env=env, text=True,
-                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
             code, output = result.returncode, result.stdout
         except subprocess.TimeoutExpired as error:
             code = 124
             output = (error.stdout or b'').decode() if isinstance(error.stdout, bytes) else (error.stdout or '')
-            output += '\nBrowser check exceeded 240 seconds.\n'
+            output += f'\nBrowser check exceeded {timeout} seconds.\n'
         (OUT / (name + '.log')).write_text(output)
         row = {'name': name, 'script': script, 'exitCode': code,
                'status': 'PASS' if code == 0 else 'FAIL', 'seconds': round(time.monotonic() - start, 2)}

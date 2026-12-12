@@ -9,7 +9,10 @@
  const consentKey='mrsewing:measurement-consent:v2',attrKey='mrsewing:measurement-attribution:v1',pendingKey='mrsewing:measurement-pending:v1';
  const receiptKey='mrsewing:measurement-receipt:v1',deliveredKey='mrsewing:measurement-delivered:v1',receiptRoute='/enquiry-received/';
  const allowedServices=new Set(['custom-tailoring','alterations','garment-care','mobile-fitting','vip','shop']);
- const known=new Set(['page_view','service_view','design_view','design_selection','fabric_selection','request_started','request_step_completed','request_submission_failed','email_contact_click',...config.conversions.filter(c=>c.enabled).map(c=>c.event)]);
+ const known=new Set(['page_view','service_view','design_view','photo_open','fabric_information_open','service_information_open','design_selection','fabric_selection','request_started','request_step_completed','request_submission_failed','email_contact_click',...config.conversions.filter(c=>c.enabled).map(c=>c.event)]);
+ const metaOnlyEvents=new Set(['photo_open','fabric_information_open','service_information_open']);
+ const publicActions={request_started:['configuration_open','appointment_configuration'],design_selection:['quotation_addition'],request_step_completed:['quotation_addition','quotation_review']};
+ const publicAction=value=>Object.hasOwn(publicActions,value.eventName)&&publicActions[value.eventName].includes(value.publicAction)?value.publicAction:null;
  const ttl=config.attribution.ttlMs,pendingTtl=config.attribution.pendingEventTtlMs;
  let initialURL=location.href;try{initialURL=performance.getEntriesByType('navigation')[0]?.name||initialURL;}catch{}
  function initialContextSafe(vendor){try{const u=new URL(initialURL);if(u.hash)return false;for(const[k,v]of [...u.searchParams]){if(k.startsWith('utm_')){if(!config.attribution.keys.includes(k)||!campaignValue(k,v))return false;u.searchParams.delete(k);}}return safeURL(u.href,vendor);}catch{return false;}}
@@ -66,7 +69,7 @@
  }
  function consentGranted(){return syncConsent()?.choice==='accepted';}
  function expandedConsentGranted(){const c=syncConsent();return c?.choice==='accepted'&&c.scope==='public-activity-v2';}
- const metaPublicRoutes=new Set([...config.publicReferrerPaths,...["/faq/prices-packages-payments/","/faq/express-tailoring/","/faq/booking-visiting/","/faq/custom-tailoring/","/faq/wedding-tailoring/","/faq/graduation-tailoring/","/faq/mobile-fitting/","/faq/alterations/","/faq/garment-care/","/faq/collections-designs/","/faq/measurements-fittings/","/faq/production-delivery/","/faq/cancellations-changes/","/faq/privacy-photographs/"]]);
+ const metaPublicRoutes=new Set([...config.publicReferrerPaths,...Object.values(config.reporting?.designs||{}).map(row=>row.route),...["/faq/prices-packages-payments/","/faq/express-tailoring/","/faq/booking-visiting/","/faq/custom-tailoring/","/faq/wedding-tailoring/","/faq/graduation-tailoring/","/faq/mobile-fitting/","/faq/alterations/","/faq/garment-care/","/faq/collections-designs/","/faq/measurements-fittings/","/faq/production-delivery/","/faq/cancellations-changes/","/faq/privacy-photographs/"]]);
  function publicPageKey(){return metaPublicRoutes.has(location.pathname)&&!privateDocument()?location.pathname:null;}
  function campaignValue(key,value){
   if(typeof value!=='string'||!value)return false;
@@ -139,7 +142,23 @@
   if(['quotation','consultation','product'].includes(raw.kind))value.kind=raw.kind;
   if(['choose','advice','own'].includes(raw.fabricPreference))value.fabricPreference=raw.fabricPreference;
   if(Number.isInteger(raw.step)&&raw.step>=1&&raw.step<=6)value.step=raw.step;
+  if(publicAction(raw))value.publicAction=raw.publicAction;
+  // Viewer hooks carry only a published ID and bounded photograph ordinal.
+  // Customer configuration, labels and photo URLs never cross this boundary.
+  if(['design_view','photo_open'].includes(raw.eventName)&&publicDesign(raw.publicDesignId)){
+   value.publicDesignId=raw.publicDesignId;
+   if(Number.isInteger(raw.publicPhotoIndex)&&raw.publicPhotoIndex>=0&&raw.publicPhotoIndex<publicDesign(raw.publicDesignId).photoCount)value.publicPhotoIndex=raw.publicPhotoIndex;
+  }
+  if(raw.eventName==='photo_open'&&(!value.publicDesignId||value.publicPhotoIndex===undefined))return null;
   return value;
+ }
+ function publicDesign(id){return typeof id==='string'&&Object.hasOwn(config.reporting?.designs||{},id)?config.reporting.designs[id]:null;}
+ function publicDesignContext(id,index){
+  if(!expandedConsentGranted()||!canTrack('meta'))return null;
+  if(id===undefined)id=Object.keys(config.reporting?.designs||{}).find(key=>config.reporting.designs[key].route===location.pathname);
+  const design=publicDesign(id);if(!design)return null;
+  if(index!==undefined&&(!Number.isInteger(index)||index<0||index>=design.photoCount))return null;
+  return{content_ids:[id],garment_id:id,garment_name:design.name,...(index!==undefined?{photo_index:index+1}:{})};
  }
  const successEvents=new Set(['quote_request_success','lead_form_success']);
  function deliveryRows(){
@@ -165,8 +184,13 @@
     if(typeof page[from]==='string'&&page[from].length<=180)params[to]=page[from];
    }
   }
+  const design=publicDesign(value.publicDesignId);
+  if(design&&['design_view','photo_open'].includes(value.eventName)){
+   params.garment_id=value.publicDesignId;params.garment_name=design.name;
+  }
   const service=allowedServices.has(value.service)?value.service:allowedServices.has(page?.service)?page.service:null;
   if(service){params.service=service;if(typeof settings.services?.[service]==='string')params.service_name=settings.services[service];}
+  if(publicAction(value))params.public_action=value.publicAction;
   const channels={whatsapp_contact_click:'whatsapp',website_call_click:'telephone',email_contact_click:'email',directions_click:'directions'};
   if(channels[value.eventName])params.contact_channel=channels[value.eventName];
   const attr=read(sessionStore,attrKey);
@@ -188,7 +212,7 @@
  function deliver(value,onGoogleComplete){
   restoreDelivery(value);
   const key=value.eventName+':'+value.eventId;let sent=sentGoogle.has(key)||sentMeta.has(key);
-  if(config.gtm.productionEnabled&&config.googleAds.enabled&&canTrack('google')&&!sentGoogle.has(key)){
+  if(!metaOnlyEvents.has(value.eventName)&&config.gtm.productionEnabled&&config.googleAds.enabled&&canTrack('google')&&!sentGoogle.has(key)){
    startGoogle();
    // The shared choice may have changed before its storage event reaches us.
    if(canTrack('google')){sentGoogle.add(key);
@@ -245,7 +269,7 @@
   else if(u.protocol==='mailto:'&&u.pathname.toLowerCase()===config.contact.email.toLowerCase())interaction('email_contact_click',event);
   else if(config.contact.directionsURLs.includes(u.href))interaction('directions_click',event);
  },true);
- window.MrCustomerTracking=Object.freeze({consentGranted,expandedConsentGranted,publicPageKey,canTrack,reportingContext,externalTracking:official(),signal});
+ window.MrCustomerTracking=Object.freeze({consentGranted,expandedConsentGranted,publicPageKey,publicDesignContext,canTrack,reportingContext,externalTracking:official(),signal});
  function localSignals(){
   document.addEventListener('mrsewing:designselected',()=>relay({eventName:'design_selection',eventId:uid()}));
   document.addEventListener('mrsewing:fabricpreference',e=>relay({eventName:'fabric_selection',eventId:uid(),fabricPreference:e.detail?.choice==='now'?'choose':e.detail?.choice}));

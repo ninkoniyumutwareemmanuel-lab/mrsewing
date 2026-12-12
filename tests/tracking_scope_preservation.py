@@ -34,6 +34,90 @@ def block(source, start, end):
     return source[first:source.index(end, first)]
 
 
+def restore_approved_public_coverage(case, source):
+    """Reverse only the 4 December finite public reporting extensions.
+
+    Static before/after chunks keep the entire older controller comparison
+    effective for consent, identifiers, transport, sanitizer and private guards.
+    New public identities are independently verified against source-published
+    records below and by the Meta/consent behavioural suites.
+    """
+    approved_changes = [
+        (" const known=new Set(['page_view','service_view','design_view','design_selection','fabric_selection','request_started','request_step_completed','request_submission_failed','email_contact_click',...config.conversions.filter(c=>c.enabled).map(c=>c.event)]);\n",
+         " const known=new Set(['page_view','service_view','design_view','photo_open','fabric_information_open','service_information_open','design_selection','fabric_selection','request_started','request_step_completed','request_submission_failed','email_contact_click',...config.conversions.filter(c=>c.enabled).map(c=>c.event)]);\n const metaOnlyEvents=new Set(['photo_open','fabric_information_open','service_information_open']);\n const publicActions={request_started:['configuration_open','appointment_configuration'],design_selection:['quotation_addition'],request_step_completed:['quotation_addition','quotation_review']};\n const publicAction=value=>Object.hasOwn(publicActions,value.eventName)&&publicActions[value.eventName].includes(value.publicAction)?value.publicAction:null;\n"),
+        (' const metaPublicRoutes=new Set([...config.publicReferrerPaths,...["/faq/prices-packages-payments/","/faq/express-tailoring/","/faq/booking-visiting/","/faq/custom-tailoring/","/faq/wedding-tailoring/","/faq/graduation-tailoring/","/faq/mobile-fitting/","/faq/alterations/","/faq/garment-care/","/faq/collections-designs/","/faq/measurements-fittings/","/faq/production-delivery/","/faq/cancellations-changes/","/faq/privacy-photographs/"]]);\n',
+         ' const metaPublicRoutes=new Set([...config.publicReferrerPaths,...Object.values(config.reporting?.designs||{}).map(row=>row.route),...["/faq/prices-packages-payments/","/faq/express-tailoring/","/faq/booking-visiting/","/faq/custom-tailoring/","/faq/wedding-tailoring/","/faq/graduation-tailoring/","/faq/mobile-fitting/","/faq/alterations/","/faq/garment-care/","/faq/collections-designs/","/faq/measurements-fittings/","/faq/production-delivery/","/faq/cancellations-changes/","/faq/privacy-photographs/"]]);\n'),
+        ('',
+         "  if(publicAction(raw))value.publicAction=raw.publicAction;\n  // Viewer hooks carry only a published ID and bounded photograph ordinal.\n  // Customer configuration, labels and photo URLs never cross this boundary.\n  if(['design_view','photo_open'].includes(raw.eventName)&&publicDesign(raw.publicDesignId)){\n   value.publicDesignId=raw.publicDesignId;\n   if(Number.isInteger(raw.publicPhotoIndex)&&raw.publicPhotoIndex>=0&&raw.publicPhotoIndex<publicDesign(raw.publicDesignId).photoCount)value.publicPhotoIndex=raw.publicPhotoIndex;\n  }\n  if(raw.eventName==='photo_open'&&(!value.publicDesignId||value.publicPhotoIndex===undefined))return null;\n"),
+        ('',
+         " }\n function publicDesign(id){return typeof id==='string'&&Object.hasOwn(config.reporting?.designs||{},id)?config.reporting.designs[id]:null;}\n function publicDesignContext(id,index){\n  if(!expandedConsentGranted()||!canTrack('meta'))return null;\n  if(id===undefined)id=Object.keys(config.reporting?.designs||{}).find(key=>config.reporting.designs[key].route===location.pathname);\n  const design=publicDesign(id);if(!design)return null;\n  if(index!==undefined&&(!Number.isInteger(index)||index<0||index>=design.photoCount))return null;\n  return{content_ids:[id],garment_id:id,garment_name:design.name,...(index!==undefined?{photo_index:index+1}:{})};\n"),
+        ('',
+         "  const design=publicDesign(value.publicDesignId);\n  if(design&&['design_view','photo_open'].includes(value.eventName)){\n   params.garment_id=value.publicDesignId;params.garment_name=design.name;\n  }\n"),
+        ('',
+         '  if(publicAction(value))params.public_action=value.publicAction;\n'),
+        ("  if(config.gtm.productionEnabled&&config.googleAds.enabled&&canTrack('google')&&!sentGoogle.has(key)){\n",
+         "  if(!metaOnlyEvents.has(value.eventName)&&config.gtm.productionEnabled&&config.googleAds.enabled&&canTrack('google')&&!sentGoogle.has(key)){\n"),
+        (' window.MrCustomerTracking=Object.freeze({consentGranted,expandedConsentGranted,publicPageKey,canTrack,reportingContext,externalTracking:official(),signal});\n',
+         ' window.MrCustomerTracking=Object.freeze({consentGranted,expandedConsentGranted,publicPageKey,publicDesignContext,canTrack,reportingContext,externalTracking:official(),signal});\n'),
+    ]
+    for before, after in approved_changes:
+        case.assertEqual(source.count(after), 1, 'Approved public reporting extension drift')
+        source = source.replace(after, before, 1)
+    return source
+
+
+def restore_approved_meta_coverage(case, source):
+    """Retain the old complete adapter guard around approved public coverage.
+
+    Only the exact finite taxonomy, published-photo/context reporting, bounded
+    repeated public actions and observer coverage below may differ. Pixel IDs,
+    consent/withdrawal, event IDs, lead deduplication and transport remain under
+    the historical comparison and the behavioural Meta suites.
+    """
+    approved_changes = [
+        (" const extendedMap={service_view:'ServiceView',design_selection:'DesignSelection',fabric_selection:'FabricSelection',request_started:'RequestStart',request_step_completed:'RequestProgress',email_contact_click:'Contact',directions_click:'DirectionsClick'};\n",
+         " const extendedMap={service_view:'ServiceView',photo_open:'PhotoOpen',fabric_information_open:'FabricInformationOpen',service_information_open:'ServiceInformationOpen',design_selection:'DesignSelection',fabric_selection:'FabricSelection',request_started:'RequestStart',request_step_completed:'RequestProgress',email_contact_click:'Contact',directions_click:'DirectionsClick'};\n"),
+        (" const extendedSeen=new Set();let engagementTimer=null,engagementMs=0,lastTick=0,photoObserver=null,photoMutationObserver=null;\n const designRefs=new Set('MS-147 MS-148 MS-149 MS-150 MS-151 MS-117 MS-069 MS-139 MS-140 MS-141 MS-142 MS-096 MS-005 MS-006 MS-083 MS-143 MS-144 MS-145 MS-146 MS-007 MS-029 MS-030 MS-031 MS-032 MS-033 MS-034 MS-035 MS-036'.split(' '));\n",
+         ' const extendedSeen=new Set();let engagementTimer=null,engagementMs=0,lastTick=0,photoObserver=null,photoMutationObserver=null,photoScan=null,activityCount=0;\n'),
+        ("  for(const key of ['public_page_id','public_page_name','page_section','service_name','garment_id','garment_name','faq_topic','contact_channel','traffic_source','traffic_medium','campaign_public_id','campaign_label_status']){\n",
+         "  for(const key of ['public_page_id','public_page_name','page_section','service_name','garment_id','garment_name','faq_topic','contact_channel','traffic_source','traffic_medium','campaign_public_id','campaign_label_status','public_action']){\n"),
+        (' function custom(name,identity,extra={}){\n',
+         ' function custom(name,identity,extra={},repeat=false){\n'),
+        ("   if(!expanded()||!eligible()||!publicPage()||extendedSeen.size>=80)return;\n   const key=name+'|'+identity;if(extendedSeen.has(key)||!initialize())return;\n",
+         "   if(!expanded()||!eligible()||!publicPage()||activityCount>=200)return;\n   const key=name+'|'+identity;if((!repeat&&extendedSeen.has(key))||!initialize())return;\n"),
+        ('   extendedSeen.add(key);\n',
+         '   if(!repeat)extendedSeen.add(key);activityCount++;\n'),
+        ('',
+         ' function designContext(id,index){return window.MrCustomerTracking?.publicDesignContext?.(id,index)||null;}\n'),
+        ("  if(photoObserver||typeof IntersectionObserver!=='function')return;\n  const path=publicPage(),selector=path==='/'?'.moving-gallery-card img':path==='/collections/'?'.show-card .design-preview img':/^\\/collections\\/designs\\//.test(path||'')?'#open-photo img':'';\n",
+         "  if(photoObserver){photoScan?.();return;}\n  if(typeof IntersectionObserver!=='function')return;\n  const path=publicPage(),selector=path?'.moving-gallery-card img,.show-card .design-preview img,.p2-design-card img,#open-photo img,#mrUniversalQuotation .mr-q-photo-frame img':'';\n"),
+        ("    const card=img.closest('.moving-gallery-card,.show-card');\n    const id=card?.dataset.reference||card?.dataset.id;\n    if(designRefs.has(id)){\n     const group=card.closest('.collection-preview')?.getAttribute('aria-labelledby');\n",
+         "    const card=img.closest('.moving-gallery-card,.show-card,.p2-design-card');\n    const id=img.dataset?.publicDesignId||card?.dataset.reference||card?.dataset.id||card?.dataset.designId;\n    const index=img.dataset?.publicPhotoIndex===undefined?0:Number(img.dataset.publicPhotoIndex);\n    const context=designContext(id,index)||(!card&&path.startsWith('/collections/designs/')?designContext(undefined,index):null);\n    if(context){\n     const group=card?.closest('.collection-preview')?.getAttribute('aria-labelledby');\n"),
+        ("     custom('PhotoView',section+'|'+id,{content_ids:[id],gallery_section:section});\n    }else if(!card&&path.startsWith('/collections/designs/'))custom('PhotoView','primary',{photo_index:1});\n",
+         "     custom('PhotoView',section+'|'+context.content_ids[0]+'|'+index,{...context,gallery_section:section});\n    }\n"),
+        ('  document.querySelectorAll(selector).forEach(observe);\n',
+         '  photoScan=()=>{if(expanded()&&eligible()&&publicPage()===path)document.querySelectorAll(selector).forEach(observe);};\n  photoScan();\n'),
+        ("  const grid=path==='/collections/'?document.getElementById('design-grid'):null;\n  if(grid&&typeof MutationObserver==='function'){\n",
+         "  const grids=[...document.querySelectorAll('#design-grid,.p2-design-grid,.suit-design-grid')];\n  if(grids.length&&typeof MutationObserver==='function'){\n"),
+        ('   photoMutationObserver.observe(grid,{childList:true,subtree:true});\n',
+         '   for(const grid of grids)photoMutationObserver.observe(grid,{childList:true,subtree:true});\n'),
+        ("  else if(/^\\/(mensuits|womensuits)\\//.test(path))custom('CollectionView',path);\n",
+         "  else if(/^\\/(mensuits|womensuits|clothing\\/[^/]+|uniforms-group-orders)\\/$/.test(path))custom('CollectionView',path);\n"),
+        ("   if(Number.isInteger(n)&&n>=0&&n<30)custom('PhotoOpen',String(n),{photo_index:n+1});\n",
+         "   const context=designContext(undefined,n);\n   if(context)custom('PhotoOpen',String(n),context,true);\n"),
+        ('',
+         " window.addEventListener('mrsewing:quotation-safe-view',()=>{if(expanded()&&eligible()&&publicPage())observePublicPhotos();});\n"),
+        ('    if(photoObserver){photoObserver.disconnect();photoObserver=null;}\n',
+         '    if(photoObserver){photoObserver.disconnect();photoObserver=null;}photoScan=null;\n'),
+        ("   if((name==='Lead'||name==='ServiceView')&&services.has(value.service))parameters.content_category=value.service;\n",
+         "   if(name==='ViewContent'&&!value.publicDesignId){const context=designContext();if(context)Object.assign(parameters,context);}\n   if(['ViewContent','PhotoOpen'].includes(name)&&value.publicDesignId){\n    const context=designContext(value.publicDesignId,value.publicPhotoIndex);\n    if(!context)return;Object.assign(parameters,context);\n   }\n   if(name==='PhotoOpen'&&(!value.publicDesignId||value.publicPhotoIndex===undefined))return;\n   if(['Lead','ServiceView','ServiceInformationOpen'].includes(name)&&services.has(value.service))parameters.content_category=value.service;\n"),
+    ]
+    for before, after in approved_changes:
+        case.assertEqual(source.count(after), 1, 'Approved Meta reporting extension drift')
+        source = source.replace(after, before, 1)
+    return source
+
+
 def assert_universal_measurement_extension(case):
     """Permit only the explicitly approved in-page adapters over Phase One."""
     baseline = '6425ad0efee8cff6e40f8d140c344c03634bea92'
@@ -67,7 +151,7 @@ def assert_universal_measurement_extension(case):
     for before, after in changes:
         case.assertEqual(expected.count(before), 1, before)
         expected = expected.replace(before, after)
-    case.assertEqual((ROOT / name).read_text(), expected, name)
+    case.assertEqual(restore_approved_public_coverage(case, (ROOT / name).read_text()), expected, name)
     case.assertIn("()=>{if(!privateDocument())flush();}", expected)
     # New marked controls skip the old popup; every unmarked legacy path stays.
     name = '_templates/customer-interactions.js'
@@ -114,6 +198,22 @@ def assert_finite_public_reporting_routes(case):
         if category['route'].startswith('/clothing/'):
             case.assertEqual(reporting['pages'][category['route']]['id'], category['id'])
             case.assertEqual(reporting['pages'][category['route']]['service'], 'custom-tailoring')
+    # Public photo identities are a finite projection of the same rights- and
+    # publication-gated library, including retained photo-specific detail URLs.
+    # Illustrations, customer configuration and image URLs are never reporting
+    # data; the browser suites also reject unknown IDs and out-of-range photos.
+    from build_collections import load, design_route, design_name
+    published = {row['id']: row for row in load()[0]}
+    case.assertEqual(set(reporting['designs']), set(published))
+    for ident, record in reporting['designs'].items():
+        case.assertEqual(record, {'name': design_name(published[ident]),
+                                  'route': design_route(published[ident]),
+                                  'photoCount': len(published[ident]['images'])})
+        case.assertRegex(ident, r'^MS-[0-9]+$')
+        case.assertRegex(record['route'], r'^/collections/designs/[a-z0-9-]+/$')
+        case.assertGreater(record['photoCount'], 0)
+        case.assertNotIn('REVIEW-', json.dumps(record))
+        case.assertNotRegex(json.dumps(record), r'"(?:email|phone|address|requirements|fabric|images|price)"')
 
 
 def assert_tracking_authorities_preserved(case):
@@ -150,7 +250,7 @@ def assert_tracking_authorities_preserved(case):
     case.assertEqual(current_release, old_release, name)
     from ia_scope_preservation import assert_information_scope
     assert_information_scope(case)
-    source = (ROOT / '_templates/customer-tracking.js').read_text()
+    source = restore_approved_public_coverage(case, (ROOT / '_templates/customer-tracking.js').read_text())
     before = original('_templates/customer-tracking.js').decode()
     for start, end in (
         (' const allowedServices=', ' const ttl='),
@@ -172,7 +272,10 @@ def assert_tracking_authorities_preserved(case):
     old_meta = original('_templates/meta-event-adapter.js').decode()
     for prefix in (' const services=', ' const contactChannels=', ' const extendedMap=', ' const map='):
         line = lambda value: next(row for row in value.splitlines() if row.startswith(prefix))
-        case.assertEqual(line(meta), line(old_meta), prefix)
+        expected = line(old_meta)
+        if prefix == ' const extendedMap=':
+            expected = expected.replace("service_view:'ServiceView',", "service_view:'ServiceView',photo_open:'PhotoOpen',fabric_information_open:'FabricInformationOpen',service_information_open:'ServiceInformationOpen',")
+        case.assertEqual(line(meta), expected, prefix)
     for fragment in (
         "ad_personalization:'denied'", "analytics_storage:'denied'",
         "command('set','allow_enhanced_conversions',false)",

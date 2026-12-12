@@ -11,10 +11,10 @@ const {pathToFileURL} = require('node:url');
 const ROOT = path.resolve(__dirname, '..');
 // Synthetic branch hostname exercises protected staging rules; every request is intercepted.
 const ORIGIN = 'https://phase-two-qa.mrsewing-staging.pages.dev';
-const OUT = path.resolve(process.env.REVIEW_ARTIFACTS || '/workspace/mrsewing-rebuild-records/phase-two-2026-12-03/qa/browser');
+const OUT = path.resolve(process.env.REVIEW_ARTIFACTS || '/workspace/mrsewing-rebuild-records/phase-two-corrections-2026-12-04/browser/acceptance');
 const attempt = new Date().toISOString().replace(/[:.]/g, '-');
 const EVIDENCE = path.join(OUT, 'attempts', attempt);
-const scopes = ['all','navigation','categories','journey','onsite','services','submission'];
+const scopes = ['all','navigation','categories','journey','onsite','services','submission','visual'];
 const scope = process.env.PHASE_TWO_QA_SCOPE || 'all';
 assert(scopes.includes(scope), 'Known Phase Two QA scope required.');
 if (process.argv.includes('--list')) {
@@ -228,7 +228,7 @@ async function navigationChecks(width) {
   assert.equal(await page.locator('header a[href*="terms-and-conditions"],footer a[href*="terms-and-conditions"]').count(),0,'Terms stays contextual');
   assert(await nav.locator('a[href="/privacy-policy/"]').count());assert(await nav.locator('a[href="/refund-policy/"]').count());
   if(width<1100){await page.keyboard.press('Escape');await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('aria-expanded'),'false');}
-  const principal=await page.locator('[data-phase-section="services"] [data-service-card]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceCard));
+  const principal=await page.locator('#services [data-service-card]').evaluateAll(nodes=>nodes.map(n=>n.dataset.serviceCard));
   assert.deepEqual(principal.sort(),['custom-tailoring','alterations','garment-care','mobile-fitting'].sort(),'Homepage presents four independent services');
   if([390,1440].includes(width))await shot('home-four-services-'+width,true);
   return {width,services:4,homepageServiceIds:principal,overflow:false};
@@ -269,7 +269,7 @@ async function quotationView(heading) {
     return dialog && !/Loading quotation options/.test(dialog.textContent) && dialog.querySelector('.mr-q-content')?.children.length;
   });
   assert(!/Quotation options unavailable/.test(await dialog.innerText()),'Universal quotation catalogue and engine loaded');
-  if(heading)await dialog.getByRole('heading',{name:heading,exact:true}).waitFor();
+  if(heading)await dialog.locator('#mrQuotationTitle').filter({hasText:heading}).waitFor();
   for(const control of await dialog.locator('.mr-q-header a,.mr-q-header button').all()) {
     const bounds=await control.boundingBox(),viewport=page.viewportSize();
     assert(bounds&&bounds.x>=-1&&bounds.y>=-1&&bounds.x+bounds.width<=viewport.width+1&&bounds.y+bounds.height<=viewport.height+1,'Permanent quotation actions remain inside the usable viewport');
@@ -341,7 +341,7 @@ async function addDesign(design,{quantity=1,colour,requirements='',fabricChoice=
   await dialog.getByLabel('Quantity',{exact:true}).fill(String(quantity));
   await dialog.getByRole('combobox',{name:'How would you like to choose fabric?',exact:true}).selectOption(fabricChoice);
   if(fabricChoice==='select') {
-    const category=await dialog.getByRole('combobox',{name:'Clothing category',exact:true}).inputValue();
+    const category=await dialog.getByLabel('Clothing category',{exact:true}).inputValue();
     const fabric=catalogue.fabrics.find(f=>f.selectable===true&&(!f.suitableCategories?.length||f.suitableCategories.includes(category)));
     required(fabric,'No source-approved eligible selectable fabric for tested category.');
     await dialog.getByRole('combobox',{name:'Fabric reference',exact:true}).selectOption(fabric.id);
@@ -360,6 +360,7 @@ async function filterChecks() {
   assert.equal(await chosen.getAttribute('aria-pressed'),'true');
   const visible=page.locator('.p2-design-card:visible');assert(await visible.count()>0);
   assert(await visible.evaluateAll((nodes,style)=>nodes.every(n=>n.dataset.styles.split(/\s+/).includes(style)),style));
+  await shot('style-filter-selected-'+page.viewportSize().width);
   await all.click();assert.equal(await page.locator('.p2-design-card[hidden]').count(),0,'All Designs resets filter');
   await all.focus();await page.keyboard.press('ArrowRight');
   assert.equal(await chosen.evaluate(n=>document.activeElement===n),true,'ArrowRight moves and activates the next style filter');
@@ -388,11 +389,12 @@ async function filterChecks() {
 
 async function journeyChecks() {
   await page.setViewportSize({width:390,height:900});await visit('/mensuits/');await ready();await resetQuotation();
+  await shot('initial-category-style-filters-390');
   for(const [alias,canonical] of Object.entries(catalogue.designAliases||{})) {
     const legacy=catalogue.designAliasEvidence[alias].legacyRoute;
     await visit(legacy);await ready();
     await page.locator('[data-quotation-design="'+alias+'"]').first().click();await quotationView('Configure Your Garment');
-    assert.equal(await quotation().getByRole('combobox',{name:'Design reference',exact:true}).inputValue(),canonical,'Legacy photograph URL uses its verified design identity');
+    assert.equal(await quotation().getByLabel('Design reference',{exact:true}).inputValue(),canonical,'Legacy photograph URL uses its verified design identity');
     assert.equal((await persistedItems()).length,0,'Opening a legacy photograph does not add another design');
     await closeQuotation();
   }
@@ -423,16 +425,26 @@ async function journeyChecks() {
     viewer.push({width,viewOnly:true,singleImageControlsHidden:true,zoom:true,focusRestored:true});
   }
   if(multi) {
-    await openDesign(multi,true);const image=quotation().locator('.mr-q-photo-frame img'),first=await image.getAttribute('src');
-    await quotation().getByRole('button',{name:'Next image',exact:true}).click();assert.notEqual(await image.getAttribute('src'),first);
-    await quotation().getByRole('button',{name:'Previous image',exact:true}).click();assert.equal(await image.getAttribute('src'),first);
-    await quotation().locator('.mr-q-photo-frame').focus();await page.keyboard.press('ArrowRight');assert.notEqual(await image.getAttribute('src'),first);
+    await openDesign(multi,true);const image=quotation().locator('.mr-q-photo-frame img');
+    async function displayedAngle(index) {
+      const expected=multi.images[index];
+      assert.equal(await image.getAttribute('srcset')||'',expected.srcset||'','Responsive candidates must change with the selected angle');
+      const actual=await image.evaluate(async img=>{await img.decode();return {src:img.currentSrc,width:img.naturalWidth};});
+      const candidates=(expected.srcset?expected.srcset.split(',').map(s=>s.trim().split(/\s+/)[0]):[expected.src]).map(src=>decodeURI(new URL(src,ORIGIN).href));
+      assert(actual.width>0&&candidates.includes(decodeURI(actual.src)),'The browser must display the actual selected photograph');
+    }
+    await displayedAngle(0);const first=await image.getAttribute('src');
+    await quotation().getByRole('button',{name:'Next image',exact:true}).click();assert.notEqual(await image.getAttribute('src'),first);await displayedAngle(1);
+    await shot('multi-angle-viewer-next-image-'+page.viewportSize().width);
+    if(multi.images.length>2){await quotation().getByRole('button',{name:'Next image',exact:true}).click();await displayedAngle(2);await shot('multi-angle-viewer-third-image-'+page.viewportSize().width);await quotation().getByRole('button',{name:'Previous image',exact:true}).click();await displayedAngle(1);}
+    await quotation().getByRole('button',{name:'Previous image',exact:true}).click();assert.equal(await image.getAttribute('src'),first);await displayedAngle(0);
+    await quotation().locator('.mr-q-photo-frame').focus();await page.keyboard.press('ArrowRight');assert.notEqual(await image.getAttribute('src'),first);await displayedAngle(1);
     await closeQuotation();
   } else report.cases.push({id:'verified-multi-image-viewer',status:'NOT TESTED',reason:'No source-backed multi-angle design in actual catalogue. No fixture relation was presented as real.'});
   await page.setViewportSize({width:390,height:900});await openDesign(single);
   const dialog=quotation();await dialog.getByLabel('Quantity',{exact:true}).fill('2');
   await dialog.getByRole('combobox',{name:'How would you like to choose fabric?',exact:true}).selectOption('select');
-  const category=await dialog.getByRole('combobox',{name:'Clothing category',exact:true}).inputValue();
+  const category=await dialog.getByLabel('Clothing category',{exact:true}).inputValue();
   const fabric=required(catalogue.fabrics.find(f=>f.selectable===true&&(!f.suitableCategories?.length||f.suitableCategories.includes(category))),'No selectable source fabric.');
   await dialog.getByRole('combobox',{name:'Fabric reference',exact:true}).selectOption(fabric.id);
   const colours=catalogue.colours.slice(0,2);required(colours.length===2,'Two approved illustrative colours required for variant test.');
@@ -450,6 +462,7 @@ async function journeyChecks() {
   await axeScope('#mrUniversalQuotation','garment configurator 390');await shot('garment-configurator-390');
   await dialog.getByRole('button',{name:'Add to My Quotation',exact:true}).click();await dialog.waitFor({state:'hidden'});await page.waitForFunction(()=>!history.state?.mrQuotation);
   assert.equal((await persistedItems()).length,1);assert.match(await page.locator('.mr-q-announcement').innerText(),/Added to My Quotation/);
+  await shot('explicit-add-return-to-category-390');
   // The visible variant shortcut retains the authoritative design identity but
   // never saves a second configuration until explicit customer confirmation.
   await openBasket();
@@ -457,6 +470,7 @@ async function journeyChecks() {
   assert.equal((await persistedItems()).length,1,'Variant shortcut alone does not add an item');
   await quotation().getByLabel('Quantity',{exact:true}).fill('3');
   await quotation().getByRole('combobox',{name:'Illustrative colour preference (optional)',exact:true}).selectOption(colours[1].id);
+  await shot('second-colour-configuration-before-explicit-add-390');
   await quotation().getByRole('button',{name:'Add to My Quotation',exact:true}).click();
   await quotation().waitFor({state:'hidden'});await page.waitForFunction(()=>!history.state?.mrQuotation);
   let basket=await openBasket();assert.equal(await basket.locator('.mr-q-item').count(),2,'Same-design variants retain distinct configurations');
@@ -474,6 +488,7 @@ async function journeyChecks() {
   await basket.getByRole('heading',{name:'Quotation overview',exact:true}).waitFor();
   await basket.locator('.mr-q-item').first().getByRole('button',{name:'Edit',exact:true}).click();
   assert.equal(await quotation().getByLabel('Quantity',{exact:true}).inputValue(),'2');
+  await shot('edit-quotation-item-390');
   await quotation().getByLabel('Quantity',{exact:true}).fill('1');await quotation().getByRole('button',{name:'Save Changes to My Quotation',exact:true}).click();await quotation().waitFor({state:'hidden'});await page.waitForFunction(()=>!history.state?.mrQuotation);
   await visit('/mensuits/');const filters=await filterChecks();await openBasket();
   await quotation().getByRole('button',{name:'Clear Quotation',exact:true}).click();let popup=page.locator('dialog.mr-q-popup[open]');await popup.getByRole('button',{name:'Close',exact:true}).click();
@@ -481,6 +496,7 @@ async function journeyChecks() {
   await closeQuotation();await visit('/womensuits/');await page.reload();await ready();await openBasket();
   assert.equal(await quotation().locator('.mr-q-item').count(),2,'Basket survives cross-page navigation and refresh');
   await quotation().locator('.mr-q-item').last().getByRole('button',{name:'Remove',exact:true}).click();assert.equal((await persistedItems()).length,1);
+  await shot('remove-quotation-item-390');
   await axeScope('#mrUniversalQuotation','quotation basket 390');await shot('quotation-basket-390');
   await resetQuotation();assert.equal((await persistedItems()).length,0,'Confirmed clear removes all selections');
   return {viewer,multiImageDesign:multi?.id||null,fabricPopupPreserved:true,sameDesignVariants:true,groupAboveFiveRetained:true,reducedToOrdinary:true,editRemoveConfirmedClear:true,crossPageRefreshRecovery:true,strictRecoveryAllowlist:true,filters};
@@ -582,6 +598,7 @@ async function addService(kind,{quantity=1,work=[],care=[],checkFix=false,requir
   if(checkFix)await dialog.getByLabel('Request Check & Fix inspection and a repair quotation',{exact:true}).check();
   if(requirements)await dialog.getByLabel('Garment condition, affected areas and desired result',{exact:true}).fill(requirements);
   assert.match(await dialog.innerText(),/Inspection does not authorize repairs/);
+  await shot(kind+'-assessment-configurator-'+page.viewportSize().width);
   await dialog.getByRole('button',{name:'Add to My Quotation',exact:true}).click();await dialog.waitFor({state:'hidden'});await page.waitForFunction(()=>!history.state?.mrQuotation);
 }
 async function serviceChecks() {
@@ -645,6 +662,7 @@ async function termsProgressChecks() {
   const frame=page.frameLocator('#mrTermsReaderFrame');
   assert.equal(await frame.locator('#termsPdfDialog').count(),0,'Review PDF is not an effective agreement');
   assert.match(await frame.locator('main').innerText(),/Identity and scope/);
+  await shot('contextual-current-terms-reader-'+page.viewportSize().width);
   await frame.locator('body').evaluate(()=>scrollTo(0,Math.min(500,document.documentElement.scrollHeight-innerHeight)));
   const progress=await frame.locator('body').evaluate(()=>scrollY);
   await frame.locator('body').press('Escape');await page.locator('#mrTermsReader[open]').waitFor({state:'hidden'});
@@ -692,7 +710,7 @@ async function submissionChecks() {
     await axeScope('#mrUniversalQuotation','website form 390');await shot('website-quotation-form-390');
     await agreement().check();const retained=await formState(quotation());fixtureMode='fail';
     await quotation().getByRole('button',{name:'Submit Quotation Request for Review',exact:true}).click();
-    await page.waitForFunction(()=>/did not confirm|could not confirm|not confirmed/.test(document.querySelector('#mrUniversalQuotation .mr-q-error')?.textContent||''));
+    await page.waitForFunction(()=>/rejected this request/.test(document.querySelector('#mrUniversalQuotation .mr-q-error')?.textContent||''));
     assert.equal(report.providerFixtureCalls,callsBefore+1);assert.equal(await page.evaluate(()=>window.__phaseTwoAccepted.length),0);
     assert.deepEqual(await formState(quotation()),retained,'Provider rejection preserves entered form progress and explicit agreement');
     assert.equal(await quotation().locator('.mr-q-success').count(),0);assert.equal(await quotation().getByRole('button',{name:'Pay Now',exact:true}).count(),0);
@@ -714,10 +732,18 @@ async function submissionChecks() {
     assert(!JSON.stringify(acknowledgement).includes(sensitive.name));assert(!JSON.stringify(acknowledgement).includes(sensitive.phone));
     for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:900});await noOverflow('accepted payment gate '+width);}
     await shot('accepted-reference-payment-disabled-1440');await axeScope('#mrUniversalQuotation','accepted payment gate 1440');
+    const handoffsBeforePayment=report.expectedHandoffs.length,externalBeforePayment=report.externalAttempts.length;
     await quotation().getByRole('button',{name:'Payment Information',exact:true}).click();await page.locator('dialog.mr-q-popup[open]').waitFor();
     const popup=page.locator('dialog.mr-q-popup[open]');assert.match(await popup.innerText(),/screenshot.*not verified receipt/i);
     await shot('manual-payment-information-held-1440');
-    assert.equal(await popup.locator('button:disabled').count(),2);await popup.getByRole('button',{name:'Close',exact:true}).click();
+    for(const name of ['Bank Transfer — awaiting configuration','MobileMoney — awaiting configuration','MoMo Merchant Code — awaiting configuration','Send Payment Proof on WhatsApp — awaiting verified instructions']){
+      const control=popup.getByRole('button',{name,exact:true});assert.equal(await control.count(),1);assert.equal(await control.isDisabled(),true,name+' remains unavailable');
+    }
+    assert.deepEqual(await popup.locator('button:enabled').allTextContents(),['Close'],'No enabled payment or proof action');
+    assert.equal(await popup.locator('a[href]').count(),0,'No external payment destination');
+    assert.equal(report.expectedHandoffs.length,handoffsBeforePayment,'Held payment information opens no WhatsApp handover');
+    assert.equal(report.externalAttempts.length,externalBeforePayment,'Held payment information opens no external transport');
+    await popup.getByRole('button',{name:'Close',exact:true}).click();
     await safeStorage();const events=await page.evaluate(()=>({accepted:window.__phaseTwoAccepted,supporting:window.__phaseTwoSupporting,queue:window.dataLayer||[]}));
     for(const marker of Object.values(sensitive))assert(!JSON.stringify(events).includes(marker),'PII excluded from event detail and queue');
     await closeQuotation();
@@ -738,6 +764,60 @@ async function protectedShopChecks() {
   return {privateReferences:3,checkout:false,publicHoldSourceRetained:true,actualProductionShop:'NOT TESTED'};
 }
 
+// This route inventory deliberately captures complete pages. Passing geometry
+// and asset checks is not a visual approval: the private screenshot review
+// records the assistant's separate image-by-image observations.
+async function completePageVisualChecks() {
+  const routes = process.env.PHASE_TWO_VISUAL_ROUTES ? JSON.parse(process.env.PHASE_TWO_VISUAL_ROUTES) : [
+    '/', '/services/', '/services/custom-tailoring/', '/suits/', '/collections/',
+    ...catalogue.categories.map(row=>row.route),
+    '/services/alterations/', '/services/garment-care/', '/services/mobile-fitting/',
+    '/our-work/', '/shop/', '/guides/fabrics/', '/customer-information/',
+    '/payments/', '/benefits/', '/delivery-and-collection/',
+    '/faq/', '/faq/shirts-trousers-outfits/', '/privacy-policy/', '/refund-policy/',
+    '/terms-and-conditions/current/', '/request/?general=1',
+  ];
+  assert(Array.isArray(routes)&&routes.every(route=>typeof route==='string'&&route.startsWith('/')&&!route.startsWith('//')),'Only internal page routes may be captured.');
+  const rows=[];
+  for(const route of [...new Set(routes)]) {
+    const row={route,widths:[],screenshots:[],images:[]};
+    for(const width of [320,390,768,1440]) {
+      await page.setViewportSize({width,height:900});await visit(route);
+      await page.evaluate(async()=>{await document.fonts.ready;});
+      await noOverflow(route+' '+width);
+      assert.equal(await page.locator('main h1').count(),1,'One main H1: '+route);
+      assert(await page.locator('main').innerText().then(text=>text.trim().length>100),'Useful visible page text: '+route);
+      assert.equal(await page.locator('input[type="file"]').count(),0,'Native upload remains held: '+route);
+      const title=await page.title();assert(title.trim(),'Page title: '+route);
+      row.widths.push({width,horizontalOverflow:false,mainH1:1,title});
+      if([390,1440].includes(width)) {
+        // Exercise the actual lazy-loading lifecycle before the full capture.
+        await page.evaluate(async()=>{
+          const height=document.documentElement.scrollHeight;
+          for(let y=0;y<height;y+=600){scrollTo(0,y);await new Promise(resolve=>setTimeout(resolve,30));}
+          // Horizontal galleries may deliberately defer their clipped slides.
+          // Complete those rendered image requests for this asset/screenshot
+          // review only; initial lazy-loading is tested separately.
+          const images=[...document.images].filter(image=>image.getClientRects().length);
+          images.forEach(image=>{image.loading='eager';});
+          await Promise.all(images.map(image=>Promise.race([image.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,2500))])));
+          scrollTo(0,0);
+        });
+        const images=await page.locator('img').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length).map(n=>({src:n.currentSrc||n.src,alt:n.alt,complete:n.complete,width:n.naturalWidth,height:n.naturalHeight})));
+        assert(images.every(image=>image.complete&&image.width>0&&image.height>0),'Rendered page image decoded: '+route+' '+width+' '+JSON.stringify(images.filter(image=>!image.complete||!image.width||!image.height)));
+        row.images.push({width,count:images.length,decoded:true});
+        const slug=(new URL(ORIGIN+route).pathname==='/'?'home':new URL(ORIGIN+route).pathname.replace(/^\/|\/$/g,'').replaceAll('/','-'));
+        await shot('page-'+slug+'-'+width+'-viewport');await shot('page-'+slug+'-'+width+'-full',true);
+        row.screenshots.push(...report.screenshots.slice(-2).map(s=>s.file));
+      }
+    }
+    rows.push(row);console.log(JSON.stringify({visualRoute:route,status:'CAPTURED',widths:4}));
+  }
+  report.visualPageInventory=rows;
+  report.visualApproval='PENDING separate assistant image inspection; automated screenshot capture is not visual approval';
+  return {routes:rows.length,widths:[320,390,768,1440],captureWidths:[390,1440],actualImagesDecoded:true,visualApproval:report.visualApproval};
+}
+
 async function finish() {
   await runCase('network-console-and-storage',async()=>{
     assert.equal(report.outboundWorkerCalls,0,'No Worker outbound calls');
@@ -748,7 +828,7 @@ async function finish() {
     const storage=await safeStorage();
     const events=await page.evaluate(()=>({queue:window.dataLayer||[],supporting:window.__phaseTwoSupporting||[]}));
     for(const marker of Object.values(sensitive))assert(!JSON.stringify(events).includes(marker),'Synthetic private marker leaked to tracking queue');
-    for(const event of events.supporting)assert(Object.keys(event).every(key=>['eventName','eventId','service','fabricPreference','step'].includes(key)),'Supporting event uses only the existing bounded non-PII contract');
+    for(const event of events.supporting)assert(Object.keys(event).every(key=>['eventName','eventId','service','fabricPreference','step','publicDesignId','publicPhotoIndex','publicAction'].includes(key)),'Supporting event uses only the existing bounded non-PII contract');
     return {outboundWorkerCalls:0,pageErrors:0,consoleErrors:0,missing:0,unexpectedExternalAttempts:0,storageBytes:storage.length,advertisingTransport:false};
   });
 }
@@ -775,6 +855,7 @@ async function writeEvidence() {
     if(['all','services'].includes(scope))await runCase('alterations-care-assessment',()=>serviceChecks());
     if(['all','services','submission'].includes(scope))await runCase('website-alterations-care-standard-express',()=>websiteServicePriorityChecks());
     if(['all','submission'].includes(scope))await runCase('website-provider-lifecycle',()=>submissionChecks());
+    if(scope==='visual')await runCase('complete-page-visual-captures',()=>completePageVisualChecks());
     await finish();
   } catch(error) {report.cases.push({id:'setup-or-runner',status:error instanceof Blocked?'BLOCKED':'FAIL',message:error.message,stack:error.stack});console.error(error);}
   finally {

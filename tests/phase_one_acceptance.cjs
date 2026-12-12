@@ -8,6 +8,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const {randomBytes, createHash} = require('node:crypto');
 const ROOT = path.resolve(__dirname, '..');
+const restoredHome = require('./homepage_restoration_assertions.cjs');
 const ORIGIN = 'https://mrsewing-staging.pages.dev';
 const OUT = path.resolve(process.env.REVIEW_ARTIFACTS || path.join(ROOT, 'artifacts/phase-one-acceptance'));
 const attempt = new Date().toISOString().replace(/[:.]/g, '-');
@@ -44,7 +45,7 @@ const report = {
   errors: [], missing: [], externalAttempts: [], expectedContactHandoffs: [], outboundWorkerCalls: 0,
 };
 const pages = [
-  {id:'home',route:'/',service:null,sections:['hero','clothing','latest-designs','services','onsite','our-work','outfit-inspiration']},
+  {id:'home',route:'/',service:null,restoredSections:restoredHome.sectionIds},
   {id:'custom-tailoring',route:'/services/custom-tailoring/',service:'custom-tailoring',sections:['hero','clothing','latest-designs','fabric-design','order-process','standard-express','pricing','onsite','other-services','our-work','outfit-inspiration']},
   {id:'alterations',route:'/services/alterations/',service:'alterations',sections:['hero','how-it-works','garment-assessment','collection-dropoff','measurements-fittings','standard-express','pricing','combined-arrangements','onsite','other-services','our-work','outfit-inspiration']},
   {id:'garment-care',route:'/services/garment-care/',service:'garment-care',sections:['hero','garment-care-services','how-to-request','collection-dropoff','garment-assessment','standard-express','pricing','combined-arrangements','onsite','other-services','our-work','outfit-inspiration']},
@@ -160,17 +161,18 @@ async function pageChecks(item,width) {
   assert.equal(await page.locator('main h1').count(),1,item.id+' one main heading');
   const canonical=await page.locator('link[rel=canonical]').getAttribute('href');
   assert.equal(canonical,'https://mrsewingfashion.com'+item.route);
-  const sections=await page.locator('main [data-phase-section]').evaluateAll(nodes=>nodes.map(n=>n.dataset.phaseSection));
+  const sections=item.id==='home'?await page.locator('main section').evaluateAll(nodes=>nodes.filter(n=>!n.parentElement.closest('main section')&&!n.closest('dialog')).map(n=>n.id||n.dataset.phaseSection)):await page.locator('main [data-phase-section]').evaluateAll(nodes=>nodes.map(n=>n.dataset.phaseSection));
+  if(item.restoredSections)assert.deepEqual(sections,item.restoredSections,'Restored original Main sequence');
   if(item.sections)assert.deepEqual(sections,item.sections,item.id+' approved section sequence');
   assert.equal(sections.length,new Set(sections).size,'No repeated phase section IDs');
   const hero=page.locator('[data-phase-section="hero"]');
   assert.equal(await hero.locator('img').count(),1);
   await hero.locator('img').evaluate(image=>image.decode());
   assert.notEqual(await hero.locator('img').getAttribute('loading'),'lazy');
-  if(item.id==='home'||item.id==='custom-tailoring')assert.equal((await page.locator('main h1').innerText()).trim(),'Tailored to Your Style');
-  if(item.id==='home')assert((await hero.innerText()).includes('Custom-made clothing in Kigali, Rwanda.'));
-  assert(await hero.getByRole('link',{name:'Request a Quotation',exact:true}).count()>=1);
-  if(item.id==='home'||item.id==='custom-tailoring') {
+  if(item.id==='home')await restoredHome.structure(page);
+  else assert(await hero.getByRole('link',{name:'Request a Quotation',exact:true}).count()>=1);
+  if(item.id==='custom-tailoring')assert.equal((await page.locator('main h1').innerText()).trim(),'Tailored to Your Style');
+  if(item.id==='custom-tailoring') {
     assert.deepEqual(await page.locator('[data-clothing-card]').evaluateAll(nodes=>nodes.map(n=>n.dataset.clothingCard)),['mensuits','womensuits','shirts','complete-outfits']);
     for (const link of await page.locator('[data-clothing-card]').all()) {
       const href=await link.getAttribute('href');assert(href&&href.startsWith('/'));
@@ -245,10 +247,11 @@ async function infoAndContactChecks(item,width) {
   if(item.service==='custom-tailoring'&&width===390) {
     // Isolated obstruction fixture uses the existing controller's real DOM
     // detection. It does not change cookie choices or invoke vendor tracking.
+    // Open essential information first; compact fixed controls yield while a cookie banner is present.
+    await assistance.click();await dialog.waitFor({state:'visible'});
     await page.evaluate(()=>{const banner=document.createElement('section');banner.className='mr-tracking-consent';banner.id='phaseOneQaConsent';banner.textContent='Synthetic consent obstruction check';const button=document.createElement('button');button.type='button';button.textContent='Synthetic choice';button.onclick=()=>banner.dataset.sameHandler='retained';banner.append(button);document.body.append(banner);});
     await page.waitForFunction(()=>document.body.classList.contains('mr-service-consent-visible'));
     assert.equal(await outer.isVisible(),false,'Floating contacts do not cover cookie choices.');
-    await assistance.click();await dialog.waitFor({state:'visible'});
     assert.equal(await dialog.locator('#phaseOneQaConsent').count(),1,'Existing cookie UI is moved into the top layer, not duplicated.');
     assert.equal(await page.locator('#phaseOneQaConsent').count(),1);
     await dialog.locator('#phaseOneQaConsent button').click();
@@ -295,32 +298,9 @@ async function infoAndContactChecks(item,width) {
   report.contacts.push({service:item.service,width,topMiddleBottom:true,correctCallWhatsappQuote:true,insidePanel:true,panelEscapeAndBack:true,positionAndFocusRestored:true,status:'PASS'});
 }
 async function galleryChecks(width) {
-  await visit('/');
-  const region=page.locator('[data-phase-section="latest-designs"] [data-phase-gallery]');
-  assert.equal(await region.count(),1);const track=region.locator('[data-phase-gallery-track]');assert.equal(await track.count(),1);
-  const ids=await track.locator('[data-design-id]').evaluateAll(nodes=>nodes.map(n=>n.dataset.designId));
-  assert(ids.length>=3);assert.deepEqual(ids.slice(0,3),['MS-174','MS-175','MS-176']);assert.equal(ids.length,new Set(ids).size,'No duplicated accessible gallery records');
-  await track.scrollIntoViewIfNeeded();
-  const geometry=await track.evaluate(n=>({w:n.clientWidth,scroll:n.scrollWidth,overflow:getComputedStyle(n).overflowX}));
-  assert(geometry.scroll>geometry.w);assert(/auto|scroll/.test(geometry.overflow));
-  await track.focus();await page.keyboard.press('ArrowRight');
-  await page.waitForFunction(()=>document.querySelector('[data-phase-section="latest-designs"] [data-phase-gallery-track]').scrollLeft>0);
-  const afterKeyboard=await track.evaluate(n=>n.scrollLeft);
-  await page.keyboard.press('ArrowLeft');
-  await page.waitForFunction(before=>document.querySelector('[data-phase-section="latest-designs"] [data-phase-gallery-track]').scrollLeft<before,afterKeyboard);
-  if(width===390) {
-    await track.evaluate(n=>{n.scrollLeft=0;});
-    const b=await track.boundingBox(),session=await context.newCDPSession(page),y=b.y+Math.min(b.height/2,130),from=b.x+b.width-30,to=b.x+30;
-    async function swipe(x1,x2) {
-      await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x1,y}]});
-      for(let i=1;i<=5;i++)await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x1+(x2-x1)*i/5,y}]});
-      await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(130);
-    }
-    await swipe(from,to);const moved=await track.evaluate(n=>n.scrollLeft);assert(moved>0,'Real emulated touch swipe moves gallery forward');
-    await swipe(to,from);assert((await track.evaluate(n=>n.scrollLeft))<moved,'Real emulated touch swipe moves gallery backward');
-    await session.detach();
-  }
-  report.gallery.push({width,newestIds:ids.slice(0,3),uniqueRecords:true,keyboardBothDirections:true,actualTouchBothDirections:width===390,status:'PASS'});
+  await visit('/');await restoredHome.structure(page);await restoredHome.motion(page,true);
+  const rows=await page.locator('#suit-collections [data-moving-gallery]').evaluateAll(nodes=>nodes.map(n=>({title:n.dataset.galleryTitle,ids:[...n.querySelectorAll('.moving-gallery-card:not([aria-hidden="true"])')].map(c=>c.dataset.reference)})));
+  report.gallery.push({width,rows,originalMainGalleries:2,reducedMotionStatic:true,keyboardEscapePausesBoth:true,sourceOrderPreserved:true,status:'PASS'});
 }
 async function guideFaqAndPreservedCatalogues(width) {
   await visit('/guides/fabrics/');await noOverflow();

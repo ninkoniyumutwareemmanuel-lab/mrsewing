@@ -57,8 +57,33 @@ class PhaseOneImageDelivery(unittest.TestCase):
         actual = json.loads((ROOT / collection_name).read_text())
         self.assertEqual(actual['images'][:len(old['images'])], old['images'])
         added = actual['images'][len(old['images']):]
-        self.assertEqual({row['originalImagePath'] for row in added}, expected)
-        self.assertTrue(all(row['designId'] is None and row['galleryLocation'] is None and row['provenance'] == 'not_a_design_record' for row in added))
+        # The 4 December owner instruction adds original explanatory artwork.
+        # Keep the exact four-photo derivative scope, and account for every
+        # extra SVG through the two explicit noncommercial illustration sources.
+        from catalogue_review_fixtures import assets as review_assets
+        from service_catalogue import illustration_assets
+        review_paths = {str(path.relative_to(ROOT)) for path in review_assets()}
+        service_paths = {str(path.relative_to(ROOT)) for path in illustration_assets()}
+        self.assertEqual(len(review_paths), 29)
+        self.assertEqual(len(service_paths), 12)
+        self.assertEqual({row['originalImagePath'] for row in added}, expected | review_paths | service_paths)
+        self.assertTrue(all(row['designId'] is None and row['galleryLocation'] is None for row in added))
+        for row in added:
+            name = row['originalImagePath']
+            if name in expected:
+                self.assertEqual(row['provenance'], 'not_a_design_record')
+            elif name in review_paths:
+                self.assertEqual(row['provenance'], 'original_staging_review_illustration')
+                self.assertEqual(row['rightsStatus'], 'original_authorized_staging_illustration')
+                self.assertTrue(row['reviewOnly'])
+                self.assertIn('not a photograph, commercial design, stock or confirmed capability', row['excludedReason'])
+            else:
+                self.assertEqual(row['provenance'], 'original_staging_service_illustration')
+                self.assertEqual(row['rightsStatus'], 'owner_authorized_original_staging_illustration')
+                self.assertIn('not a garment design, completed customer work or merchandise', row['excludedReason'])
+            self.assertFalse(row['missing'])
+        for path, content in {**review_assets(), **illustration_assets()}.items():
+            self.assertEqual(path.read_text(), content)
         shop_name = '_data/shop-image-inventory.json'
         old = json.loads(before(shop_name))
         actual = json.loads((ROOT / shop_name).read_text())

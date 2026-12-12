@@ -116,4 +116,8 @@ def assert_information_scope(case):
     for name in ('meta-event-adapter.js', 'whatsapp-consent.js',
                  'tailoring-request-dialog.js', 'technical-health.js'):
         path = '_templates/' + name
-        case.assertEqual((ROOT / path).read_bytes(), original(path), path)
+        if name == 'meta-event-adapter.js':
+            from tracking_scope_preservation import restore_approved_meta_coverage
+            case.assertEqual(restore_approved_meta_coverage(case, (ROOT / path).read_text()), original(path).decode(), path)
+        else:
+            case.assertEqual((ROOT / path).read_bytes(), original(path), path)

@@ -7205,6 +7205,556 @@
         "_data/image-delivery.json",
         "scripts/phase_one_image_delivery.py"
       ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-trousers-classic.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-trousers-pleated.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-trousers-slim-fit.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-trousers-wide-leg.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-trousers-linen.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-trousers-tuxedo.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-trousers-casual.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-trousers-classic.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-trousers-pleated.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-trousers-slim-fit.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-trousers-wide-leg.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-trousers-linen.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-trousers-casual.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-shirts-formal.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-shirts-business.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-shirts-casual.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-shirts-blouses-formal.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-shirts-blouses-business.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-shirts-blouses-casual.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/complete-outfits-coordinated-outfits.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/complete-outfits-wedding-outfits.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/complete-outfits-umurenge-outfits.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/jackets-separates-blazers.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/jackets-separates-jackets.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/jackets-separates-bomber-jackets.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/uniforms-group-orders-companies.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/uniforms-group-orders-choirs.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/uniforms-group-orders-churches.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/uniforms-group-orders-wedding-groups.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/alterations-shortening.svg",
+      "sourceOriginal": "assets/service-illustrations/alterations-shortening.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/alterations-resizing.svg",
+      "sourceOriginal": "assets/service-illustrations/alterations-resizing.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/alterations-restyling.svg",
+      "sourceOriginal": "assets/service-illustrations/alterations-restyling.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/alterations-seams.svg",
+      "sourceOriginal": "assets/service-illustrations/alterations-seams.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/alterations-repairs.svg",
+      "sourceOriginal": "assets/service-illustrations/alterations-repairs.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/alterations-zip.svg",
+      "sourceOriginal": "assets/service-illustrations/alterations-zip.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/garment-care-washing.svg",
+      "sourceOriginal": "assets/service-illustrations/garment-care-washing.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/garment-care-dry-cleaning.svg",
+      "sourceOriginal": "assets/service-illustrations/garment-care-dry-cleaning.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/garment-care-pressing.svg",
+      "sourceOriginal": "assets/service-illustrations/garment-care-pressing.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/garment-care-stain.svg",
+      "sourceOriginal": "assets/service-illustrations/garment-care-stain.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/garment-care-special-fabric.svg",
+      "sourceOriginal": "assets/service-illustrations/garment-care-special-fabric.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/garment-care-combined.svg",
+      "sourceOriginal": "assets/service-illustrations/garment-care-combined.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
     }
   ],
   "missingLegacyReferences": [],

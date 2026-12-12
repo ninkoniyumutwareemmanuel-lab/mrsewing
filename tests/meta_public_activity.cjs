@@ -1,6 +1,7 @@
 /* Synthetic public-activity DOM/observer tests. No SDK or network requests. */
 'use strict';
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
+const designs=JSON.parse(execFileSync(process.env.PYTHON||'python3',['-c',"import json,sys;sys.path.insert(0,'scripts');from tracking_reporting import reporting_config;print(json.dumps(reporting_config()['designs']))"],{encoding:'utf8',env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}}));
 const source=fs.readFileSync('_templates/meta-event-adapter.js','utf8').replace('/*meta-event-config*/null',JSON.stringify({pixelId:'29683883327873735',productionEnabled:true}));
 function image(id){
  const card={dataset:{id},closest:()=>null};
@@ -8,8 +9,8 @@ function image(id){
 }
 function scenario({host='mrsewingfashion.com',expanded=true,safe=true,granted=true,path='/collections/',publicRoute=true,observers=true}={}){
  const listeners={},docListeners={},scripts=[],intervals=new Map(),grid={},consumed=[];let now=0,sequence=0,images=[image('MS-031')],intersection,mutation;
- const window={innerHeight:1000,scrollY:950,addEventListener(name,fn){(listeners[name]??=[]).push(fn);},MrCustomerTracking:{consentGranted:()=>granted,expandedConsentGranted:()=>expanded,canTrack:()=>safe,publicPageKey:()=>publicRoute?path:null}};window.top=window;
- const document={head:{appendChild:node=>scripts.push(node)},createElement:tag=>({tag}),addEventListener:(name,fn)=>{docListeners[name]=fn;},querySelectorAll:()=>images,getElementById:id=>id==='design-grid'?grid:null,visibilityState:'visible',documentElement:{scrollHeight:2000}};
+ const window={innerHeight:1000,scrollY:950,addEventListener(name,fn){(listeners[name]??=[]).push(fn);},MrCustomerTracking:{consentGranted:()=>granted,expandedConsentGranted:()=>expanded,canTrack:()=>safe,publicPageKey:()=>publicRoute?path:null,publicDesignContext:(id,index)=>designs[id]&&Number.isInteger(index)&&index>=0&&index<designs[id].photoCount?{content_ids:[id],photo_index:index+1}:null}};window.top=window;
+ const document={head:{appendChild:node=>scripts.push(node)},createElement:tag=>({tag}),addEventListener:(name,fn)=>{docListeners[name]=fn;},querySelectorAll:selector=>selector.startsWith('#design-grid')?[grid]:images,getElementById:id=>id==='design-grid'?grid:null,visibilityState:'visible',documentElement:{scrollHeight:2000}};
  class Intersection{constructor(callback){this.callback=callback;this.targets=new Set();this.disconnected=false;intersection=this;}observe(img){this.targets.add(img);}unobserve(img){this.targets.delete(img);}disconnect(){this.disconnected=true;this.targets.clear();}}
  class Mutation{constructor(callback){this.callback=callback;this.disconnected=false;mutation=this;}observe(node,options){assert.equal(node,grid);assert.equal(options.childList,true);assert.equal(options.subtree,true);}disconnect(){this.disconnected=true;}}
  const context={window,document,location:{hostname:host,pathname:path,search:''},crypto:{randomUUID:()=>`activity-${++sequence}`},URLSearchParams,Date:{now:()=>now},setInterval:fn=>{intervals.set(++sequence,fn);return sequence;},clearInterval:id=>intervals.delete(id),...(observers?{IntersectionObserver:Intersection,MutationObserver:Mutation}:{})};

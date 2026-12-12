@@ -68,8 +68,8 @@ def decorate(source, path):
     source = re.sub(r'<a\b[^>]*>', anchor, source)
     source = re.sub(r'<script\b[^>]*data-universal-quotation-script[^>]*>.*?</script>', '', source, flags=re.S)
     source = re.sub(r'<link\b[^>]*data-universal-quotation-style[^>]*>', '', source)
-    css = '<link data-universal-quotation-style rel="stylesheet" href="/assets/universal-quotation.css">'
-    js = '<script data-universal-quotation-script type="module" src="/assets/universal-quotation.js"></script>'
+    css = '<link data-universal-quotation-style rel="stylesheet" href="/assets/quotation-shell.css">'
+    js = '<script data-universal-quotation-script type="module" src="/assets/quotation-bootstrap.js"></script>'
     source = source.replace('</head>', css + '</head>', 1)
     return source.replace('</body>', js + '</body>', 1)
 
@@ -78,5 +78,6 @@ def outputs():
     out = {ROOT / ('assets/universal-quotation.' + ext):
             (ROOT / ('_templates/universal-quotation.' + ext)).read_text()
             for ext in ('js', 'css')}
-    out[ROOT/'assets/universal-quotation.css'] += '\n' + (ROOT/'_templates/quotation-integration.css').read_text()
+    out[ROOT/'assets/quotation-bootstrap.js'] = (ROOT/'_templates/quotation-bootstrap.js').read_text()
+    out[ROOT/'assets/quotation-shell.css'] = (ROOT/'_templates/quotation-shell.css').read_text() + '\n' + (ROOT/'_templates/quotation-integration.css').read_text()
     return out

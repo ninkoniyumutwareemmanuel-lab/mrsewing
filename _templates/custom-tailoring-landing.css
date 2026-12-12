@@ -34,6 +34,13 @@
 .s01-combinations strong,.s01-combinations span{display:block;font-size:14px;line-height:1.7}
 .s01-combinations strong{color:#efd492;font-weight:600}.s01-combinations span{color:#e3ded3}
 .s01-content a:focus-visible,.s01-content summary:focus-visible,.service-hero-actions .s01-secondary:focus-visible{outline:3px solid #f0d48f;outline-offset:4px}
+.custom-tailoring-mobile .p2-category-navigation ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;padding:0;margin:24px 0;list-style:none}
+.custom-tailoring-mobile .p2-category-navigation li{min-width:0}
+.custom-tailoring-mobile .p2-category-navigation a{display:flex;align-items:center;min-height:48px;box-sizing:border-box;padding:12px 0;border-bottom:1px solid #50442f;font-size:14px;line-height:1.5;text-decoration:none}
+.custom-tailoring-mobile .p2-category-navigation a:hover{text-decoration:underline}
+.custom-tailoring-mobile .p2-category-navigation a:focus-visible{outline:3px solid #f0d48f;outline-offset:4px}
+@media(max-width:1000px){.custom-tailoring-mobile .p2-category-navigation ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.custom-tailoring-mobile .p2-category-navigation ul{grid-template-columns:1fr;gap:0}}
 @media(max-width:850px){.s01-content .tailoring-hub-fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:660px){.s01-columns,.s01-steps{grid-template-columns:1fr;gap:22px}.s01-combinations{grid-template-columns:1fr}.s01-guidance-links{columns:1}.s01-content .tailoring-hub-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.s01-content .tailoring-hub-category picture img{height:clamp(170px,50vw,290px)}.s01-content .tailoring-hub-category>span{padding:12px}.s01-content .tailoring-hub-category h3{font-size:22px}.s01-content .tailoring-hub-category strong{font-size:12px;margin-top:12px}}
 @media(max-width:350px){.s01-content .tailoring-hub-fact-grid{grid-template-columns:1fr}.s01-content .tailoring-hub-category-grid{grid-template-columns:1fr}.s01-content .tailoring-hub-category picture img{height:280px}}

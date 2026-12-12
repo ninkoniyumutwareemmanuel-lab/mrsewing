@@ -45,6 +45,7 @@ jobs:
           python tests/site_shell.py
           python tests/homepage_metadata.py
           python tests/homepage_architecture.py
+          python tests/homepage_main_restoration.py
           python tests/custom_tailoring_architecture.py
           python tests/service_options.py
           python tests/service_information.py
@@ -75,6 +76,7 @@ jobs:
           python tests/reference_seo_projection.py
           python tests/phase_one_image_delivery.py
           python tests/universal_quotation_catalogue.py
+          python tests/catalogue_review_projection.py
           python tests/phase_two_pages.py
           python tests/seo_preservation.py
           python tests/sitemap_discovery.py
@@ -86,6 +88,7 @@ jobs:
           python tests/terms_recovery.py
           python scripts/import_owner_terms_v1_1.py --check
           python tests/recovery_policies.py
+          python tests/policy_link_icons.py
           python tests/recovery_technical.py
           python tests/recovery_workflow.py
           python tests/recovery_links.py
@@ -118,6 +121,7 @@ jobs:
           node tests/validation-consistency.mjs
           node tests/release-pair-compatibility.mjs
           node tests/universal_quotation_engine.mjs
+          node tests/universal_quotation_preferences.mjs
           node tests/universal_quotation_backend.mjs
           node tests/universal_quotation_tracking.cjs
           node tests/gallery_render_priority.cjs
@@ -194,6 +198,10 @@ jobs:
             artifacts/contextual-terms/
             artifacts/phase-one-acceptance/
             artifacts/phase-two/
+            artifacts/phase-two-configuration/
+            artifacts/mobile-quotation-controls/
+            artifacts/phase-two-visual/
+            artifacts/meta-transport/
           if-no-files-found: ignore
       - name: Verify generated outputs are committed for this exact event
         run: |

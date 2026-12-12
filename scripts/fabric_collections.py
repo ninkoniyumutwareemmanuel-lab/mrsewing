@@ -23,10 +23,30 @@ def catalogue():
     assert len(data['patterns'])==len({p['id'] for p in data['patterns']})
     return data
 
+def verified_projection(record):
+    """Carry explicit reviewed fabric details without deriving them from names.
+
+    Collection group and historical numbered tiers are separate source fields.
+    Optional supplier/owner-reviewed metadata can enrich every shared popup;
+    absent composition, photos, suitability, stock or price remain unconfirmed.
+    """
+    fields=('family','composition','construction','appearance','patternId','pattern','commercialTier','suitableCategories','availability','colourIds','colourStatus','images','image','swatches','pricing','regularPlain','quantityDiscountEligible')
+    details=record.get('verifiedCommercialMetadata',{})
+    if not isinstance(details,dict) or details.get('approvalStatus')!='approved' or not isinstance(details.get('approvalReference'),str) or not details['approvalReference'].strip():return {}
+    result={key:details[key] for key in fields if key in details}
+    price=result.get('pricing')
+    if price is not None:
+        from public_content import policy
+        if not policy()['servicePricesVisible'] or not isinstance(price,dict) or price.get('approvalStatus')!='approved' or not isinstance(price.get('approvalReference'),str) or not price['approvalReference'].strip():result['pricing']=None
+    result['verifiedCommercialMetadata']={**result,'approvalStatus':'approved','approvalReference':details['approvalReference']}
+    result['metadataApprovalReference']=details['approvalReference']
+    return result
+
+
 def fabrics():
     return {style['id']:{'id':style['id'],'name':style['name'],
             'collectionId':collection['id'],'collection':collection['name'],
-            'collectionGroup':collection['group'],'category':'all'}
+            'collectionGroup':collection['group'],'category':'all',**verified_projection(style)}
             for collection in catalogue()['collections'] for style in collection['styles']}
 
 def patterns():

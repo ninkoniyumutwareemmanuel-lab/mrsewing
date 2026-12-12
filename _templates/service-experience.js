@@ -73,6 +73,18 @@
   document.body.classList.add('mr-service-active');
 
   function stopRequest() { sequence += 1; request?.abort(); request = null; }
+  function informationViewed() {
+    if (!token || !/^[A-Za-z0-9-]{5,64}$/.test(token)) return;
+    const service = config.service === 'suits' ? 'custom-tailoring' : config.service;
+    try {
+      // Reuse the panel's existing interaction identity and sequence. This is
+      // engagement only; the central controller still owns privacy and consent.
+      window.dispatchEvent(new CustomEvent('mrsewing:measurement-input', {detail: {
+        eventName: 'service_information_open', eventId: token + '-' + sequence,
+        ...(['custom-tailoring','alterations','garment-care','mobile-fitting','vip'].includes(service) ? {service} : {})
+      }}));
+    } catch {}
+  }
   function showHome(focus = true) {
     stopRequest(); current = null; stack.length = 0;
     body.removeAttribute('aria-busy'); status.hidden = true; status.textContent = '';
@@ -90,6 +102,7 @@
     catch { token = null; }
     showHome(false); document.body.classList.add('mr-service-info-open');
     dialog.showModal(); document.querySelector('[data-service-information-open]')?.setAttribute('aria-expanded', 'true');
+    informationViewed();
     syncObstructions(); closeButton.focus({preventScroll: true});
     return true;
   }
@@ -157,6 +170,7 @@
       }
       if (!dialog.open || ticket !== sequence) return true;
       article.replaceChildren(currentFragment(payload, id)); status.hidden = true;
+      informationViewed();
       body.removeAttribute('aria-busy'); body.focus({preventScroll: true});
       if (anchor && /^#[A-Za-z0-9_-]{1,100}$/.test(anchor)) {
         const node = document.getElementById('mr-info-' + id + '-' + anchor.slice(1));

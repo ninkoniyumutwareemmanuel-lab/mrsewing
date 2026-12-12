@@ -20,6 +20,7 @@ INTERNAL={'_data','_templates','_media','scripts','tests','docs','functions','.g
 FRAGMENTS={'header.html','footer.html','hero.html','why-mtm.html'}
 # These review documents are protected-staging content, not public release pages.
 STAGING_ONLY_PREFIXES=('terms-and-conditions/review/',)
+STAGING_ONLY_ASSET_PREFIXES=('assets/review-fixtures/',)
 DOMAIN='mrsewingfashion.com'
 
 def path_for(raw, relative, root):
@@ -49,6 +50,19 @@ class References(HTMLParser):
             self.paths.extend(item.strip().split()[0] for item in a['srcset'].split(',') if item.strip())
     handle_startendtag=handle_starttag
 
+def without_review_blocks(source, label):
+    start='<!-- staging-'+label+':start -->'
+    end='<!-- staging-'+label+':end -->'
+    while start in source:
+        begin=source.index(start)
+        finish=source.find(end,begin+len(start))
+        if finish < 0 or start in source[begin+len(start):finish] or end in source[:begin]:
+            raise ValueError('Malformed staging '+label+' boundary')
+        source=source[:begin]+source[finish+len(end):]
+    if end in source:raise ValueError('Unmatched staging '+label+' boundary')
+    return source
+
+
 def without_fabric_evaluation(source):
     """Keep the owner-evaluation catalogue out of a future public release.
 
@@ -56,17 +70,7 @@ def without_fabric_evaluation(source):
     a staging presentation, not supplier stock or commercial eligibility.
     Malformed markers fail rather than silently dropping unrelated content.
     """
-    start='<!-- staging-fabric-evaluation:start -->'
-    end='<!-- staging-fabric-evaluation:end -->'
-    while start in source:
-        begin=source.index(start)
-        finish=source.find(end,begin+len(start))
-        if finish < 0 or start in source[begin+len(start):finish] or end in source[:begin]:
-            raise ValueError('Malformed staging fabric evaluation boundary')
-        source=source[:begin]+source[finish+len(end):]
-    if end in source:
-        raise ValueError('Unmatched staging fabric evaluation boundary')
-    return source
+    return without_review_blocks(without_review_blocks(source,'fabric-evaluation'),'catalogue-review')
 
 def public_review_projection(name, value):
     if name.endswith('.html'):
@@ -79,6 +83,11 @@ def public_review_projection(name, value):
             # are protected owner-review material, never activated by export.
             data['rules']['quantityDiscounts']=[]
             data['educationalFabrics']=[]
+            data.pop('reviewFixtures',None)
+            for category in data.get('categories',[]):
+                category.pop('reviewFixtureIds',None)
+                category['styles']=[style for style in category.get('styles',[]) if style.get('id')=='all' or style.get('designIds')]
+                for style in category['styles']:style.pop('reviewFixtureIds',None)
             data['publication']='production-prepared-not-activated'
             changed=True
         def clean(item):
@@ -153,6 +162,9 @@ def projection(root=ROOT, mode='production'):
             rel=path_for(raw,name,root)
             if rel is None:continue
             target=root/rel;key=str(rel)
+            if mode=='production' and key.startswith(STAGING_ONLY_ASSET_PREFIXES):
+                if required:raise ValueError('Staging review illustration referenced by production candidate: '+key)
+                excluded.append(key);continue
             if target.suffix.lower()=='.html'and key not in FRAGMENTS:continue  # Public pages were seeded; fragments can be required runtime assets.
             if mode=='production'and(key.startswith('assets/policy-documents/')or key.lower().endswith('.pdf')):
                 if required:raise ValueError('Unactivated document referenced by production candidate: '+key)

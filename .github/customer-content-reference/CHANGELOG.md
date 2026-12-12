@@ -1,3 +1,7 @@
+## 2026-12-10-01 — record 4 December corrections and mandatory visual supplement
+
+Preserved the immutable 2026-12-03-01 snapshot and its full previous manifest/hash in the new dated reference. Added explicitly sanitized, inherited-paraphrase summaries for C01–C25 and S01–S46; updated the current pointer, master, source matrix, unresolved register, page/communication scope, approval gates and manifest together. The latest visual authority restores original Main d690's eleven substantive Home sections through maintained sources; completes nine category visual architectures, metadata-driven future approved content, selected-design configuration/live-price/variants and illustrated services; and preserves the seven-activity independent On-site package plus all held commercial/legal/payment states. Original labelled review illustrations and isolated calculation fixtures remain noncommercial and production-excluded. Performance, seven-warning Meta source investigation, isolated acceptance, requirement-specific evidence and independent review remain required. This record does not assert current candidate build/test/visual/hosted completion or change production, legal terms, business facts or external accounts.
+
 ## 3December2026 — Express assessment clarification
 
 Owner approves universal website Express assessment requests for Alterations/Care alongside WhatsApp; no confirmed deadline, unverified price or payment activation.

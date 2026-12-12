@@ -52,12 +52,17 @@ def run():
             assert {a['data-design-id'] for a in cards if style['id'] in a['data-styles'].split()} == set(style['designIds'])
         for tag, a in tags:
             if 'data-quotation-view' in a:
-                d = next(d for d in model['designs'] if d['id'] == a['data-quotation-view'])
-                assert tag == 'a' and a['href'] == d['route'], 'View keeps existing SEO detail fallback'
+                if a['data-quotation-view'].startswith('REVIEW-'):
+                    d = next(d for d in model['reviewFixtures']['designs'] if d['id'] == a['data-quotation-view'])
+                    assert tag == 'button' and d['reviewOnly'] and d['route'] is None
+                else:
+                    d = next(d for d in model['designs'] if d['id'] == a['data-quotation-view'])
+                    assert tag == 'a' and a['href'] == d['route'], 'View keeps existing SEO detail fallback'
             if 'data-quotation-design' in a:
                 assert tag == 'button' and a.get('type') == 'button'
         if not c['designIds']:
             assert 'Configure Your Garment' in source and 'assesses suitability' in source
+            assert 'data-review-fixture="true"' in source, 'Missing photos have a labelled original visual review layout'
         assert 'owner evaluation, not confirmed service capabilities' in source
         assert not re.search(r'data-quotation-design[^>]+(?:wa.me|whatsapp)', source)
     # No wrong-garment image association is invented for the new categories.

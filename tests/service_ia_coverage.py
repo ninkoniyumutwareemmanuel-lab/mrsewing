@@ -144,12 +144,15 @@ class ServiceInformationCoverage(unittest.TestCase):
 
     def test_authorities_backend_and_tracking_are_unchanged(self):
         baseline = '732907ff5bd15429855ec7a55bc1922012928efa'
-        from tracking_scope_preservation import assert_universal_measurement_extension
+        from tracking_scope_preservation import assert_universal_measurement_extension, restore_approved_meta_coverage
         assert_universal_measurement_extension(self)
         for path in ['_data/customer-policy-facts.json', '_data/suit-package-prices.json', '_data/tuxedo-package-prices.json', '_data/customer-request-backend.json', '_data/policy-documents.json', '_data/advertising-measurement.json', '_data/meta-pixel.json', '_templates/meta-event-adapter.js']:
             with self.subTest(path=path):
                 original = subprocess.check_output(['git', 'show', baseline + ':' + path], cwd=ROOT)
-                self.assertEqual((ROOT / path).read_bytes(), original)
+                current = (ROOT / path).read_bytes()
+                if path == '_templates/meta-event-adapter.js':
+                    current = restore_approved_meta_coverage(self, current.decode()).encode()
+                self.assertEqual(current, original)
 
 
 if __name__ == '__main__':

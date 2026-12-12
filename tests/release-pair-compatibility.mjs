@@ -94,7 +94,11 @@ try{
   for(const patch of [{termsAccepted:false},{botcheck:'synthetic bot'},{fields:{...body.fields,'Phone Number':'invalid'}},{discount:100}]){
    const failed=await exercise(handleSelected,{...structuredClone(body),...patch,requestId:crypto.randomUUID()});assert.equal(failed.http,400,mode+' validation failure');assert.equal(failed.providerCalls,0);
   }
-  const rejected=await exercise(handleSelected,{...structuredClone(body),requestId:crypto.randomUUID()},{success:false});assert.equal(rejected.http,502,mode+' provider rejection');assert.equal(rejected.providerCalls,1);assert.equal(rejected.body.success,false);assert.equal(rejected.body.reference,undefined);
+  const rejected=await exercise(handleSelected,{...structuredClone(body),requestId:crypto.randomUUID()},{success:false});assert.equal(rejected.http,502,mode+' provider rejection');assert.equal(rejected.providerCalls,1);assert.equal(rejected.body.success,false);
+  // A failure reference is Support correlation, never an accepted-enquiry
+  // acknowledgement. A definite rejection can retry with this same reference.
+  assert.equal(rejected.body.code,'SUBMISSION_REJECTED');assert.equal(rejected.body.retryAllowed,true);assert.equal(rejected.body.operatorFollowUp,false);
+  assert.match(rejected.body.reference,/^MSQ-20261203-[0-9A-F-]{36}$/);assert.equal(rejected.payload['Request Reference'],rejected.body.reference);assert.equal(rejected.body.quotation,undefined);
  }
  const runtimeHashes={};
  function scan(dir){for(const item of fs.readdirSync(dir,{withFileTypes:true})){const full=path.join(dir,item.name);if(item.isDirectory())scan(full);else if(/\.(?:js|mjs|json)$/.test(item.name))runtimeHashes[path.relative(ROOT,full).split(path.sep).join('/')]=crypto.createHash('sha256').update(fs.readFileSync(full)).digest('hex');}}

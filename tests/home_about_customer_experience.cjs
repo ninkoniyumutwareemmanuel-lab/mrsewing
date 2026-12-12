@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 function browserLibrary(){for(const name of ['playwright','playwright-core','/workspace/tools/phase1/node_modules/playwright-core']){try{return require(name)}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}}throw Error('Install the existing Playwright dependency.');}
 const {chromium}=browserLibrary();
+const restoredHome=require('./homepage_restoration_assertions.cjs');
 const BASE=(process.env.REVIEW_BASE_URL||'http://127.0.0.1:8020').replace(/\/$/,''),OUT=process.env.REVIEW_ARTIFACTS||path.join(__dirname,'../artifacts/home-about-customer-experience');
 const widths=[320,390,768,1440],results={layer:'Local Chromium; all external traffic blocked',widths,views:[],axe:[],errors:[],missing:[],realSubmissions:false};
 const axeCandidates=[process.env.AXE_PATH,'/workspace/tools/homepage-qa/node_modules/axe-core/axe.min.js'].filter(Boolean);let axePath=axeCandidates.find(p=>fs.existsSync(p));
@@ -13,23 +14,23 @@ if(!axePath){try{axePath=require.resolve('axe-core/axe.min.js')}catch{}}
  const page=await context.newPage();page.on('pageerror',e=>results.errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(BASE)&&r.status()>=400)results.missing.push({url:r.url(),status:r.status()})});
  for(const width of widths){
   await page.setViewportSize({width,height:900});await page.goto(BASE+'/',{waitUntil:'domcontentloaded'});
-  const feature=page.locator('.p1-work-card').first();await feature.scrollIntoViewIfNeeded();await feature.locator('img').evaluate(i=>i.decode());
-  const projectSlug=await feature.getAttribute('data-project-id');
+  await restoredHome.structure(page);await restoredHome.motion(page,true);
+  // Main's restored acquisition layout links to the authoritative completed-work
+  // destination; inspect the same permission-gated original project there.
+  await page.goto(BASE+'/our-work/',{waitUntil:'domcontentloaded'});
+  const feature=page.locator('.work-project>a').first();await feature.scrollIntoViewIfNeeded();await feature.locator('img').evaluate(i=>i.decode());
+  const href=await feature.getAttribute('href'),projectSlug=href.split('/').filter(Boolean).at(-1);
   const project=require('../_data/customer-projects.json').projects.find(item=>item.slug===projectSlug);
-  assert(project?.published&&project.completedWorkEvidence&&project.publicationPermission?.approved===true,'home work preview remains evidence/permission gated');
-  assert.equal(await feature.getAttribute('href'),'/our-work/'+projectSlug+'/');
-  const photo=feature.locator('img');
-  const originals=project.images.map(image=>image.src);
+  assert(project?.published&&project.completedWorkEvidence&&project.publicationPermission?.approved===true,'completed-work destination remains evidence/permission gated');
+  assert.equal(href,'/our-work/'+projectSlug+'/');
+  const photo=feature.locator('img'),originals=project.images.map(image=>image.src);
   const urls=await photo.evaluate(image=>[image.getAttribute('src'),image.getAttribute('srcset')||''].join(' '));
   assert(originals.some(src=>decodeURIComponent(urls).includes(src)),'original approved project photograph remains available');
-  assert(await photo.getAttribute('alt'),'source photograph retains meaningful alt text');
-  assert.equal(await photo.evaluate(i=>getComputedStyle(i).objectFit),'contain','whole approved work photograph stays visible');
-  assert.equal(await page.locator('h1').count(),1);assert.equal(await page.locator('.p1-service-card').count(),4);
-  assert.equal(await page.locator('[data-phase-gallery]').count(),1);
-  assert.equal((await page.locator('.hero-actions a').first().innerText()).trim(),'Request a Quotation');
-  assert.deepEqual(await page.locator('main [data-phase-section]').evaluateAll(nodes=>nodes.map(n=>n.dataset.phaseSection)),['hero','clothing','latest-designs','services','onsite','our-work','outfit-inspiration']);
+  assert(await photo.getAttribute('alt'));assert.equal(await photo.evaluate(i=>getComputedStyle(i).objectFit),'contain');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'home overflow '+width);
-  if([390,1440].includes(width)){await feature.screenshot({path:path.join(OUT,'feature-'+width+'.png')});await page.screenshot({path:path.join(OUT,'homepage-'+width+'.png'),fullPage:true});}
+  if([390,1440].includes(width))await feature.screenshot({path:path.join(OUT,'verified-project-'+width+'.png')});
+  await page.goto(BASE+'/',{waitUntil:'domcontentloaded'});
+  if([390,1440].includes(width))await page.screenshot({path:path.join(OUT,'homepage-'+width+'.png'),fullPage:true});
   results.views.push({page:'Home',width,status:'PASS'});
 
   await page.goto(BASE+'/about/',{waitUntil:'domcontentloaded'});const text=await page.locator('main').innerText();

@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {chromium}=(()=>{for(const name of [process.env.PLAYWRIGHT_MODULE,'playwright','playwright-core','/workspace/tools/phase1/node_modules/playwright-core'].filter(Boolean)){try{return require(name);}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;}}throw Error('Existing browser dependency unavailable');})();
 const ROOT=path.resolve(__dirname,'..'),BASE=process.env.REVIEW_BASE_URL||'http://127.0.0.1:8020',OUT=process.env.REVIEW_ARTIFACTS||'/tmp/mrsewing-new-womens-references';
 const source=require('../_data/collection-designs.json').designs;
+const restoredHome=require('./homepage_restoration_assertions.cjs');
 const ids=['MS-174','MS-175','MS-176'],records=ids.map(id=>source.find(d=>d.id===id));
 const prompt=require('../_data/clothing-category-config.json').referenceEnquiryPrompt;
 const report={layer:'Local Chromium; external providers and advertising blocked',views:[],errors:[],missing:[],outbound:[],realSubmissions:false};
@@ -26,13 +27,17 @@ try{
   assert.deepEqual(await page.locator('#design-grid article').evaluateAll(ns=>ns.slice(0,3).map(n=>n.dataset.id)),ids);
   await page.screenshot({path:path.join(OUT,'showroom-'+width+'.png')});report.views.push({width,page:'Showroom',ordering:'PASS',containment:'PASS',searchReset:'PASS'});
   await page.goto(BASE+'/',{waitUntil:'load'});
-  const latest=page.locator('[data-phase-gallery]');assert.equal(await latest.count(),1);
-  assert.deepEqual(await latest.locator('[data-phase-gallery-track] a[data-design-id]').evaluateAll(ns=>ns.slice(0,3).map(n=>n.dataset.designId)),ids);
-  assert((await page.locator('[data-phase-section="outfit-inspiration"] .p1-reference-prompt').innerText()).includes(prompt));
-  assert.deepEqual(await latest.locator('[data-phase-gallery-track] img').evaluateAll(ns=>ns.slice(0,3).map(n=>getComputedStyle(n).objectFit)),['contain','contain','contain']);
-  assert.deepEqual(await latest.locator('[data-phase-gallery-track] img').evaluateAll(ns=>ns.slice(0,2).map(n=>n.loading)),['eager','eager'],'Important initial photographs retain eager loading');
-  for(const image of await latest.locator('[data-phase-gallery-track] img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(n=>n.decode());}
-  await latest.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(OUT,'home-women-'+width+'.png')});report.views.push({width,page:'Home Latest Designs',ordering:'PASS',prompt:'PASS in Outfit Inspiration',containment:'PASS',initialPriority:'PASS'});
+  await restoredHome.structure(page);await restoredHome.motion(page,true);
+  const latest=page.locator('[data-moving-gallery][data-gallery-title="Women\'s Suits"]');
+  const photographs=latest.locator('.moving-gallery-card:not([aria-hidden="true"])');
+  assert.deepEqual(await photographs.evaluateAll(ns=>ns.slice(0,3).map(n=>n.dataset.reference)),ids);
+  assert((await page.locator('#suit-collections .reference-enquiry-prompt').innerText()).includes(prompt));
+  assert.deepEqual(await photographs.evaluateAll(ns=>ns.slice(0,3).map(n=>decodeURI(n.dataset.photoSource))),records.map(d=>decodeURI(d.images[0].src)),'Original women photographs/backgrounds are retained, without replacements');
+  assert.deepEqual(await photographs.locator('img').evaluateAll(ns=>ns.slice(0,3).map(n=>getComputedStyle(n).objectFit)),['contain','contain','contain'],'Approved full-photo framing from source metadata preserves original backgrounds');
+  assert.equal(await page.locator('.hero-backdrop img[fetchpriority="high"]').count(),1,'Original Main eager high-priority hero photograph is preserved');
+  assert(await photographs.locator('img').evaluateAll(ns=>ns.every(n=>n.loading==='lazy')),'Original below-fold travelling photographs retain native lazy loading');
+  for(const image of await photographs.locator('img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(n=>n.decode());}
+  await latest.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(OUT,'home-women-'+width+'.png')});report.views.push({width,page:'Home original Women’s Suit Collections',ordering:'PASS',prompt:'PASS',originalPhotographs:'PASS',MainPhotoTreatment:'PASS',MainHeroAndGalleryLoading:'PASS'});
   await page.goto(BASE+'/womensuits/',{waitUntil:'load'});
   assert.deepEqual(await page.locator('.p2-design-card[data-design-id]').evaluateAll(ns=>ns.slice(0,3).map(n=>n.dataset.designId)),ids);
   assert((await page.locator('[data-phase-section="outfit-inspiration"]').innerText()).includes(prompt));

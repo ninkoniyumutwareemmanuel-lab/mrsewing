@@ -58,6 +58,8 @@ function disabled(request) {
   return json(request, 503, {
     success: false, preview: true,
     error: 'Website preview only: submissions are disabled. No request was submitted.',
+    code: 'SUBMISSION_NOT_SENT',
+    retryAllowed: true,
   });
 }
 

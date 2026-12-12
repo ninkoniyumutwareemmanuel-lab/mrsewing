@@ -1,9 +1,16 @@
 /* Shared, on-demand quotation UI. Recovery contains validated catalogue IDs and
  * choices only. Contact, schedule, address and free text stay in memory. */
-const scope = document.querySelector('body[data-universal-quotation], main[data-universal-quotation]');
-if (scope) initialiseQuotation();
+let application;
 
-function initialiseQuotation() {
+export function startQuotation(shell = {}) {
+  if (application) return application;
+  const scope = document.querySelector('body[data-universal-quotation], main[data-universal-quotation]');
+  if (!scope) return null;
+  application = initialiseQuotation(scope, shell);
+  return application;
+}
+
+function initialiseQuotation(scope, shell) {
   'use strict';
   const storageKey = 'mrsewing.quotation.v1';
   const expressAssessmentNotice = 'Express is a preference for staff assessment. Availability, applicable estimated charges, final pricing and completion deadlines require team confirmation before acceptance or payment.';
@@ -12,17 +19,28 @@ function initialiseQuotation() {
   let catalogue, engine, loading, dialog, content, title, opener, position, token, contactCall, contactWhatsApp, consentFooter;
   let closingHistory = false, items = [], currentView, editIndex = -1, busy = false;
   let contactDraft = {}, groupDraft = {}, requestKey = '', requestId = '';
-  let popup = null, foreignRecovery = null, announcementTimer;
+  let popup = null, popupOpener = null, foreignRecovery = null, announcementTimer;
+  const photoPositions = new Map();
+  const submissionStateKey = 'mrsewing.quotation.submission.v1';
+  let uncertainSubmission = null;
+  try {
+    const pending = JSON.parse(sessionStorage.getItem(submissionStateKey) || 'null');
+    if (pending && /^[A-Za-z0-9_-]{1,64}$/.test(pending.requestId) && (!pending.reference || /^[A-Za-z0-9_-]{1,80}$/.test(pending.reference))) uncertainSubmission = pending;
+  } catch {}
   let movedConsent = null, consentParent = null, consentNext = null, consentScheduled = false;
   const uid = () => crypto.randomUUID();
   // Reuse the existing first-party contract. The central controller retains
   // consent, private-DOM, URL, staging and vendor-transport safeguards.
-  function supportEvent(eventName, { service, fabricPreference, step } = {}) {
-    if (!['design_view', 'design_selection', 'fabric_selection', 'request_started', 'request_step_completed', 'request_submission_failed'].includes(eventName)) return;
+  function supportEvent(eventName, { service, fabricPreference, step, publicDesignId, publicPhotoIndex, publicAction } = {}) {
+    if (!['design_view', 'photo_open', 'design_selection', 'fabric_selection', 'fabric_information_open', 'request_started', 'request_step_completed', 'request_submission_failed'].includes(eventName)) return;
     try {
       const detail = { eventName, eventId: uid() };
       if (['custom-tailoring', 'alterations', 'garment-care', 'mobile-fitting'].includes(service)) detail.service = service;
       if (['choose', 'advice', 'own'].includes(fabricPreference)) detail.fabricPreference = fabricPreference;
+      if (typeof publicDesignId === 'string' && /^MS-[A-Za-z0-9_-]{1,50}$/.test(publicDesignId)) detail.publicDesignId = publicDesignId;
+      if (Number.isInteger(publicPhotoIndex) && publicPhotoIndex >= 0 && publicPhotoIndex < 50) detail.publicPhotoIndex = publicPhotoIndex;
+      const actions = { request_started: ['configuration_open', 'appointment_configuration'], design_selection: ['quotation_addition'], request_step_completed: ['quotation_addition', 'quotation_review'] };
+      if (actions[eventName]?.includes(publicAction)) detail.publicAction = publicAction;
       if (Number.isInteger(step) && step >= 1 && step <= 6) detail.step = step;
       window.dispatchEvent(new CustomEvent('mrsewing:measurement-input', { detail }));
     } catch {} // Measurement must never prevent an essential customer action.
@@ -52,14 +70,14 @@ function initialiseQuotation() {
     } catch { return []; }
   };
   const recovered = restore();
-  const badge = button('My Quotation (' + recovered.length + ')', () => open('basket'));
+  const badge = shell.badge || button('My Quotation (' + recovered.length + ')', () => open('basket'));
   badge.className = 'mr-quotation-launcher';
   badge.setAttribute('aria-haspopup', 'dialog');
-  document.body.append(badge);
-  const announcement = node('div', '', 'mr-q-announcement');
+  if (!shell.badge) document.body.append(badge);
+  const announcement = shell.announcement || node('div', '', 'mr-q-announcement');
   announcement.setAttribute('role', 'status');
   announcement.setAttribute('aria-live', 'polite');
-  document.body.append(announcement);
+  if (!shell.announcement) document.body.append(announcement);
 
   async function load() {
     if (catalogue) return;
@@ -85,7 +103,7 @@ function initialiseQuotation() {
     try { localStorage.setItem(storageKey, JSON.stringify({ version: 1, items: safe })); } catch {}
     updateCount();
   }
-  function updateCount() { badge.textContent = 'My Quotation (' + items.length + ')'; }
+  function updateCount() { badge.textContent = 'My Quotation (' + items.length + ')'; badge.setAttribute('aria-label', 'My Quotation: ' + items.length + ' saved configuration' + (items.length === 1 ? '' : 's')); }
   function announce(text) {
     announcement.textContent = text;
     clearTimeout(announcementTimer);
@@ -135,7 +153,9 @@ function initialiseQuotation() {
   function closePopup() {
     if (!popup) return;
     const old = popup; popup = null;
+    const target = popupOpener; popupOpener = null;
     if (old.open) old.close(); old.remove();
+    if (target?.isConnected) target.focus({ preventScroll: true });
   }
   function closeDialog(fromHistory = false) {
     if (!dialog?.open || busy) return;
@@ -166,9 +186,9 @@ function initialiseQuotation() {
       await load();
       if (!dialog.open) return;
       if (foreignRecovery) { items = engine.recoverableQuotation(foreignRecovery, catalogue); foreignRecovery = null; updateCount(); }
-      if (kind === 'view') showViewer(id);
+      if (kind === 'view') showViewer(id, categoryId);
       else if (kind === 'basket') showBasket();
-      else showConfiguration(kind === 'design' ? 'garment' : kind, id, categoryId);
+      else showConfiguration(kind === 'design' ? 'garment' : kind, id, categoryId, undefined, -1, { workCode: trigger?.dataset.quotationWork, careCode: trigger?.dataset.quotationCare, assessmentNote: trigger?.dataset.quotationAssessmentNote });
     } catch (error) {
       setView('error', 'Quotation options unavailable');
       content.append(paragraph(error.message), button('Try Again', () => open(kind, id, trigger, categoryId)));
@@ -176,6 +196,7 @@ function initialiseQuotation() {
   }
   function showPopup(heading, build) {
     closePopup();
+    popupOpener = document.activeElement;
     popup = node('dialog', null, 'mr-q-popup');
     const current = popup;
     const h = node('h3', heading); h.id = 'mrQuotationPopupTitle';
@@ -183,7 +204,10 @@ function initialiseQuotation() {
     current.append(h); build(current);
     current.append(button('Close', closePopup, true));
     current.addEventListener('cancel', event => { event.preventDefault(); closePopup(); });
+    current.addEventListener('click', event => { if (event.target === current) { const r = current.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closePopup(); } });
+    h.tabIndex = -1;
     document.body.append(current); current.showModal();
+    h.focus({ preventScroll: true }); current.scrollTop = 0;
   }
   function returnConsent() {
     if (movedConsent?.isConnected && movedConsent.parentNode === consentFooter) {
@@ -211,12 +235,13 @@ function initialiseQuotation() {
   }).observe(document.body, { childList: true, subtree: true });
   function designById(id) {
     const canonical = catalogue.designAliases?.[id] || id;
-    return catalogue.designs.find(d => d.id === canonical);
+    return catalogue.designs.find(d => d.id === canonical) || (staging && catalogue.reviewFixtures?.enabled && catalogue.reviewFixtures.stagingOnly ? catalogue.reviewFixtures.designs?.find(d => d.id === id && d.reviewOnly === true) : undefined);
   }
   function field(parent, label, type = 'text', value = '', options = {}) {
     const wrap = node('label', null, 'mr-q-field');
     const caption = node('span', label); wrap.append(caption);
     const input = node(type === 'textarea' ? 'textarea' : type === 'select' ? 'select' : 'input');
+    caption.id = 'mr-q-field-' + uid(); input.setAttribute('aria-labelledby', caption.id);
     if (input.tagName === 'INPUT') input.type = type;
     if (options.choices) options.choices.forEach(row => {
       const option = node('option', row.name); option.value = row.id; input.append(option);
@@ -249,24 +274,29 @@ function initialiseQuotation() {
   }
   function showErrors(el, messages) { el.replaceChildren(...messages.map(message => node('p', message))); el.scrollIntoView({ block: 'nearest' }); }
 
-  function showViewer(id) {
-    const design = designById(id);
-    if (!design) { setView('viewer', 'Design unavailable'); content.append(paragraph('Please select a published design or ask for design advice.')); return; }
-    setView('viewer', design.name);
-    const layout = node('div', null, 'mr-q-viewer');
+  function designPresentation(design, categoryId) {
+    const presentation = node('section', null, 'mr-q-design-presentation');
+    const category = catalogue.categories.find(c => c.id === categoryId && design.categoryIds.includes(c.id)) || catalogue.categories.find(c => design.categoryIds.includes(c.id));
+    if (category) presentation.append(paragraph(category.name));
+    presentation.append(node('h3', design.name));
     const frame = node('div', null, 'mr-q-photo-frame'), photo = node('img');
-    photo.draggable = false; frame.append(photo); layout.append(frame);
-    const details = node('div', null, 'mr-q-viewer-details');
+    photo.draggable = false; frame.append(photo); presentation.append(frame);
     const controls = node('div', null, 'mr-q-image-controls');
     const count = node('span'); count.setAttribute('aria-live', 'polite');
-    let index = 0, zoom = false, startX = null;
+    let index = Math.min(photoPositions.get(design.id) || 0, Math.max(0, design.images.length - 1)), zoom = false, startX = null;
     function paint() {
       const image = design.images[index];
       photo.src = image.src; photo.alt = image.alt || design.name;
+      if (image.srcset) photo.srcset = image.srcset;
+      else photo.removeAttribute('srcset');
+      photo.sizes = '(max-width: 600px) calc(100vw - 2rem), 430px';
       photo.width = image.width || 600; photo.height = image.height || 800;
       photo.style.objectPosition = image.position || 'center';
+      if (!design.reviewOnly) { photo.dataset.publicDesignId = design.id; photo.dataset.publicPhotoIndex = String(index); }
+      photoPositions.set(design.id, index);
       count.textContent = (index + 1) + ' of ' + design.images.length;
       zoom = false; frame.classList.remove('mr-q-zoomed'); zoomButton.setAttribute('aria-pressed', 'false'); zoomButton.textContent = 'Zoom image';
+      if (currentView === 'viewer' && frame.isConnected && !design.reviewOnly) safeView();
     }
     const previous = button('Previous image', () => { index = (index + design.images.length - 1) % design.images.length; paint(); }, true);
     const next = button('Next image', () => { index = (index + 1) % design.images.length; paint(); }, true);
@@ -283,82 +313,168 @@ function initialiseQuotation() {
       }
       startX = null;
     });
-    frame.tabIndex = 0;
+    frame.addEventListener('pointercancel', () => { startX = null; });
+    frame.tabIndex = 0; frame.setAttribute('aria-label', 'Design photographs. Use left and right arrow keys to change angle.');
     frame.addEventListener('keydown', event => {
       if (design.images.length > 1 && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
         event.preventDefault(); index = (index + (event.key === 'ArrowLeft' ? -1 : 1) + design.images.length) % design.images.length; paint();
       }
     });
-    details.append(controls, zoomButton, paragraph(design.description), paragraph(design.workmanshipLabel), paragraph(design.availability), button('Request This Design', () => showConfiguration('garment', id)));
-    details.append(paragraph('Viewing this reference does not add it to your quotation.'));
-    layout.append(details); content.append(layout);
+    presentation.append(controls, zoomButton, paragraph(design.description));
+    const styles = design.styleTags?.map(s => s.name) || design.styles?.map(id => category?.styles?.find(s => s.id === id || s.id.endsWith('-' + id))?.name || id.replaceAll('-', ' '));
+    if (styles?.length) presentation.append(paragraph('Style: ' + styles.join(', ')));
+    const price = design.pricing;
+    presentation.append(paragraph(price?.status === 'approved-publication' && price.currency === 'RWF' && Number.isFinite(price.startingPrice) && price.startingPrice > 0 ? 'Starting from ' + money(price.startingPrice) + '. Your selected configuration requires its own quotation.' : 'Starting price: individual quotation required.'));
+    presentation.append(paragraph(design.workmanshipLabel), paragraph(design.availability));
+    if (design.reviewOnly) presentation.append(paragraph('Protected staging illustration for visual review. This is not an approved design, capability or commercial selection.'));
     if (design.images.length) paint(); else { photo.remove(); frame.append(paragraph('Ask us about this design.')); controls.hidden = true; zoomButton.hidden = true; }
-    supportEvent('design_view', { service: 'custom-tailoring' });
+    return presentation;
+  }
+  function showViewer(id, categoryId) {
+    const design = designById(id);
+    if (!design) { setView('viewer', 'Design unavailable'); content.append(paragraph('Please select a published design or ask for design advice.')); return; }
+    setView('viewer', design.name);
+    content.append(designPresentation(design, categoryId), button('Request This Design', () => showConfiguration('garment', id, categoryId)), paragraph('Viewing this reference does not add it to your quotation.'));
+    if (!design.reviewOnly) {
+      supportEvent('design_view', { service: 'custom-tailoring', publicDesignId: design.id });
+      supportEvent('photo_open', { service: 'custom-tailoring', publicDesignId: design.id, publicPhotoIndex: photoPositions.get(design.id) || 0 });
+      safeView();
+    }
   }
 
-  function showConfiguration(kind, designId, categoryId, existing, index = -1) {
+  function quantityField(parent, value, label, onChange) {
+    const controls = node('div', null, 'mr-q-quantity-controls');
+    const input = field(controls, label || 'Quantity', 'number', value, { min: 1, max: 9999, required: true });
+    const minus = button('−', () => adjust(-1), true), plus = button('+', () => adjust(1), true);
+    minus.setAttribute('aria-label', 'Decrease quantity'); plus.setAttribute('aria-label', 'Increase quantity');
+    controls.prepend(minus); controls.append(plus); parent.append(controls);
+    function sync() { minus.disabled = Number(input.value) <= 1; plus.disabled = Number(input.value) >= 9999; onChange?.(); }
+    function adjust(delta) { input.value = String(Math.max(1, Math.min(9999, (Number(input.value) || 1) + delta))); input.dispatchEvent(new Event('input', { bubbles: true })); sync(); }
+    input.addEventListener('input', sync); sync();
+    return input;
+  }
+  function priceDetails(parent, item, quote, heading = 'Item estimate') {
+    const box = node('section', null, 'mr-q-item-price'); box.append(node('h3', heading));
+    box.append(paragraph('Quantity: ' + item.quantity));
+    if (quote?.knownSubtotal > 0) {
+      box.append(paragraph('Known unit amount: ' + money(quote.knownSubtotal / item.quantity)), paragraph('Known subtotal: ' + money(quote.knownSubtotal)));
+    } else box.append(paragraph('Unit price: individual quotation required.'), paragraph('Item subtotal: individual quotation required.'));
+    box.append(paragraph(quote?.discount > 0 ? 'Staging quantity discount: ' + money(quote.discount) + ' (' + Math.round(quote.discount / quote.knownSubtotal * 100) + '%).' : 'Quantity discount: none currently applied.'));
+    if (quote?.knownSubtotal > 0 && quote.discount > 0) box.append(paragraph('Known subtotal after discount: ' + money(quote.knownSubtotal - quote.discount)));
+    box.append(paragraph(quote?.amount !== null && quote?.amount !== undefined && catalogue.rules?.taxTreatment === 'confirmed-included' ? 'Status: estimated — final acceptance requires confirmation.' : 'Status: individual quotation required. Unknown charges are not zero.'));
+    const unknowns = [...(quote?.unknowns || [])];
+    if (catalogue.rules?.taxTreatment !== 'confirmed-included') unknowns.push('Tax treatment and the complete payable amount require confirmation.');
+    if (unknowns.length) { const list = node('ul'); [...new Set(unknowns)].forEach(text => list.append(node('li', text))); box.append(list); }
+    parent.append(box); return box;
+  }
+  function showConfiguration(kind, designId, categoryId, existing, index = -1, preset = {}) {
     if (!['garment', 'alterations', 'garment-care', 'onsite'].includes(kind)) kind = 'garment';
     editIndex = index;
     const design = designById(designId || existing?.designId);
     const item = existing ? structuredClone(existing) : {
       id: uid(), kind, quantity: 1, options: { priority: 'standard', workCodes: [], careCodes: [], checkFix: false, washing: false, delivery: false },
-      ...(kind === 'garment' ? { categoryId: categoryId || design?.categoryIds[0] || catalogue.categories[0]?.id, designSource: design ? 'catalogue' : 'advice', ...(design ? { designId: design.id } : {}), fabric: { choice: 'advice' } } : {}),
-      ...(['alterations', 'garment-care'].includes(kind) ? { categoryId: 'suit' } : {}),
+      ...(kind === 'garment' ? { categoryId: categoryId && (!design || design.categoryIds.includes(categoryId)) ? categoryId : design?.categoryIds[0] || catalogue.categories[0]?.id, designSource: design ? 'catalogue' : 'advice', ...(design ? { designId: design.id } : {}), fabric: { choice: 'advice' } } : {}),
+      ...(['alterations', 'garment-care'].includes(kind) ? { categoryId: 'suit', serviceFabric: { choice: 'unknown' } } : {}),
       ...(kind === 'onsite' ? { appointment: { purpose: 'independent', region: 'kigali', duration: 1, activities: catalogue.onsite.activities.map(a => a.id) } } : {})
     };
-    const serviceName = kind === 'garment' ? 'Configure Your Garment' : catalogue.services.find(s => s.id === kind)?.name || 'On-site Service';
-    setView('configuration', serviceName);
+    if (!existing && ['alterations', 'garment-care'].includes(kind)) {
+      const service = catalogue.services.find(s => s.id === kind);
+      if (service.workOptions.some(row => row.id === preset.workCode)) item.options.workCodes = [preset.workCode];
+      if (service.careOptions.some(row => row.id === preset.careCode)) item.options.careCodes = [preset.careCode];
+      if (typeof preset.assessmentNote === 'string' && preset.assessmentNote.length <= 200 && !/[\u0000-\u001f\u007f]/.test(preset.assessmentNote)) item.requirements = preset.assessmentNote;
+    }
+    setView('configuration', kind === 'garment' ? 'Configure Your Garment' : catalogue.services.find(s => s.id === kind)?.name || 'On-site Service');
+    const layout = node('div', null, kind === 'garment' ? 'mr-q-configuration-layout' : '');
+    const media = node('aside', null, 'mr-q-configuration-media');
+    if (kind === 'garment') layout.append(media);
     const form = privateArea(node('form', null, 'mr-q-form')); form.noValidate = true;
-    const error = errorsAt(form), controls = node('div', null, 'mr-q-grid');
-    form.append(controls);
-    let readMain;
-    if (kind === 'garment') readMain = garmentFields(controls, item);
+    const error = errorsAt(form), controls = node('div', null, 'mr-q-grid'); form.append(controls);
+    let readMain, quantity, priority, delivery, requirements, live, save, variant;
+    function showSelectedDesign(selected, selectedCategory) {
+      media.replaceChildren(); media.hidden = !selected; layout.classList.toggle('mr-q-no-design', !selected);
+      if (selected) media.append(designPresentation(selected, selectedCategory));
+    }
+    if (kind === 'garment') readMain = garmentFields(controls, item, showSelectedDesign);
     else if (kind === 'onsite') readMain = onsiteFields(controls, item);
     else readMain = serviceFields(controls, item);
-    let quantity;
-    if (kind !== 'onsite') quantity = field(controls, 'Quantity', 'number', item.quantity, { min: 1, max: 9999, required: true });
-    const priority = kind !== 'onsite' ? field(controls, 'Service priority', 'select', item.options?.priority || 'standard', { choices: [{ id: 'standard', name: 'Standard — completion subject to confirmation' }, { id: 'express', name: 'Express — feasibility and quotation required' }] }) : null;
-    if (['alterations', 'garment-care'].includes(kind)) {
-      const expressNotice = paragraph(expressAssessmentNotice); expressNotice.classList.add('mr-q-full');
-      const syncPriorityNotice = () => { expressNotice.hidden = priority.value !== 'express'; };
-      priority.addEventListener('change', syncPriorityNotice); syncPriorityNotice(); controls.append(expressNotice);
+    if (kind !== 'onsite') quantity = quantityField(controls, item.quantity);
+    priority = kind !== 'onsite' ? field(controls, 'Service priority', 'select', item.options?.priority || 'standard', { choices: [{ id: 'standard', name: 'Standard — completion subject to confirmation' }, { id: 'express', name: 'Express — feasibility and quotation required' }] }) : null;
+    if (kind !== 'onsite') {
+      const notice = paragraph(expressAssessmentNotice); notice.classList.add('mr-q-full');
+      const sync = () => { notice.hidden = priority.value !== 'express'; };
+      priority.addEventListener('change', sync); sync(); controls.append(notice);
     }
-    const delivery = kind !== 'onsite' ? check(controls, 'Request delivery / collection assessment', item.options?.delivery) : null;
-    const requirements = field(form, ['alterations', 'garment-care'].includes(kind) ? 'Garment condition, affected areas and desired result' : 'Additional requirements (optional)', 'textarea', item.requirements || '', { maxLength: 4000 });
+    delivery = kind !== 'onsite' ? check(controls, 'Request delivery / collection assessment', item.options?.delivery) : null;
+    requirements = field(form, ['alterations', 'garment-care'].includes(kind) ? 'Garment condition, affected areas and desired result' : 'Additional requirements (optional)', 'textarea', item.requirements || '', { maxLength: 4000 });
+    live = node('div', null, 'mr-q-live-price'); live.setAttribute('aria-live', 'polite'); form.append(live);
+    function draft() {
+      const result = readMain();
+      const value = { ...item, ...result, quantity: quantity ? Number(quantity.value) : 1, requirements: requirements.value.trim(), options: { ...item.options, ...result.options, ...(priority ? { priority: priority.value } : {}), ...(delivery ? { delivery: delivery.checked } : {}) } };
+      if (value.designSource !== 'catalogue') delete value.designId;
+      if (kind === 'garment' && catalogue.categories.find(c => c.id === value.categoryId)?.garment !== 'outfit') delete value.components;
+      return value;
+    }
+    function updatePrice() {
+      if (!live) return;
+      live.replaceChildren();
+      const value = draft(), selected = designById(value.designId);
+      if (save) save.disabled = selected?.reviewOnly === true;
+      if (variant) variant.disabled = selected?.reviewOnly === true;
+      if (selected?.reviewOnly) { live.append(paragraph('Protected staging illustration. Commercial pricing and quotation submission are unavailable for this review design.')); return; }
+      const validation = engine.validateConfiguration(value, catalogue, { submission: false });
+      if (!validation.valid) { live.append(paragraph('Complete valid selections to review this item estimate. Unknown prices and extras require individual quotation.')); return; }
+      const combined = items.filter((_, i) => i !== index).concat(validation.value);
+      const summary = engine.summarizeQuotation(combined, catalogue, { staging });
+      priceDetails(live, validation.value, summary.itemQuotes.find(q => q.id === validation.value.id), 'Live item estimate');
+      if (summary.journey === 'group') live.append(paragraph('This selection requires special group assessment. All garment quantities are retained; ordinary quantity discounts do not apply.'));
+    }
+    form.addEventListener('input', updatePrice); form.addEventListener('change', updatePrice);
     form.append(paragraph('Availability, suitability, charges and completion are confirmed after review. No work or payment is authorized by adding an item.'));
     const actions = node('div', null, 'mr-q-actions');
-    const save = button(index >= 0 ? 'Save Changes to My Quotation' : 'Add to My Quotation', () => form.requestSubmit());
-    actions.append(save, button('My Quotation', showBasket, true)); form.append(actions);
-    form.addEventListener('submit', event => {
-      event.preventDefault();
+    save = button(index >= 0 ? 'Save Changes to My Quotation' : 'Add to My Quotation', () => form.requestSubmit());
+    save.setAttribute('aria-description', 'Save this configuration and return to your previous browsing position.');
+    actions.append(save);
+    if (kind === 'garment') { variant = button('Add Another Colour or Fabric', () => saveConfiguration(true), true); actions.append(variant); }
+    actions.append(button('My Quotation', showBasket, true)); form.append(actions);
+    function saveConfiguration(another = false) {
       if (!form.reportValidity()) return;
-      const result = readMain();
-      const draft = { ...item, ...result, quantity: quantity ? Number(quantity.value) : 1, requirements: requirements.value.trim(), options: { ...item.options, ...result.options, ...(priority ? { priority: priority.value } : {}), ...(delivery ? { delivery: delivery.checked } : {}) } };
-      if (draft.designSource !== 'catalogue') delete draft.designId;
-      const validation = engine.validateConfiguration(draft, catalogue, { submission: false });
+      const value = draft();
+      if (designById(value.designId)?.reviewOnly) { showErrors(error, ['This illustration is for protected visual review only. Choose an approved published design or request design advice for a quotation.']); return; }
+      const validation = engine.validateConfiguration(value, catalogue, { submission: false });
       if (!validation.valid) { showErrors(error, validation.errors); return; }
       if (index < 0 && items.length >= 50) { showErrors(error, ['This quotation already contains 50 items. Update existing quantities or contact us for a larger quotation.']); return; }
       if (index >= 0) items[index] = validation.value; else items.push(validation.value);
-      persist(); closeDialog(); announce(index >= 0 ? 'Your quotation item was updated.' : 'Added to My Quotation. Continue browsing or open your quotation.');
+      persist();
+      if (another) { showConfiguration(kind, validation.value.designId, validation.value.categoryId, { ...validation.value, id: uid(), quantity: 1 }, -1); announce('Configuration saved. Choose the next colour or fabric; each variation stays in My Quotation.'); }
+      else { closeDialog(); announce(index >= 0 ? 'Your quotation item was updated.' : 'Added to My Quotation. Continue browsing or open your quotation.'); }
       if (index < 0 && validation.value.kind === 'garment') {
-        supportEvent('design_selection', { service: 'custom-tailoring' });
+        supportEvent('design_selection', { service: 'custom-tailoring', publicAction: 'quotation_addition' });
         supportEvent('fabric_selection', { service: 'custom-tailoring', fabricPreference: validation.value.fabric.choice === 'select' ? 'choose' : validation.value.fabric.choice });
       }
-    });
-    content.append(form);
+      if (index < 0 && validation.value.kind !== 'garment') supportEvent('request_step_completed', { service: validation.value.kind === 'onsite' ? 'mobile-fitting' : validation.value.kind, step: 1, publicAction: 'quotation_addition' });
+    }
+    form.addEventListener('submit', event => { event.preventDefault(); saveConfiguration(); });
+    layout.append(form); content.append(layout); updatePrice();
+    supportEvent('request_started', { service: kind === 'garment' ? 'custom-tailoring' : kind === 'onsite' ? 'mobile-fitting' : kind, publicAction: kind === 'onsite' ? 'appointment_configuration' : 'configuration_open' });
   }
 
-  function garmentFields(parent, item) {
-    const category = field(parent, 'Clothing category', 'select', item.categoryId, { choices: catalogue.categories, required: true });
+  function garmentFields(parent, item, onDesignChange) {
+    const designControls = node('div', null, 'mr-q-design-choices mr-q-grid mr-q-full'); parent.append(designControls);
+    const category = field(designControls, 'Clothing category', 'select', item.categoryId, { choices: catalogue.categories, required: true });
     const groupOrder = check(parent, 'This is an organization or group order requiring special assessment', item.options?.groupOrder || item.categoryId === 'uniforms-group-orders');
-    const source = field(parent, 'Design source', 'select', item.designSource, { choices: [{ id: 'catalogue', name: 'Choose a website design reference' }, { id: 'customer', name: 'I have my own design' }, { id: 'advice', name: 'I would like design advice' }] });
-    const designWrap = node('div', null, 'mr-q-full'); parent.append(designWrap);
+    const source = field(designControls, 'Design source', 'select', item.designSource, { choices: [{ id: 'catalogue', name: 'Choose a website design reference' }, { id: 'customer', name: 'I have my own design' }, { id: 'advice', name: 'I would like design advice' }] });
+    const designWrap = node('div', null, 'mr-q-full'); designControls.append(designWrap);
     const design = field(designWrap, 'Design reference', 'select', item.designId, { choices: [] });
     const preview = node('div', null, 'mr-q-selection-preview'); designWrap.append(preview);
+    if (item.designSource === 'catalogue' && designById(item.designId)) {
+      designControls.hidden = true;
+      const change = button('Change Design', () => { designControls.hidden = !designControls.hidden; change.setAttribute('aria-expanded', String(!designControls.hidden)); if (!designControls.hidden) category.focus(); }, true);
+      change.setAttribute('aria-expanded', 'false'); parent.prepend(change);
+    }
     const customerNote = paragraph('Describe your design below. No photograph or upload is required; reference images can be discussed manually with the team.'); parent.append(customerNote);
     function fillDesigns() {
       const selected = design.value || item.designId;
-      const choices = catalogue.designs.filter(d => d.categoryIds.includes(category.value));
+      const choices = [...catalogue.designs, ...(staging && catalogue.reviewFixtures?.enabled && catalogue.reviewFixtures.stagingOnly ? catalogue.reviewFixtures.designs || [] : [])].filter(d => d.categoryIds.includes(category.value));
       design.replaceChildren(...choices.map(d => { const o = node('option', d.name); o.value = d.id; return o; }));
       if (choices.some(d => d.id === selected)) design.value = selected;
       if (!choices.length && source.value === 'catalogue') source.value = 'advice';
@@ -368,59 +484,168 @@ function initialiseQuotation() {
       designWrap.hidden = source.value !== 'catalogue'; design.required = source.value === 'catalogue';
       customerNote.hidden = source.value !== 'customer'; preview.replaceChildren();
       const d = designById(design.value);
+      onDesignChange?.(source.value === 'catalogue' ? d : null, category.value);
       if (source.value === 'catalogue' && d?.images[0]) {
         const img = node('img'); img.src = d.images[0].thumb || d.images[0].src; img.alt = d.images[0].alt || d.name; img.width = 90; img.height = 110;
         preview.append(img, paragraph(d.name));
       }
     }
     category.addEventListener('change', fillDesigns); source.addEventListener('change', syncDesign); design.addEventListener('change', syncDesign); fillDesigns();
-    const fabricArea = group(parent, 'Fabric preference'); fabricArea.classList.add('mr-q-full');
-    const fabricChoice = field(fabricArea, 'How would you like to choose fabric?', 'select', item.fabric?.choice || 'advice', { choices: [{ id: 'select', name: 'Choose a catalogue preference' }, { id: 'advice', name: 'I would like fabric advice' }, { id: 'own', name: 'I will provide fabric for assessment' }] });
-    const selections = node('div', null, 'mr-q-grid'); fabricArea.append(selections);
-    const fabrics = catalogue.fabrics.filter(f => f.selectable === true);
-    const fabric = field(selections, 'Fabric reference', 'select', item.fabric?.id || '', { choices: [{ id: '', name: 'Choose a fabric reference' }, ...fabrics.map(f => ({ id: f.id, name: f.name + (f.collectionName ? ' — ' + f.collectionName : '') }))] });
-    function filterFabrics() {
-      const chosen = fabric.value;
-      const available = fabrics.filter(f => !f.suitableCategories?.length || f.suitableCategories.includes(category.value));
-      fabric.replaceChildren(...[{ id: '', name: 'Choose a fabric reference' }, ...available.map(f => ({ id: f.id, name: f.name + (f.collectionName ? ' — ' + f.collectionName : '') }))].map(row => { const option = node('option', row.name); option.value = row.id; return option; }));
-      if (available.some(f => f.id === chosen)) fabric.value = chosen;
-      if (category.value === 'uniforms-group-orders') groupOrder.checked = true;
+    const readFabric = fabricFields(parent, item, category);
+    const readCustomization = customizationControls(parent, category, item.customization);
+    const components = group(parent, 'Complete Outfit components'); components.classList.add('mr-q-full');
+    components.append(paragraph('List the clothing components, fabric and colour preferences for each outfit. Quantities describe your request only. The team must confirm component specifications, billable garment count and each component quotation; automatic manufacturing discounts are held during this assessment. Photographs are references, never extra billable garments.'));
+    const readComponents = outfitComponentFields(components, item.components || []);
+    function syncComponents() { components.hidden = catalogue.categories.find(c => c.id === category.value)?.garment !== 'outfit'; readComponents.setEnabled(!components.hidden); }
+    category.addEventListener('change', syncComponents); syncComponents();
+    return () => ({ categoryId: category.value, designSource: source.value, ...(source.value === 'catalogue' ? { designId: design.value } : {}), options: { groupOrder: groupOrder.checked }, fabric: readFabric(), customization: readCustomization(), ...(components.hidden ? {} : { components: readComponents() }) });
+  }
+
+  function customizationControls(parent, category, initial = {}) {
+    const area = group(parent, 'Customization preferences — for staff assessment'); area.classList.add('mr-q-full');
+    const note = paragraph('These are customer preferences. The team must assess the design, fabric, suitability, availability and individual quotation; a listed preference does not guarantee that option. Choose Discuss with the team to leave a preference open.');
+    const controls = node('div', null, 'mr-q-grid'), selections = new Map();
+    let selectedCategory = category.value, inputs = [];
+    selections.set(selectedCategory, initial || {});
+    function read() { return Object.fromEntries(inputs.filter(row => row.input.value).map(row => [row.id, row.input.value])); }
+    function paint() {
+      const fields = engine.customizationFields(category.value, catalogue), saved = selections.get(category.value) || {};
+      area.hidden = !fields.length; controls.replaceChildren(); inputs = [];
+      fields.forEach(row => inputs.push({ id: row.id, input: field(controls, row.name, 'select', saved[row.id] || '', { choices: [{ id: '', name: 'Discuss with the team' }, ...row.choices] }) }));
     }
-    category.addEventListener('change', filterFabrics); filterFabrics();
+    category.addEventListener('change', () => { selections.set(selectedCategory, read()); selectedCategory = category.value; paint(); });
+    area.append(note, controls); paint(); return read;
+  }
+
+  function outfitComponentFields(parent, initial) {
+    const list = node('div', null, 'mr-q-component-list'), rows = [];
+    let enabled = true;
+    const choices = catalogue.categories.filter(c => ['suit', 'shirt', 'trousers', 'jacket'].includes(c.garment));
+    const add = button('Add Outfit Component', () => appendComponent(), true);
+    parent.append(list, add);
+    function changed() { add.disabled = !enabled || rows.length >= 12; parent.dispatchEvent(new Event('change', { bubbles: true })); }
+    function appendComponent(value = {}) {
+      if (rows.length >= 12) return;
+      const area = group(list, 'Outfit component'), controls = node('div', null, 'mr-q-grid'); area.append(controls);
+      const category = field(controls, 'Component clothing category', 'select', value.categoryId || '', { choices: [{ id: '', name: 'Choose a component category' }, ...choices], required: true });
+      const quantity = field(controls, 'Requested component units per outfit — for assessment', 'number', value.quantity || 1, { min: 1, max: 9999, required: true });
+      const fabric = fabricFields(controls, value, category), customization = customizationControls(controls, category, value.customization);
+      const requirements = field(area, 'Component design and requirements (optional)', 'textarea', value.requirements || '', { maxLength: 1000 });
+      const row = { read: () => ({ categoryId: category.value, quantity: Number(quantity.value), fabric: fabric(), customization: customization(), ...(requirements.value.trim() ? { requirements: requirements.value.trim() } : {}) }) };
+      rows.push(row);
+      area.append(button('Remove Component', () => { rows.splice(rows.indexOf(row), 1); area.remove(); changed(); }, true));
+      changed();
+    }
+    initial.slice(0, 12).forEach(appendComponent); add.disabled = rows.length >= 12;
+    const read = () => rows.map(row => row.read());
+    read.setEnabled = value => { enabled = value; list.querySelectorAll('input,select,textarea,button').forEach(control => { control.disabled = !enabled; }); add.disabled = !enabled || rows.length >= 12; };
+    return read;
+  }
+  function fabricInformation(row) {
+    supportEvent('fabric_information_open', { service: 'custom-tailoring' });
+    showPopup(row?.name || 'Fabric Guide', box => {
+      if (row) {
+        box.append(paragraph(row.description || 'Confirm this fabric reference with the team.'));
+        const images = row.images?.length ? row.images : row.image ? [row.image] : [];
+        if (images.length) {
+          const photos = node('div', null, 'mr-q-fabric-photos');
+          images.forEach(value => { const source = typeof value === 'string' ? { src: value } : value; if (typeof source?.src !== 'string' || !source.src.startsWith('/')) return; const image = node('img'); image.src = source.src; image.alt = source.alt || row.name + ' reference image'; image.width = source.width || 300; image.height = source.height || 200; image.loading = 'lazy'; photos.append(image); });
+          box.append(photos);
+        }
+        if (row.collectionName) box.append(paragraph('Reference collection: ' + row.collectionName));
+        if (typeof row.collectionInformation === 'string' && row.collectionInformation) box.append(paragraph(row.collectionInformation));
+        for (const [key, label] of [['family', 'Fabric family'], ['composition', 'Composition'], ['construction', 'Construction'], ['appearance', 'Appearance'], ['commercialTier', 'Commercial tier']]) {
+          if (typeof row[key] === 'string' && row[key] && row[key] !== 'unverified') box.append(paragraph(label + ': ' + row[key]));
+        }
+        if (row.legacyTier !== null && row.legacyTier !== undefined) box.append(paragraph('Legacy reference tier: ' + row.legacyTier + '. This does not establish a Standard or Top Tier mapping.'));
+        const categories = row.suitableCategories?.map(id => catalogue.categories.find(c => c.id === id)?.name).filter(Boolean);
+        if (categories?.length) box.append(paragraph('Recorded category suitability: ' + categories.join(', ')));
+        if (row.availability) box.append(paragraph('Availability: ' + row.availability));
+        const colours = row.colourIds?.map(id => catalogue.colours.find(c => c.id === id)?.name).filter(Boolean);
+        if (colours?.length) box.append(paragraph('Recorded colour references: ' + colours.join(', ')));
+        if (typeof row.colourStatus === 'string' && row.colourStatus) box.append(paragraph('Colour status: ' + row.colourStatus));
+        if (row.swatches?.length) {
+          const swatches = node('div', null, 'mr-q-colour-swatches');
+          row.swatches.forEach(value => { if (!value || typeof value.name !== 'string') return; const swatch = node('span', value.name, 'mr-q-swatch'); if (/^#[0-9a-f]{6}$/i.test(value.hex || '')) { const sample = node('span', null, 'mr-q-swatch-sample'); sample.style.backgroundColor = value.hex; sample.setAttribute('aria-hidden', 'true'); swatch.prepend(sample); } const source = typeof value.image === 'string' ? { src: value.image } : value.image; if (source?.src?.startsWith('/')) { const image = node('img'); image.src = source.src; image.alt = source.alt || ''; image.width = 40; image.height = 40; swatch.prepend(image); } swatches.append(swatch); });
+          box.append(swatches);
+        }
+        const price = row.pricing;
+        if (price?.approvalStatus === 'approved' && typeof price.approvalReference === 'string' && price.approvalReference.trim() && price.currency === 'RWF' && Number.isFinite(price.amount) && price.amount > 0 && typeof price.unitLabel === 'string' && price.unitLabel.trim()) box.append(paragraph('Recorded fabric reference price: ' + money(price.amount) + ' ' + price.unitLabel + '. Your garment configuration and final payable amount require confirmation.'));
+        else box.append(paragraph('Fabric price: individual quotation required.'));
+      }
+      box.append(node('h3', 'From the shared Fabric Guide'));
+      Object.values(catalogue.fabricSummaries || {}).forEach(text => { if (typeof text === 'string') box.append(paragraph(text)); });
+      box.append(paragraph('A preference does not confirm composition, colour stock, commercial tier, suitability or availability. The team will confirm the actual fabric and quotation.'));
+    });
+  }
+  function fabricFields(parent, item, category) {
+    const area = group(parent, 'Fabric preference'); area.classList.add('mr-q-full');
+    const choice = field(area, 'How would you like to choose fabric?', 'select', item.fabric?.choice || 'advice', { choices: [{ id: 'select', name: 'Choose a catalogue preference' }, { id: 'advice', name: 'I would like fabric advice' }, { id: 'own', name: 'I will provide fabric for assessment' }] });
+    const selections = node('div', null, 'mr-q-grid'); area.append(selections);
+    const fabrics = catalogue.fabrics.filter(f => f.selectable === true);
+    const fabric = field(selections, 'Fabric reference', 'select', item.fabric?.id || '', { choices: [{ id: '', name: 'Choose a fabric reference' }, ...fabrics] });
+    const browse = node('details', null, 'mr-q-full'); browse.append(node('summary', 'Browse fabric references'));
+    const cards = node('div', null, 'mr-q-fabric-cards'); browse.append(cards); selections.append(browse);
     const colour = field(selections, 'Illustrative colour preference (optional)', 'select', item.fabric?.colourId || '', { choices: [{ id: '', name: 'Discuss colours with the team' }, ...catalogue.colours] });
     const pattern = field(selections, 'Appearance preference (optional)', 'select', item.fabric?.patternId || '', { choices: [{ id: '', name: 'Discuss appearance with the team' }, ...catalogue.patterns] });
-    selections.append(button('About This Fabric', () => {
-      const row = fabrics.find(f => f.id === fabric.value);
-      showPopup(row?.name || 'About Fabric Preferences', box => {
-        box.append(paragraph(row?.description || 'Choose a fabric reference to read its source information.'), paragraph('A preference does not confirm composition, colour stock, commercial tier, suitability or availability. The team will confirm the actual fabric and quotation.'));
-        if (row?.collectionName) box.append(paragraph('Reference collection: ' + row.collectionName));
-        if (typeof row?.collectionInformation === 'string' && row.collectionInformation) box.append(paragraph(row.collectionInformation));
-        for (const [key, label] of [['family', 'Fabric family'], ['composition', 'Composition'], ['construction', 'Construction'], ['appearance', 'Appearance'], ['commercialTier', 'Commercial tier']]) {
-          if (typeof row?.[key] === 'string' && row[key] && row[key] !== 'unverified') box.append(paragraph(label + ': ' + row[key]));
-        }
-        if (row?.legacyTier !== null && row?.legacyTier !== undefined) box.append(paragraph('Legacy reference tier: ' + row.legacyTier + '. This does not establish a Standard or Top Tier mapping.'));
-        const categories = row?.suitableCategories?.map(id => catalogue.categories.find(c => c.id === id)?.name).filter(Boolean);
-        if (categories?.length) box.append(paragraph('Recorded category suitability: ' + categories.join(', ')));
-        if (!row?.composition || !row?.commercialTier || !categories?.length) box.append(paragraph('Composition, commercial tier and suitability require confirmation wherever the source record does not establish them.'));
-        if (row?.availability) box.append(paragraph('Availability: ' + row.availability));
-      });
-    }, true));
-    const fabricNote = paragraph('Fabric references and colours express preferences. Patterned & Special fabrics require availability, sourcing and individual quotation; appearance does not determine material or commercial tier.'); fabricArea.append(fabricNote);
-    function syncFabric() { selections.hidden = fabricChoice.value !== 'select'; fabric.required = fabricChoice.value === 'select'; }
-    fabricChoice.addEventListener('change', syncFabric); syncFabric();
-    return () => ({ categoryId: category.value, designSource: source.value, ...(source.value === 'catalogue' ? { designId: design.value } : {}), options: { groupOrder: groupOrder.checked }, fabric: { choice: fabricChoice.value, ...(fabricChoice.value === 'select' ? { id: fabric.value, ...(pattern.value ? { patternId: pattern.value } : {}), ...(colour.value ? { colourId: colour.value } : {}) } : {}) } });
+    const swatches = node('div', null, 'mr-q-colour-swatches mr-q-full'); swatches.setAttribute('aria-label', 'Illustrative colour preferences'); selections.append(swatches);
+    selections.append(button('About This Fabric', () => fabricInformation(fabrics.find(f => f.id === fabric.value)), true));
+    area.append(button('Fabric Guide', () => fabricInformation(), true));
+    area.append(paragraph('Fabric references and screen colours express preferences. Actual shade, material and suitability need confirmation. Patterned & Special requires availability, sourcing and individual quotation; appearance does not determine material or commercial tier.'));
+    function syncSelected() {
+      cards.querySelectorAll('button[data-fabric-id]').forEach(card => card.setAttribute('aria-pressed', String(card.dataset.fabricId === fabric.value)));
+      const row = fabrics.find(f => f.id === fabric.value), selected = colour.value;
+      const available = catalogue.colours.filter(c => !row?.colourIds?.length || row.colourIds.includes(c.id));
+      colour.replaceChildren(...[{ id: '', name: 'Discuss colours with the team' }, ...available].map(c => { const o = node('option', c.name); o.value = c.id; return o; }));
+      if (available.some(c => c.id === selected)) colour.value = selected;
+      swatches.replaceChildren(...available.filter(c => /^#[0-9a-f]{6}$/i.test(c.hex || '')).map(c => {
+        const swatch = button(c.name, () => { colour.value = c.id; colour.dispatchEvent(new Event('change', { bubbles: true })); }, true);
+        swatch.classList.add('mr-q-swatch'); swatch.setAttribute('aria-pressed', String(colour.value === c.id)); swatch.dataset.colourId = c.id;
+        const sample = node('span', null, 'mr-q-swatch-sample'); sample.style.backgroundColor = c.hex; sample.setAttribute('aria-hidden', 'true'); swatch.prepend(sample); return swatch;
+      }));
+    }
+    function filterFabrics() {
+      const selected = fabric.value;
+      const available = fabrics.filter(f => !f.suitableCategories?.length || f.suitableCategories.includes(category.value));
+      fabric.replaceChildren(...[{ id: '', name: 'Choose a fabric reference' }, ...available.map(f => ({ id: f.id, name: f.name + (f.collectionName ? ' — ' + f.collectionName : '') }))].map(row => { const o = node('option', row.name); o.value = row.id; return o; }));
+      if (available.some(f => f.id === selected)) fabric.value = selected;
+      cards.replaceChildren(...available.map(row => {
+        const card = button('', () => { fabric.value = row.id; syncSelected(); fabric.dispatchEvent(new Event('change', { bubbles: true })); }, true);
+        card.classList.add('mr-q-fabric-card'); card.dataset.fabricId = row.id; card.setAttribute('aria-pressed', String(row.id === fabric.value));
+        const value = row.images?.[0] || row.image, image = typeof value === 'string' ? { src: value } : value;
+        if (image && typeof image.src === 'string' && image.src.startsWith('/')) { const img = node('img'); img.src = image.src; img.alt = image.alt || row.name + ' fabric reference'; img.loading = 'lazy'; img.width = image.width || 180; img.height = image.height || 120; card.append(img); }
+        card.append(node('strong', row.name), node('span', row.collectionName || 'Fabric reference'), node('span', 'Availability and quotation require confirmation.'));
+        const option = node('div', null, 'mr-q-fabric-option');
+        const information = button('Fabric Information', () => fabricInformation(row), true);
+        information.classList.add('mr-q-fabric-information'); information.dataset.fabricInformation = row.id;
+        information.setAttribute('aria-label', 'About ' + row.name + (row.collectionName ? ' — ' + row.collectionName : ''));
+        option.append(card, information); return option;
+      }));
+      syncSelected();
+    }
+    function syncChoice() { selections.hidden = choice.value !== 'select'; fabric.required = choice.value === 'select'; }
+    category.addEventListener('change', filterFabrics); fabric.addEventListener('change', syncSelected);
+    colour.addEventListener('change', () => swatches.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.colourId === colour.value))));
+    choice.addEventListener('change', syncChoice); filterFabrics(); syncChoice();
+    return () => ({ choice: choice.value, ...(choice.value === 'select' ? { id: fabric.value, ...(pattern.value ? { patternId: pattern.value } : {}), ...(colour.value ? { colourId: colour.value } : {}) } : {}) });
   }
 
   function serviceFields(parent, item) {
     const service = catalogue.services.find(s => s.id === item.kind);
     const garment = field(parent, 'Garment', 'select', item.categoryId, { choices: service.garments });
+    const fabricChoice = field(parent, 'Garment fabric / material', 'select', item.serviceFabric?.choice || 'unknown', { choices: [{ id: 'unknown', name: 'Not Sure — assess the material' }, { id: 'known', name: 'Choose a known fabric reference' }] });
+    const serviceFabric = field(parent, 'Known fabric reference', 'select', item.serviceFabric?.id || '', { choices: [{ id: '', name: 'Choose a reference' }, ...catalogue.fabrics, ...(catalogue.educationalFabrics || []).filter(row => !catalogue.fabrics.some(f => f.id === row.id))] });
+    const materialDescription = field(parent, 'Material description (optional)', 'textarea', item.serviceFabric?.description || '', { maxLength: 500 });
+    function syncServiceFabric() { serviceFabric.parentElement.hidden = fabricChoice.value !== 'known'; serviceFabric.required = fabricChoice.value === 'known'; materialDescription.parentElement.hidden = fabricChoice.value !== 'unknown'; }
+    fabricChoice.addEventListener('change', syncServiceFabric); syncServiceFabric();
+    parent.append(paragraph('Material names are assessment references. The care label and garment inspection determine suitable work; no treatment or charge is guaranteed.'));
     let work = () => [], care = () => [];
     if (item.kind === 'alterations') work = optionChecks(parent, 'Work to assess — select all that apply', service.workOptions, item.options?.workCodes);
     care = optionChecks(parent, item.kind === 'alterations' ? 'Optional care assessment' : 'Care requirements to assess', service.careOptions, item.options?.careCodes);
     const checkFix = check(parent, 'Request Check & Fix inspection and a repair quotation', item.options?.checkFix);
     parent.append(paragraph('Inspection does not authorize repairs. Suitability, work scope and any charge need your agreement before work.'));
     if (item.kind === 'garment-care') parent.append(paragraph('Other treatments are considered only after garment and fabric assessment. Unconfirmed treatments are not guaranteed services.'));
-    return () => ({ categoryId: garment.value, options: { workCodes: work(), careCodes: care(), checkFix: checkFix.checked } });
+    return () => ({ categoryId: garment.value, serviceFabric: fabricChoice.value === 'known' ? { choice: 'known', id: serviceFabric.value } : { choice: 'unknown', ...(materialDescription.value.trim() ? { description: materialDescription.value.trim() } : {}) }, options: { workCodes: work(), careCodes: care(), checkFix: checkFix.checked } });
   }
 
   function onsiteFields(parent, item) {
@@ -468,6 +693,8 @@ function initialiseQuotation() {
       parts.push(item.fabric?.choice === 'select' ? catalogue.fabrics.find(f => f.id === item.fabric.id)?.name || 'Fabric preference' : item.fabric?.choice === 'own' ? 'Customer fabric assessment' : 'Fabric advice');
       if (item.fabric?.colourId) parts.push(catalogue.colours.find(c => c.id === item.fabric.colourId)?.name);
       if (item.fabric?.patternId) parts.push(catalogue.patterns.find(p => p.id === item.fabric.patternId)?.name);
+      if (Object.keys(item.customization || {}).length) parts.push(customizationDescription(item.categoryId, item.customization));
+      if (catalogue.categories.find(c => c.id === item.categoryId)?.garment === 'outfit') parts.push('Manufactured count and component quotations require staff assessment');
     } else if (item.kind === 'onsite') {
       const a = item.appointment;
       parts.push((a.region === 'outside' ? 'Outside Kigali' : 'Within Kigali') + ', ' + a.duration + ' hour(s)');
@@ -478,10 +705,26 @@ function initialiseQuotation() {
       const options = [...service.workOptions, ...service.careOptions];
       [...(item.options?.workCodes || []), ...(item.options?.careCodes || [])].forEach(id => parts.push(options.find(o => o.id === id)?.name));
       if (item.options?.checkFix) parts.push('Check & Fix inspection only');
+      if (item.serviceFabric) parts.push(item.serviceFabric.choice === 'known' ? 'Material reference: ' + ([...catalogue.fabrics, ...(catalogue.educationalFabrics || [])].find(f => f.id === item.serviceFabric.id)?.name || 'Assessment reference') : 'Material: Not Sure — assessment requested' + (item.serviceFabric.description ? ' (' + item.serviceFabric.description + ')' : ''));
     }
     if (item.options?.delivery) parts.push('Delivery / collection assessment');
     if (item.kind !== 'onsite') parts.push(item.options?.priority === 'express' ? 'Express preference — feasibility and quotation required' : 'Standard preference');
     return parts.filter(Boolean).join(' · ');
+  }
+  function customizationDescription(categoryId, values) {
+    return engine.customizationFields(categoryId, catalogue).filter(row => values?.[row.id]).map(row => row.name + ': ' + row.choices.find(choice => choice.id === values[row.id])?.name).join('; ');
+  }
+  function componentDescriptions(item) {
+    return (item.components || []).map((component, index) => {
+      const category = catalogue.categories.find(c => c.id === component.categoryId), material = catalogue.fabrics.find(f => f.id === component.fabric?.id);
+      const details = ['Component ' + (index + 1) + ': ' + (category?.name || 'Clothing assessment'), 'requested units per outfit: ' + component.quantity, 'fabric: ' + (component.fabric?.choice === 'select' ? material?.name : component.fabric?.choice === 'own' ? 'customer fabric for assessment' : 'fabric advice')];
+      if (component.fabric?.colourId) details.push('colour preference: ' + catalogue.colours.find(c => c.id === component.fabric.colourId)?.name);
+      if (component.fabric?.patternId) details.push('pattern reference: ' + catalogue.patterns.find(p => p.id === component.fabric.patternId)?.name);
+      if (Object.keys(component.customization || {}).length) details.push(customizationDescription(component.categoryId, component.customization));
+      if (component.requirements) details.push('requirements: ' + component.requirements);
+      details.push('component quotation and billable garment count: staff assessment required');
+      return details.join(' · ');
+    });
   }
   function summaryPanel(parent) {
     const summary = engine.summarizeQuotation(items, catalogue, { staging });
@@ -489,6 +732,7 @@ function initialiseQuotation() {
     box.append(node('h3', summary.journey === 'group' ? 'Special group quotation' : 'Quotation overview'));
     if (summary.knownSubtotal > 0) box.append(paragraph('Known subtotal: ' + money(summary.knownSubtotal)));
     if (summary.discount > 0) box.append(paragraph('Staging quantity discount estimate: ' + money(summary.discount)));
+    if (summary.manufacturedCountRequiresAssessment) box.append(paragraph('Manufactured count requires staff assessment. Known non-outfit manufactured quantity: ' + summary.knownGarmentQuantity + '. Outfit component quantities do not establish billable garment pieces. Automatic manufacturing quantity discounts are held pending confirmation.'));
     box.append(paragraph(summary.amount !== null ? 'Estimated amount: ' + money(summary.amount) : 'Final amount: individual quotation required. Unknown charges are not zero.'));
     if (summary.unknowns?.length) {
       const details = node('details'); details.append(node('summary', 'What still needs confirmation'));
@@ -518,6 +762,7 @@ function initialiseQuotation() {
       content.append(paragraph('Your quotation is empty. Choose a garment, alteration, care assessment or on-site appointment.'));
       addAnother(content); safeView(); return;
     }
+    const pricing = engine.summarizeQuotation(items, catalogue, { staging });
     const list = privateArea(node('div', null, 'mr-q-item-list'));
     items.forEach((item, index) => {
       const card = node('article', null, 'mr-q-item');
@@ -550,6 +795,10 @@ function initialiseQuotation() {
           items[index] = result.value; persist(); showBasket();
         });
       }
+      if (item.requirements) details.append(paragraph('Requirements: ' + item.requirements));
+      componentDescriptions(item).forEach(text => details.append(paragraph(text)));
+      if (item.serviceFabric) details.append(paragraph(item.serviceFabric.choice === 'known' ? 'Material reference: ' + ([...catalogue.fabrics, ...(catalogue.educationalFabrics || [])].find(f => f.id === item.serviceFabric.id)?.name || 'Assessment reference') : 'Material: Not Sure — assessment requested' + (item.serviceFabric.description ? '. ' + item.serviceFabric.description : '')));
+      priceDetails(details, item, pricing.itemQuotes.find(q => q.id === item.id));
       const actions = node('div', null, 'mr-q-actions');
       actions.append(button('Edit', () => showConfiguration(item.kind, item.designId, item.categoryId, item, index), true), button('Remove', () => { items.splice(index, 1); persist(); showBasket(); announce('Item removed from My Quotation.'); }, true));
       if (item.kind === 'garment') actions.append(button('Add Another Colour or Fabric', () => {
@@ -581,6 +830,7 @@ function initialiseQuotation() {
       lines.push((i + 1) + '. ' + itemName(item) + ' × ' + item.quantity, itemDescription(item));
       if (item.designId) lines.push(new URL(designById(item.designId).route, 'https://mrsewingfashion.com').href);
       if (item.requirements) lines.push('Requirements: ' + item.requirements);
+      componentDescriptions(item).forEach(text => lines.push(text));
       if (item.kind === 'onsite') {
         const a = item.appointment;
         if (a.date || a.startTime) lines.push('Preferred: ' + (a.date || 'date to discuss') + ' ' + (a.startTime || '') + ' Africa/Kigali');
@@ -598,6 +848,8 @@ function initialiseQuotation() {
     if (groupDraft.requirements) lines.push('Group requirements: ' + groupDraft.requirements);
     const summary = engine.summarizeQuotation(items, catalogue, { staging });
     if (summary.knownSubtotal > 0) lines.push('Known subtotal for review: ' + money(summary.knownSubtotal));
+    if (summary.manufacturedCountRequiresAssessment) lines.push('Manufactured count requires staff assessment. Known non-outfit manufactured quantity: ' + summary.knownGarmentQuantity + '. Automatic manufacturing quantity discounts are held pending outfit counting and component pricing confirmation.');
+    if (items.some(item => item.kind !== 'onsite' && item.options?.priority === 'express')) lines.push(expressAssessmentNotice);
     lines.push('Final amount: individual quotation required; unknown charges are not zero.');
     lines.push('Please confirm scope, suitability, availability, tax, full quotation and applicable payment conditions. This is an enquiry, not a confirmed order or appointment.');
     return lines.join('\n');
@@ -634,6 +886,17 @@ function initialiseQuotation() {
     }); content.append(form);
   }
 
+  function markUncertain(reference) {
+    uncertainSubmission = { requestId: requestId || uid(), ...(typeof reference === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(reference) ? { reference } : {}) };
+    try { sessionStorage.setItem(submissionStateKey, JSON.stringify(uncertainSubmission)); } catch {}
+  }
+  function uncertainNotice(parent) {
+    const notice = node('section', null, 'mr-q-summary mr-q-submission-uncertain');
+    notice.setAttribute('role', 'status');
+    notice.append(node('h3', 'Submission needs staff confirmation'), paragraph('Acceptance could not be confirmed. Your current quotation and entered fields are preserved. To avoid duplicate enquiries, further submission is paused. Contact the team before starting another request.'));
+    if (uncertainSubmission?.reference) notice.append(paragraph('Support reference: ' + uncertainSubmission.reference));
+    const call = node('a', 'Call Us for Quotation Assistance', 'mr-q-button mr-q-secondary'); call.href = 'tel:' + catalogue.contacts.telephone; notice.append(call); parent.append(notice);
+  }
   function showContact() {
     if (!items.length) { showBasket(); return; }
     setView('contact', 'Have a Quote Here');
@@ -641,7 +904,7 @@ function initialiseQuotation() {
     form.id = 'mrUniversalQuoteForm';
     form.dataset.universalQuotationForm = ''; form.dataset.quotationForm = ''; form.dataset.kind = 'quotation'; form.noValidate = true;
     const inputs = {}, error = errorsAt(form), fields = node('div', null, 'mr-q-grid');
-    if (items.some(item => ['alterations', 'garment-care'].includes(item.kind) && item.options?.priority === 'express')) form.append(paragraph(expressAssessmentNotice));
+    if (items.some(item => item.kind !== 'onsite' && item.options?.priority === 'express')) form.append(paragraph(expressAssessmentNotice));
     form.append(fields);
     const definitions = [
       ['Full Name', 'Full name', 'text', true, 'name'], ['Phone Number', 'Phone / WhatsApp number', 'tel', true, 'tel'],
@@ -663,14 +926,14 @@ function initialiseQuotation() {
     const honeypot = field(form, 'Leave this field blank', 'text', '', { name: 'botcheck', autocomplete: 'off' }); honeypot.parentElement.className = 'mr-q-honeypot'; honeypot.tabIndex = -1;
     const agreement = termsControls(form);
     const submit = button('Submit Quotation Request for Review', () => form.requestSubmit());
+    if (uncertainSubmission) { submit.disabled = true; uncertainNotice(form); }
     const back = button('Back to My Quotation', () => { remember(); showBasket(); }, true);
     const status = paragraph(''); status.setAttribute('role', 'status');
     form.append(status, submit, back); content.append(form);
-    supportEvent('request_started', { service: quotationService() });
-    supportEvent('request_step_completed', { service: quotationService(), step: 1 });
+    supportEvent('request_step_completed', { service: quotationService(), step: 1, publicAction: 'quotation_review' });
     function remember() { Object.entries(inputs).forEach(([name, input]) => { contactDraft[name] = input.value; }); }
     form.addEventListener('submit', async event => {
-      event.preventDefault(); if (busy) return;
+      event.preventDefault(); if (busy || uncertainSubmission) return;
       remember(); if (!form.reportValidity() || !agreement.checked) return;
       const validations = items.map(item => engine.validateConfiguration(item, catalogue, { submission: true }));
       const errors = validations.flatMap((validation, i) => validation.valid ? [] : validation.errors.map(t => 'Item ' + (i + 1) + ': ' + t));
@@ -691,21 +954,39 @@ function initialiseQuotation() {
       const disabled = [...form.querySelectorAll('input,select,textarea,button')].map(input => ({ input, previous: input.disabled }));
       disabled.forEach(({ input }) => { input.disabled = true; });
       const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 25000);
+      // A tab may disappear while the provider accepts the request. Retain only
+      // the random request token before transport, never private payload data.
+      markUncertain();
       try {
         const endpoint = window.MrPublicAPI?.url(catalogue.api.endpoint) || catalogue.api.endpoint;
         const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: encodedBody, signal: controller.signal });
         const result = await response.json();
-        if (!response.ok || result.success !== true || typeof result.reference !== 'string' || !result.reference.trim()) throw Error(result.error || 'Provider acceptance could not be confirmed.');
+        if (!response.ok || result.success !== true || typeof result.reference !== 'string' || !result.reference.trim()) {
+          const failure = Error(result.error || 'Provider acceptance could not be confirmed.');
+          failure.retryAllowed = result.retryAllowed === true && ['SUBMISSION_REJECTED', 'SUBMISSION_NOT_SENT'].includes(result.code);
+          failure.supportReference = result.reference;
+          throw failure;
+        }
         const service = quotationService();
         window.MrEnquiryMeasurement?.providerAccepted(form, 'quotation', service, { inline: true });
         contactDraft = {}; groupDraft = {}; items = []; persist(); requestKey = ''; requestId = '';
+        uncertainSubmission = null;
+        try { sessionStorage.removeItem(submissionStateKey); } catch {}
         showSuccess(result);
       } catch (failure) {
         supportEvent('request_submission_failed', { service: quotationService() });
         status.textContent = '';
-        showErrors(error, [failure.name === 'AbortError' ? 'Confirmation timed out. Your information is preserved. Retry with this same request, or contact us before starting a duplicate enquiry.' : failure.message || 'The request was not confirmed. Your information is preserved; please retry.']);
+        if (failure.retryAllowed === true) {
+          uncertainSubmission = null;
+          try { sessionStorage.removeItem(submissionStateKey); } catch {}
+          showErrors(error, [failure.message || 'The provider rejected this request. Your information is preserved; you can retry.']);
+        } else {
+          markUncertain(failure.supportReference);
+          showErrors(error, ['Acceptance could not be confirmed. Your information is preserved. Contact the team before another submission to avoid a duplicate enquiry.']);
+          uncertainNotice(form);
+        }
       } finally {
-        clearTimeout(timeout); busy = false; disabled.forEach(({ input, previous }) => { input.disabled = previous; }); submit.disabled = false; back.disabled = false; form.removeAttribute('aria-busy');
+        clearTimeout(timeout); busy = false; disabled.forEach(({ input, previous }) => { input.disabled = previous; }); submit.disabled = !!uncertainSubmission; back.disabled = false; form.removeAttribute('aria-busy');
       }
     });
   }
@@ -720,37 +1001,16 @@ function initialiseQuotation() {
     const reason = paragraph(catalogue.payment.reason); reason.id = 'mrQuotationPaymentReason';
     const call = node('a', 'Call Us for Payment Assistance', 'mr-q-button mr-q-secondary'); call.href = 'tel:' + catalogue.contacts.telephone;
     confirmation.append(pay, reason, call, button('Payment Information', () => showPopup('Payment Awaits Confirmation', box => {
-      box.append(paragraph(catalogue.payment.reason), paragraph('Bank Transfer and MobileMoney channels are unavailable until approved recipient details and your final payable amount are verified. No gateway or payment collection is active.'), paragraph('A screenshot or customer payment declaration is not verified receipt. Discuss any proof manually with the team through the approved contact channel.'));
-      const bank = button('Bank Transfer — awaiting configuration', () => {}), momo = button('MobileMoney — awaiting configuration', () => {}); bank.disabled = true; momo.disabled = true; box.append(bank, momo);
+      privateArea(box);
+      box.append(paragraph(catalogue.payment.reason), paragraph('Bank Transfer, MobileMoney and MoMo Merchant Code channels are unavailable until approved recipient details and your final payable amount are verified. No gateway or payment collection is active.'));
+      ['Bank Transfer', 'MobileMoney', 'MoMo Merchant Code'].forEach(name => { const method = button(name + ' — awaiting configuration', () => {}); method.disabled = true; box.append(method); });
+      box.append(paragraph('For accepted enquiry reference ' + result.reference + ': after verified payment instructions and actual payment, send proof manually through the official WhatsApp contact and include this reference. Do not send PINs or passwords. A screenshot or customer payment declaration is not verified receipt; staff must verify actual receipt. This enquiry reference does not confirm a paid order or appointment.'));
+      const proof = button('Send Payment Proof on WhatsApp — awaiting verified instructions', () => {}, true); proof.disabled = true;
+      box.append(proof, paragraph('Payment proof handover stays disabled until the team confirms the quotation, applicable payment conditions and verified instructions. No proof is uploaded, stored or marked as paid by this website.'));
     }), true));
     content.append(confirmation); confirmation.focus({ preventScroll: true }); safeView();
   }
 
-  document.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const target = event.target.closest?.('[data-quotation-view], [data-quotation-design], [data-quotation-open], [data-quotation-filter], [data-quotation-style-prev], [data-quotation-style-next]');
-    if (!target || !scope.contains(target) && !target.closest('[data-universal-quotation]')) return;
-    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    event.stopImmediatePropagation();
-    if (target.hasAttribute('data-quotation-style-prev') || target.hasAttribute('data-quotation-style-next')) {
-      event.preventDefault();
-      const filters = target.parentElement.querySelector('.p2-style-filters');
-      filters?.scrollBy({ left: filters.clientWidth * .8 * (target.hasAttribute('data-quotation-style-prev') ? -1 : 1), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-      return;
-    }
-    if (target.hasAttribute('data-quotation-filter')) {
-      event.preventDefault(); const value = target.dataset.quotationFilter;
-      const area = target.closest('[data-quotation-category]') || scope;
-      area.querySelectorAll('[data-styles]').forEach(card => { card.hidden = value !== 'all' && !card.dataset.styles.split(/\s+/).includes(value); });
-      area.querySelectorAll('[data-quotation-filter]').forEach(tab => tab.setAttribute('aria-pressed', String(tab === target)));
-      return;
-    }
-    event.preventDefault();
-    const category = target.closest('[data-quotation-category]')?.dataset.quotationCategory || scope.dataset.quotationCategory;
-    if (target.hasAttribute('data-quotation-view')) open('view', target.dataset.quotationView, target, category);
-    else if (target.hasAttribute('data-quotation-design')) open('design', target.dataset.quotationDesign, target, category);
-    else open(target.dataset.quotationOpen, null, target, category);
-  }, true);
   window.addEventListener('popstate', () => {
     if (closingHistory) { closingHistory = false; token = null; return; }
     if (dialog?.open && history.state?.mrQuotation !== token && !window.MrTermsReader?.isOpen?.()) closeDialog(true);
@@ -762,13 +1022,5 @@ function initialiseQuotation() {
     if (dialog?.open) { foreignRecovery = restored; announce('Your quotation changed in another tab. Your current form is preserved; reopen My Quotation to review those changes.'); return; }
     items = engine.recoverableQuotation(restored, catalogue); updateCount();
   });
-  document.addEventListener('keydown', event => {
-    const current = event.target.closest?.('[data-quotation-filter]');
-    if (!current || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-    const tabs = [...current.parentElement.querySelectorAll('[data-quotation-filter]')];
-    if (!tabs.length) return;
-    event.preventDefault();
-    const index = tabs.indexOf(current), next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-    tabs[next].focus(); tabs[next].scrollIntoView({ block: 'nearest', inline: 'nearest' }); tabs[next].click();
-  });
+  return Object.freeze({ open });
 }

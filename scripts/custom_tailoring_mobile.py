@@ -45,9 +45,11 @@ def content(service,hero,section,link):
     return body
 
 def decorate(source):
-    from announcement_bar import decorate as with_offer
     styles=(ROOT/'_templates/custom-tailoring-mobile.css').read_text()+'\n'
     styles+=(ROOT/'_templates/tailoring-services-hub.css').read_text()+'\n'
     styles+=(ROOT/'_templates/custom-tailoring-landing.css').read_text()+'\n'
     source=source.replace('</style>',styles+'</style>',1).replace('class="tailoring-page customer-site"','class="tailoring-page customer-site custom-tailoring-mobile"')
-    return with_offer(source)
+    # Owner4December: shared benefits remain in the information panel and
+    # dedicated destination; this page does not repeat the travelling OFFER bar.
+    # Other page callers and the Latest Designs photograph gallery are intact.
+    return source

@@ -324,5 +324,12 @@
     "bindingQuotationEnabled": false,
     "expressWebsiteAssessmentApproved": true,
     "expressAssessmentAuthority": "Explicit owner response,3December2026; requests only, team confirms availability/finalprice/deadline before acceptance/payment"
+  },
+  "reviewFixtures": {
+    "enabled": true,
+    "stagingOnly": true,
+    "authority": "Owner controlled visual review instruction, 4 December 2026: original illustrations allowed where approved photographs are missing.",
+    "label": "Protected staging · illustration review",
+    "submissionEnabled": false
   }
 }
