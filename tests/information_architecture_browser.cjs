@@ -134,7 +134,8 @@ async function assets(request){assert(['GET','HEAD'].includes(request.method));l
     const ids=rows.map(row=>row.id),hrefs=rows.map(row=>row.route);
     for(const key of ['payments','benefits','delivery','onsite','measurements','policies','privacy','refund','faq','support'])assert(ids.includes(key),route+' '+key);
     assert.equal(ids.includes('fabric'),['custom-tailoring','suits'].includes(department));
-    const rect=await summary.boundingBox();assert(rect&&rect.x>=-1&&rect.y>=0&&rect.x+rect.width<=width+2&&rect.y+rect.height<=900,'Persistent assistance remains visible in viewport');
+    const rect=await summary.boundingBox();assert(rect&&rect.x>=-1&&rect.y>=0&&rect.x+rect.width<=width+2&&rect.y+rect.height<=900,'Persistent assistance remains visible in viewport: '+JSON.stringify({route,width,rect}));
+    if(route==='/services/custom-tailoring/')await page.screenshot({path:path.join(OUT,'persistent-information-control-'+width+'.png'),fullPage:false});
     if(width===320){
      await summary.focus();await page.keyboard.press('Enter');await page.locator('#mrServiceInformation[open]').waitFor();
      await page.keyboard.press('Escape');await page.locator('#mrServiceInformation[open]').waitFor({state:'hidden'});await page.waitForFunction(()=>!history.state?.mrServiceInformation);
@@ -159,7 +160,7 @@ async function assets(request){assert(['GET','HEAD'].includes(request.method));l
      for(const row of rows){const ident=width+':'+row.id;if(row.id==='payments'||visited.has(ident))continue;await clickTopic(row,route,width);visited.add(ident);}
     }
     await closeInformation();
-    report.views.push({route,department,width,scopedTopics:hrefs,noOverflow:true,persistentPanel:true,status:'PASS'});
+    report.views.push({route,department,width,scopedTopics:hrefs,noOverflow:true,persistentPanel:true,persistentControlBounds:rect,viewportHeight:900,status:'PASS'});
    }
    for(const [name,route]of shared){
     await visit(route);

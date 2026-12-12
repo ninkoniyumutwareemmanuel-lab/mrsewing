@@ -86,8 +86,8 @@ body.mr-service-info-open .mr-service-contact-bar,body.mr-terms-context-open .mr
    and photograph controls never pass underneath an information tab mid-page. */
 @media(max-width:1099px){
  .mr-service-tools{top:auto;bottom:env(safe-area-inset-bottom);height:64px;width:46px;z-index:1500}
- .mr-service-assistance{height:64px;border-radius:0;border-top:1px solid #a88743;border-bottom:0;box-shadow:none}
- .mr-service-assistance>summary{box-sizing:border-box;height:64px;min-height:64px;padding:6px 4px;gap:4px}
+ .mr-service-assistance{box-sizing:border-box;height:64px;border-radius:0;border-top:1px solid #a88743;border-bottom:0;box-shadow:none}
+ .mr-service-assistance>summary{box-sizing:border-box;height:100%;min-height:0;padding:6px 4px;gap:4px}
  .mr-service-contact-bar{width:calc(100% - 46px)}
  body.mr-service-consent-visible .mr-service-tools{visibility:hidden;pointer-events:none}
 }
@@ -95,7 +95,6 @@ body.mr-service-info-open .mr-service-contact-bar,body.mr-terms-context-open .mr
 @media(max-width:699px){
  body.mr-service-active{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
  .mr-service-tools,.mr-service-assistance{height:76px}
- .mr-service-assistance>summary{height:76px;min-height:76px}
  .mr-service-contact-bar>a,.mr-service-contact-bar[data-quotation-docked]>.mr-quotation-launcher{min-height:75px}
 }
 
