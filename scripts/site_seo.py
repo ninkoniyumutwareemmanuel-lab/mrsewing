@@ -222,5 +222,5 @@ def finalize(source,path):
     source=service_experience(source,path)
     from universal_experience import decorate as quotation_experience
     source=quotation_experience(source,path)
-    source=__import__('image_scheduling').finalize(source)
+    source=__import__('image_scheduling').finalize(source,route)
     return '\n'.join(line.rstrip() for line in source.splitlines())+'\n'

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = 'image-scheduling-20261212'
 PLACEHOLDER = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='
 _SKIP = {'script', 'style', 'template', 'noscript'}
+_NATIVE_LAZY_ROUTES = {'/services/mobile-fitting/'}
 
 
 class _Images(HTMLParser):
@@ -89,8 +90,13 @@ def assets():
     return {ROOT / 'assets/image-scheduling.js': (ROOT / '_templates/image-scheduling.js').read_text()}
 
 
-def finalize(source):
+def finalize(source, route=None):
     """Apply once after image constructors have promoted visible eager images."""
+    # On-site's small, below-fold photo set already stays outside the initial
+    # viewport with native lazy loading. Paired measurements found that adding
+    # the custom scheduler costs work here without reducing initial images.
+    if route in _NATIVE_LAZY_ROUTES:
+        return source
     for start, end, attrs in reversed(_Images(source).images):
         # Rendered legal-document pages retain the exact Main reader's native
         # lazy loading and paper geometry. They are not garment photographs;

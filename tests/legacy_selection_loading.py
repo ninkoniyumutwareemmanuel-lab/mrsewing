@@ -31,7 +31,7 @@ class LegacySelectionLoadingTests(unittest.TestCase):
         import site_seo
         # Image scheduling has separate source tests. Isolate this injection
         # contract while reading retained generated pages without changing them.
-        with patch.dict(sys.modules, {'image_scheduling': types.SimpleNamespace(finalize=lambda source: source)}):
+        with patch.dict(sys.modules, {'image_scheduling': types.SimpleNamespace(finalize=lambda source, route=None: source)}):
             for name, expected in [
                 ('mensuits/index.html', 1),
                 ('request/index.html', 4),

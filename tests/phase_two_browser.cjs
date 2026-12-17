@@ -124,7 +124,7 @@ async function noOverflow(label) {
 }
 // Drive the real viewport boundary before a full-page photograph assertion.
 // A successful decode of the 1px scheduled placeholder is never photo evidence.
-async function settleImages(target=page,{restore=true}={}) {
+async function settleImages(target=page,{restore=true,nativeLoading=false}={}) {
   const original=await target.evaluate(()=>({x:scrollX,y:scrollY}));
   const step=Math.max(180,target.viewportSize().height-180);
   for(let y=0;y<await target.evaluate(()=>document.documentElement.scrollHeight);y+=step) {
@@ -148,7 +148,7 @@ async function settleImages(target=page,{restore=true}={}) {
 
   // Existing native-lazy clipped slides may be decoded for capture, after the
   // actual scroll. Scheduled URLs must have been restored by site behavior.
-  await target.locator('img').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length&&!n.hasAttribute('data-image-pending')).forEach(n=>{n.loading='eager';}));
+  if(!nativeLoading)await target.locator('img').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length&&!n.hasAttribute('data-image-pending')).forEach(n=>{n.loading='eager';}));
   try {await target.waitForFunction(()=>[...document.images].filter(n=>n.getClientRects().length).every(n=>n.complete&&n.naturalWidth>1&&n.naturalHeight>1&&n.currentSrc&&!/^data:/i.test(n.currentSrc)&&!n.hasAttribute('data-image-pending')),{},{timeout:15000});}
   catch(error) {
     const pending=await target.locator('img').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length&&(!n.complete||n.naturalWidth<=1||n.naturalHeight<=1||!n.currentSrc||/^data:/i.test(n.currentSrc)||n.hasAttribute('data-image-pending'))).map(n=>{const r=n.getBoundingClientRect();return {outer:n.outerHTML,rect:{x:r.x,y:r.y,width:r.width,height:r.height},parent:n.parentElement.outerHTML.slice(0,2000)};}));
@@ -547,6 +547,66 @@ async function fillContact() {
   await dialog.getByLabel('Remaining requirements / message (optional)',{exact:true}).fill(sensitive.requirements);
 }
 function agreement() {return quotation().getByLabel('I have read and agree to the current Terms & Conditions and Privacy Policy.',{exact:true});}
+
+async function onsiteNativeChecks() {
+  await resetQuotation();await addDesign(catalogue.designs[0]);
+  const rows=[];
+  for(const width of [390,1440]) {
+    await page.setViewportSize({width,height:900});await visit('/services/mobile-fitting/');await ready();
+    const originalURL=page.url(),basket=await persistedItems();assert.equal(basket.length,1,'A real saved selection exercises preservation.');
+    assert.equal((await page.locator('main h1').innerText()).trim(),'On-site Service');
+    assert.equal(await page.locator('img[data-image-scheduled],img[data-image-pending]').count(),0);
+    assert.equal(await page.locator('script[src*="image-scheduling.js"]').count(),0);
+    assert.equal(await page.evaluate(()=>!!window.MrImageScheduling),false,'On-site photos must not depend on the scheduled-image controller.');
+    const hero=page.locator('main img[src="/hero-mobile-tailoring.webp"]');assert.equal(await hero.count(),1);
+    const heroImage=await hero.evaluate(async img=>{await img.decode();return {src:img.getAttribute('src'),current:img.currentSrc,loading:img.loading,priority:img.fetchPriority,width:img.naturalWidth,height:img.naturalHeight};});
+    assert.equal(heroImage.src,'/hero-mobile-tailoring.webp');assert.equal(heroImage.loading,'eager');assert.equal(heroImage.priority,'high');
+    assert(heroImage.width>1&&heroImage.height>1&&!/^data:/i.test(heroImage.current));
+    const below=page.locator('main img[loading="lazy"]');assert.equal(await below.count(),9,'Nine unchanged below-fold native-lazy photographs.');
+    const nativeBefore=await below.evaluateAll(nodes=>nodes.map(img=>({src:img.getAttribute('src'),srcset:img.getAttribute('srcset'),sizes:img.getAttribute('sizes'),alt:img.alt,width:img.getAttribute('width'),height:img.getAttribute('height'),loading:img.getAttribute('loading'),moving:!!img.closest('[data-moving-gallery],[data-phase-gallery]')})));
+    assert(nativeBefore.every(img=>img.src&&!/^data:/i.test(img.src)&&img.srcset&&img.sizes&&img.alt&&img.width&&img.height&&!img.moving),'Native photographs retain direct candidates, dimensions, alt text and static rows.');
+    // Keep native loading untouched: real vertical/horizontal scrolling must
+    // deliver the photographs before capture, including clipped mobile cards.
+    const decoded=await settleImages(page,{nativeLoading:true});
+    assert.equal(await below.count(),9,'The browser proof must not force native-lazy photographs eager.');
+    const nativeAfter=await below.evaluateAll(nodes=>nodes.map(img=>({src:img.getAttribute('src'),srcset:img.getAttribute('srcset'),sizes:img.getAttribute('sizes'),alt:img.alt,width:img.getAttribute('width'),height:img.getAttribute('height'),loading:img.getAttribute('loading'),moving:!!img.closest('[data-moving-gallery],[data-phase-gallery]')})));
+    assert.deepEqual(nativeAfter,nativeBefore,'Viewport traversal must not rewrite image attributes.');
+    await noOverflow('On-site native photographs '+width);await shot('onsite-native-viewport-'+width);
+    let file='onsite-native-full-'+width+'.png';await page.screenshot({path:path.join(EVIDENCE,file),fullPage:true});report.screenshots.push({file,route:'/services/mobile-fitting/',width,fullPage:true});
+
+    const topics=await page.locator('[data-service-experience-config]').evaluate(node=>JSON.parse(node.textContent).topics);
+    const measurement=required(topics.find(topic=>topic.id==='measurements'&&!topic.secondary),'The scoped Measurements & Fittings topic must remain available.');
+    const trigger=page.locator('[data-service-information-open]');await trigger.scrollIntoViewIfNeeded();
+    const position=await page.evaluate(()=>({x:scrollX,y:scrollY}));await trigger.click();
+    const info=page.locator('#mrServiceInformation');await info.waitFor({state:'visible'});
+    assert.equal(await info.locator('[data-service-info-home] a[data-service-topic]').count(),topics.filter(topic=>!topic.secondary).length,'Use the existing service-scoped topic menu.');
+    await info.locator('[data-service-info-home] a[data-service-topic="measurements"]').click();
+    await page.waitForFunction(()=>!document.querySelector('[data-service-info-content]').hasAttribute('aria-busy'));
+    assert.equal(await info.locator('#mrServiceInfoTitle').innerText(),measurement.label);assert(await info.locator('[data-service-info-status]').isHidden());
+    const article=info.locator('[data-service-info-article]'),fragment=JSON.parse(assetSnapshot.get(measurement.asset.slice(1)).toString('utf8'));
+    assert(await article.evaluate((node,html)=>{const template=document.createElement('template');template.innerHTML=html;const clean=text=>text.replace(/\s+/g,' ').trim();return clean(node.textContent)===clean(template.content.textContent);},fragment.html),'The full authoritative article must load inside the panel.');
+    assert.equal(await article.locator('script,iframe,form,style,link,img[data-image-scheduled],img[data-image-pending]').count(),0);
+    const panelImages=await article.locator('img').count();assert(panelImages>0,'Measurements provide actual native image coverage.');
+    assert.equal(await article.locator('img[loading="lazy"]').count(),panelImages);
+    const body=info.locator('[data-service-info-content]'),panelGeometry=await body.evaluate(node=>({height:node.clientHeight,total:node.scrollHeight}));
+    for(let y=0;y<panelGeometry.total;y+=Math.max(100,panelGeometry.height-100)){await body.evaluate((node,y)=>node.scrollTo({top:y,behavior:'instant'}),y);await page.waitForTimeout(45);}
+    await body.evaluate(node=>node.scrollTo({top:node.scrollHeight,behavior:'instant'}));
+    await settleImages(page,{nativeLoading:true});
+    const panelDecoded=await article.locator('img').evaluateAll(async nodes=>{await Promise.all(nodes.map(img=>img.decode()));return nodes.map(img=>({src:img.currentSrc,width:img.naturalWidth,height:img.naturalHeight,loading:img.loading}));});
+    assert(panelDecoded.every(img=>img.width>1&&img.height>1&&!/^data:/i.test(img.src)&&img.loading==='lazy'),'Panel photographs must decode through actual scrolling without helper dependency or attribute changes.');
+    assert.equal(await page.evaluate(()=>!!window.MrImageScheduling),false);
+    await article.locator('img').first().scrollIntoViewIfNeeded();await shot('onsite-measurements-native-panel-'+width);
+    await info.locator('[data-service-info-close]').click();await info.waitFor({state:'hidden'});await page.waitForFunction(()=>!history.state?.mrServiceInformation);
+    await page.waitForFunction(position=>Math.abs(scrollX-position.x)<=1&&Math.abs(scrollY-position.y)<=1,position);
+    assert.equal(page.url(),originalURL);assert.deepEqual(await persistedItems(),basket,'Closing Service Information preserves the saved quotation.');
+    await page.locator('[data-quotation-open="onsite"]').first().click();await quotationView('On-site Service');
+    assert.equal(page.url(),originalURL,'The underlying request continues in the On-site page context.');await closeQuotation();
+    assert.deepEqual(await persistedItems(),basket,'Viewing an On-site request does not add or alter saved items.');
+    rows.push({width,route:'/services/mobile-fitting/',hero:heroImage,nativeLazyPhotographs:9,decodedPageImages:decoded.length,scheduledImages:0,imageSchedulingScript:0,topicInventory:topics.map(topic=>topic.id),topic:measurement.id,nativePanelImages:panelDecoded,pageAndBasketPreserved:true,requestContext:'On-site Service'});
+  }
+  await resetQuotation();report.onsiteNativeDelivery=rows;
+  return {widths:[390,1440],nativePagePhotographs:9,realDecodedPhotos:true,nativePanelTopic:'measurements',attributesUnchanged:true,pageAndBasketPreserved:true};
+}
 
 async function onsiteChecks() {
   await page.setViewportSize({width:390,height:900});await visit('/services/mobile-fitting/');await ready();await resetQuotation();
@@ -982,6 +1042,7 @@ async function writeEvidence() {
     if(['all','categories'].includes(scope))for(const width of [320,390,768,1440])await runCase('categories-'+width,()=>categoryChecks(width));
     if(['all','navigation'].includes(scope))await runCase('protected-shop',protectedShopChecks);
     if(['all','journey'].includes(scope))await runCase('quotation-journey',()=>journeyChecks());
+    if(['all','onsite'].includes(scope))await runCase('onsite-native-page-and-information',()=>onsiteNativeChecks());
     if(['all','onsite'].includes(scope))await runCase('onsite-twelve-rates-and-gates',()=>onsiteChecks());
     if(['all','services'].includes(scope))await runCase('alterations-care-assessment',()=>serviceChecks());
     if(['all','services','submission'].includes(scope))await runCase('website-alterations-care-standard-express',()=>websiteServicePriorityChecks());

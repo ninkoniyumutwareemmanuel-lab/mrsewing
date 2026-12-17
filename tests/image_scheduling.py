@@ -4,7 +4,9 @@ from html.parser import HTMLParser
 import hashlib
 import re
 import sys
+import types
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -23,6 +25,57 @@ class Tags(HTMLParser):
 
 
 class SchedulingTests(unittest.TestCase):
+    def test_onsite_keeps_native_responsive_photos_eager_priority_and_no_js_discovery(self):
+        hero = '<img src="/hero-mobile-tailoring.webp" width="1365" height="768" loading="eager" fetchpriority="high" alt="On-site consultation">'
+        photo = ('<picture><source type="image/avif" srcset="/detail-480.avif 480w, /detail-960.avif 960w" sizes="46vw">'
+                 '<img src="/detail.webp" srcset="/detail-480.webp 480w, /detail.webp 960w" sizes="46vw" width="960" height="1200" loading="lazy" decoding="async" alt="Approved detail" style="object-fit:contain"></picture>')
+        source = '<html><head></head><body>' + hero + photo + '</body></html>'
+        result = scheduling.finalize(source, '/services/mobile-fitting/')
+        # Direct native src/srcset remain discoverable when scripting is off;
+        # no enhanced duplicate, placeholder or loader is needed on this route.
+        self.assertEqual(result, source)
+        self.assertEqual(scheduling.finalize(result, '/services/mobile-fitting/'), source)
+        self.assertNotIn('data-image-', result)
+        self.assertNotIn('<noscript', result)
+        self.assertNotIn('/assets/image-scheduling.js', result)
+        self.assertEqual(Tags(result).rows, Tags(source).rows)
+
+    def test_native_policy_is_exact_and_other_routes_keep_the_scheduler(self):
+        photo = '<img src="/photo.webp" width="600" height="900" loading="lazy" alt="Approved garment">'
+        source = '<head></head>' + photo
+        for route in [None, '/', '/mensuits/', '/services/custom-tailoring/',
+                      '/services/mobile-fitting/related/', '/services/mobile-fitting']:
+            with self.subTest(route=route):
+                result = scheduling.finalize(source, route)
+                self.assertEqual(result.count('data-image-pending'), 1)
+                self.assertIn('<noscript>' + photo + '</noscript>', result)
+                self.assertIn('/assets/image-scheduling.js?', result)
+
+    def test_real_onsite_renderer_retains_each_native_photo_and_hero_priority(self):
+        from phase_two_pages import render_onsite
+        from site_seo import finalize
+        source = render_onsite()
+        originals = [attrs for _, _, attrs in scheduling._Images(source).images
+                     if attrs.get('loading') == 'lazy']
+        self.assertTrue(originals)
+        result = finalize(source, ROOT / 'services/mobile-fitting/index.html')
+        active = [attrs for _, _, attrs in scheduling._Images(result).images]
+        self.assertEqual([attrs for attrs in active if attrs.get('loading') == 'lazy'], originals)
+        hero = next(attrs for attrs in active if attrs.get('src') == '/hero-mobile-tailoring.webp')
+        self.assertEqual((hero['loading'], hero['fetchpriority']), ('eager', 'high'))
+        self.assertNotIn('data-image-pending', result)
+        self.assertNotIn('/assets/image-scheduling.js?', result)
+
+    def test_seo_finalizer_passes_normalized_route_for_clean_and_alias_paths(self):
+        import site_seo
+        source = '<html><head><title>On-site Service</title><meta name="description" content="On-site Service"></head><body><main></main></body></html>'
+        with patch.dict(sys.modules, {'image_scheduling': types.SimpleNamespace(
+                finalize=lambda markup, route=None: calls.append(route) or markup)}):
+            for name in ['services/mobile-fitting/index.html', 'service-housecall.html', 'service-workplace.html']:
+                calls = []
+                site_seo.finalize(source, ROOT / name)
+                self.assertEqual(calls, ['/services/mobile-fitting/'])
+
     def test_only_real_lazy_noncritical_markup_is_scheduled_and_pass_is_idempotent(self):
         eager = '<picture><source type="image/avif" srcset="/hero.avif 1200w"><img src="/hero.jpg" width="1200" height="1500" loading="eager" fetchpriority="high" alt="Hero"></picture>'
         high = '<img src="/critical.webp" loading="lazy" fetchpriority="high" width="600" height="700" alt="Visible critical card">'
