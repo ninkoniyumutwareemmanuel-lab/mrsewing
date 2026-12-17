@@ -15,7 +15,7 @@
  const publicAction=value=>Object.hasOwn(publicActions,value.eventName)&&publicActions[value.eventName].includes(value.publicAction)?value.publicAction:null;
  const ttl=config.attribution.ttlMs,pendingTtl=config.attribution.pendingEventTtlMs;
  let initialURL=location.href;try{initialURL=performance.getEntriesByType('navigation')[0]?.name||initialURL;}catch{}
- function initialContextSafe(vendor){try{const u=new URL(initialURL);if(u.hash)return false;for(const[k,v]of [...u.searchParams]){if(k.startsWith('utm_')){if(!config.attribution.keys.includes(k)||!campaignValue(k,v))return false;u.searchParams.delete(k);}}return safeURL(u.href,vendor);}catch{return false;}}
+ function initialContextSafe(vendor){try{const u=new URL(initialURL);for(const[k,v]of [...u.searchParams]){if(k.startsWith('utm_')){if(!config.attribution.keys.includes(k)||!campaignValue(k,v))return false;u.searchParams.delete(k);}}return safeURL(u.href,vendor);}catch{return false;}}
  const received=new Set(),sentGoogle=new Set(),sentMeta=new Set(),pageIds={};
  let localStore,sessionStore;try{localStore=window.localStorage;}catch{}try{sessionStore=window.sessionStorage;}catch{}
  let currentChoice=null,choiceSignature,consentEpoch=0,syncingConsent=false,localDenied=false,attributionRevoked=false,gtmStarted=false,googleLoaded=false,googleReady=false,banner=null,firstPageId=null,handoffScheduled=false;
@@ -85,11 +85,19 @@
  }
  // Only a bounded, non-personal Tag Assistant marker is eligible for Google debugging.
  function googleDebugMarker(k,v,vendor){return vendor==='google'&&k==='gtm_debug'&&(v==='x'||/^\d{13}$/.test(v));}
+ function approvedPublicQuery(u,key,value,vendor){
+  return vendor==='meta'&&expandedConsentGranted()&&u.origin===location.origin&&u.searchParams.getAll(key).length===1&&
+   Array.isArray(config.reporting?.navigation?.queries?.[u.pathname]?.[key])&&config.reporting.navigation.queries[u.pathname][key].includes(value);
+ }
+ function approvedPublicAnchor(u,vendor){
+  try{return vendor==='meta'&&expandedConsentGranted()&&u.origin===location.origin&&
+   Array.isArray(config.reporting?.navigation?.anchors?.[u.pathname])&&config.reporting.navigation.anchors[u.pathname].includes(decodeURIComponent(u.hash.slice(1)));}catch{return false;}
+ }
  function safeURL(raw,vendor){
   try{
-   const u=new URL(raw,location.href);if(u.hash)return false;
+   const u=new URL(raw,location.href);if(u.hash&&!approvedPublicAnchor(u,vendor))return false;
    const keys=vendor==='google'?new Set(['gclid','gbraid','wbraid']):new Set(['fbclid']);
-   for(const[k,v]of u.searchParams){if(k==='gender'&&['men','women','all'].includes(v))continue;if(googleDebugMarker(k,v,vendor)&&u.searchParams.getAll(k).length===1)continue;if(!keys.has(k)||!campaignValue(k,v))return false;}
+   for(const[k,v]of u.searchParams){if(k==='gender'&&['men','women','all'].includes(v))continue;if(approvedPublicQuery(u,k,v,vendor))continue;if(googleDebugMarker(k,v,vendor)&&u.searchParams.getAll(k).length===1)continue;if(!keys.has(k)||!campaignValue(k,v))return false;}
    return true;
   }catch{return false;}
  }
@@ -98,8 +106,8 @@
   if(location.pathname===receiptRoute&&!receiptState())return false;
   // SDKs can read referrers independently; never rely only on custom URL fields.
   if(document.referrer){
-   try{const r=new URL(document.referrer);if(r.hash)return false;
-    if(r.origin===location.origin){if(!(vendor==='meta'&&expandedConsentGranted()?metaPublicRoutes.has(r.pathname):config.publicReferrerPaths.includes(r.pathname)))return false;for(const[k,v]of r.searchParams)if((k!=='gender'||!['men','women','all'].includes(v))&&!(googleDebugMarker(k,v,vendor)&&r.searchParams.getAll(k).length===1))return false;}
+   try{const r=new URL(document.referrer);if(r.hash&&!approvedPublicAnchor(r,vendor))return false;
+    if(r.origin===location.origin){if(!(vendor==='meta'&&expandedConsentGranted()?metaPublicRoutes.has(r.pathname):config.publicReferrerPaths.includes(r.pathname)))return false;for(const[k,v]of r.searchParams)if((k!=='gender'||!['men','women','all'].includes(v))&&!approvedPublicQuery(r,k,v,vendor)&&!(googleDebugMarker(k,v,vendor)&&r.searchParams.getAll(k).length===1))return false;}
     else if(r.pathname!=='/'||r.search)return false;
    }catch{return false;}
   }
@@ -158,7 +166,8 @@
   if(id===undefined)id=Object.keys(config.reporting?.designs||{}).find(key=>config.reporting.designs[key].route===location.pathname);
   const design=publicDesign(id);if(!design)return null;
   if(index!==undefined&&(!Number.isInteger(index)||index<0||index>=design.photoCount))return null;
-  return{content_ids:[id],garment_id:id,garment_name:design.name,...(index!==undefined?{photo_index:index+1}:{})};
+  const canonical=design.canonicalId||id,photo=index===undefined?undefined:(design.photoIndexes?.[index]??index);
+  return{content_ids:[canonical],garment_id:canonical,garment_name:design.name,...(photo!==undefined?{photo_index:photo+1}:{})};
  }
  const successEvents=new Set(['quote_request_success','lead_form_success']);
  function deliveryRows(){
@@ -186,7 +195,7 @@
   }
   const design=publicDesign(value.publicDesignId);
   if(design&&['design_view','photo_open'].includes(value.eventName)){
-   params.garment_id=value.publicDesignId;params.garment_name=design.name;
+   params.garment_id=design.canonicalId||value.publicDesignId;params.garment_name=design.name;
   }
   const service=allowedServices.has(value.service)?value.service:allowedServices.has(page?.service)?page.service:null;
   if(service){params.service=service;if(typeof settings.services?.[service]==='string')params.service_name=settings.services[service];}

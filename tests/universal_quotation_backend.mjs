@@ -145,7 +145,18 @@ response=await publicIntake({request:request(body([appointment]),main,{Origin:or
 // Legacy service submissions preserve their exact response and provider subject.
 const legacy={fields:{...fields,Service:'Clothing Alterations & Repairs'},serviceDetails:{version:1,service:'alterations',items:[{garment:'trousers',other:'',quantity:1,work:'Synthetic hem assessment',condition:'Synthetic condition',fitting:'assessment',care:[],repairs:''}],handover:{method:'discuss',address:''},priority:'standard',afterHours:false},termsAccepted:true,botcheck:''};
 response=await handleSelected(request(legacy),'synthetic',provider,NOW);assert.equal(response.status,200);assert.deepEqual(await response.json(),{success:true});assert.equal(sent.subject,'Alterations & Repairs Quotation Request - Mr Sewing');
-const legacyExpress=clone(legacy);legacyExpress.serviceDetails.priority='express';await reject(legacyExpress);
+for(const service of['alterations','garment-care']){
+ const legacyExpress=clone(legacy);legacyExpress.serviceDetails.priority='express';legacyExpress.serviceDetails.service=service;
+ if(service==='garment-care'){
+  legacyExpress.fields.Service='Garment Care & Cleaning';
+  Object.assign(legacyExpress.serviceDetails.items[0],{work:'',fitting:'none',care:['assessment']});
+ }
+ response=await handleSelected(request(legacyExpress),'synthetic',provider,NOW);
+ assert.equal(response.status,200);assert.deepEqual(await response.json(),{success:true},'Legacy compatibility retains the existing acknowledgement shape.');
+ assert.equal(sent.subject,service==='alterations'?'Alterations & Repairs Quotation Request - Mr Sewing':'Garment Care Quotation Request - Mr Sewing');
+ assert.equal(sent['Order Priority'],'Express Priority');assert.match(sent['Express Assessment Status'],/staff assessment only/);assert.match(sent['Express Assessment Status'],/before acceptance or payment/);assert.match(sent['Express Assessment Status'],/does not confirm a completion deadline/);
+ for(const key of['Payable Amount','Payment Status','Confirmed Completion Date','Calculated Express Charge RWF'])assert(!Object.hasOwn(sent,key),'A legacy Express assessment cannot fabricate '+key);
+}
 
 // Pending work and accepted token memory both have hard limits. Admission failure
 // never evicts an active or unexpired accepted token and sends no notification.

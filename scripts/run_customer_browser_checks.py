@@ -47,10 +47,15 @@ CHECKS = [
     ('mobile-quotation-controls', 'tests/mobile_quotation_controls.cjs', 'artifacts/mobile-quotation-controls'),
     ('phase-two-visual', 'tests/phase_two_visual_browser.cjs', 'artifacts/phase-two-visual'),
     ('meta-transport', 'tests/meta_transport_browser.cjs', 'artifacts/meta-transport'),
+    ('legacy-intake', 'tests/legacy-intake-browser.cjs', 'artifacts/legacy-intake'),
+    ('direct-enquiry', 'tests/direct-enquiry-browser.cjs', 'artifacts/direct-enquiry'),
+    ('legacy-direct-forms', 'tests/legacy-direct-forms-browser.cjs', 'artifacts/legacy-direct-forms'),
+    ('image-delivery', 'tests/image_delivery_browser.cjs', 'artifacts/image-delivery'),
 ]
 # Full-page captures cover every declared route at four widths, including
 # decoding lazy images and writing mobile/desktop screenshots.
-TIMEOUTS = {'phase-two-visual': 1200}
+# Actual viewport traversal and real-image captures cover six views plus two no-JS contexts.
+TIMEOUTS = {'phase-two-visual': 1200, 'image-delivery': 600}
 
 
 def main():

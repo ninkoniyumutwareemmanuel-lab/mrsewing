@@ -110,9 +110,14 @@ class HomepageArchitectureTests(unittest.TestCase):
                     current.pop('programmes', None)  # Approved output-preserving CONTENT consolidation.
                     self.assertEqual(current, json.loads(old(filename, baseline)), filename)
                 elif filename == '_templates/homepage-corrective.js':
-                    # Authorized video scheduling is tested behaviourally;
-                    # the preceding homepage form logic remains byte-exact.
-                    self.assertEqual(path.read_text().split('/* R64:',1)[0],old(filename,baseline).split('/* R64:',1)[0])
+                    # Authorized enquiry uncertainty and video scheduling are tested
+                    # behaviourally. Preserve every unrelated pre-video byte.
+                    def outside_enquiry(text):
+                        prefix = text.split('/* R64:', 1)[0]
+                        unchanged, count = re.subn(r'function setupEnquiry\(prefix,formId\)\{[\s\S]*?\nsetupEnquiry\([^\n]+\);', '/* authorized enquiry retry controller */', prefix)
+                        self.assertEqual(count, 1)
+                        return unchanged
+                    self.assertEqual(outside_enquiry(path.read_text()), outside_enquiry(old(filename,baseline)))
                 else:
                     self.assertEqual(path.read_text(), old(filename, baseline), filename)
         # TS-CONSENT-001 authorizes the controller fix; retain exact authority

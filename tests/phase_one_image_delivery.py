@@ -66,11 +66,21 @@ class PhaseOneImageDelivery(unittest.TestCase):
         service_paths = {str(path.relative_to(ROOT)) for path in illustration_assets()}
         self.assertEqual(len(review_paths), 29)
         self.assertEqual(len(service_paths), 12)
-        self.assertEqual({row['originalImagePath'] for row in added}, expected | review_paths | service_paths)
-        self.assertTrue(all(row['designId'] is None and row['galleryLocation'] is None for row in added))
+        # The final readiness instruction additionally permits appropriate
+        # responsive delivery of the existing r7 photograph, not a new design.
+        from extend_responsive_delivery import check as extension_check
+        extension_check()
+        media = json.loads((ROOT / '_data/homepage-media.json').read_text())['r7.jpeg']
+        extension = next(row['src'] for row in media['variants'] if row['width'] == 768)
+        self.assertEqual({row['originalImagePath'] for row in added}, expected | review_paths | service_paths | {extension})
+        self.assertTrue(all(row['designId'] is None and row['galleryLocation'] is None for row in added if row['originalImagePath'] != extension))
         for row in added:
             name = row['originalImagePath']
-            if name in expected:
+            if name == extension:
+                parent_path = next(row['src'] for row in media['variants'] if row['width'] == 960)
+                parent = next(row for row in old['images'] if row['originalImagePath'] == parent_path)
+                self.assertEqual({key: value for key, value in row.items() if key != 'originalImagePath'}, {key: value for key, value in parent.items() if key != 'originalImagePath'})
+            elif name in expected:
                 self.assertEqual(row['provenance'], 'not_a_design_record')
             elif name in review_paths:
                 self.assertEqual(row['provenance'], 'original_staging_review_illustration')
@@ -119,8 +129,11 @@ class PhaseOneImageDelivery(unittest.TestCase):
         self.assertEqual(cards.count('srcset="'), 3)
         self.assertEqual(cards.count('loading="lazy"'), 4)
         gallery = phase_one_presentation.latest_designs()
-        self.assertEqual(gallery.count('loading="eager"'), 2)
-        self.assertEqual(gallery.count('fetchpriority="auto"'), 2)
+        # This preview follows the hero and clothing cards, at y=2501 in the
+        # measured mobile view. It must not compete with the actual hero.
+        self.assertEqual(gallery.count('loading="eager"'), 0)
+        self.assertEqual(gallery.count('loading="lazy"'), 12)
+        self.assertNotIn('fetchpriority="high"', gallery)
 
     def test_tampered_hash_missing_width_and_original_change_fail_closed(self):
         with tempfile.TemporaryDirectory() as folder:

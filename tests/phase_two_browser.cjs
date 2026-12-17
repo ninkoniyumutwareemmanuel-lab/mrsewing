@@ -8,13 +8,13 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const {randomBytes, createHash, randomUUID} = require('node:crypto');
 const {pathToFileURL} = require('node:url');
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(process.env.REVIEW_COMPILED_ROOT || path.resolve(__dirname, '..'));
 // Synthetic branch hostname exercises protected staging rules; every request is intercepted.
 const ORIGIN = 'https://phase-two-qa.mrsewing-staging.pages.dev';
 const OUT = path.resolve(process.env.REVIEW_ARTIFACTS || '/workspace/mrsewing-rebuild-records/phase-two-corrections-2026-12-04/browser/acceptance');
 const attempt = new Date().toISOString().replace(/[:.]/g, '-');
 const EVIDENCE = path.join(OUT, 'attempts', attempt);
-const scopes = ['all','navigation','categories','journey','onsite','services','submission','visual'];
+const scopes = ['all','navigation','categories','journey','onsite','services','submission','visual','media','media-css','media-focus'];
 const scope = process.env.PHASE_TWO_QA_SCOPE || 'all';
 assert(scopes.includes(scope), 'Known Phase Two QA scope required.');
 if (process.argv.includes('--list')) {
@@ -23,7 +23,7 @@ if (process.argv.includes('--list')) {
 }
 const hash = value => createHash('sha256').update(value).digest('hex');
 const report = {
-  startedAt:new Date().toISOString(),attempt,evidence:EVIDENCE,scope,
+  startedAt:new Date().toISOString(),attempt,evidence:EVIDENCE,scope,compiledRoot:ROOT,
   layer:'Actual local compiled protected Worker + Chromium; synthetic authentication; explicitly injected existing-handler provider fixture',
   realEnquiries:false,realNotifications:false,realPayments:false,realAdvertisingConversions:false,
   actualHostedOrigin:'NOT TESTED',actualProviderInboxReceipt:'NOT TESTED',advertisingPlatformReceipt:'NOT TESTED',
@@ -122,13 +122,48 @@ async function ready() {
 async function noOverflow(label) {
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal page overflow: '+label);
 }
-async function shot(name,fullPage=false) {
-  if(fullPage) {
-    const original=await page.evaluate(()=>({x:scrollX,y:scrollY}));
-    const height=await page.evaluate(()=>document.documentElement.scrollHeight);
-    for(let y=0;y<height;y+=800){await page.evaluate(y=>scrollTo(0,y),y);await page.waitForTimeout(25);}
-    await page.evaluate(position=>scrollTo(position.x,position.y),original);
+// Drive the real viewport boundary before a full-page photograph assertion.
+// A successful decode of the 1px scheduled placeholder is never photo evidence.
+async function settleImages(target=page,{restore=true}={}) {
+  const original=await target.evaluate(()=>({x:scrollX,y:scrollY}));
+  const step=Math.max(180,target.viewportSize().height-180);
+  for(let y=0;y<await target.evaluate(()=>document.documentElement.scrollHeight);y+=step) {
+    await target.evaluate(y=>scrollTo(0,y),y);await target.waitForTimeout(45);
   }
+  await target.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));
+  await target.waitForTimeout(60);
+  // Approved mobile portfolios/inspiration rows are horizontally scrollable.
+  // An off-screen clipped card has a DOM rect, but is not a visible image yet.
+  // Exercise its genuine browser boundary before requiring a full decoded set.
+  const tracks=await target.evaluateHandle(()=>[...document.querySelectorAll('*')].filter(n=>{const s=getComputedStyle(n);return n.getClientRects().length&&n.clientWidth>0&&n.scrollWidth>n.clientWidth+1&&/^(auto|scroll)$/.test(s.overflowX);}));
+  const trackProperties=await tracks.getProperties();
+  for(const track of trackProperties.values()) {
+    const element=track.asElement();if(!element)continue;
+    const saved=await element.evaluate(n=>({left:n.scrollLeft,width:n.clientWidth,total:n.scrollWidth}));
+    await element.evaluate(n=>n.scrollIntoView({block:'center',behavior:'instant'}));
+    for(let x=0;x<saved.total;x+=Math.max(100,saved.width-60)) {await element.evaluate((n,x)=>n.scrollTo({left:x,behavior:'instant'}),x);await target.waitForTimeout(45);}
+    await element.evaluate((n,x)=>n.scrollTo({left:x,behavior:'instant'}),saved.left);
+  }
+  await tracks.dispose();
+
+  // Existing native-lazy clipped slides may be decoded for capture, after the
+  // actual scroll. Scheduled URLs must have been restored by site behavior.
+  await target.locator('img').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length&&!n.hasAttribute('data-image-pending')).forEach(n=>{n.loading='eager';}));
+  try {await target.waitForFunction(()=>[...document.images].filter(n=>n.getClientRects().length).every(n=>n.complete&&n.naturalWidth>1&&n.naturalHeight>1&&n.currentSrc&&!/^data:/i.test(n.currentSrc)&&!n.hasAttribute('data-image-pending')),{},{timeout:15000});}
+  catch(error) {
+    const pending=await target.locator('img').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length&&(!n.complete||n.naturalWidth<=1||n.naturalHeight<=1||!n.currentSrc||/^data:/i.test(n.currentSrc)||n.hasAttribute('data-image-pending'))).map(n=>{const r=n.getBoundingClientRect();return {outer:n.outerHTML,rect:{x:r.x,y:r.y,width:r.width,height:r.height},parent:n.parentElement.outerHTML.slice(0,2000)};}));
+    fs.writeFileSync(path.join(EVIDENCE,'image-settle-diagnostic-'+report.screenshots.length+'.json'),JSON.stringify({route:new URL(target.url()).pathname,width:target.viewportSize().width,pending},null,2)+'\n');throw error;
+  }
+  const images=await target.locator('img').evaluateAll(async nodes=>{
+    const images=nodes.filter(n=>n.getClientRects().length);await Promise.all(images.map(n=>n.decode()));
+    return images.map(n=>({src:n.currentSrc,alt:n.alt,complete:n.complete,width:n.naturalWidth,height:n.naturalHeight}));
+  });
+  assert(images.every(n=>n.complete&&n.width>1&&n.height>1&&!/^data:/i.test(n.src)),'Every rendered image must display its real asset');
+  if(restore)await target.evaluate(position=>scrollTo(position.x,position.y),original);
+  return images;
+}
+async function shot(name,fullPage=false) {
+  if(fullPage)await settleImages();
   const file=name+'.png';await page.screenshot({path:path.join(EVIDENCE,file),fullPage});
   report.screenshots.push({file,route:new URL(page.url()).pathname,width:page.viewportSize().width,fullPage});
 }
@@ -154,8 +189,8 @@ async function formState(locator) {
   return locator.locator('input,select,textarea').evaluateAll(nodes=>nodes.map(n=>({id:n.id,name:n.name,value:n.value,checked:n.checked,valid:n.validity.valid,disabled:n.disabled})));
 }
 async function setup() {
-  required(fs.existsSync(path.join(ROOT,'_worker.js')),'Integrated compiled protected Worker is not ready.');
-  worker=fs.readFileSync(path.join(ROOT,'_worker.js'),'utf8');
+  required(fs.existsSync(process.env.REVIEW_WORKER_FILE || path.join(ROOT,'_worker.js')),'Integrated compiled protected Worker is not ready.');
+  worker=fs.readFileSync(process.env.REVIEW_WORKER_FILE || path.join(ROOT,'_worker.js'),'utf8');
   const match=required(worker.match(/const CONFIG = ([\s\S]+?);\nconst COOKIE =/),'Protected compiled Worker CONFIG missing.');
   config=JSON.parse(match[1]);const hashes={};
   for(const relative of Object.keys(config.assets)) {
@@ -791,20 +826,8 @@ async function completePageVisualChecks() {
       const title=await page.title();assert(title.trim(),'Page title: '+route);
       row.widths.push({width,horizontalOverflow:false,mainH1:1,title});
       if([390,1440].includes(width)) {
-        // Exercise the actual lazy-loading lifecycle before the full capture.
-        await page.evaluate(async()=>{
-          const height=document.documentElement.scrollHeight;
-          for(let y=0;y<height;y+=600){scrollTo(0,y);await new Promise(resolve=>setTimeout(resolve,30));}
-          // Horizontal galleries may deliberately defer their clipped slides.
-          // Complete those rendered image requests for this asset/screenshot
-          // review only; initial lazy-loading is tested separately.
-          const images=[...document.images].filter(image=>image.getClientRects().length);
-          images.forEach(image=>{image.loading='eager';});
-          await Promise.all(images.map(image=>Promise.race([image.decode().catch(()=>{}),new Promise(resolve=>setTimeout(resolve,2500))])));
-          scrollTo(0,0);
-        });
-        const images=await page.locator('img').evaluateAll(nodes=>nodes.filter(n=>n.getClientRects().length).map(n=>({src:n.currentSrc||n.src,alt:n.alt,complete:n.complete,width:n.naturalWidth,height:n.naturalHeight})));
-        assert(images.every(image=>image.complete&&image.width>0&&image.height>0),'Rendered page image decoded: '+route+' '+width+' '+JSON.stringify(images.filter(image=>!image.complete||!image.width||!image.height)));
+        const images=await settleImages();
+        assert(images.every(image=>image.complete&&image.width>1&&image.height>1&&!/^data:/i.test(image.src)),'Rendered page image must be a real decoded photograph: '+route+' '+width);
         row.images.push({width,count:images.length,decoded:true});
         const slug=(new URL(ORIGIN+route).pathname==='/'?'home':new URL(ORIGIN+route).pathname.replace(/^\/|\/$/g,'').replaceAll('/','-'));
         await shot('page-'+slug+'-'+width+'-viewport');await shot('page-'+slug+'-'+width+'-full',true);
@@ -816,6 +839,114 @@ async function completePageVisualChecks() {
   report.visualPageInventory=rows;
   report.visualApproval='PENDING separate assistant image inspection; automated screenshot capture is not visual approval';
   return {routes:rows.length,widths:[320,390,768,1440],captureWidths:[390,1440],actualImagesDecoded:true,visualApproval:report.visualApproval};
+}
+
+// Actual browser media boundaries, separate from navigation/quotation and from
+// laboratory speed results. Every asset still travels through the compiled
+// protected Worker and the established synthetic authentication flow.
+async function mediaChecks() {
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  const rows=[];
+  const mediaRoutes=process.env.MEDIA_QA_NOJS_ONLY==='1'?[]:['/','/services/custom-tailoring/','/mensuits/'];
+  report.mediaInvestigationMode=process.env.MEDIA_QA_NOJS_ONLY==='1'?'No-JavaScript diagnostic only':'Complete media matrix';
+  for(const route of mediaRoutes)for(const width of [390,1440]) {
+    await page.setViewportSize({width,height:900});
+    const imageRequests=[];
+    const listen=request=>{if(request.resourceType()==='image')imageRequests.push(new URL(request.url()).pathname);};
+    page.on('request',listen);
+    try {
+      await visit(route);
+      await page.waitForTimeout(80);
+      const initial=await page.locator('img').evaluateAll(nodes=>nodes.map(n=>{
+        const r=n.getBoundingClientRect();return {alt:n.alt,current:n.currentSrc,loading:n.loading,priority:n.fetchPriority,scheduled:n.hasAttribute('data-image-scheduled'),pending:n.hasAttribute('data-image-pending'),deferredSrc:n.getAttribute('data-image-src'),deferredSrcset:n.getAttribute('data-image-srcset'),deferredPictureSources:[...(n.closest('picture')?.querySelectorAll('source[data-image-srcset]')||[])].map(s=>s.getAttribute('data-image-srcset')),top:r.top,left:r.left,width:r.width,height:r.height,naturalWidth:n.naturalWidth};
+      }));
+      const initialRequests=imageRequests.slice(0);
+      const critical=initial.filter(n=>n.priority==='high');
+      assert(critical.length>0,'Important initial photograph priority must survive: '+route);
+      assert(critical.every(n=>n.loading==='eager'&&!n.scheduled&&!n.pending&&n.naturalWidth>1&&!/^data:/i.test(n.current)),'Critical imagery cannot be deferred or transparent');
+      const far=initial.filter(n=>n.scheduled&&n.top>1025);
+      assert(far.length>0,'Real below-fold scheduled photographs are required for this check: '+route);
+      assert(far.every(n=>(!n.current||/^data:/i.test(n.current))&&n.pending),'Distant photographs stay transparent or unresolved until their visibility boundary');
+      const gallery=page.locator('[data-moving-gallery],[data-phase-gallery]').first();
+      let galleryEvidence=null;
+      if(await gallery.count()) {
+        const planned=await gallery.locator('img[data-image-scheduled]').count();
+        await gallery.scrollIntoViewIfNeeded();
+        await page.waitForFunction(()=>{
+          const g=document.querySelector('[data-moving-gallery],[data-phase-gallery]');
+          return g&&[...g.querySelectorAll('img')].every(n=>n.complete&&n.naturalWidth>1&&!n.hasAttribute('data-image-pending')&&!/^data:/i.test(n.currentSrc));
+        },{},{timeout:15000});
+        galleryEvidence=await gallery.locator('img').evaluateAll(nodes=>nodes.map(n=>{
+          const r=n.getBoundingClientRect();return {src:n.currentSrc,left:r.left,right:r.right,width:n.naturalWidth,ready:!n.hasAttribute('data-image-pending')};
+        }));
+        assert(galleryEvidence.every(n=>n.ready&&n.width>1),'The complete strip is ready before clipped incoming frames enter');
+        assert(galleryEvidence.some(n=>n.right<0||n.left>width),'Include an actually clipped incoming frame');
+        galleryEvidence={initiallyScheduled:planned,frames:galleryEvidence};
+        await shot('media-visible-gallery-'+(route==='/'?'home':route.includes('custom-tailoring')?'custom':'mens')+'-'+width);
+      }
+      const decoded=await settleImages();
+      await noOverflow('real photograph delivery '+route+' '+width);
+      await shot('media-complete-'+(route==='/'?'home':route.includes('custom-tailoring')?'custom':'mens')+'-'+width,true);
+      rows.push({route,width,critical,initialScheduledFar:far.length,initialImageRequests:initialRequests,totalImageRequests:imageRequests.slice(0),gallery:galleryEvidence,realDecodedImages:decoded.length});
+    } finally {page.removeListener('request',listen);}
+  }
+  report.mediaDelivery=rows;
+  const noJS=[];
+  for(const route of ['/services/custom-tailoring/','/mensuits/']) {
+    const targetContext=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,javaScriptEnabled:false,timezoneId:'Africa/Kigali',serviceWorkers:'block',reducedMotion:'reduce'});
+    try {
+      await targetContext.addCookies(await context.cookies(ORIGIN));
+      await routeContext(targetContext);
+      const target=await targetContext.newPage();
+      const response=await target.goto(ORIGIN+route,{waitUntil:'load'});assert.equal(response.status(),200);guard(response);
+      assert.equal(await target.evaluate(()=>!!window.MrImageScheduling),false,'No page JavaScript executes in fallback check');
+      const fallbackCount=await target.locator('noscript img').count();assert(fallbackCount>0,'Original photographs must remain actual no-JS DOM');
+      const hidden=await target.locator('img[data-image-scheduled]').evaluateAll(nodes=>nodes.map(n=>({display:getComputedStyle(n).display,wrapper:n.parentElement.tagName==='PICTURE'?{height:n.parentElement.getBoundingClientRect().height,width:n.parentElement.getBoundingClientRect().width}:null})));
+      assert(hidden.every(n=>n.display==='none'),'Enhanced placeholders must disappear in the no-JS presentation');
+      const decoded=await settleImages(target);
+      const file='media-no-javascript-'+(route.includes('custom-tailoring')?'custom':'mens')+'-390.png';await target.screenshot({path:path.join(EVIDENCE,file),fullPage:true});
+      report.screenshots.push({file,route,width:390,fullPage:true,javaScriptEnabled:false});
+      noJS.push({route,fallbackCount,hiddenPlaceholderGeometry:hidden,decodedPhotos:decoded.length,realPhotoBytes:true,authentication:'Existing synthetic normal-login Secure/HttpOnly/Strict cookie copied into a JavaScript-disabled browser context; Worker protections unchanged'});
+    } finally {await targetContext.close();}
+  }
+  report.noJavaScriptDelivery=noJS;
+  return {pages:rows.length,noJavaScriptPages:noJS.length,criticalPriorityPreserved:true,boundaryActivation:true,clippedGalleryFramesReady:true,allVisibleImagesReal:true};
+}
+
+async function mediaKeyboardChecks() {
+  await page.setViewportSize({width:390,height:900});await visit('/services/custom-tailoring/');
+  const originalURL=page.url(),anchor=page.locator('.p1-inspiration-card[data-quotation-view]').last(),image=anchor.locator('img');
+  assert(await image.getAttribute('data-image-pending')!==null,'Keyboard check starts with an actually deferred distant photograph');
+  const position=await page.evaluate(()=>({x:scrollX,y:scrollY}));
+  await anchor.evaluate(n=>n.focus({preventScroll:true}));
+  await page.waitForFunction(()=>{const n=[...document.querySelectorAll('.p1-inspiration-card[data-quotation-view] img')].at(-1);return n&&n.complete&&n.naturalWidth>1&&n.currentSrc&&!/^data:/i.test(n.currentSrc)&&!n.hasAttribute('data-image-pending');},{},{timeout:15000});
+  assert.deepEqual(await page.evaluate(()=>({x:scrollX,y:scrollY})),position,'Native focus intent loads the photograph without forcing page scroll');
+  const before=(await page.locator('.mr-quotation-launcher').textContent()).trim();
+  await page.keyboard.press('Enter');await page.locator('#mrUniversalQuotation[open] .mr-q-photo-frame').waitFor();
+  assert.equal(page.url(),originalURL,'Native keyboard photograph opening keeps service-page context');
+  assert.equal((await page.locator('.mr-quotation-launcher').textContent()).trim(),before,'Keyboard viewing never adds a quotation item');
+  await shot('media-keyboard-native-viewer-390');
+  await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('#mrUniversalQuotation[open]'));
+  assert.equal((await page.locator('.mr-quotation-launcher').textContent()).trim(),before,'Escape closes without adding anything');
+  return {width:390,route:'/services/custom-tailoring/',nativeFocusIntent:true,keyboardEnter:true,escapeClose:true,pageContextRetained:true,quotationAdditions:0};
+}
+
+async function mediaCSSChecks() {
+  const selectors=['.homepage-header','.home-brand','.home-navigation','main','.home-shell.release-main','.service-hero','.p2-category-hero','main h1','#clothing','#designs','.p1-clothing-card','.p2-design-card','[data-service-information-open]','.mr-service-contact-bar','.service-minimal-footer'];
+  const properties=['display','position','font-family','font-size','font-weight','line-height','color','background-color','padding-top','padding-right','padding-bottom','padding-left','margin-top','margin-right','margin-bottom','margin-left','gap','grid-template-columns','border-top-width','border-top-color','border-radius','object-fit','aspect-ratio','box-sizing'];
+  const rows=[];
+  for(const route of ['/services/custom-tailoring/','/mensuits/'])for(const width of [390,1440]) {
+    await page.setViewportSize({width,height:900});await visit(route);await settleImages();
+    await page.evaluate(async()=>{await document.fonts.ready;});await noOverflow('CSS delivery '+route+' '+width);
+    const computed=await page.evaluate(({selectors,properties})=>selectors.flatMap(selector=>[...document.querySelectorAll(selector)].slice(0,3).map((n,index)=>{
+      const s=getComputedStyle(n),r=n.getBoundingClientRect();return {selector,index,text:n.tagName==='H1'?n.textContent.trim():null,box:{x:r.x,y:r.y,width:r.width,height:r.height},styles:Object.fromEntries(properties.map(key=>[key,s.getPropertyValue(key)]))};
+    })),{selectors,properties});
+    const snapshot=path.join(EVIDENCE,'css-'+(route.includes('custom-tailoring')?'custom':'mens')+'-'+width+'.json');fs.writeFileSync(snapshot,JSON.stringify({route,width,computed},null,2)+'\n');
+    await shot('css-'+(route.includes('custom-tailoring')?'custom':'mens')+'-'+width+'-viewport');await shot('css-'+(route.includes('custom-tailoring')?'custom':'mens')+'-'+width+'-full',true);
+    rows.push({route,width,computed,snapshot});
+  }
+  report.cssDeliverySnapshots=rows;
+  return {pages:rows.length,computedStylesCaptured:true,fullPageRealImages:true,visualApproval:'Separate comparison and image inspection required'};
 }
 
 async function finish() {
@@ -856,6 +987,9 @@ async function writeEvidence() {
     if(['all','services','submission'].includes(scope))await runCase('website-alterations-care-standard-express',()=>websiteServicePriorityChecks());
     if(['all','submission'].includes(scope))await runCase('website-provider-lifecycle',()=>submissionChecks());
     if(scope==='visual')await runCase('complete-page-visual-captures',()=>completePageVisualChecks());
+    if(scope==='media')await runCase('actual-photo-delivery-and-no-javascript',()=>mediaChecks());
+    if(['media','media-focus'].includes(scope))await runCase('keyboard-photo-intent',()=>mediaKeyboardChecks());
+    if(scope==='media-css')await runCase('browse-css-delivery-snapshots',()=>mediaCSSChecks());
     await finish();
   } catch(error) {report.cases.push({id:'setup-or-runner',status:error instanceof Blocked?'BLOCKED':'FAIL',message:error.message,stack:error.stack});console.error(error);}
   finally {

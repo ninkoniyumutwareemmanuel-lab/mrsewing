@@ -16,6 +16,7 @@ import hashlib
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
+from enquiry_submission_assets import legacy_forms_script
 ROOT=Path(__file__).resolve().parents[1]
 
 
@@ -60,7 +61,7 @@ def derived_outputs(root=ROOT, *, year=None):
     outputs={root/'_data/business.json':json.dumps(business,ensure_ascii=False,indent=2)+'\n',root/'assets/business-hours.js':(root/'_templates/business-hours.js').read_text().replace('{{hours}}',json.dumps(hours,separators=(',',':')))}
     # Version the new shared rules and controller together, so cached Phase 2
     # JavaScript cannot silently keep the old Saturday behavior after deployment.
-    script_bytes = {'assets/business-hours.js': outputs[root/'assets/business-hours.js'].encode(), 'assets/forms.js': (root/'assets/forms.js').read_bytes()}
+    script_bytes = {'assets/business-hours.js': outputs[root/'assets/business-hours.js'].encode(), 'assets/forms.js': legacy_forms_script(root).encode()}
     for page in root.glob('booking*.html'):
         source = page.read_text()
         for url, data in script_bytes.items():

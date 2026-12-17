@@ -37,7 +37,24 @@ def menu_script():
 def component_css():
     return shared_css(site_css())+'\n'+(ROOT/'_templates/homepage-phase1.css').read_text()+'\n'+(SHARED/'navigation.css').read_text()+'\n.request-context-note{background:#151514;color:#ead099;border:1px solid #8d6d2c;padding:14px;font-size:14px;line-height:1.6;margin:20px auto;max-width:1100px}'
 
-def shared_css(source):
+# These are reusable shell and interaction components, including states that are
+# absent until navigation, support or quotation dialogs are opened. Selection is
+# by the source component family, never by initial DOM or coverage observations.
+_BROWSE_COMPONENTS = re.compile(r'^(?:\.line-icon\b|\.centered\b|\.section-action\b|\.home-info-bar\b|\.faq-search-link\b|\.mobile-quote\b|\.top-quote\b|\.services-dropdown\b|#home-navigation\b|\.home-nav-|\.support-footer|\.quotation-|\.quote-|\.honey-field\b|#(?:quote|support)Success\b|\.direct-note\b|\.modal-|\.terms-check\b|\.terms-hint\b|\.whatsapp-btn\b)')
+
+def browse_component_css():
+    """Reuse original common rules on the dedicated clothing browse templates.
+
+    Home keeps both complete original stylesheets. The browse renderers own
+    their p1/p2/service sections; retain shared forms, modals and every navigation
+    rule as well as the common visual primitives. Keep the original sheet order
+    so navigation and phase-one overrides have the same cascade as before.
+    """
+    return (shared_css((SHARED/'site.css').read_text(), _BROWSE_COMPONENTS)
+            +'\n'+(SHARED/'navigation.css').read_text()
+            +'\n'+shared_css((ROOT/'_templates/homepage-phase1.css').read_text(), _BROWSE_COMPONENTS))
+
+def shared_css(source, extra_selectors=None):
     """Select common design rules without shipping homepage gallery/hero styles.
 
 The approved stylesheet uses ordinary rules and nested @media only. Unknown
@@ -65,12 +82,12 @@ at-rules fail explicitly so a future design change cannot silently corrupt CSS.
         if depth:raise ValueError('Unbalanced approved CSS')
         body = source[start+1:end-1]
         if selector.startswith('@media'):
-            nested = shared_css(body)
+            nested = shared_css(body, extra_selectors)
             if nested.strip():output.append(selector + ' {\n' + nested + '\n}')
         elif selector.startswith('@'):
             raise ValueError('Unsupported design at-rule: ' + selector)
         else:
-            selectors = [s.strip() for s in selector.split(',') if common.match(s.strip())]
+            selectors = [s.strip() for s in selector.split(',') if common.match(s.strip()) or (extra_selectors and extra_selectors.match(s.strip()))]
             if selectors:output.append(', '.join(selectors) + ' {' + body + '}')
         pos = end
     return '\n'.join(output)

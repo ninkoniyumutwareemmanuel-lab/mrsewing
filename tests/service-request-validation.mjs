@@ -18,7 +18,7 @@ const provider=async(url,options)=>{assert.equal(url,'https://api.web3forms.com/
 const pass=async(body=base)=>{const response=await handleSelected(request(body),'fictional-key',provider);assert.equal(response.status,200,await response.clone().text());assert.deepEqual(await response.json(),{success:true});return sent;};
 const reject=async(body,status=400)=>{const before=calls,response=await handleSelected(request(body),'fictional-key',provider);assert.equal(response.status,status,JSON.stringify(body));assert.equal(calls,before,'invalid input must not contact the provider');assert.equal((await response.json()).success,false);};
 
-await pass();assert.equal(sent.subject,'Alterations & Repairs Quotation Request - Mr Sewing');assert.equal(sent.Quantity,'2');assert.equal(sent['Total Garments'],'2');assert.equal(sent['Garment Entry Count'],'1');assert.equal(sent['Service Request Scope'],'Single service request');assert(sent['Garment Requirements'].includes('Trousers | Quantity: 2'));assert(sent['Garment Requirements'].includes(item.work));assert(sent['Garment Requirements'].includes(item.condition));assert(!sent['Garment Requirements'].includes('Cleaning'));assert(!('Calculated Delivery Charge RWF' in sent));assert(!('Requested Completion Deadline' in sent));assert(sent.Consent.includes('Privacy Policy'));
+await pass();assert.equal(sent.subject,'Alterations & Repairs Quotation Request - Mr Sewing');assert.equal(sent.Quantity,'2');assert.equal(sent['Total Garments'],'2');assert.equal(sent['Garment Entry Count'],'1');assert.equal(sent['Service Request Scope'],'Single service request');assert(sent['Garment Requirements'].includes('Trousers | Quantity: 2'));assert(sent['Garment Requirements'].includes(item.work));assert(sent['Garment Requirements'].includes(item.condition));assert(!sent['Garment Requirements'].includes('Cleaning'));assert(!('Calculated Delivery Charge RWF' in sent));assert(!('Requested Completion Deadline' in sent));assert(!('Express Assessment Status' in sent));assert(sent.Consent.includes('Privacy Policy'));
 for(const garment of['suit','shirt','trousers','jacket','dress'])await pass(changedItem({garment}));
 await pass(changedItem({garment:'other',other:'Fictional waistcoat'}));assert(sent['Garment Requirements'].includes('Fictional waistcoat'));
 await reject(changedItem({garment:'other',other:''}));await reject(changedItem({garment:'trousers',other:'Stale custom garment'}));
@@ -42,7 +42,27 @@ await pass(transport);assert.equal(sent['Collection and Return Address'],'Fictio
 await reject(changed({handover:{method:'collection-return',address:''}}));
 for(const method of['drop-off','discuss']){await pass(changed({handover:{method,address:'Stale full address must not be forwarded'}}));assert(!('Collection and Return Address' in sent));assert(!JSON.stringify(sent).includes('Stale full address'));}
 await pass(changed({afterHours:true}));assert(sent['After-hours Request'].includes('Requested'));assert(sent['After-hours Guidance'].includes('no surcharge is automatically added'));
-await reject(changed({priority:'express'}));
+// Latest owner decision allows website Express enquiries for both services.
+// Priority is a staff-assessment preference, never a confirmed charge or date.
+for(const body of[base,care,combined,careRepair]){
+ const express=clone(body);express.serviceDetails.priority='express';
+ for(const afterHours of[false,true]){
+  express.serviceDetails.afterHours=afterHours;
+  await pass(express);
+  assert.equal(sent['Order Priority'],'Express Priority');
+  assert.match(sent['Express Assessment Status'],/staff assessment only/);
+  assert.match(sent['Express Assessment Status'],/confirm availability, final pricing/);
+  assert.match(sent['Express Assessment Status'],/before acceptance or payment/);
+  assert.match(sent['Express Assessment Status'],/does not confirm a completion deadline/);
+  assert.equal(sent['After-hours Request'],afterHours?'Requested; subject to availability and quotation confirmation':'Not requested');
+  if(afterHours)assert.match(sent['After-hours Guidance'],/no surcharge is automatically added/);
+  for(const key of['Calculated Express Charge RWF','Calculated Delivery Charge RWF','Discount','Payable Amount','Payment Status','Confirmed Completion Date'])assert(!Object.hasOwn(sent,key),key+' must not be invented for an assessment enquiry');
+ }
+ const forged=clone(express);forged.fields={...forged.fields,'Order Priority':'Standard Priority','Express Assessment Status':'Guaranteed completion and final price already accepted','Calculated Express Charge RWF':'0','Discount':'100%','Payable Amount':'0','Payment Status':'Paid','Confirmed Completion Date':'2027-02-28'};
+ await pass(forged);assert.equal(sent['Order Priority'],'Express Priority');assert.match(sent['Express Assessment Status'],/staff assessment only/);assert(!JSON.stringify(sent).includes('Guaranteed completion'));assert(!JSON.stringify(sent).includes('already accepted'));
+ for(const key of['Calculated Express Charge RWF','Discount','Payable Amount','Payment Status','Confirmed Completion Date'])assert(!Object.hasOwn(sent,key),'client claim must not be trusted: '+key);
+}
+for(const priority of['EXPRESS','urgent','',null])await reject(changed({priority}));
 
 // All client-built output claims are discarded in favor of canonical service reconstruction.
 await pass({...base,fields:{...fields,Quantity:'9999','Total Garments':'9999','Service Request Scope':'Free VIP bundle','Transport Guidance':'All transport is free','Calculated Delivery Charge RWF':'0','Discount':'100%','Order Priority':'Express Priority','After-hours Request':'Already accepted','Consent':'Already agreed','Customer Message':''}});assert.equal(sent.Quantity,'2');assert.equal(sent['Service Request Scope'],'Single service request');assert.equal(sent['Order Priority'],'Standard Priority');assert.equal(sent['After-hours Request'],'Not requested');assert(!JSON.stringify(sent).includes('Free VIP bundle'));assert(!('Discount' in sent));assert(!('Calculated Delivery Charge RWF' in sent));
@@ -64,4 +84,4 @@ for(const failure of[async()=>new Response('{"success":false}'),async()=>new Res
 const before=calls;assert.equal((await handleSelected(request(),'',provider)).status,503);assert.equal(calls,before);
 assert.equal((await handleSelected(request(base,{Origin:'https://foreign.invalid'}),'fictional-key',provider)).status,403);
 assert.throws(()=>serviceRequestFields({...base,serviceDetails:null}));
-console.log('PASS adaptive Alterations/Care/combined reconstruction; multi-garment quantity; explicit extras; scoped nonduplicated transport; Express manual gate; conditional fitting; strict schema/contact/security; positive-provider-only acknowledgement; no real submissions');
+console.log('PASS adaptive Alterations/Care/combined reconstruction; multi-garment quantity; explicit extras; scoped nonduplicated transport; Standard/Express website staff assessment including combined work, after-hours and forged price/deadline/payment rejection; conditional fitting; strict schema/contact/security; positive-provider-only acknowledgement; no real submissions');

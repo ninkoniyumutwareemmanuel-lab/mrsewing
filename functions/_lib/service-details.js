@@ -34,7 +34,6 @@ export function serviceRequestFields(body){
  if(details.version!==1||!Object.hasOwn(serviceLabels,details.service))fail('Choose an approved alteration or garment-care request.');
  if(raw.Service!==undefined&&raw.Service!==serviceLabels[details.service])fail('The service and its requirements must match.');
  if(!['standard','express'].includes(details.priority))fail('Choose a valid service priority.');
- if(details.priority==='express')fail('Continue your Express enquiry through the manual WhatsApp review. No website request was recorded.');
  if(typeof details.afterHours!=='boolean')fail('Review your after-hours preference.');
  if(!Array.isArray(details.items)||!details.items.length||details.items.length>20)fail('Add between one and twenty garment entries.');
  let quantity=0,combined=false;
@@ -56,7 +55,7 @@ export function serviceRequestFields(body){
  if(!Object.hasOwn(handoverLabels,handover.method))fail('Choose collection or delivery arrangements.');
  const address=text(handover.address,500,'the collection-and-return address',handover.method==='collection-return');
  const message=text(raw['Customer Message'],4000,'additional information'),name=text(raw['Full Name'],160,'your full name',true,true),phone=text(raw['Phone Number'],40,'your phone number',true,true),email=text(raw['Email Address'],254,'your email address',false,true),location=text(raw.Location,160,'your location',true,true),date=preferredDate(raw['Preferred Date']);
- const fields=validateFields({'Full Name':name,'Phone Number':phone,'Email Address':email,Location:location,Service:serviceLabels[details.service],'Order Priority':'Standard Priority',Quantity:String(quantity),'Customer Message':message||'Please review the garment requirements below.'});
+ const fields=validateFields({'Full Name':name,'Phone Number':phone,'Email Address':email,Location:location,Service:serviceLabels[details.service],'Order Priority':details.priority==='express'?'Express Priority':'Standard Priority',Quantity:String(quantity),'Customer Message':message||'Please review the garment requirements below.'});
  fields['Request Type']='quotation';fields['Service Experience']='Standard Service';fields['Total Garments']=String(quantity);fields['Garment Entry Count']=String(items.length);
  fields['Service Request Scope']=combined?'Combined Repair & Care':'Single service request';
  fields['Garment Requirements']=items.map((item,index)=>[
@@ -76,6 +75,7 @@ export function serviceRequestFields(body){
  fields['After-hours Request']=details.afterHours?'Requested; subject to availability and quotation confirmation':'Not requested';
  if(details.afterHours)fields['After-hours Guidance']='Any applicable after-hours work and charge must be assessed and agreed in the quotation; no surcharge is automatically added.';
  if(date){fields['Preferred Date']=date;fields['Preferred Date Status']='Requested only; inspection, fitting requirements, operating hours and capacity determine the confirmed completion arrangements.';}
+ if(details.priority==='express')fields['Express Assessment Status']='Express requested for staff assessment only. The team must confirm availability, final pricing, any applicable agreed Express charge and completion before acceptance or payment. This enquiry does not confirm a completion deadline.';
  fields['Quotation Status']='Garment suitability, work, optional services, itemized pricing and timing require assessment and customer agreement. No extra service or discount is applied automatically.';
  fields.Consent='Terms & Conditions and Privacy Policy accepted; request for human review only';
  return fields;

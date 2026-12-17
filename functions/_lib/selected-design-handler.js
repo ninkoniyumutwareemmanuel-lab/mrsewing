@@ -5,7 +5,7 @@ import {fabrics} from '../../scripts/edge/request-data.mjs';
 import {colours,patterns} from './fabric-preferences.js';
 import {validateQuotationDetails,applyQuotationDetails,specialOrderFields,directSuitOrderFields} from './quotation-details.js';
 import {serviceRequestFields} from './service-details.js';
-import {prepareUniversalQuotation,submitUniversalQuotation} from './universal-quotation.js';
+import {prepareUniversalQuotation,submitUniversalQuotation,submitCanonicalEnquiry} from './universal-quotation.js';
 const TIME_ZONE='Africa/Kigali (UTC+02:00)';
 const friendly=name=>String(name).replace(/\s*[—·-]\s*MS-\d+\b/g,'').trim();
 const reply=(status,body)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'}});
@@ -66,7 +66,8 @@ export async function handleSelected(request,key,fetcher=fetch,now=Date.now(),de
  const url=new URL(request.url),host=url.hostname;if(!['mrsewingfashion.com','mrsewing-staging.pages.dev','localhost','127.0.0.1'].includes(host)&&!host.endsWith('.mrsewing-staging.pages.dev'))return notSent(403,'Unrecognised website.');
  if(request.method!=='POST')return notSent(405,'POST required.');if(request.headers.get('Origin')&&request.headers.get('Origin')!==url.origin)return notSent(403,'Submit from this website.');
  if(request.headers.get('Content-Type')?.split(';')[0]!=='application/json')return notSent(415,'Only a text-based JSON request is supported. No photograph files are accepted.');
- let fields,universal;try{const reader=request.body?.getReader();if(!reader)throw Error('Request required.');let total=0;const parts=[];while(true){const chunk=await reader.read();if(chunk.done)break;total+=chunk.value.length;if(total>30000){await reader.cancel();return notSent(413,'Request too large.');}parts.push(chunk.value);}const bytes=new Uint8Array(total);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length;}const body=JSON.parse(new TextDecoder().decode(bytes));if(!body||typeof body!=='object'||Array.isArray(body))throw Error('Invalid request.');if(body.termsAccepted!==true||body.botcheck)throw Error('Terms acceptance and valid request required.');
+ let fields,universal,legacyRequestId;try{const reader=request.body?.getReader();if(!reader)throw Error('Request required.');let total=0;const parts=[];while(true){const chunk=await reader.read();if(chunk.done)break;total+=chunk.value.length;if(total>30000){await reader.cancel();return notSent(413,'Request too large.');}parts.push(chunk.value);}const bytes=new Uint8Array(total);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length;}const body=JSON.parse(new TextDecoder().decode(bytes));if(!body||typeof body!=='object'||Array.isArray(body))throw Error('Invalid request.');if(body.termsAccepted!==true||body.botcheck)throw Error('Terms acceptance and valid request required.');
+ if(body.universalQuotation===undefined&&body.requestId!==undefined){if(typeof body.requestId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.requestId))throw Error('Use a valid enquiry request reference.');legacyRequestId=body.requestId.toLowerCase();delete body.requestId;}
  if(body.universalQuotation!==undefined){
   universal=prepareUniversalQuotation(body,{host,developmentContext,now});fields=universal.fields;
  }else if(body.serviceDetails!==undefined){
@@ -140,5 +141,5 @@ export async function handleSelected(request,key,fetcher=fetch,now=Date.now(),de
  return {status:502,deliveryState:'uncertain',body:{success:false,error:'We could not confirm submission. It may have arrived; contact Customer Support before retrying.'}};
  }catch{return {status:502,deliveryState:'uncertain',body:{success:false,error:'We could not confirm submission. It may have arrived; contact Customer Support before retrying.'}};}finally{clearTimeout(timer);}
  };
- const result=universal?await submitUniversalQuotation(universal,send,now):await send(fields);return reply(result.status,result.body);
+ const result=universal?await submitUniversalQuotation(universal,send,now):legacyRequestId?await submitCanonicalEnquiry({requestId:legacyRequestId,fields,normalized:{fields}},send,now):await send(fields);return reply(result.status,result.body);
 }

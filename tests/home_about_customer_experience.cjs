@@ -18,7 +18,7 @@ if(!axePath){try{axePath=require.resolve('axe-core/axe.min.js')}catch{}}
   // Main's restored acquisition layout links to the authoritative completed-work
   // destination; inspect the same permission-gated original project there.
   await page.goto(BASE+'/our-work/',{waitUntil:'domcontentloaded'});
-  const feature=page.locator('.work-project>a').first();await feature.scrollIntoViewIfNeeded();await feature.locator('img').evaluate(i=>i.decode());
+  const feature=page.locator('.work-project>a').first();await feature.scrollIntoViewIfNeeded();await page.waitForFunction(()=>{const image=document.querySelector('.work-project>a img');return image?.complete&&image.naturalWidth>1&&image.currentSrc&&!/^data:/i.test(image.currentSrc)&&!image.hasAttribute('data-image-pending');});await feature.locator('img').evaluate(i=>i.decode());
   const href=await feature.getAttribute('href'),projectSlug=href.split('/').filter(Boolean).at(-1);
   const project=require('../_data/customer-projects.json').projects.find(item=>item.slug===projectSlug);
   assert(project?.published&&project.completedWorkEvidence&&project.publicationPermission?.approved===true,'completed-work destination remains evidence/permission gated');
@@ -42,7 +42,7 @@ if(!axePath){try{axePath=require.resolve('axe-core/axe.min.js')}catch{}}
   assert.deepEqual(await page.locator('.about-services a').evaluateAll(a=>a.map(x=>{const u=new URL(x.href);return u.pathname+u.hash;})),['/services/custom-tailoring/','/suits/','/services/alterations/','/services/garment-care/','/customer-information/#on-site','/customer-information/#vip']);
   assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),'https://mrsewingfashion.com/about/');
   const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());assert(!JSON.stringify(schema).match(/foundingDate|"founder"|aggregateRating/));
-  const logo=page.locator('.about-company-mark img');await logo.scrollIntoViewIfNeeded();await logo.evaluate(i=>i.decode());assert((await logo.boundingBox()).width<=141,'operating-company logo is subordinate');
+  const logo=page.locator('.about-company-mark img');await logo.scrollIntoViewIfNeeded();await page.waitForFunction(()=>{const image=document.querySelector('.about-company-mark img');return image?.complete&&image.naturalWidth>1&&image.currentSrc&&!/^data:/i.test(image.currentSrc)&&!image.hasAttribute('data-image-pending');});await logo.evaluate(i=>i.decode());assert((await logo.boundingBox()).width<=141,'operating-company logo is subordinate');
   const picker=page.locator('[data-service-picker]');assert.equal(await picker.count(),1);await picker.locator('summary').focus();await page.keyboard.press('Enter');assert(await picker.evaluate(e=>e.open));
   assert.equal(await picker.locator('a').count(),4);await page.keyboard.press('ArrowDown');assert(await picker.locator('a').first().evaluate(e=>e===document.activeElement));await page.keyboard.press('Escape');assert(!(await picker.evaluate(e=>e.open)));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'About overflow '+width);

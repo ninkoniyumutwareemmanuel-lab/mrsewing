@@ -109,7 +109,7 @@ let browser,page,current,handleSelected;
    await page.screenshot({path:path.join(OUT,scenario.id+'-review-390.png')});
    if(scenario.retry){
     await frame.locator('#sendRequest').click();
-    await frame.locator('#requestStatus').filter({hasText:/could not confirm|did not confirm/i}).waitFor();
+    await frame.locator('#requestStatus').filter({hasText:/could not confirm|did not confirm|rejected this request/i}).waitFor();
     assert(await frame.locator('#requestSuccess').isHidden());
     assert.equal((await page.evaluate(()=>__enquirySignals)).length,0,'Provider failure cannot become an accepted enquiry.');
     assert.equal(current.providerPayloads.length,1);

@@ -242,6 +242,13 @@ def recommendations(d,designs):
     return similar,more
 
 def render_design(d,designs):
+    # Keep historical photo-specific URLs while presenting every already
+    # permission-checked angle on the canonical project's existing detail page.
+    from portfolio_requests import model as portfolio_model
+    from universal_quotation import published_design_media
+    media,aliases,_=published_design_media(designs,portfolio_model())
+    if d['id'] not in aliases:
+        d={**d,'images':[{'thumb':photo['src'],'srcset':photo['src']+' '+str(photo['width'])+'w','avif':'','position':'center',**photo} for photo in media[d['id']]]}
     from suit_references import assignment,model as suit_model
     assigned=assignment(d['id'])
     if assigned:
@@ -256,10 +263,12 @@ def render_design(d,designs):
     from selected_designs import image_url
     selection={'service':'custom-tailoring','order':'standard','design':d['id'],'photo':image_url(image['src']),'experience':'standard'}
     if assigned:selection.update(category=assigned['gender'],suitCategory=assigned['id'])
-    thumbnails=''.join('<button type="button" data-photo="'+str(i)+'" aria-label="View photograph '+str(i+1)+'">'+picture(photo)+'</button>' for i,photo in enumerate(d['images'])) if len(d['images'])>1 else ''
+    def identified_picture(photo,index,eager=False):
+        return picture(photo,eager).replace('<img ','<img data-public-design-id="'+escape(d['id'],quote=True)+'" data-public-photo-index="'+str(index)+'" ',1)
+    thumbnails=''.join('<button type="button" data-photo="'+str(i)+'" aria-label="View photograph '+str(i+1)+'">'+identified_picture(photo,i)+'</button>' for i,photo in enumerate(d['images'])) if len(d['images'])>1 else ''
     if len(d['images'])>1:
         thumbnails+='<noscript><nav aria-label="Full garment photographs">'+''.join('<a class="home-text-link" href="'+escape(photo['src'],quote=True)+'">View photograph '+str(i+1)+'</a>' for i,photo in enumerate(d['images']))+'</nav></noscript>'
-    values={'header':header,'footer':footer,'route':route,'name':escape(name),'meta_title':escape(name+' — Design | Mr Sewing Fashion',quote=True),'meta_description':escape('Explore '+name.lower()+' with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences.',quote=True),'description':escape(design_description(d),quote=True),'workmanship':workmanship_label(d),'styles':shared.component_css()+'\n'+ICON_CSS+'\n'+(ROOT/'_templates/collections.css').read_text(),'photo':picture(image,True),'image':image['src'],'image_alt':escape(image['alt'],quote=True),'whatsapp':escape('/services/custom-tailoring/fabric/?'+urlencode(selection),quote=True),'schema':json_script(schema),'data':json_script({'design':public_data(d)}),'similar':''.join(card(other) for other in similar) or '<p class="related-empty">'+('There are no other approved designs in this category yet.' if assigned else 'Explore the suit categories for more design inspiration.')+'</p>','more':''.join(card(other) for other in more) or '<p class="related-empty">Explore the suit categories for more design inspiration.</p>','thumbnails':thumbnails}
+    values={'header':header,'footer':footer,'route':route,'name':escape(name),'meta_title':escape(name+' — Design | Mr Sewing Fashion',quote=True),'meta_description':escape('Explore '+name.lower()+' with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences.',quote=True),'description':escape(design_description(d),quote=True),'workmanship':workmanship_label(d),'styles':shared.component_css()+'\n'+ICON_CSS+'\n'+(ROOT/'_templates/collections.css').read_text(),'photo':identified_picture(image,0,True),'image':image['src'],'image_alt':escape(image['alt'],quote=True),'whatsapp':escape('/services/custom-tailoring/fabric/?'+urlencode(selection),quote=True),'schema':json_script(schema),'data':json_script({'design':public_data(d)}),'similar':''.join(card(other) for other in similar) or '<p class="related-empty">'+('There are no other approved designs in this category yet.' if assigned else 'Explore the suit categories for more design inspiration.')+'</p>','more':''.join(card(other) for other in more) or '<p class="related-empty">Explore the suit categories for more design inspiration.</p>','thumbnails':thumbnails}
     html=fill('collection-design.html',values)
     from suit_references import assignment,category_label
     c=assignment(d['id'])

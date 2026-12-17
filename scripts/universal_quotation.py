@@ -63,6 +63,29 @@ def verified_design_aliases(designs, portfolios):
     if set(aliases)&set(aliases.values()):raise ValueError('Verified design aliases must resolve directly to a canonical design')
     return aliases,evidence
 
+def published_design_media(designs, portfolios):
+    """The shared permission-checked photograph sequence for each design.
+
+    Quotation and public measurement must use the same verified angle count;
+    legacy photo-specific references remain aliases, not additional garments.
+    """
+    aliases,evidence=verified_design_aliases(designs,portfolios)
+    published_photos={unquote(image['src']):image for design in designs for image in design['images']}
+    media={}
+    for design in designs:
+        if design['id'] in aliases:continue
+        images=[{key:image[key] for key in ('src','thumb','srcset','avif','alt','width','height','position','fit') if key in image} for image in design['images']]
+        known={unquote(image['src']) for image in images}
+        for project in portfolios.values():
+            if project['designRef']!=design['id']:continue
+            for photo in project['images']:
+                if unquote(photo['src']) not in known:
+                    original=published_photos.get(unquote(photo['src']),photo)
+                    images.append({key:original[key] for key in ('src','thumb','srcset','avif','alt','width','height','position','fit') if key in original})
+                    known.add(unquote(photo['src']))
+        media[design['id']]=images
+    return media,aliases,evidence
+
 def approved_metadata(record):
     """Optional structured metadata is usable only after an explicit review.
 
@@ -166,22 +189,14 @@ def catalogue():
     from fabric_collections import catalogue as fabric_catalogue, verified_projection
     from portfolio_requests import model as portfolio_model
     cfg=configuration();designs=load()[0];source={d['id']:d for d in json.loads((ROOT/'_data/collection-designs.json').read_text())['designs']};suits=suit_categories()
-    portfolios=portfolio_model();aliases,alias_evidence=verified_design_aliases(designs,portfolios)
+    portfolios=portfolio_model();media,aliases,alias_evidence=published_design_media(designs,portfolios)
     canonical=lambda ident:aliases.get(ident,ident)
     categories,style_tags=classify_categories(cfg,designs,source,suits,aliases)
     records=[]
     for d in designs:
         if d['id'] in aliases:continue
-        record=source[d['id']];metadata=approved_metadata(record);images=[{key:i[key] for key in ('src','thumb','srcset','avif','alt','width','height','position','fit') if key in i} for i in d['images']]
+        record=source[d['id']];metadata=approved_metadata(record);images=media[d['id']]
         projects=[{'id':p,'route':v['route'],'name':v['name']} for p,v in portfolios.items() if v['designRef']==d['id']]
-        # Only existing permission/association-checked project images extend the
-        # same design. Unrelated uploads are never guessed to be another angle.
-        for _,p in portfolios.items():
-            if p['designRef']!=d['id']:continue
-            known={unquote(i['src']) for i in images}
-            for photo in p['images']:
-                if unquote(photo['src']) not in known:
-                    images.append({k:photo[k] for k in ('src','alt','width','height')});known.add(unquote(photo['src']))
         family=[row for row in designs if canonical(row['id'])==d['id']]
         project_name=next((p['name'] for p in portfolios.values() if p['designRef']==d['id']),None) if len(family)>1 else None
         records.append({'id':d['id'],'name':project_name or design_name(d),'route':design_route(d),'categoryIds':[c['id'] for c in categories if d['id'] in c['designIds']],'styles':list(dict.fromkeys(style for row in family for style in row['styles'])),'description':d.get('description') or 'Discuss this made-to-order design reference and your requirements.','images':images,'gender':metadata.get('audience',d['gender']),'audiences':metadata.get('audiences',[metadata.get('audience',d['gender'])]),'garment':metadata.get('garmentType',d.get('garmentType','suit')),'garmentTypes':metadata.get('garmentTypes',[metadata.get('garmentType',d.get('garmentType','suit'))]),'provenance':d['provenance'],'workmanshipLabel':workmanship_label(d),'madeToOrder':True,'availability':'Available on Backorder' if record.get('shopEnquiry',{}).get('enabled') else 'Made to order; quotation and confirmation required','shopEligible':record.get('shopEnquiry',{}).get('enabled') is True,'quantityDiscountEligible':metadata.get('quantityDiscountEligible') is True,'fabricEligibility':metadata.get('fabricEligibility',{}),'metadataApprovalReference':metadata.get('approvalReference'),'styleTags':style_tags[d['id']],'pricing':approved_starting_price(record),'projects':projects})

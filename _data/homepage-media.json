@@ -397,6 +397,12 @@
         "psnr": 40.47090006893187
       },
       {
+        "width": 768,
+        "src": "assets/homepage/r7-768.43fb9e3e2a.avif",
+        "bytes": 101214,
+        "psnr": 41.0323825282244
+      },
+      {
         "width": 960,
         "src": "assets/homepage/r7-960.7cfcf845f4.avif",
         "bytes": 136864,
@@ -409,7 +415,18 @@
         "psnr": 42.59135089934895
       }
     ],
-    "originalBytes": 324535
+    "originalBytes": 324535,
+    "responsiveExtension": {
+      "sourceSha256": "3a39657f6b6540c8f1e2f84b7a04bef28bf99f7e46c9743fc655fbb7c997ef14",
+      "sha256": "43fb9e3e2af0f4dc49a3863f3b49e5793bb9a45ce87c4c1fed032f66301b2abf",
+      "width": 768,
+      "height": 771,
+      "bytes": 101214,
+      "quality": 82,
+      "subsampling": "4:4:4",
+      "resampling": "LANCZOS",
+      "reason": "Appropriate mobile hero density; original and existing variants retained"
+    }
   },
   "r8.jpeg": {
     "width": 477,

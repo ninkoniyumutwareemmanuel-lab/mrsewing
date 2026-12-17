@@ -11,16 +11,16 @@ def collection_items(gender):
   for ident in category['designIds']:eligible.setdefault(ident,category['title'])
  # Shared publication order precedes the full-family photo projection.
  for design in audience_designs(gender,designs,homepage=True):
-  for photo in design['images']:
+  for photo_index,photo in enumerate(design['images']):
    if photo['src'] in seen:continue
-   seen.add(photo['src']);items.append({'id':design['id'],'photo':photo,'caption':labels.get(design['id'],{}).get('label') or design['name'],'category':eligible[design['id']],'kind':'design'})
+   seen.add(photo['src']);items.append({'id':design['id'],'photo':photo,'photoIndex':photo_index,'caption':labels.get(design['id'],{}).get('label') or design['name'],'category':eligible[design['id']],'kind':'design'})
  return items
 
 def project_items():
  from build_journey import projects
  from media_sorting import newest_first
  eligible=newest_first(projects())
- return [{'id':p['slug'],'photo':photo,'caption':p['title'],'category':'Completed Mr Sewing project','kind':'project'} for p in eligible for photo in p['images']]
+ return [{'id':p['slug'],'photo':photo,'photoIndex':photo_index,'caption':p['title'],'category':'Completed Mr Sewing project','kind':'project'} for p in eligible for photo_index,photo in enumerate(p['images'])]
 
 def gallery(items,name):
  from build_collections import picture
@@ -33,7 +33,7 @@ def gallery(items,name):
   for n,item in enumerate(tiles):
    duplicate=bool(group or n>=len(items));photo=item['photo'];html=picture(photo) if item['kind']=='design' else project_picture(photo,sizes='(max-width:600px) 174px,260px')
    html=re.sub(r'sizes="[^"]*"','sizes="(max-width:600px) 174px,260px"',html)
-   cards.append('<figure class="moving-gallery-card" data-photo-source="'+escape(photo['src'],quote=True)+'" data-reference="'+escape(item['id'],quote=True)+'"'+(' aria-hidden="true"' if duplicate else '')+'>'+html+'<figcaption>'+escape(item['caption'])+'</figcaption></figure>')
+   cards.append('<figure class="moving-gallery-card" data-photo-source="'+escape(photo['src'],quote=True)+'" data-reference="'+escape(item['id'],quote=True)+'" data-public-photo-index="'+str(item['photoIndex'])+'"'+(' aria-hidden="true"' if duplicate else '')+'>'+html+'<figcaption>'+escape(item['caption'])+'</figcaption></figure>')
   groups.append('<div class="moving-gallery-group"'+(' aria-hidden="true"' if group else '')+'>'+''.join(cards)+'</div>')
  return '<div class="moving-gallery" data-moving-gallery data-gallery-title="'+escape(name,quote=True)+'" role="region" tabindex="0" aria-keyshortcuts="Enter Space Escape" aria-label="'+escape(name,quote=True)+' photograph gallery"><button type="button" class="gallery-motion-control" data-gallery-motion-control aria-pressed="false">Pause moving photographs</button><div class="moving-gallery-track" style="--gallery-duration:'+str(len(tiles)*10)+'s">'+''.join(groups)+'</div></div>'
 

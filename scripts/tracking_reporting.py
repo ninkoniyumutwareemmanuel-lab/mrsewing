@@ -6,6 +6,7 @@ Private forms, unpublished designs and customer-provided labels are excluded.
 import json
 import re
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -51,16 +52,49 @@ def reporting_config():
             pages[route] = {'id': 'faq/' + topic['slug'], 'label': topic['title'],
                             'section': 'faq', 'faq_topic': topic['slug']}
     from build_collections import load, design_route, design_name
+    from portfolio_requests import model as portfolio_model
+    from universal_quotation import published_design_media
+    published=load()[0]
+    portfolios=portfolio_model()
+    media,aliases,_=published_design_media(published,portfolios)
+    pool={design['id']:design for design in published}
     designs = {}
-    for design in load()[0]:
+    for design in published:
         route = design_route(design)
         # The publication-gated loader is the same authority used by the
         # catalogue. No handwritten tracking allowlist, image URLs or options.
-        designs[design['id']] = {'name': design_name(design), 'route': route,
-                                 'photoCount': len(design['images'])}
+        canonical=aliases.get(design['id'],design['id'])
+        canonical_images=media[canonical]
+        indexes=(list(range(len(canonical_images))) if canonical==design['id'] else
+                 [next(n for n,image in enumerate(canonical_images) if unquote(image['src'])==unquote(photo['src'])) for photo in design['images']])
+        family=[item for item in published if aliases.get(item['id'],item['id'])==canonical]
+        project_name=next((project['name'] for project in portfolios.values() if project['designRef']==canonical),None) if len(family)>1 else None
+        designs[design['id']] = {'name': project_name or design_name(pool[canonical]), 'route': route,
+                                 'photoCount': len(indexes), 'canonicalId': canonical,
+                                 'photoIndexes': indexes}
         if route in pages:
-            pages[route].update(garment_id=design['id'], garment_name=design_name(design))
+            pages[route].update(garment_id=canonical, garment_name=designs[design['id']]['name'])
+    # These are fixed public navigation choices, never search text or arbitrary
+    # user hashes. Google keeps its existing URL policy; only expanded-consent
+    # Meta measurement may use these exact route/value combinations.
+    queries={'/collections/':{
+        'style':['',*sorted({value for design in published for value in design['styles']})],
+        'occasion':['',*sorted({value for design in published for value in design['occasions']}|{'graduation','wedding','civil-wedding'})]}}
+    from clothing_categories import active
+    garments=sorted({row['filterValue'] for row in active(published) if row['filterField']=='garment'})
+    if garments:queries['/collections/']['garment']=['',*garments]
+    for values in queries['/collections/'].values():
+        if any(value and not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',value) for value in values):
+            raise ValueError('Public tracking navigation requires fixed bounded identifiers')
+    anchors={}
+    for topic in faq['topics']:
+        if not topic.get('published',True):continue
+        ids=[ident for ident in topic['questions'] if faq['questions'][ident].get('published',True)]
+        if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',topic['slug']) or any(not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',ident) for ident in ids):
+            raise ValueError('Public FAQ anchors require published fixed identifiers')
+        anchors['/faq/'+topic['slug']+'/']=ids
     # This technical acknowledgement has no submitted data or order status.
     pages['/enquiry-received/'] = {'id': 'enquiry-received', 'label': 'Request Status',
                                   'section': 'enquiry-status'}
-    return {'pages': pages, 'services': services, 'designs': designs}
+    return {'pages': pages, 'services': services, 'designs': designs,
+            'navigation':{'queries':queries,'anchors':anchors}}

@@ -51,13 +51,17 @@ class BusinessSettingsSyncTests(unittest.TestCase):
             (fixture / '_data/business.json').write_text(json.dumps(business))
             shutil.copyfile(ROOT / '_data/contact-v2.json', fixture / '_data/contact-v2.json')
             shutil.copyfile(ROOT / '_templates/business-hours.js', fixture / '_templates/business-hours.js')
-            (fixture / 'assets/forms.js').write_text('// Synthetic controller fixture')
+            (fixture / '_templates/enquiry-submission-guard.js').write_text('// Synthetic guard fixture')
+            (fixture / '_templates/legacy-forms.js').write_text('// Synthetic controller fixture')
+            (fixture / 'assets/forms.js').write_text('// Deliberately stale generated controller fixture')
             (fixture / 'booking.html').write_text('<script src="assets/business-hours.js?v=old"></script><script src="assets/forms.js"></script>')
             generated = derived_outputs(fixture, year=2030)
             calendar = generated[fixture / 'assets/business-hours.js']
             self.assertIn('"regularOpen":"10:15"', calendar)
             digest = hashlib.sha256(calendar.encode()).hexdigest()[:10]
             self.assertIn('business-hours.js?v=' + digest, generated[fixture / 'booking.html'])
+            forms_digest = hashlib.sha256(b'// Synthetic guard fixture\n// Synthetic controller fixture').hexdigest()[:10]
+            self.assertIn('forms.js?v=' + forms_digest, generated[fixture / 'booking.html'], 'The first build versions authoritative forms source before its later asset generation.')
             self.assertIn('10:15–16:45', hours_summary(fixture))
             seo = {'title': 'Fixture', 'description': 'Fixture metadata'}
             head = render_head(seo=seo, business=business, media={})
@@ -80,6 +84,8 @@ class BusinessSettingsSyncTests(unittest.TestCase):
             for name in ('business.json', 'business-hours.json', 'contact-v2.json'):
                 shutil.copyfile(ROOT / '_data' / name, fixture / '_data' / name)
             shutil.copyfile(ROOT / '_templates/business-hours.js', fixture / '_templates/business-hours.js')
+            (fixture / '_templates/enquiry-submission-guard.js').write_text('// Synthetic guard fixture')
+            (fixture / '_templates/legacy-forms.js').write_text('// Synthetic controller fixture')
             (fixture / 'assets/forms.js').write_text('// Fixture')
             path = fixture / '_data/contact-v2.json'
             data = json.loads(path.read_text())

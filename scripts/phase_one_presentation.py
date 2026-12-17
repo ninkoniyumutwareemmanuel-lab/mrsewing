@@ -40,7 +40,7 @@ def _picture(photo, eager=False, sizes='(min-width: 1000px) 280px, (min-width: 6
     from build_collections import picture
     markup = picture(photo, eager=eager)
     markup = re.sub(r'sizes="[^"]*"', 'sizes="' + sizes + '"', markup)
-    # Keep the hero highest priority while the first gallery photos stay eager.
+    # A caller may promote a genuinely visible photograph; heroes remain highest priority.
     if eager:
         markup = markup.replace('fetchpriority="high"', 'fetchpriority="auto"')
     return markup
@@ -86,7 +86,10 @@ def latest_designs(limit=12):
         return ''
     cards = []
     for index, design in enumerate(designs):
-        cards.append('<a class="p1-latest-card" data-design-id="' + design['id'] + '" href="' + escape(design_route(design), quote=True) + '"><figure>' + _picture(design['images'][0], eager=index < 2) + '<figcaption><strong>' + escape(design_name(design)) + '</strong><span>' + escape(workmanship_label(design)) + '</span></figcaption></figure></a>')
+        # This preview follows the service hero and clothing section (observed
+        # y=2501 at the measured mobile viewport). Reveal the complete moving
+        # row near the viewport rather than competing with its service hero.
+        cards.append('<a class="p1-latest-card" data-design-id="' + design['id'] + '" href="' + escape(design_route(design), quote=True) + '"><figure>' + _picture(design['images'][0]) + '<figcaption><strong>' + escape(design_name(design)) + '</strong><span>' + escape(workmanship_label(design)) + '</span></figcaption></figure></a>')
     controls = '<div class="p1-gallery-controls"><button type="button" data-phase-gallery-prev aria-label="Previous design photographs">←</button><button type="button" data-phase-gallery-pause aria-pressed="false">Pause movement</button><button type="button" data-phase-gallery-next aria-label="Next design photographs">→</button></div>'
     gallery = '<div class="p1-gallery" data-phase-gallery role="region" aria-label="Latest approved clothing designs"><p class="p1-gallery-hint">Swipe in either direction or use the arrow controls to browse.</p>' + controls + '<div class="p1-gallery-track" data-phase-gallery-track tabindex="0" aria-label="Design photographs; use the left and right arrow keys">' + ''.join(cards) + '</div></div>'
     return section('latest-designs', 'Latest Designs', gallery + '<div class="p1-section-action">' + link('/collections/', 'Explore Outfits', 'home-button home-button-outline') + '</div>', 'Newly added eligible references come first. Every design is discussed and quoted individually.')

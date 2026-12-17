@@ -71,6 +71,10 @@ jobs:
           python tests/phase_one_navigation_faq.py
           python tests/fabric_classification_pricing.py
           python tests/service_experience.py
+          python tests/legacy_selection_loading.py
+          python tests/image_scheduling.py
+          python tests/customer_browse_css.py
+          python tests/responsive_delivery_extension.py
           python tests/fabric_evaluation_release.py
           python tests/shop_reference_projection.py
           python tests/reference_seo_projection.py
@@ -123,6 +127,11 @@ jobs:
           node tests/universal_quotation_engine.mjs
           node tests/universal_quotation_preferences.mjs
           node tests/universal_quotation_backend.mjs
+          node tests/legacy-intake-idempotency.mjs
+          node tests/legacy-intake-submission-state.cjs
+          node tests/legacy_selection_loading.cjs
+          node tests/image_scheduling.cjs
+          node tests/tracking_final_readiness.cjs
           node tests/universal_quotation_tracking.cjs
           node tests/gallery_render_priority.cjs
           node tests/gallery_preload_priority.cjs
@@ -202,6 +211,10 @@ jobs:
             artifacts/mobile-quotation-controls/
             artifacts/phase-two-visual/
             artifacts/meta-transport/
+            artifacts/legacy-intake/
+            artifacts/direct-enquiry/
+            artifacts/legacy-direct-forms/
+            artifacts/image-delivery/
           if-no-files-found: ignore
       - name: Verify generated outputs are committed for this exact event
         run: |

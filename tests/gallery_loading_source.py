@@ -1,5 +1,6 @@
 """No-JS photo discovery and scoped gallery first-paint priority."""
 from html.parser import HTMLParser
+import re
 import json
 from pathlib import Path
 import subprocess
@@ -27,7 +28,13 @@ class GalleryLoadingTests(unittest.TestCase):
         name = '_templates/homepage-corrective.js'
         before = subprocess.check_output(['git', 'show', '9cb4a07b:' + name], cwd=ROOT, text=True)
         current = (ROOT / name).read_text()
-        self.assertEqual(current.split('/* R64:')[0], before.split('/* R64:')[0])
+        # The latest instruction authorizes the isolated enquiry retry guard;
+        # retain all other homepage interaction bytes and approved media records.
+        def outside_enquiry(text):
+            unchanged, count = re.subn(r'function setupEnquiry\(prefix,formId\)\{[\s\S]*?\nsetupEnquiry\([^\n]+\);', '/* authorized enquiry retry controller */', text.split('/* R64:')[0])
+            self.assertEqual(count, 1)
+            return unchanged
+        self.assertEqual(outside_enquiry(current), outside_enquiry(before))
         for name in ['_data/media-video-records.json', '_data/media-library-settings.json']:
             self.assertEqual((ROOT / name).read_bytes(), subprocess.check_output(['git', 'show', '9cb4a07b:' + name], cwd=ROOT))
 

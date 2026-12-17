@@ -114,6 +114,28 @@ let browser;
   const legacy=await setup({path:generated.reporting.designs['MS-174'].route});
   await legacy.page.locator('#open-photo').click();await legacy.settle();await legacy.page.locator('#open-photo').click();await legacy.settle();
   const legacyOpens=legacy.requests.filter(r=>r.event_name==='PhotoOpen');assert.equal(legacyOpens.length,2,'two trusted legacy openings count twice');assert.notEqual(legacyOpens[0].eid,legacyOpens[1].eid);assert(legacyOpens.every(r=>r.parameters.garment_id==='MS-174'&&r.parameters.photo_index===1));record(legacy);await legacy.context.close();
+  const publicStyle=generated.reporting.navigation.queries['/collections/'].style.find(Boolean);
+  const filtered=await setup({path:'/collections/?style='+encodeURIComponent(publicStyle)});
+  assert(filtered.requests.some(r=>r.event_name==='ShowroomView'),'approved public filter URL retains expanded Meta coverage');
+  assert.equal(filtered.vendorLoads.includes('google'),false,'approved Meta filter allowance does not widen Google');
+  await filtered.page.evaluate(()=>{const select=document.createElement('select');select.id='style-filter';select.innerHTML='<option value="all">All</option><option value="next">Next public fixture</option>';document.body.prepend(select);});
+  await filtered.page.locator('#style-filter').focus();await filtered.page.keyboard.press('ArrowDown');await filtered.page.keyboard.press('Enter');await filtered.settle();
+  await filtered.page.keyboard.press('ArrowUp');await filtered.page.keyboard.press('Enter');await filtered.settle();
+  assert.equal(filtered.requests.filter(r=>r.event_name==='FilterUse').length,2,'trusted repeat filter actions have separate event IDs');record(filtered);await filtered.context.close();
+  const [faqPath,questions]=Object.entries(generated.reporting.navigation.anchors).find(([,ids])=>ids.length);
+  const faq=await setup({path:faqPath+'#'+questions[0]});assert(faq.requests.some(r=>r.event_name==='FAQView'),'published FAQ anchors retain expanded Meta coverage');
+  await faq.page.evaluate(()=>{const details=document.createElement('details');details.className='faq-question';details.innerHTML='<summary>Fixed public fixture question</summary><p>Fixed public fixture answer</p>';document.body.prepend(details);});
+  for(let n=0;n<3;n++){await faq.page.locator('details.faq-question > summary').click();await faq.settle();}
+  assert.equal(faq.requests.filter(r=>r.event_name==='FAQInteraction').length,2,'open/close/reopen counts two trusted answer opens');record(faq);await faq.context.close();
+  const canonical=await setup({path:generated.reporting.designs['MS-005'].route});
+  await canonical.page.evaluate(()=>document.getElementById('open-photo').dataset.publicPhotoIndex='2');
+  await canonical.page.locator('#open-photo').click();await canonical.settle();
+  const thirdAngle=canonical.requests.find(r=>r.event_name==='PhotoOpen');assert(thirdAngle);assert.equal(thirdAngle.parameters.garment_id,'MS-005');assert.equal(thirdAngle.parameters.photo_index,3);
+  await canonical.signal('photo_open','historical-third-angle',{publicDesignId:'MS-007',publicPhotoIndex:0});
+  assert.equal(canonical.requests.find(r=>r.eid==='historical-third-angle').parameters.photo_index,3);record(canonical);await canonical.context.close();
+  const suitSubroute=generated.publicReferrerPaths.find(route=>/^\/(?:mensuits|womensuits)\/[^/]+\/$/.test(route));assert(suitSubroute);
+  const suit=await setup({path:suitSubroute});assert(suit.requests.some(r=>r.event_name==='CollectionView'));record(suit);await suit.context.close();
+  report.checks.push({name:'approved filter/FAQ-anchor navigation, unchanged Google URL exclusion, repeated trusted filters/FAQ opens, canonical third angle/legacy mapping and restored suit subroute CollectionView',status:'PASS'});
   for(const [routePath,name] of [['/services/alterations/','ServiceView'],['/our-work/','PortfolioView']]){const s=await setup({path:routePath});assert(s.requests.some(r=>r.event_name===name),name);await s.signal('website_call_click','contact-id');assert(s.requests.some(r=>r.event_name==='Contact'&&r.eid==='contact-id'));record(s);await s.context.close();}
   report.checks.push({name:'ShowroomView, ServiceView, PortfolioView and Contact remain distinct supporting/intent events',status:'PASS'});
   for(const options of [{choice:null},{choice:'declined'},{host:'mrsewing-staging.pages.dev'},{path:'/clothing/womens-trousers/?customer=NEVER_FORWARD'},{path:'/clothing/womens-trousers/#NEVER_FORWARD'},{path:'/request/'},{privateDOM:true},{referrer:ORIGIN+'/request/?name=NEVER_FORWARD'}]){

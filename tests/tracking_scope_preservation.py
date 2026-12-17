@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 import unittest
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = '6936bbad5dd8275cb19ee42154b3dc3e80c7d806'
@@ -35,7 +36,7 @@ def block(source, start, end):
 
 
 def restore_approved_public_coverage(case, source):
-    """Reverse only the 4 December finite public reporting extensions.
+    """Reverse only the 4–12 December finite public reporting extensions.
 
     Static before/after chunks keep the entire older controller comparison
     effective for consent, identifiers, transport, sanitizer and private guards.
@@ -43,6 +44,8 @@ def restore_approved_public_coverage(case, source):
     records below and by the Meta/consent behavioural suites.
     """
     approved_changes = [
+        (" function initialContextSafe(vendor){try{const u=new URL(initialURL);if(u.hash)return false;for(const[k,v]of [...u.searchParams]){if(k.startsWith('utm_')){if(!config.attribution.keys.includes(k)||!campaignValue(k,v))return false;u.searchParams.delete(k);}}return safeURL(u.href,vendor);}catch{return false;}}\n",
+         " function initialContextSafe(vendor){try{const u=new URL(initialURL);for(const[k,v]of [...u.searchParams]){if(k.startsWith('utm_')){if(!config.attribution.keys.includes(k)||!campaignValue(k,v))return false;u.searchParams.delete(k);}}return safeURL(u.href,vendor);}catch{return false;}}\n"),
         (" const known=new Set(['page_view','service_view','design_view','design_selection','fabric_selection','request_started','request_step_completed','request_submission_failed','email_contact_click',...config.conversions.filter(c=>c.enabled).map(c=>c.event)]);\n",
          " const known=new Set(['page_view','service_view','design_view','photo_open','fabric_information_open','service_information_open','design_selection','fabric_selection','request_started','request_step_completed','request_submission_failed','email_contact_click',...config.conversions.filter(c=>c.enabled).map(c=>c.event)]);\n const metaOnlyEvents=new Set(['photo_open','fabric_information_open','service_information_open']);\n const publicActions={request_started:['configuration_open','appointment_configuration'],design_selection:['quotation_addition'],request_step_completed:['quotation_addition','quotation_review']};\n const publicAction=value=>Object.hasOwn(publicActions,value.eventName)&&publicActions[value.eventName].includes(value.publicAction)?value.publicAction:null;\n"),
         (' const metaPublicRoutes=new Set([...config.publicReferrerPaths,...["/faq/prices-packages-payments/","/faq/express-tailoring/","/faq/booking-visiting/","/faq/custom-tailoring/","/faq/wedding-tailoring/","/faq/graduation-tailoring/","/faq/mobile-fitting/","/faq/alterations/","/faq/garment-care/","/faq/collections-designs/","/faq/measurements-fittings/","/faq/production-delivery/","/faq/cancellations-changes/","/faq/privacy-photographs/"]]);\n',
@@ -50,9 +53,19 @@ def restore_approved_public_coverage(case, source):
         ('',
          "  if(publicAction(raw))value.publicAction=raw.publicAction;\n  // Viewer hooks carry only a published ID and bounded photograph ordinal.\n  // Customer configuration, labels and photo URLs never cross this boundary.\n  if(['design_view','photo_open'].includes(raw.eventName)&&publicDesign(raw.publicDesignId)){\n   value.publicDesignId=raw.publicDesignId;\n   if(Number.isInteger(raw.publicPhotoIndex)&&raw.publicPhotoIndex>=0&&raw.publicPhotoIndex<publicDesign(raw.publicDesignId).photoCount)value.publicPhotoIndex=raw.publicPhotoIndex;\n  }\n  if(raw.eventName==='photo_open'&&(!value.publicDesignId||value.publicPhotoIndex===undefined))return null;\n"),
         ('',
-         " }\n function publicDesign(id){return typeof id==='string'&&Object.hasOwn(config.reporting?.designs||{},id)?config.reporting.designs[id]:null;}\n function publicDesignContext(id,index){\n  if(!expandedConsentGranted()||!canTrack('meta'))return null;\n  if(id===undefined)id=Object.keys(config.reporting?.designs||{}).find(key=>config.reporting.designs[key].route===location.pathname);\n  const design=publicDesign(id);if(!design)return null;\n  if(index!==undefined&&(!Number.isInteger(index)||index<0||index>=design.photoCount))return null;\n  return{content_ids:[id],garment_id:id,garment_name:design.name,...(index!==undefined?{photo_index:index+1}:{})};\n"),
+         " }\n function publicDesign(id){return typeof id==='string'&&Object.hasOwn(config.reporting?.designs||{},id)?config.reporting.designs[id]:null;}\n function publicDesignContext(id,index){\n  if(!expandedConsentGranted()||!canTrack('meta'))return null;\n  if(id===undefined)id=Object.keys(config.reporting?.designs||{}).find(key=>config.reporting.designs[key].route===location.pathname);\n  const design=publicDesign(id);if(!design)return null;\n  if(index!==undefined&&(!Number.isInteger(index)||index<0||index>=design.photoCount))return null;\n  const canonical=design.canonicalId||id,photo=index===undefined?undefined:(design.photoIndexes?.[index]??index);\n  return{content_ids:[canonical],garment_id:canonical,garment_name:design.name,...(photo!==undefined?{photo_index:photo+1}:{})};\n"),
         ('',
-         "  const design=publicDesign(value.publicDesignId);\n  if(design&&['design_view','photo_open'].includes(value.eventName)){\n   params.garment_id=value.publicDesignId;params.garment_name=design.name;\n  }\n"),
+         "  const design=publicDesign(value.publicDesignId);\n  if(design&&['design_view','photo_open'].includes(value.eventName)){\n   params.garment_id=design.canonicalId||value.publicDesignId;params.garment_name=design.name;\n  }\n"),
+        ('',
+         " function approvedPublicQuery(u,key,value,vendor){\n  return vendor==='meta'&&expandedConsentGranted()&&u.origin===location.origin&&u.searchParams.getAll(key).length===1&&\n   Array.isArray(config.reporting?.navigation?.queries?.[u.pathname]?.[key])&&config.reporting.navigation.queries[u.pathname][key].includes(value);\n }\n function approvedPublicAnchor(u,vendor){\n  try{return vendor==='meta'&&expandedConsentGranted()&&u.origin===location.origin&&\n   Array.isArray(config.reporting?.navigation?.anchors?.[u.pathname])&&config.reporting.navigation.anchors[u.pathname].includes(decodeURIComponent(u.hash.slice(1)));}catch{return false;}\n }\n"),
+        ('   const u=new URL(raw,location.href);if(u.hash)return false;\n',
+         '   const u=new URL(raw,location.href);if(u.hash&&!approvedPublicAnchor(u,vendor))return false;\n'),
+        ("   for(const[k,v]of u.searchParams){if(k==='gender'&&['men','women','all'].includes(v))continue;if(googleDebugMarker(k,v,vendor)&&u.searchParams.getAll(k).length===1)continue;if(!keys.has(k)||!campaignValue(k,v))return false;}\n",
+         "   for(const[k,v]of u.searchParams){if(k==='gender'&&['men','women','all'].includes(v))continue;if(approvedPublicQuery(u,k,v,vendor))continue;if(googleDebugMarker(k,v,vendor)&&u.searchParams.getAll(k).length===1)continue;if(!keys.has(k)||!campaignValue(k,v))return false;}\n"),
+        ('   try{const r=new URL(document.referrer);if(r.hash)return false;\n',
+         '   try{const r=new URL(document.referrer);if(r.hash&&!approvedPublicAnchor(r,vendor))return false;\n'),
+        ("    if(r.origin===location.origin){if(!(vendor==='meta'&&expandedConsentGranted()?metaPublicRoutes.has(r.pathname):config.publicReferrerPaths.includes(r.pathname)))return false;for(const[k,v]of r.searchParams)if((k!=='gender'||!['men','women','all'].includes(v))&&!(googleDebugMarker(k,v,vendor)&&r.searchParams.getAll(k).length===1))return false;}\n",
+         "    if(r.origin===location.origin){if(!(vendor==='meta'&&expandedConsentGranted()?metaPublicRoutes.has(r.pathname):config.publicReferrerPaths.includes(r.pathname)))return false;for(const[k,v]of r.searchParams)if((k!=='gender'||!['men','women','all'].includes(v))&&!approvedPublicQuery(r,k,v,vendor)&&!(googleDebugMarker(k,v,vendor)&&r.searchParams.getAll(k).length===1))return false;}\n"),
         ('',
          '  if(publicAction(value))params.public_action=value.publicAction;\n'),
         ("  if(config.gtm.productionEnabled&&config.googleAds.enabled&&canTrack('google')&&!sentGoogle.has(key)){\n",
@@ -78,7 +91,7 @@ def restore_approved_meta_coverage(case, source):
         (" const extendedMap={service_view:'ServiceView',design_selection:'DesignSelection',fabric_selection:'FabricSelection',request_started:'RequestStart',request_step_completed:'RequestProgress',email_contact_click:'Contact',directions_click:'DirectionsClick'};\n",
          " const extendedMap={service_view:'ServiceView',photo_open:'PhotoOpen',fabric_information_open:'FabricInformationOpen',service_information_open:'ServiceInformationOpen',design_selection:'DesignSelection',fabric_selection:'FabricSelection',request_started:'RequestStart',request_step_completed:'RequestProgress',email_contact_click:'Contact',directions_click:'DirectionsClick'};\n"),
         (" const extendedSeen=new Set();let engagementTimer=null,engagementMs=0,lastTick=0,photoObserver=null,photoMutationObserver=null;\n const designRefs=new Set('MS-147 MS-148 MS-149 MS-150 MS-151 MS-117 MS-069 MS-139 MS-140 MS-141 MS-142 MS-096 MS-005 MS-006 MS-083 MS-143 MS-144 MS-145 MS-146 MS-007 MS-029 MS-030 MS-031 MS-032 MS-033 MS-034 MS-035 MS-036'.split(' '));\n",
-         ' const extendedSeen=new Set();let engagementTimer=null,engagementMs=0,lastTick=0,photoObserver=null,photoMutationObserver=null,photoScan=null,activityCount=0;\n'),
+         ' const extendedSeen=new Set(),photoLoads=new WeakSet();let engagementTimer=null,engagementMs=0,lastTick=0,photoObserver=null,photoMutationObserver=null,photoScan=null,activityCount=0;\n'),
         ("  for(const key of ['public_page_id','public_page_name','page_section','service_name','garment_id','garment_name','faq_topic','contact_channel','traffic_source','traffic_medium','campaign_public_id','campaign_label_status']){\n",
          "  for(const key of ['public_page_id','public_page_name','page_section','service_name','garment_id','garment_name','faq_topic','contact_channel','traffic_source','traffic_medium','campaign_public_id','campaign_label_status','public_action']){\n"),
         (' function custom(name,identity,extra={}){\n',
@@ -90,11 +103,15 @@ def restore_approved_meta_coverage(case, source):
         ('',
          ' function designContext(id,index){return window.MrCustomerTracking?.publicDesignContext?.(id,index)||null;}\n'),
         ("  if(photoObserver||typeof IntersectionObserver!=='function')return;\n  const path=publicPage(),selector=path==='/'?'.moving-gallery-card img':path==='/collections/'?'.show-card .design-preview img':/^\\/collections\\/designs\\//.test(path||'')?'#open-photo img':'';\n",
-         "  if(photoObserver){photoScan?.();return;}\n  if(typeof IntersectionObserver!=='function')return;\n  const path=publicPage(),selector=path?'.moving-gallery-card img,.show-card .design-preview img,.p2-design-card img,#open-photo img,#mrUniversalQuotation .mr-q-photo-frame img':'';\n"),
+         "  if(photoObserver){photoScan?.();return;}\n  if(typeof IntersectionObserver!=='function')return;\n  const path=publicPage(),selector=path?'.moving-gallery-card img,.show-card .design-preview img,.p2-design-card img,#open-photo img,#photo-viewer img,#mrUniversalQuotation .mr-q-photo-frame img':'';\n"),
+        ('    const img=e.target;if(!img.complete||!img.naturalWidth)continue;\n',
+         "    const img=e.target;if(!img.complete||!img.naturalWidth||img.hasAttribute?.('data-image-pending'))continue;\n"),
         ("    const card=img.closest('.moving-gallery-card,.show-card');\n    const id=card?.dataset.reference||card?.dataset.id;\n    if(designRefs.has(id)){\n     const group=card.closest('.collection-preview')?.getAttribute('aria-labelledby');\n",
-         "    const card=img.closest('.moving-gallery-card,.show-card,.p2-design-card');\n    const id=img.dataset?.publicDesignId||card?.dataset.reference||card?.dataset.id||card?.dataset.designId;\n    const index=img.dataset?.publicPhotoIndex===undefined?0:Number(img.dataset.publicPhotoIndex);\n    const context=designContext(id,index)||(!card&&path.startsWith('/collections/designs/')?designContext(undefined,index):null);\n    if(context){\n     const group=card?.closest('.collection-preview')?.getAttribute('aria-labelledby');\n"),
+         "    const card=img.closest('.moving-gallery-card,.show-card,.p2-design-card');\n    const id=img.dataset?.publicDesignId||card?.dataset.reference||card?.dataset.id||card?.dataset.designId;\n    const ordinal=img.dataset?.publicPhotoIndex??card?.dataset.publicPhotoIndex;\n    const index=ordinal===undefined?0:Number(ordinal);\n    const context=designContext(id,index)||(!card&&path.startsWith('/collections/designs/')?designContext(undefined,index):null);\n    if(context){\n     const group=card?.closest('.collection-preview')?.getAttribute('aria-labelledby');\n"),
         ("     custom('PhotoView',section+'|'+id,{content_ids:[id],gallery_section:section});\n    }else if(!card&&path.startsWith('/collections/designs/'))custom('PhotoView','primary',{photo_index:1});\n",
-         "     custom('PhotoView',section+'|'+context.content_ids[0]+'|'+index,{...context,gallery_section:section});\n    }\n"),
+         "     custom('PhotoView',section+'|'+context.content_ids[0]+'|'+context.photo_index,{...context,gallery_section:section});\n    }\n"),
+        ("   if(!img.complete)img.addEventListener('load',()=>{if(photoObserver&&expanded()&&eligible()&&publicPage()===path){photoObserver.unobserve(img);photoObserver.observe(img);}},{once:true});\n",
+         "   if(!photoLoads.has(img)){\n    photoLoads.add(img);\n    img.addEventListener?.('load',()=>{if(photoObserver&&expanded()&&eligible()&&publicPage()===path){photoObserver.unobserve(img);photoObserver.observe(img);}});\n   }\n"),
         ('  document.querySelectorAll(selector).forEach(observe);\n',
          '  photoScan=()=>{if(expanded()&&eligible()&&publicPage()===path)document.querySelectorAll(selector).forEach(observe);};\n  photoScan();\n'),
         ("  const grid=path==='/collections/'?document.getElementById('design-grid'):null;\n  if(grid&&typeof MutationObserver==='function'){\n",
@@ -102,7 +119,19 @@ def restore_approved_meta_coverage(case, source):
         ('   photoMutationObserver.observe(grid,{childList:true,subtree:true});\n',
          '   for(const grid of grids)photoMutationObserver.observe(grid,{childList:true,subtree:true});\n'),
         ("  else if(/^\\/(mensuits|womensuits)\\//.test(path))custom('CollectionView',path);\n",
-         "  else if(/^\\/(mensuits|womensuits|clothing\\/[^/]+|uniforms-group-orders)\\/$/.test(path))custom('CollectionView',path);\n"),
+         "  else if(/^\\/(?:mensuits|womensuits)(?:\\/[^/]+)*\\/$/.test(path)||/^\\/(?:clothing\\/[^/]+|uniforms-group-orders)\\/$/.test(path))custom('CollectionView',path);\n"),
+        ("   const n=target.hasAttribute('data-photo')?Number(target.dataset.photo):0;\n",
+         "   const n=Number(target.hasAttribute('data-photo')?target.dataset.photo:target.dataset.publicPhotoIndex||0);\n"),
+        ("   const n=candidates.indexOf(target);if(n>=0&&n<200)custom('FAQInteraction','topic-'+n,{item_index:n+1,faq_action:'topic_click'});\n",
+         "   const n=candidates.indexOf(target);if(n>=0&&n<200)custom('FAQInteraction','topic-'+n,{item_index:n+1,faq_action:'topic_click'},true);\n"),
+        ("   const n=candidates.indexOf(target);if(n>=0&&n<200)custom('FAQInteraction','answer-'+n,{item_index:n+1,faq_action:'answer_open'});\n",
+         "   const n=candidates.indexOf(target);if(n>=0&&n<200)custom('FAQInteraction','answer-'+n,{item_index:n+1,faq_action:'answer_open'},true);\n"),
+        ("   custom('GalleryInteraction',target.id,{gallery_action:target.id==='photo-next'?'next':'previous'});\n",
+         "   custom('GalleryInteraction',target.id,{gallery_action:target.id==='photo-next'?'next':'previous'},true);\n"),
+        ("   if(['men-gallery-heading','women-gallery-heading'].includes(group))custom('GalleryInteraction',group,{gallery_section:group});\n",
+         "   if(['men-gallery-heading','women-gallery-heading'].includes(group))custom('GalleryInteraction',group,{gallery_section:group},true);\n"),
+        ("  if(['style-filter','occasion-filter','color-filter','gender-filter'].includes(id))custom('FilterUse',id,{filter_type:id});\n",
+         "  if(['style-filter','occasion-filter','color-filter','gender-filter'].includes(id))custom('FilterUse',id,{filter_type:id},true);\n"),
         ("   if(Number.isInteger(n)&&n>=0&&n<30)custom('PhotoOpen',String(n),{photo_index:n+1});\n",
          "   const context=designContext(undefined,n);\n   if(context)custom('PhotoOpen',String(n),context,true);\n"),
         ('',
@@ -203,17 +232,52 @@ def assert_finite_public_reporting_routes(case):
     # Illustrations, customer configuration and image URLs are never reporting
     # data; the browser suites also reject unknown IDs and out-of-range photos.
     from build_collections import load, design_route, design_name
+    from portfolio_requests import model as portfolio_model
+    from universal_quotation import published_design_media
     published = {row['id']: row for row in load()[0]}
+    projects = portfolio_model()
+    media, aliases, _ = published_design_media(list(published.values()), projects)
     case.assertEqual(set(reporting['designs']), set(published))
     for ident, record in reporting['designs'].items():
-        case.assertEqual(record, {'name': design_name(published[ident]),
+        canonical = aliases.get(ident, ident)
+        photos = media[canonical]
+        indexes = (list(range(len(photos))) if ident == canonical else
+                   [next(n for n, photo in enumerate(photos)
+                         if unquote(photo['src']) == unquote(image['src']))
+                    for image in published[ident]['images']])
+        family = [item for item in published if aliases.get(item, item) == canonical]
+        project_name = next((project['name'] for project in projects.values()
+                             if project['designRef'] == canonical), None) if len(family) > 1 else None
+        case.assertEqual(record, {'name': project_name or design_name(published[canonical]),
                                   'route': design_route(published[ident]),
-                                  'photoCount': len(published[ident]['images'])})
+                                  'photoCount': len(indexes), 'canonicalId': canonical,
+                                  'photoIndexes': indexes})
         case.assertRegex(ident, r'^MS-[0-9]+$')
         case.assertRegex(record['route'], r'^/collections/designs/[a-z0-9-]+/$')
         case.assertGreater(record['photoCount'], 0)
         case.assertNotIn('REVIEW-', json.dumps(record))
         case.assertNotRegex(json.dumps(record), r'"(?:email|phone|address|requirements|fabric|images|price)"')
+    case.assertEqual(reporting['designs']['MS-005']['photoIndexes'], [0, 1, 2])
+    case.assertEqual(reporting['designs']['MS-005']['photoCount'], 3)
+    for ident, index in (('MS-006', 1), ('MS-007', 2)):
+        case.assertEqual(reporting['designs'][ident]['canonicalId'], 'MS-005')
+        case.assertEqual(reporting['designs'][ident]['photoIndexes'], [index])
+        case.assertEqual(reporting['designs'][ident]['photoCount'], 1)
+    # URL eligibility can only use exact choices already published by the
+    # showroom and FAQ authorities. Search text never enters this projection.
+    navigation = reporting['navigation']
+    from clothing_categories import active
+    query_choices = {'style': ['', *sorted({value for design in published.values() for value in design['styles']})],
+                     'occasion': ['', *sorted({value for design in published.values() for value in design['occasions']} |
+                                               {'graduation', 'wedding', 'civil-wedding'})]}
+    garments = sorted({row['filterValue'] for row in active(list(published.values())) if row['filterField'] == 'garment'})
+    if garments:
+        query_choices['garment'] = ['', *garments]
+    case.assertEqual(navigation['queries'], {'/collections/': query_choices})
+    case.assertNotIn('q', query_choices)
+    case.assertEqual(navigation['anchors'], {
+        '/faq/' + topic['slug'] + '/': [ident for ident in topic['questions'] if faq['questions'][ident].get('published', True)]
+        for topic in faq['topics'] if topic.get('published', True)})
 
 
 def assert_tracking_authorities_preserved(case):

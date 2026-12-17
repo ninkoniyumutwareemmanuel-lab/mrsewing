@@ -7,6 +7,7 @@ const source=require('../_data/collection-designs.json').designs;
 const restoredHome=require('./homepage_restoration_assertions.cjs');
 const ids=['MS-174','MS-175','MS-176'],records=ids.map(id=>source.find(d=>d.id===id));
 const prompt=require('../_data/clothing-category-config.json').referenceEnquiryPrompt;
+async function viewedPhoto(image){await image.scrollIntoViewIfNeeded();await image.page().waitForFunction(n=>!n.hasAttribute('data-image-pending')&&n.complete&&n.naturalWidth>0&&n.currentSrc&&!n.currentSrc.startsWith('data:'),await image.elementHandle());await image.evaluate(n=>n.decode());assert(await image.evaluate(n=>n.complete&&n.naturalWidth>0&&!n.currentSrc.startsWith('data:')),'Viewed photograph decodes its real source');}
 const report={layer:'Local Chromium; external providers and advertising blocked',views:[],errors:[],missing:[],outbound:[],realSubmissions:false};
 (async()=>{fs.mkdirSync(OUT,{recursive:true});const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY||'/usr/bin/chromium',args:['--no-sandbox']});
 try{
@@ -27,7 +28,7 @@ try{
   assert.deepEqual(await page.locator('#design-grid article').evaluateAll(ns=>ns.slice(0,3).map(n=>n.dataset.id)),ids);
   await page.screenshot({path:path.join(OUT,'showroom-'+width+'.png')});report.views.push({width,page:'Showroom',ordering:'PASS',containment:'PASS',searchReset:'PASS'});
   await page.goto(BASE+'/',{waitUntil:'load'});
-  await restoredHome.structure(page);await restoredHome.motion(page,true);
+  await restoredHome.structure(page);
   const latest=page.locator('[data-moving-gallery][data-gallery-title="Women\'s Suits"]');
   const photographs=latest.locator('.moving-gallery-card:not([aria-hidden="true"])');
   assert.deepEqual(await photographs.evaluateAll(ns=>ns.slice(0,3).map(n=>n.dataset.reference)),ids);
@@ -35,15 +36,19 @@ try{
   assert.deepEqual(await photographs.evaluateAll(ns=>ns.slice(0,3).map(n=>decodeURI(n.dataset.photoSource))),records.map(d=>decodeURI(d.images[0].src)),'Original women photographs/backgrounds are retained, without replacements');
   assert.deepEqual(await photographs.locator('img').evaluateAll(ns=>ns.slice(0,3).map(n=>getComputedStyle(n).objectFit)),['contain','contain','contain'],'Approved full-photo framing from source metadata preserves original backgrounds');
   assert.equal(await page.locator('.hero-backdrop img[fetchpriority="high"]').count(),1,'Original Main eager high-priority hero photograph is preserved');
-  assert(await photographs.locator('img').evaluateAll(ns=>ns.every(n=>n.loading==='lazy')),'Original below-fold travelling photographs retain native lazy loading');
-  for(const image of await photographs.locator('img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(n=>n.decode());}
+  const beforeEntry=await photographs.locator('img').evaluateAll(ns=>ns.map(n=>({lazy:n.loading==='lazy',pending:n.hasAttribute('data-image-pending'),placeholder:n.getAttribute('src').startsWith('data:'),top:n.closest('[data-moving-gallery]').getBoundingClientRect().top})));
+  assert(beforeEntry.every(n=>n.lazy&&n.pending&&n.placeholder&&n.top>900+120),'Below-fold travelling photographs retain native-lazy originals and remain pending before actual entry');
+  const nativeOriginals=await photographs.locator('noscript').evaluateAll(ns=>ns.map(n=>new DOMParser().parseFromString(n.textContent,'text/html').querySelector('img')).map(n=>({lazy:n.loading==='lazy',src:n.getAttribute('src'),pending:n.hasAttribute('data-image-pending')})));
+  assert.equal(nativeOriginals.length,await photographs.count());assert(nativeOriginals.every(n=>n.lazy&&!n.pending&&!n.src.startsWith('data:')),'Original no-JS photographs preserve real native-lazy sources');
+  await restoredHome.motion(page,true);
+  for(const image of await photographs.locator('img').all())await viewedPhoto(image);
   await latest.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(OUT,'home-women-'+width+'.png')});report.views.push({width,page:'Home original Women’s Suit Collections',ordering:'PASS',prompt:'PASS',originalPhotographs:'PASS',MainPhotoTreatment:'PASS',MainHeroAndGalleryLoading:'PASS'});
   await page.goto(BASE+'/womensuits/',{waitUntil:'load'});
   assert.deepEqual(await page.locator('.p2-design-card[data-design-id]').evaluateAll(ns=>ns.slice(0,3).map(n=>n.dataset.designId)),ids);
   assert((await page.locator('[data-phase-section="outfit-inspiration"]').innerText()).includes(prompt));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   const featured=page.locator('#designs');
-  for(const img of await featured.locator(ids.map(id=>'.p2-design-card[data-design-id="'+id+'"] img').join(',')).all()){await img.scrollIntoViewIfNeeded();await img.evaluate(n=>n.decode());assert(await img.evaluate(n=>n.complete&&n.naturalWidth>0),'Every featured original loads when viewed');}
+  for(const img of await featured.locator(ids.map(id=>'.p2-design-card[data-design-id="'+id+'"] img').join(',')).all()){await viewedPhoto(img);assert(await img.evaluate(n=>n.complete&&n.naturalWidth>0),'Every featured original loads when viewed');}
   await featured.evaluate(n=>{const bars=[...document.querySelectorAll('header,.announcement-bar')].map(e=>e.getBoundingClientRect().bottom).filter(v=>v>0&&v<innerHeight/2);const offset=Math.max(110,...bars);window.scrollTo(0,scrollY+n.getBoundingClientRect().top-offset-15);});
   await page.screenshot({path:path.join(OUT,'women-featured-'+width+'.png')});
   if(width<700){await featured.locator(ids.map(id=>'.p2-design-card[data-design-id="'+id+'"] img').join(',')).last().evaluate(n=>window.scrollTo(0,scrollY+n.getBoundingClientRect().top-220));await page.screenshot({path:path.join(OUT,'women-featured-lavender-'+width+'.png')});}

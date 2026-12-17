@@ -58,7 +58,7 @@ from site_seo import finalize
 assert new==finalize(render(),ROOT/'index.html')
 from shared_components import menu_script
 from build_homepage import HOMEPAGE_VISUAL_REVIEW
-expected_js=menu_script()+(ROOT/'_templates/homepage-preview.js').read_text() if HOMEPAGE_VISUAL_REVIEW else menu_script()+(ROOT/'_templates/homepage-corrective.js').read_text()+(ROOT/'_templates/order-carousel.js').read_text()+(ROOT/'_templates/homepage-galleries.js').read_text()
+expected_js=menu_script()+(ROOT/'_templates/homepage-preview.js').read_text() if HOMEPAGE_VISUAL_REVIEW else (ROOT/'_templates/enquiry-submission-guard.js').read_text()+menu_script()+(ROOT/'_templates/homepage-corrective.js').read_text()+(ROOT/'_templates/order-carousel.js').read_text()+(ROOT/'_templates/homepage-galleries.js').read_text()+(ROOT/'_templates/phase-one-pages.js').read_text()
 assert (ROOT/'assets/homepage.js').read_text()==expected_js
 p=Section(new,'div',('id','programs'));p.feed(new);block=p.markup
 block=re.sub(r'<a href="/(?:loyalty|referral)-program/">([^<]+)</a>',r'\1',block)  # R13 only authorises these two programme links

@@ -157,9 +157,9 @@ export async function submitUniversalQuotation(prepared,send,now=Date.now()){
  if(inFlight.has(id))return inFlight.get(id);
  if(inFlight.size>=MAX_IN_FLIGHT||!existing&&tokens.size>=MAX_TOKENS)return {status:503,body:{success:false,code:'SUBMISSION_NOT_SENT',retryAllowed:true,operatorFollowUp:false,error:'The enquiry service is busy. Keep your requirements and try again later.'}};
  const entry=existing||{hash:digest,expires:now+TOKEN_TTL,reference:'MSQ-'+new Date(now).toISOString().slice(0,10).replaceAll('-','')+'-'+crypto.randomUUID().toUpperCase()};tokens.set(id,entry);
- const reference=entry.reference,acknowledgement={success:true,reference,quotation:prepared.quotation};
+ const reference=entry.reference,acknowledgement={success:true,reference,...(prepared.quotation===undefined?{}:{quotation:prepared.quotation})};
  const uncertain=()=>({status:502,body:{success:false,code:'SUBMISSION_UNCERTAIN',retryAllowed:false,operatorFollowUp:true,reference,error:'We could not confirm submission. It may have arrived. Contact Customer Support with this reference before any further submission.'}});
- const task=Promise.resolve().then(()=>send({...prepared.fields,'Request Reference':reference},acknowledgement)).then(result=>{
+ const task=Promise.resolve().then(()=>send({...prepared.fields,'Request Reference':reference,'Request Token':id},acknowledgement)).then(result=>{
   // Keep only the digest and bounded customer-safe acknowledgement after acceptance.
   if(result?.status===200&&result.body?.success===true){entry.acknowledgement=acknowledgement;return {status:200,body:acknowledgement};}
   if(result?.deliveryState==='rejected')return {status:502,body:{success:false,code:'SUBMISSION_REJECTED',retryAllowed:true,operatorFollowUp:false,reference,error:'The submission service rejected this request. Review your details and retry with the same request reference.'}};
@@ -169,3 +169,6 @@ export async function submitUniversalQuotation(prepared,send,now=Date.now()){
  }).finally(()=>{inFlight.delete(id);});
  inFlight.set(id,task);return task;
 }
+// Tokenized legacy enquiries share the same bounded canonical-field guard.
+// Their success response has a reference but no universal quotation summary.
+export const submitCanonicalEnquiry=submitUniversalQuotation;

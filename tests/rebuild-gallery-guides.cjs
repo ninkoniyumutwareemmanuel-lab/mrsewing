@@ -20,7 +20,23 @@ const results = {layer:'Local Chromium; all external traffic blocked', views:[],
     assert.equal(data.designs.length, 31, 'prior28plus3ownerapprovedwomenreferences');
     assert.deepEqual(data.designs.slice(0,3).map(d=>d.id), ['MS-174','MS-175','MS-176']);
     assert.deepEqual(await staticPage.locator('#design-grid article').evaluateAll(nodes => nodes.map(n => n.dataset.id)), data.designs.map(d => d.id));
-    assert.equal(await staticPage.locator('#design-grid img').count(), 31);
+    const nativePhotos=staticPage.locator('#design-grid img:visible');
+    assert.equal(await nativePhotos.count(),31,'Every published article exposes exactly one real original/native fallback photograph without JavaScript');
+    const nativeEvidence=[];
+    for(const [index,article] of (await staticPage.locator('#design-grid article').all()).entries()){
+      const design=data.designs[index],image=article.locator('img:visible');
+      assert.equal(await image.count(),1,design.id+' one visible photograph');
+      assert.equal(await article.locator('.show-card-copy').innerText(),design.name);
+      assert.equal(await article.locator('a.design-preview').getAttribute('href'),design.url,'Native photograph preserves its design route');
+      await image.scrollIntoViewIfNeeded();
+      await staticPage.waitForFunction(n=>n.complete&&n.naturalWidth>0&&n.currentSrc&&!n.currentSrc.startsWith('data:'),await image.elementHandle());
+      await image.evaluate(n=>n.decode());
+      const photo=await image.evaluate(n=>({src:n.getAttribute('src'),currentSrc:n.currentSrc,pending:n.hasAttribute('data-image-pending'),alt:n.alt,width:n.getAttribute('width'),height:n.getAttribute('height'),candidates:[n.getAttribute('src'),...(n.getAttribute('srcset')||'').split(',').map(v=>v.trim().split(/\s+/)[0]),...[...(n.closest('picture')?.querySelectorAll('source')||[])].flatMap(s=>(s.getAttribute('srcset')||'').split(',').map(v=>v.trim().split(/\s+/)[0]))].filter(Boolean).map(v=>new URL(v,location.href).href)}));
+      assert(!photo.pending&&!photo.src.startsWith('data:')&&photo.alt&&photo.width&&photo.height,design.id+' retains a real accessible source with reserved geometry');
+      assert(photo.candidates.includes(photo.currentSrc),design.id+' browser selected a preserved native picture candidate');
+      nativeEvidence.push({id:design.id,src:photo.src,currentSrc:photo.currentSrc});
+    }
+    assert.equal(await staticPage.locator('#design-grid img[data-image-pending]:visible').count(),0,'Enhanced placeholders do not replace visible no-JS photographs');
     assert(await staticPage.locator('.show-controls').isHidden());
     assert(!['fixed','sticky'].includes(await staticPage.locator('#site-header,.homepage-header').first().evaluate(n=>getComputedStyle(n).position)),'expanded no-JS navigation must not obstruct garment browsing, with or without its optional wrapper');
     await staticPage.locator('#design-grid article').first().locator('a').click();
@@ -35,7 +51,7 @@ const results = {layer:'Local Chromium; all external traffic blocked', views:[],
       await staticPage.locator('#open-photo').click();
       assert.equal(new URL(staticPage.url()).pathname, new URL(original, BASE).pathname);
     }
-    results.noJavaScript = {status:'PASS', allPublishedPhotographsAndNames:true,publishedDesignCount:31, exactOriginalPhotoRequest:true, fullOriginalLink:true};
+    results.noJavaScript = {status:'PASS', allPublishedPhotographsAndNames:true,publishedDesignCount:31, visibleDecodedNativePhotographs:nativeEvidence, exactOriginalPhotoRequest:true, fullOriginalLink:true};
     await nojs.close();
     const context = await browser.newContext({reducedMotion:'reduce'});
     await context.route('**/*', route => new URL(route.request().url()).origin === BASE ? route.continue() : route.abort());
@@ -81,7 +97,7 @@ const results = {layer:'Local Chromium; all external traffic blocked', views:[],
         if (route === '/measurements/') assert.equal(await page.locator('.measurement-photo').count(), 11);
       }
       await page.goto(BASE + '/mensuits/');
-      for(const image of await page.locator('main img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(n=>n.decode());}
+      for(const image of await page.locator('main img:visible').all()){await image.scrollIntoViewIfNeeded();await page.waitForFunction(n=>!n.hasAttribute('data-image-pending')&&n.complete&&n.naturalWidth>0&&n.currentSrc&&!n.currentSrc.startsWith('data:'),await image.elementHandle());await image.evaluate(n=>n.decode());}
       await page.screenshot({path:path.join(OUT, 'mensuits-' + width + '.png'), fullPage:true});
       results.views.push({width,status:'PASS',categoryRoutes:11,guidesAndSupport:5});
     }

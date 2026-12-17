@@ -51,6 +51,14 @@ const pages = [
   {id:'garment-care',route:'/services/garment-care/',service:'garment-care',sections:['hero','garment-care-services','how-to-request','collection-dropoff','garment-assessment','standard-express','pricing','combined-arrangements','onsite','other-services','our-work','outfit-inspiration']},
 ];
 let runtime, browser, context, page;
+function progress(step){report.progress={step,at:new Date().toISOString(),url:page?.url()};fs.writeFileSync(path.join(EVIDENCE,'partial-results.json'),JSON.stringify(report,null,2)+'\n');console.log('[phase-one] '+step);}
+async function decodedPhoto(image,label,{scroll=true}={}){
+  progress('photograph '+label);
+  if(scroll)await image.scrollIntoViewIfNeeded();
+  await page.waitForFunction(n=>!n.hasAttribute('data-image-pending')&&n.complete&&n.naturalWidth>0&&n.currentSrc&&!n.currentSrc.startsWith('data:'),await image.elementHandle(),{timeout:15000});
+  await image.evaluate(n=>n.decode());
+}
+
 function guard(response) {
   const h = response.headers();
   assert.match(h['x-robots-tag'] || '', /noindex.*noarchive/, 'Protected staging indexing header');
@@ -88,6 +96,7 @@ async function routeContext(target) {
   });
 }
 async function visit(route) {
+  progress('visit '+route);
   const r = await page.goto(ORIGIN + route, {waitUntil:'load'});
   assert.equal(r.status(), 200, route);guard(r);
   await page.waitForFunction(() => document.readyState === 'complete');
@@ -167,8 +176,10 @@ async function pageChecks(item,width) {
   assert.equal(sections.length,new Set(sections).size,'No repeated phase section IDs');
   const hero=page.locator('[data-phase-section="hero"]');
   assert.equal(await hero.locator('img').count(),1);
-  await hero.locator('img').evaluate(image=>image.decode());
+  await decodedPhoto(hero.locator('img'),item.id+' hero',{scroll:false});
   assert.notEqual(await hero.locator('img').getAttribute('loading'),'lazy');
+  assert.equal(await hero.locator('img').getAttribute('fetchpriority'),'high','Visible hero retains high fetch priority');
+  assert.equal(await hero.locator('img').getAttribute('data-image-scheduled'),null,'Visible hero is never deferred');
   if(item.id==='home')await restoredHome.structure(page);
   else assert(await hero.getByRole('link',{name:'Request a Quotation',exact:true}).count()>=1);
   if(item.id==='custom-tailoring')assert.equal((await page.locator('main h1').innerText()).trim(),'Tailored to Your Style');
@@ -189,8 +200,11 @@ async function pageChecks(item,width) {
   }
   const first=page.locator('[data-phase-gallery-track] [data-design-id]').first();
   if(await first.count()) {
-    await first.locator('img').evaluate(img=>img.decode());
-    assert.notEqual(await first.locator('img').getAttribute('loading'),'lazy','Important first gallery photograph stays eager');
+    const firstImage=first.locator('img');
+    const before=await firstImage.evaluate(n=>({top:n.getBoundingClientRect().top,loading:n.loading,pending:n.hasAttribute('data-image-pending'),deferred:n.getAttribute('data-image-src'),src:n.getAttribute('src'),viewport:innerHeight}));
+    if(before.top>before.viewport+120){assert.equal(before.loading,'lazy','Below-fold first gallery photo retains native lazy loading');assert(before.pending&&before.deferred&&!before.deferred.startsWith('data:')&&before.src.startsWith('data:'),'Below-fold photo retains its real deferred source before entry');}
+    await decodedPhoto(firstImage,item.id+' first gallery');
+    report.gallery.push({page:item.id,width,firstPhotoBeforeEntry:before,firstPhotoDecodedAfterActualScroll:true,status:'PASS'});
   }
   const images=await page.locator('main img').evaluateAll(nodes=>nodes.map(n=>({src:n.getAttribute('src'),alt:n.getAttribute('alt'),width:n.getAttribute('width'),height:n.getAttribute('height')})));
   assert(images.every(i=>i.alt!==null&&i.width&&i.height),'Explicit alt and reserved image dimensions');
@@ -422,7 +436,9 @@ async function axeScope(selector,label) {
 (async()=>{
   fs.mkdirSync(EVIDENCE,{recursive:true});
   try {
+    progress('initialize protected Worker');
     runtime=new Miniflare(convertV4MiniflareOptions({modules:true,script,compatibilityDate:'2026-11-01',host:'127.0.0.1',port:0,serviceBindings:{ASSETS:assets},outboundService:async()=>{report.outboundWorkerCalls++;return new Response('External transport denied',{status:503});}}));await runtime.ready;
+    progress('launch Chromium');
     browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY||'/usr/bin/chromium',args:['--no-sandbox']});
     context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,reducedMotion:'reduce',timezoneId:'Africa/Kigali'});await routeContext(context);page=await context.newPage();
     page.on('pageerror',error=>report.errors.push({url:page.url(),message:error.message}));
@@ -435,7 +451,7 @@ async function axeScope(selector,label) {
     if(scope==='all') {
     for(const width of [320,390,768,1440]) {
       await page.setViewportSize({width,height:900});await headerChecks(width);
-      for(const item of pages) {await pageChecks(item,width);if(item.service){await pricingAndOnsite(item,width);if([390,1440].includes(width))await infoAndContactChecks(item,width);}}
+      for(const item of pages) {progress('page '+item.id+' width '+width);await pageChecks(item,width);if(item.service){await pricingAndOnsite(item,width);if([390,1440].includes(width))await infoAndContactChecks(item,width);}}
       if([390,1440].includes(width))await galleryChecks(width);
       if([390,1440].includes(width))for(const item of pages){await visit(item.route);await axeScope('main',item.id+' '+width);}
     }
@@ -446,7 +462,7 @@ async function axeScope(selector,label) {
       // a fabricated customer record or hidden persisted personal information.
       await visit('/womensuits/');await visit('/shop/');
     }
-    await termsAbovePanel();await quoteActionProgress();
+    progress('contextual Terms and compatibility request lifecycle');await termsAbovePanel();await quoteActionProgress();
     assert.deepEqual(report.accessibility.filter(row=>row.status==='FAIL'),[],'All scoped automated accessibility checks must pass.');
     assert.equal(report.outboundWorkerCalls,0);assert.deepEqual(report.errors,[]);assert.deepEqual(report.missing,[]);
     assert(!report.externalAttempts.some(r=>/google|facebook|doubleclick|web3forms|googletagmanager|analytics/.test(r.origin)),'No advertising/provider vendor transport attempted.');

@@ -5,12 +5,13 @@ const path=require('node:path');
 const crypto=require('node:crypto');
 const {chromium}=(()=>{try{return require('playwright');}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;return require('playwright-core');}})();
 const base=process.env.REVIEW_BASE_URL||'http://127.0.0.1:8020';
+const out=process.env.REVIEW_ARTIFACTS||'artifacts/r55-terms';
 const entry=require('../_data/policy-documents.json').documents['terms-and-conditions'].receivedVersions.at(-1);
 const expected=entry.technicalInspection.pages;
 (async()=>{
  const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_BINARY?{executablePath:process.env.CHROMIUM_BINARY}:{}),args:['--no-sandbox']});
  try{
-  fs.mkdirSync('artifacts/r55-terms',{recursive:true});
+  fs.mkdirSync(out,{recursive:true});
   for(const width of [320,390,768,1440]){
    const height=width<600?844:900;
    const context=await browser.newContext({viewport:{width,height},isMobile:width<600,hasTouch:width<600,deviceScaleFactor:1,reducedMotion:'reduce'});
@@ -23,7 +24,7 @@ const expected=entry.technicalInspection.pages;
    assert.equal(await page.locator('#termsPdfDialog').count(),0,'current consent route never activates the review PDF');
    assert(await page.getByRole('heading',{name:'Identity and scope',exact:false}).count()>0,'complete current effective Terms are visible');
    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://mrsewingfashion.com/terms-and-conditions/current/');
-   await page.screenshot({path:path.join('artifacts/r55-terms','effective-terms-'+width+'.png'),fullPage:true});
+   await page.screenshot({path:path.join(out,'effective-terms-'+width+'.png'),fullPage:true});
    const rootReview=await page.goto(base+'/terms-and-conditions/',{waitUntil:'networkidle'});
    assert.equal(rootReview.status(),200,'Restored Main PDF reader root HTTP 200');
    assert.equal(await page.locator('#termsPdfDialog').count(),1,'root restores the Main PDF interface for protected review, without activation');
@@ -56,7 +57,7 @@ const expected=entry.technicalInspection.pages;
    assert(ui.active,'modal stays open');
    assert(ui.scrollHeight>ui.clientHeight*2,'all PDF pages are scrollable');
    assert.equal(ui.bodyLocked,'hidden','background page does not scroll');
-   if(width===390||width===1440){await page.screenshot({path:path.join('artifacts/r55-terms','terms-'+width+'.png'),fullPage:false});}
+   if(width===390||width===1440){await page.screenshot({path:path.join(out,'terms-'+width+'.png'),fullPage:false});}
    await page.evaluate(()=>{const s=document.querySelector('[data-terms-scroll]');s.scrollTop=s.scrollHeight;});
    await page.waitForTimeout(250);
    assert.equal(await page.locator('[data-terms-page-number]').textContent(),String(expected),'scroll reaches final PDF page');
