@@ -24,8 +24,9 @@ class Visible(HTMLParser):
 designs,_=gallery.load()
 raw=json.loads((ROOT/'_data/collection-designs.json').read_text())['designs']
 by_id={d['id']:d for d in designs}
-assert len(designs)==31,'Owner1December adds exactly three approved women’s design references to the prior28'
-assert [d['id'] for d in designs[:3]]==['MS-174','MS-175','MS-176'],'New verified-upload references must lead the gallery'
+assert len(designs)==len(by_id),'Every published design identity must be unique'
+assert [d['id'] for d in designs]==[d['id'] for d in gallery.ordered_designs(designs)],'Shared publication dates determine gallery order'
+assert {'MS-174','MS-175','MS-176'} <= set(by_id),'Approved women references remain published'
 titles=[]
 for design in designs:
     name=gallery.design_name(design)
@@ -52,7 +53,7 @@ assert '<h1 id="show-title">Outfits</h1>' in html
 assert '<details class="show-filter-panel">' in html
 assert all(x in html for x in ('id="design-search"','id="style-filter"','id="occasion-filter"','id="load-more"'))
 assert html.count('<article class="show-card"')==len(designs),'Every approved photograph/name must be available in static HTML'
-assert len({d['id'] for d in designs})==31
+assert len({d['id'] for d in designs})==len(designs)
 assert gallery.public_data(by_id['MS-142'])['name']=='Royal Ivory Tuxedo'
 assert gallery.public_data(by_id['MS-142'])['workmanship']=='Design Inspiration'
 assert gallery.workmanship_label(by_id['MS-005'])=='Made by Mr Sewing'
@@ -71,5 +72,5 @@ with tempfile.TemporaryDirectory() as directory:
         assert [d['id']for d in references(category,sample)]==['new','tie','old','unknown','fake']
 for category in categories():
     assert {d['id'] for d in references(category,designs)}==set(category['designIds'])
-assert len(projects())==5
-print('PASS:31 published identities/photos,unique meaningful names,hidden references,verified workmanship,compact filters,dated/unknown/tie/category ordering and5permission-gated projects')
+assert {'off-white-graduation-suit','light-grey-and-navy','soft-ivory-tailoring','cobalt-blue-suit','blue-jacket-black-trousers'} <= {p['slug'] for p in projects()}
+print(f'PASS:{len(designs)} published identities, unique names, hidden references, verified workmanship, compact filters, date ordering and{len(projects())} permission-gated projects')

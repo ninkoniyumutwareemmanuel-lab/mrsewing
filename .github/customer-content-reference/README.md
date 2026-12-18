@@ -1,3 +1,7 @@
+## Current photo publication authority —17December2026
+
+Current snapshot **2026-12-17-01**; read [photo directive](versions/2026-12-17-01/PHOTO_PUBLICATION_OWNER_DIRECTIVE_2026-12-17.md), master/source matrix/unresolved/page map in that snapshot. Eight exactowner-uploaded photos are approved for one Legacy completedproject/reference,03cover. Extend shared datedpublication and preservehomepage/customer/privacy/SEO/Shop safeguards; Handbookpending, no complianceclaim. Protectedstagingonly; no Main/productionpublication. Earlier scope pointers below are historical where superseded.
+
 ## Current correction and visual authority — owner directions dated 4 December 2026
 
 Current snapshot: **2026-12-12-01**, recorded 12 December and continued13December. Read the [25-section correction summary](versions/2026-12-12-01/PHASE_TWO_CORRECTIONS_SUMMARY_2026-12-04.md), [46-section mandatory visual supplement](versions/2026-12-12-01/PHASE_TWO_VISUAL_SUPPLEMENT_SUMMARY_2026-12-04.md), [source matrix](versions/2026-12-12-01/MR_SEWING_POLICY_SOURCE_MATRIX.md) and [unresolved register](versions/2026-12-12-01/MR_SEWING_UNRESOLVED_POLICY_REGISTER.md). These are sanitized inherited paraphrases, not verbatim originals. Prior `2026-12-03-01` and all historical snapshots/hashes remain intact.

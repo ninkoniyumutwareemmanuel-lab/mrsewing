@@ -326,5 +326,23 @@
   "/uniforms-group-orders/": {
     "title": "Uniforms & Group Tailoring Enquiries | Mr Sewing Fashion",
     "description": "Prepare a uniform or group tailoring enquiry in Kigali. Discuss organization requirements, garments, quantities, sizing, fabrics, fittings and a feasible schedule."
+  },
+  "/collections/designs/legacy-navy-graduation-suit/": {
+    "title": "Legacy Navy Graduation Suit | Mr Sewing Fashion",
+    "description": "Explore Legacy Navy Graduation Suit for custom tailoring in Kigali, Rwanda. View its photographs and discuss fabrics, measurements and a quotation with Mr Sewing Fashion.",
+    "publicationSource": {
+      "generator": "approved-photograph-publication-v1",
+      "kind": "design",
+      "id": "MS-177"
+    }
+  },
+  "/our-work/legacy-navy-graduation-suit/": {
+    "title": "Legacy Navy Graduation Suit | Our Work | Mr Sewing Fashion",
+    "description": "Legacy Navy Graduation Suit: completed Mr Sewing tailoring in Kigali, Rwanda. View 8 approved project photographs and discuss a similar outfit.",
+    "publicationSource": {
+      "generator": "approved-photograph-publication-v1",
+      "kind": "project",
+      "id": "legacy-navy-graduation-suit"
+    }
   }
 }

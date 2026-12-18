@@ -28,6 +28,9 @@ def ordered_designs(designs):
 
 def load():
     content=json.loads((ROOT/'_data/collection-designs.json').read_text());registry=json.loads((ROOT/'_data/collection-id-registry.json').read_text())
+    from project_catalog import projects
+    approved_projects=projects()
+    evidence={i['src']:p for p in approved_projects for i in p['images'] if i.get('permissionEvidenceRef') and i.get('projectAssociationEvidenceRef')}
     ids=set(); slugs=set(); originals=set();published=[]
     assert content["schemaVersion"]==1
     optim=json.loads((ROOT/'_data/image-delivery.json').read_text());avif=json.loads((ROOT/'_data/homepage-media.json').read_text())
@@ -48,6 +51,9 @@ def load():
         if len(record['images'])>1:assert record.get('groupingEvidence'),'Multi-image grouping needs evidence'
         images=[]
         for image in record['images']:
+            if record['published'] and 'publicationPermission' in image:
+                permission=image['publicationPermission']
+                assert permission.get('approved') is True and permission.get('evidenceRef'),'Unverified individual photograph cannot be published'
             path=ROOT/image['src'].lstrip('/');assert path.resolve().is_relative_to(ROOT) and path.is_file() and image['alt'] and image['width']>0 and image['height']>0,(ident,path)
             assert re.fullmatch(r'(?:center|top|bottom|left|right|\d{1,3}% \d{1,3}%)',image['position'])
             if '%' in image['position']:assert all(0<=int(v.rstrip('%'))<=100 for v in image['position'].split())
@@ -63,8 +69,6 @@ def load():
             images.append({**{k:image[k] for k in ['position','width','height']},'alt':({'r4.jpeg':'Person wearing a light jacket and matching trousers','r7.jpeg':'Person wearing a light jacket with navy trousers','h1.jpeg':'Person wearing an off-white suit','h2.jpeg':'Side view of a person in an off-white suit','h3.jpeg':'Person holding a diploma scroll'}.get(image['originalPath']) or ('Garment photograph shown for design inspiration' if image['alt'].lower().startswith('tailoring design') else re.sub(r'\s*[—·-]\s*MS-\d+\s*$','',image['alt']))),'src':quote(image['src'],safe='/'),'thumb':quote(candidates[0]['src'],safe='/'),'srcset':', '.join(quote(v['src'],safe='/')+' '+str(v['width'])+'w' for v in candidates),'avif':', '.join(quote(v['src'],safe='/')+' '+str(v['width'])+'w' for v in avifs)})
             images[-1].update({key:image[key] for key in ['viewLabel','catalogueNo','fit'] if key in image})
         # Existing-public display is not publication permission (owner 5 Nov §28).
-        approved_projects=[p for p in json.loads((ROOT/'_data/customer-projects.json').read_text())['projects'] if p.get('published') and p.get('completedWorkEvidence') and p.get('publicationPermission',{}).get('approved') and p['publicationPermission'].get('evidenceRef')]
-        evidence={i['src']:p for p in approved_projects for i in p['images'] if i.get('permissionEvidenceRef') and i.get('projectAssociationEvidenceRef')}
         permitted=record['rightsStatus']=='approved' or all(i['src'] in evidence for i in record['images'])
         if record.get('family') and record['published']:
             permission=record.get('publicationPermission',{})

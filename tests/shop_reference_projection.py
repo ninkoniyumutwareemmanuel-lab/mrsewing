@@ -20,7 +20,10 @@ from shop_catalog import load, ordered, route, category_route
 import suit_references
 
 BASELINE = '5a65372c4fbe485fbf6ff35b1dbaba83f9ab4b28'
-IDS = ['MS-174', 'MS-175', 'MS-176']
+WOMEN_IDS = ['MS-174', 'MS-175', 'MS-176']
+from media_sorting import newest_first
+_reference_source=json.loads((ROOT/'_data/collection-designs.json').read_text())['designs']
+IDS=[record['id'] for record in newest_first(_reference_source) if record.get('published') is True and record.get('shopEnquiry',{}).get('enabled') is True]
 OUT = Path(os.environ.get('SHOP_REFERENCE_ARTIFACTS', str(Path(tempfile.gettempdir()) / 'mrsewing-shop-references')))
 
 
@@ -33,7 +36,7 @@ class ShopReferenceProjection(unittest.TestCase):
         cls.references = design_references()
         cls.generated = outputs()
 
-    def test_exact_three_references_have_no_merchandise_fields(self):
+    def test_approved_references_have_no_merchandise_fields(self):
         self.assertEqual([p['id'] for p in self.references], IDS)
         self.assertEqual(len(approved()), 26)
         self.assertEqual(load(), [])
@@ -43,7 +46,7 @@ class ShopReferenceProjection(unittest.TestCase):
             self.assertFalse(forbidden.intersection(projected))
             self.assertEqual(projected['referenceDesignId'], source['id'])
             self.assertEqual(projected['availability'], 'Available on Backorder')
-            self.assertEqual(projected['category'], "Women's Suits")
+            self.assertEqual(projected['category'], "Women's Suits" if source['gender']=='women' else "Men's Suits")
             for field in ('id', 'slug', 'name', 'description'):
                 self.assertEqual(projected[field], source[field])
             self.assertEqual(projected['designUrl'], design_route(source))
@@ -52,8 +55,9 @@ class ShopReferenceProjection(unittest.TestCase):
                     if field in original:
                         self.assertEqual(projected_image[field], original[field])
                 current = (ROOT / original['src'].lstrip('/')).read_bytes()
-                preserved = subprocess.check_output(['git', 'show', BASELINE + ':' + original['src'].lstrip('/')], cwd=ROOT)
-                self.assertEqual(hashlib.sha256(current).digest(), hashlib.sha256(preserved).digest())
+                if source['id'] in WOMEN_IDS:
+                    preserved = subprocess.check_output(['git', 'show', BASELINE + ':' + original['src'].lstrip('/')], cwd=ROOT)
+                    self.assertEqual(hashlib.sha256(current).digest(), hashlib.sha256(preserved).digest())
 
     def test_explicit_permission_is_typed_dated_and_quotation_only(self):
         original = self.by_id['MS-174']
@@ -101,15 +105,20 @@ class ShopReferenceProjection(unittest.TestCase):
 
     def test_listing_categories_and_related_designs_use_shared_order(self):
         display = ordered(approved() + self.references)
-        self.assertEqual([p['id'] for p in display[:3]], IDS)
+        self.assertEqual([p['id'] for p in display[:len(IDS)]], IDS)
         for path in ('shop/index.html', 'shop/category/womens-suits/index.html'):
             source = self.generated[ROOT / path]
-            cards = re.findall(r'<a class="product-card[^>]+href="([^"]+)"', source)
-            self.assertEqual(cards[:3], [route(p) for p in self.references])
-            self.assertEqual(source.count('data-reference-design-id='), 3)
+            # Category pages intentionally retain hidden other-category cards
+            # for the existing client-side filter. Assert the visible result.
+            tags=[tag for tag in re.findall(r'<a class="product-card[^>]+>',source)
+                  if not re.search(r'\shidden(?:\s|=|>)',tag)]
+            cards=[re.search(r'href="([^"]+)"',tag)[1] for tag in tags]
+            expected=ordered([p for p in self.references if path=='shop/index.html' or p['category']=="Women's Suits"])
+            self.assertEqual(cards[:len(expected)], [route(p) for p in expected])
+            self.assertEqual(sum('data-reference-design-id=' in tag for tag in tags),len(expected))
             self.assertIn('content="noindex', source)
             self.assertEqual(json.loads(re.search(r'<script type="application/json" id="shopData">(.*?)</script>', source, re.S)[1]), {'products': []})
-        self.assertEqual(self.generated[ROOT / 'shop/index.html'].count('data-product-card'), 29)
+        self.assertEqual(self.generated[ROOT / 'shop/index.html'].count('data-product-card'), len(display))
         for p in self.references:
             source = self.generated[ROOT / route(p).strip('/') / 'index.html']
             self.assertIn('data-reference-availability>Available on Backorder', source)
@@ -119,7 +128,11 @@ class ShopReferenceProjection(unittest.TestCase):
             self.assertIn('Request This Design', source)
             self.assertNotIn('data-enquiry-kind="tailoring-reference"', source)
             self.assertNotIn('data-shop-whatsapp-form', source)
-            self.assertIn('not ready-made stock', source)
+            if p['provenance']=='made_by_mr_sewing':
+                self.assertTrue('not for sale or ready-made stock' in source,'Completed customer garment is not stock or for sale')
+                self.assertTrue('View Completed Project' in source,'Keep the source completed-project relationship')
+            else:
+                self.assertTrue('not ready-made stock' in source,'Design inspiration remains quotation-only')
             self.assertIn('object-fit:contain;background:#000', source)
             self.assertNotRegex(source, r'id="productSelection"|data-commerce-form|Product ID:|"@type"\s*:\s*"(?:Product|Offer)"')
             self.assertNotRegex(source, r'[\"\']shopEnquiry[\"\']\s*:', 'Approval metadata must not be in public catalogue JSON')
@@ -131,7 +144,7 @@ class ShopReferenceProjection(unittest.TestCase):
     def test_future_explicit_approved_design_projects_without_a_shop_copy(self):
         source = copy.deepcopy(self.by_id['MS-174'])
         source.update(id='MS-999', slug='synthetic-future-reference', name='Synthetic future reference',
-                      published_at='2026-12-02T00:00:00Z', published_at_evidence='Synthetic fixture only')
+                      published_at='2099-12-02T00:00:00Z', published_at_evidence='Synthetic fixture only')
         design = copy.deepcopy(next(d for d in self.designs if d['id'] == 'MS-174'))
         design.update(id=source['id'], slug=source['slug'], name=source['name'])
         ordinary_assignment = suit_references.assignment

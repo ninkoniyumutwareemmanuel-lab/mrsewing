@@ -13,6 +13,10 @@ Records without verified dates stay in their established input order, last.
 Sort whole design/project records, never their individual views. Rights and
 publication gating happen BEFORE this helper; pagination/slicing happen AFTER.
 This helper deliberately does not replace service-specific publication gates.
+
+An explicitly approved newly published photograph may promote its existing
+family, without rewriting the garment's first-publication date or cover order.
+Each such image needs its own verified timestamp and publication permission.
 """
 from datetime import date, datetime, timezone
 import re
@@ -56,7 +60,12 @@ def newest_first(items,evidence=None):
     source=evidence or {}
     def key(item):
         record=source.get(item.get('id'),item) if isinstance(source,dict) else item
-        publication = verified_publication(record)
+        dates=[verified_publication(record)]
+        for image in record.get('images',[]):
+            permission=image.get('publicationPermission',{})
+            if permission.get('approved') is True and permission.get('evidenceRef'):
+                dates.append(verified_publication(image))
+        publication=max((stamp for stamp in dates if stamp is not None),default=None)
         if publication is not None:
             ident = item.get('id') or item.get('slug') or record.get('id') or record.get('slug')
             # A timestamp with no stable identifier cannot meet the new contract.

@@ -70,8 +70,8 @@ class GalleryPublicationProjectionTests(unittest.TestCase):
         source = deepcopy(self.raw_designs)
         male, female = self.home_ids['men'][-1], self.home_ids['women'][-1]
         additions = {
-            male: '2026-11-30T10:00:00+02:00',
-            female: '2026-11-30T08:01:00Z',
+            male: '2099-11-30T10:00:00+02:00',
+            female: '2099-11-30T08:01:00Z',
         }
         for record in source['designs']:
             if record['id'] in additions:
@@ -97,7 +97,7 @@ class GalleryPublicationProjectionTests(unittest.TestCase):
         for record in source['designs']:
             record['updated_at'] = '2026-12-01T12:00:00Z'
             if record['id'] == self.established_ids[-1]:
-                record.update(published_at='2026-11-30T23:00:00Z',
+                record.update(published_at='2099-11-30T23:00:00Z',
                               published_at_evidence='')
         with authority_fixture('collection-designs.json', source):
             self.assertEqual([d['id'] for d in build_collections.load()[0]], self.established_ids)
@@ -121,7 +121,7 @@ class GalleryPublicationProjectionTests(unittest.TestCase):
         newest = eligible[-1]['slug']
         for project in source['projects']:
             if project['slug'] == newest:
-                project.update(published_at='2026-11-30T10:00:00Z',
+                project.update(published_at='2099-11-30T10:00:00Z',
                                published_at_evidence='Synthetic project fixture only')
         with authority_fixture('customer-projects.json', source):
             ordered = project_catalog.projects()
@@ -143,8 +143,8 @@ class GalleryPublicationProjectionTests(unittest.TestCase):
         model = catalogue()
         aliases = model['designAliases']
         self.assertEqual(aliases, {'MS-006': 'MS-005', 'MS-007': 'MS-005'})
-        self.assertEqual(len(self.designs), 31, 'Raw compatibility records remain intact')
-        self.assertEqual(len(model['designs']), 29, 'Verified angles are not separate quotable designs')
+        self.assertEqual(len(self.designs), len({d['id'] for d in self.designs}), 'Published raw identities remain unique')
+        self.assertEqual(len(model['designs']), len(self.designs) - len(aliases), 'Verified angles are not separate quotable designs')
         by_id = {record['id']: record for record in model['designs']}
         for alias, canonical in aliases.items():
             raw = next(record for record in self.designs if record['id'] == alias)
@@ -174,7 +174,7 @@ class GalleryPublicationProjectionTests(unittest.TestCase):
         category_id = 'men-double-breasted'
         record.update(published=True, metadataReviewStatus='approved', publicationBlockers=[],
                       categoryId=category_id, categoryPlacementEvidence='Synthetic approved placement fixture only',
-                      published_at='2026-12-02T10:00:00Z',
+                      published_at='2099-12-02T10:00:00Z',
                       published_at_evidence='Synthetic first-publication fixture only')
         with authority_fixture('collection-designs.json', source):
             ordered = build_collections.load()[0]
@@ -196,8 +196,8 @@ class GalleryPublicationProjectionTests(unittest.TestCase):
     def test_new_catalogue_publication_requires_verified_first_publication_chronology(self):
         invalid_dates = [
             {},
-            {'published_at': '2026-12-02T10:00:00Z'},
-            {'published_at': '2026-12-02T10:00:00Z', 'published_at_evidence': ''},
+            {'published_at': '2099-12-02T10:00:00Z'},
+            {'published_at': '2099-12-02T10:00:00Z', 'published_at_evidence': ''},
             {'published_at': '2026-12-02', 'published_at_evidence': 'Synthetic evidence'},
             {'mediaDateAdded': '2026-12-02', 'mediaDateBasis': 'verified-upload',
              'mediaDateEvidence': 'Upload alone does not establish new publication time'},
@@ -218,7 +218,7 @@ class GalleryPublicationProjectionTests(unittest.TestCase):
         oldest = self.home_ids['men'][-1]
         for record in source['designs']:
             if record['id'] == oldest:
-                record.update(published_at='2026-12-02T10:00:00Z',
+                record.update(published_at='2099-12-02T10:00:00Z',
                               published_at_evidence='Synthetic publication fixture only')
         with authority_fixture('collection-designs.json', source):
             ordered = build_collections.load()[0]
@@ -277,8 +277,8 @@ class GalleryPublicationProjectionTests(unittest.TestCase):
 
     def test_verified_ties_dates_and_edits_remain_stable_before_projection(self):
         fixtures = [
-            {'id': 'b', 'published_at': '2026-12-02T10:00:00Z', 'published_at_evidence': 'Fixture'},
-            {'id': 'a', 'published_at': '2026-12-02T12:00:00+02:00', 'published_at_evidence': 'Fixture'},
+            {'id': 'b', 'published_at': '2099-12-02T10:00:00Z', 'published_at_evidence': 'Fixture'},
+            {'id': 'a', 'published_at': '2099-12-02T12:00:00+02:00', 'published_at_evidence': 'Fixture'},
             {'id': 'unknown-first', 'updated_at': '2099-01-01T10:00:00Z'},
             {'id': 'unknown-second', 'published_at': '2099-01-01T10:00:00Z', 'published_at_evidence': ''},
         ]

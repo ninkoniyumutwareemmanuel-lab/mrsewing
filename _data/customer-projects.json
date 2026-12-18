@@ -202,6 +202,28 @@
       ],
       "editorialBasis": "Visible garment details; no customer-specific history asserted",
       "testimonial": null
+    },
+    {
+      "slug": "legacy-navy-graduation-suit",
+      "sourceDesignId": "MS-177",
+      "published": true,
+      "completedWorkEvidence": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only. Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles.",
+      "publicationPermission": {
+        "approved": true,
+        "evidenceRef": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only. Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles."
+      },
+      "serviceRoutes": [
+        "/services/custom-tailoring/",
+        "/services/graduation-tailoring/",
+        "/services/wedding-tailoring/"
+      ],
+      "editorial": [
+        {
+          "heading": "Additional blazer styling",
+          "text": "Additional photographs show the navy double-breasted blazer styled with cream trousers. Discuss the required garment combination when requesting a quotation."
+        }
+      ],
+      "testimonial": null
     }
   ],
   "pendingPhotos": []

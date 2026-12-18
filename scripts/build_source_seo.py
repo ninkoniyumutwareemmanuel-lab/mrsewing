@@ -5,6 +5,8 @@ from pathlib import Path
 from sync_page_seo import apply
 from site_seo import ROOT,finalize
 p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');a=p.parse_args()
+from publication_seo import synchronize as publication_seo
+publication_seo(check=a.check)
 for name,data in json.loads((ROOT/'_data/page-seo.json').read_text()).items():
     # H01 owns one effective metadata source, rendered by homepage_metadata.
     if name=='index.html':continue

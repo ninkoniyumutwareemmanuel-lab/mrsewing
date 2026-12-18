@@ -26,7 +26,9 @@ args = parser.parse_args()
 model = catalogue()
 real_ids = {d['id'] for d in model['designs']}
 review = model['reviewFixtures']
-assert len(real_ids) == 29 and len(review['designs']) == 29
+from build_collections import load as published_designs
+assert len(real_ids) == len(published_designs()[0]) - len(model['designAliases'])
+assert len(review['designs']) == 29
 assert review['enabled'] and review['stagingOnly'] and not review['submissionEnabled']
 assert not real_ids & {d['id'] for d in review['designs']}
 for d in review['designs']:
@@ -275,4 +277,4 @@ except ValueError:
     pass
 else:
     raise AssertionError('Malformed production review boundary must fail closed')
-print('PASS catalogue metadata, 29 shared group references, all six future garment publications/styles/prices/angles, isolated illustrations, nine visual pages and production exclusion')
+print(f'PASS catalogue metadata, {len(real_ids)} shared group references, all six future garment publications/styles/prices/angles, isolated illustrations, nine visual pages and production exclusion')

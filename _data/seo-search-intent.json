@@ -1559,6 +1559,52 @@
       "searchIntent": "specific suit construction and style selection",
       "canonical": "https://mrsewingfashion.com/womensuits/three-piece/",
       "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+    },
+    {
+      "route": "/collections/designs/legacy-navy-graduation-suit/",
+      "pageId": "design-MS-177",
+      "primaryTopic": "legacy navy graduation suit custom tailoring in Kigali",
+      "secondaryTopics": [
+        "Legacy Navy Graduation Suit garment reference",
+        "custom-made clothing design in Kigali",
+        "fabric and fit quotation for Legacy Navy Graduation Suit"
+      ],
+      "keywordCandidates": {
+        "kigali": "legacy navy graduation suit custom tailoring in Kigali",
+        "rwanda": "Legacy Navy Graduation Suit custom tailoring in Rwanda",
+        "global": "Legacy Navy Graduation Suit custom-tailoring photograph reference"
+      },
+      "searchIntent": "specific garment photograph and custom-tailoring quotation",
+      "canonical": "https://mrsewingfashion.com/collections/designs/legacy-navy-graduation-suit/",
+      "basis": "Owner-approved public garment/project identity and existing publication/permission gates. Editorial search candidates only; no search-volume, ranking, indexing or account-receipt verification.",
+      "publicationSource": {
+        "generator": "approved-photograph-publication-v1",
+        "kind": "design",
+        "id": "MS-177"
+      }
+    },
+    {
+      "route": "/our-work/legacy-navy-graduation-suit/",
+      "pageId": "project-legacy-navy-graduation-suit",
+      "primaryTopic": "legacy navy graduation suit completed tailoring project in Kigali",
+      "secondaryTopics": [
+        "Legacy Navy Graduation Suit customer project",
+        "completed custom tailoring in Rwanda",
+        "finished garment project photographs"
+      ],
+      "keywordCandidates": {
+        "kigali": "legacy navy graduation suit completed tailoring project in Kigali",
+        "rwanda": "Legacy Navy Graduation Suit completed tailoring project in Rwanda",
+        "global": "Legacy Navy Graduation Suit completed tailoring project photographs"
+      },
+      "searchIntent": "completed tailoring project and customer photograph gallery",
+      "canonical": "https://mrsewingfashion.com/our-work/legacy-navy-graduation-suit/",
+      "basis": "Owner-approved public garment/project identity and existing publication/permission gates. Editorial search candidates only; no search-volume, ranking, indexing or account-receipt verification.",
+      "publicationSource": {
+        "generator": "approved-photograph-publication-v1",
+        "kind": "project",
+        "id": "legacy-navy-graduation-suit"
+      }
     }
   ],
   "temporarilyExcludedPages": {

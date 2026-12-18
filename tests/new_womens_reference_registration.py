@@ -60,7 +60,7 @@ class NewWomensReferenceRegistrationTests(unittest.TestCase):
         records = {d['id']: d for d in source['designs']}
         registry = load_json('collection-id-registry')
         inventory = load_json('collection-image-inventory')
-        self.assertEqual(source['nextId'], 177)
+        self.assertGreater(source['nextId'], max(int(ident.split('-')[1]) for ident in records))
         for ident, expected in EXPECTED.items():
             with self.subTest(ident=ident):
                 record = records[ident]
@@ -101,21 +101,22 @@ class NewWomensReferenceRegistrationTests(unittest.TestCase):
     def test_existing_registry_records_and_historical_metadata_are_unchanged(self):
         old = baseline_json('collection-designs')
         current = load_json('collection-designs')
-        self.assertEqual(current['designs'][:-3], old['designs'])
+        current_by_id = {record['id']: record for record in current['designs']}
+        self.assertEqual([current_by_id[record['id']] for record in old['designs']], old['designs'])
         self.assertEqual(current['retiredIds'], old['retiredIds'])
         old_registry = baseline_json('collection-id-registry')
         current_registry = load_json('collection-id-registry')
         self.assertEqual({k: current_registry[k] for k in old_registry}, old_registry)
-        self.assertEqual(set(current_registry) - set(old_registry), set(EXPECTED))
+        self.assertTrue(set(EXPECTED) <= set(current_registry) - set(old_registry))
 
     def test_shared_gallery_home_and_selected_design_projections(self):
         public = build_collections.load()[0]
-        self.assertEqual(len(public), 31)
-        self.assertEqual([d['id'] for d in public[:3]], list(EXPECTED))
+        women = [d for d in public if d['id'] in EXPECTED]
+        self.assertEqual([d['id'] for d in women], list(EXPECTED))
         home = list(dict.fromkeys(d['id'] for d in collection_items('women')))
         self.assertEqual(home[:3], list(EXPECTED))
         media = design_media()
-        for design in public[:3]:
+        for design in women:
             with self.subTest(ident=design['id']):
                 ident = design['id']
                 expected = EXPECTED[ident]
@@ -130,8 +131,14 @@ class NewWomensReferenceRegistrationTests(unittest.TestCase):
                 self.assertEqual(media[ident]['route'], build_collections.design_route(design))
 
     def test_no_shop_or_completed_work_publication_was_created(self):
-        for filename in ('shop-products', 'shop-public-enquiries', 'customer-projects'):
+        for filename in ('shop-products', 'shop-public-enquiries'):
             self.assertEqual(load_json(filename), baseline_json(filename))
+        old = baseline_json('customer-projects')['projects']
+        current = load_json('customer-projects')['projects']
+        by_slug = {project['slug']: project for project in current}
+        self.assertEqual([by_slug[project['slug']] for project in old], old)
+        # Later approved genuine projects do not convert these inspirations into completed work.
+        self.assertFalse(set(EXPECTED) & {p.get('sourceDesignId') for p in current})
 
 
 if __name__ == '__main__':

@@ -1623,5 +1623,341 @@
     "deliveryScope": "phase-one-approved-2026-12-02-responsive",
     "provenance": "Aspect-preserving responsive copies of existing owner-approved Phase One photographs; originals retained.",
     "encoding": "WebP quality92/method6; Lanczos resize; embedded colour profile retained where present."
+  },
+  "assets/images/legacy-graduation-01-portrait.webp": {
+    "width": 1025,
+    "height": 1535,
+    "originalBytes": 94476,
+    "variants": [
+      {
+        "src": "assets/images/legacy-graduation-01-portrait-320.c9c10322b5.webp",
+        "width": 320,
+        "height": 479,
+        "bytes": 16966,
+        "sha256": "c9c10322b50135b1bb8e031120f9e82be6f632479d9da1cd333b3c4e8cc5cee0",
+        "psnr": 38.274074
+      },
+      {
+        "src": "assets/images/legacy-graduation-01-portrait-480.fe3ddf9066.webp",
+        "width": 480,
+        "height": 719,
+        "bytes": 31782,
+        "sha256": "fe3ddf90662a3185103a21746536ce7a8f50121cda272a83d54c2afb9a8bdf87",
+        "psnr": 40.632071
+      },
+      {
+        "src": "assets/images/legacy-graduation-01-portrait-768.ea857d3005.webp",
+        "width": 768,
+        "height": 1150,
+        "bytes": 67196,
+        "sha256": "ea857d300581622e593a776bf6c8e4d62655cd38b42947f52440e3dabf35e68f",
+        "psnr": 43.322617
+      }
+    ],
+    "sourceSha256": "504195c63e424f0010be2d67be8765d77b19f3e8fafe7ae03a9ec5ab0b778257",
+    "deliveryScope": "owner-approved-legacy-graduation-responsive-2026-12-17",
+    "provenance": "Uncropped, aspect-preserving responsive copies of owner-approved authentic Legacy Navy Graduation Suit project photographs. Original uploaded WebP files retained byte-for-byte.",
+    "encoding": "WebP quality92/method6; Lanczos resize; embedded colour profile retained where present. No upscaling, cropping, colour/background editing or generated garment/customer details.",
+    "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+    "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+  },
+  "assets/images/legacy-graduation-02-duo.webp": {
+    "width": 1121,
+    "height": 1403,
+    "originalBytes": 93896,
+    "variants": [
+      {
+        "src": "assets/images/legacy-graduation-02-duo-320.79d58159d7.webp",
+        "width": 320,
+        "height": 400,
+        "bytes": 16920,
+        "sha256": "79d58159d7aa6d2d53e22dd8a99ef804b1d56ad27cb8194a276be12aa471590b",
+        "psnr": 42.049671
+      },
+      {
+        "src": "assets/images/legacy-graduation-02-duo-480.44264c2c2d.webp",
+        "width": 480,
+        "height": 601,
+        "bytes": 30820,
+        "sha256": "44264c2c2da5366efc7156e79c6ccfbe0e4aeb95e94972e0e11f21c6a81b33b8",
+        "psnr": 43.251687
+      },
+      {
+        "src": "assets/images/legacy-graduation-02-duo-768.987c28dd34.webp",
+        "width": 768,
+        "height": 961,
+        "bytes": 64086,
+        "sha256": "987c28dd3404b79253180bd889e28c9e6450ccacc39bbfc0197605e4f13ba282",
+        "psnr": 44.973169
+      },
+      {
+        "src": "assets/images/legacy-graduation-02-duo-960.f8417d31ed.webp",
+        "width": 960,
+        "height": 1201,
+        "bytes": 87188,
+        "sha256": "f8417d31ed92957395f6f83b3bce320067f4c02c2f65e4b487f3259e6588b8d1",
+        "psnr": 45.566683
+      }
+    ],
+    "sourceSha256": "bc92a7b3c4aed9ba92cc1c0b299d82217bcbbd577f5956732d1e903beabc9e8f",
+    "deliveryScope": "owner-approved-legacy-graduation-responsive-2026-12-17",
+    "provenance": "Uncropped, aspect-preserving responsive copies of owner-approved authentic Legacy Navy Graduation Suit project photographs. Original uploaded WebP files retained byte-for-byte.",
+    "encoding": "WebP quality92/method6; Lanczos resize; embedded colour profile retained where present. No upscaling, cropping, colour/background editing or generated garment/customer details.",
+    "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+    "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+  },
+  "assets/images/legacy-graduation-03-full-suit.webp": {
+    "width": 1121,
+    "height": 1403,
+    "originalBytes": 63340,
+    "variants": [
+      {
+        "src": "assets/images/legacy-graduation-03-full-suit-320.e24796c091.webp",
+        "width": 320,
+        "height": 400,
+        "bytes": 13276,
+        "sha256": "e24796c0912943ad32ab600ba885eb237654f3dccae11dbfaf4afe546cc66f57",
+        "psnr": 41.653384
+      },
+      {
+        "src": "assets/images/legacy-graduation-03-full-suit-480.f50c78bbee.webp",
+        "width": 480,
+        "height": 601,
+        "bytes": 23838,
+        "sha256": "f50c78bbee2086db5b8b2fc93106ada4caaaabdde1260ea4e312d3bfb4ffff6f",
+        "psnr": 43.443458
+      },
+      {
+        "src": "assets/images/legacy-graduation-03-full-suit-768.2ed950c41f.webp",
+        "width": 768,
+        "height": 961,
+        "bytes": 45860,
+        "sha256": "2ed950c41f34882cfa5cd36ee6b9aaf4621742f74fa5ae5d87182d7da488a678",
+        "psnr": 45.653678
+      }
+    ],
+    "sourceSha256": "3d2e30215a64b0c345a833ef9055c8f686fa93585ad28aa3354b7d1f542ce742",
+    "deliveryScope": "owner-approved-legacy-graduation-responsive-2026-12-17",
+    "provenance": "Uncropped, aspect-preserving responsive copies of owner-approved authentic Legacy Navy Graduation Suit project photographs. Original uploaded WebP files retained byte-for-byte.",
+    "encoding": "WebP quality92/method6; Lanczos resize; embedded colour profile retained where present. No upscaling, cropping, colour/background editing or generated garment/customer details.",
+    "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+    "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+  },
+  "assets/images/legacy-graduation-04-academic-gown.webp": {
+    "width": 1121,
+    "height": 1403,
+    "originalBytes": 79954,
+    "variants": [
+      {
+        "src": "assets/images/legacy-graduation-04-academic-gown-320.27a3dfbbaa.webp",
+        "width": 320,
+        "height": 400,
+        "bytes": 15110,
+        "sha256": "27a3dfbbaa52122bb2c32931373a6f2ae925b3088cb3edc6d4368ec0c7ee5651",
+        "psnr": 39.498094
+      },
+      {
+        "src": "assets/images/legacy-graduation-04-academic-gown-480.21585695df.webp",
+        "width": 480,
+        "height": 601,
+        "bytes": 27664,
+        "sha256": "21585695dfab824d435193ba5daa282b49376ca749db9592f6cabc1ccb711ba7",
+        "psnr": 41.529842
+      },
+      {
+        "src": "assets/images/legacy-graduation-04-academic-gown-768.5b8132da0d.webp",
+        "width": 768,
+        "height": 961,
+        "bytes": 52422,
+        "sha256": "5b8132da0de5d8bb33683ed652e7efd04e586e5e501489f9a3c94bd2f781a219",
+        "psnr": 44.163835
+      },
+      {
+        "src": "assets/images/legacy-graduation-04-academic-gown-960.917dc8b540.webp",
+        "width": 960,
+        "height": 1201,
+        "bytes": 72044,
+        "sha256": "917dc8b540e7a3674b22c0248438a6c95f50bd9243c4e024e6d86ce476ce2cdc",
+        "psnr": 45.53716
+      }
+    ],
+    "sourceSha256": "be788ee2ef62601cc8eaafea51769468fb0d313b37f05887d0199c456ea30b27",
+    "deliveryScope": "owner-approved-legacy-graduation-responsive-2026-12-17",
+    "provenance": "Uncropped, aspect-preserving responsive copies of owner-approved authentic Legacy Navy Graduation Suit project photographs. Original uploaded WebP files retained byte-for-byte.",
+    "encoding": "WebP quality92/method6; Lanczos resize; embedded colour profile retained where present. No upscaling, cropping, colour/background editing or generated garment/customer details.",
+    "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+    "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+  },
+  "assets/images/legacy-graduation-05-angled-portrait.webp": {
+    "width": 1122,
+    "height": 1402,
+    "originalBytes": 86138,
+    "variants": [
+      {
+        "src": "assets/images/legacy-graduation-05-angled-portrait-320.da43177a77.webp",
+        "width": 320,
+        "height": 400,
+        "bytes": 18582,
+        "sha256": "da43177a77d80f2aa3e477f785e3f925739188d90b0abb3c1f94a04af2db022f",
+        "psnr": 37.172745
+      },
+      {
+        "src": "assets/images/legacy-graduation-05-angled-portrait-480.55d177c229.webp",
+        "width": 480,
+        "height": 600,
+        "bytes": 30108,
+        "sha256": "55d177c2297dbd132a585f4c9e0f98a533f98d8f9dfc65e40e9db2f33e120514",
+        "psnr": 39.681417
+      },
+      {
+        "src": "assets/images/legacy-graduation-05-angled-portrait-768.ab22f56495.webp",
+        "width": 768,
+        "height": 960,
+        "bytes": 58766,
+        "sha256": "ab22f56495f66248117ce4cf7aae91598416aecb38af09bc8649ec6bd093543e",
+        "psnr": 43.05671
+      },
+      {
+        "src": "assets/images/legacy-graduation-05-angled-portrait-960.1713edf48b.webp",
+        "width": 960,
+        "height": 1200,
+        "bytes": 78788,
+        "sha256": "1713edf48b80b2d6b6800c7d43f6e0461d08307bb8e2297edc7934fc9486a130",
+        "psnr": 44.4585
+      }
+    ],
+    "sourceSha256": "2b6111072cb2a0f87d553c53e157fadd736ee25dc35f2237412519cd693fead2",
+    "deliveryScope": "owner-approved-legacy-graduation-responsive-2026-12-17",
+    "provenance": "Uncropped, aspect-preserving responsive copies of owner-approved authentic Legacy Navy Graduation Suit project photographs. Original uploaded WebP files retained byte-for-byte.",
+    "encoding": "WebP quality92/method6; Lanczos resize; embedded colour profile retained where present. No upscaling, cropping, colour/background editing or generated garment/customer details.",
+    "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+    "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+  },
+  "assets/images/midnight-navy-01-cap-portrait.webp": {
+    "width": 1121,
+    "height": 1403,
+    "originalBytes": 91310,
+    "variants": [
+      {
+        "src": "assets/images/midnight-navy-01-cap-portrait-320.58028aee37.webp",
+        "width": 320,
+        "height": 400,
+        "bytes": 16506,
+        "sha256": "58028aee371705be7ffa0f46b5ff92785b2966a71daeeb478bd1933fd5dff7bb",
+        "psnr": 39.738091
+      },
+      {
+        "src": "assets/images/midnight-navy-01-cap-portrait-480.efa7954b02.webp",
+        "width": 480,
+        "height": 601,
+        "bytes": 29512,
+        "sha256": "efa7954b0244846d890c577489983d9547cce86d379051c06d0d01c18e9445a6",
+        "psnr": 41.542501
+      },
+      {
+        "src": "assets/images/midnight-navy-01-cap-portrait-768.22132cfed4.webp",
+        "width": 768,
+        "height": 961,
+        "bytes": 60346,
+        "sha256": "22132cfed4dd0c00390a6f1f39ff720bbef9b7ea4a2113d1096805d00b1fd1fe",
+        "psnr": 44.045694
+      },
+      {
+        "src": "assets/images/midnight-navy-01-cap-portrait-960.ed74ec1ef0.webp",
+        "width": 960,
+        "height": 1201,
+        "bytes": 83424,
+        "sha256": "ed74ec1ef0591d692fb3a60fd3b5411409f2befe57f58834ac9830d26487feb5",
+        "psnr": 45.035109
+      }
+    ],
+    "sourceSha256": "a5549f3a4c3c5d156078943fafb6d8afd4fba407eae18bf487cca79ec48c8d5f",
+    "deliveryScope": "owner-approved-legacy-graduation-responsive-2026-12-17",
+    "provenance": "Uncropped, aspect-preserving responsive copies of owner-approved authentic additional Legacy Navy Graduation Suit project photographs. Original uploaded WebP files retained byte-for-byte.",
+    "encoding": "WebP quality92/method6; Lanczos resize; embedded colour profile retained where present. No upscaling, cropping, colour/background editing or generated garment/customer details.",
+    "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+    "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
+  },
+  "assets/images/midnight-navy-02-standing-portrait.webp": {
+    "width": 1121,
+    "height": 1403,
+    "originalBytes": 49352,
+    "variants": [
+      {
+        "src": "assets/images/midnight-navy-02-standing-portrait-320.fab554b771.webp",
+        "width": 320,
+        "height": 400,
+        "bytes": 9944,
+        "sha256": "fab554b771b58992d3c2149d5d5c27167a8a5f658daf5d35a930be60636aed68",
+        "psnr": 44.60634
+      },
+      {
+        "src": "assets/images/midnight-navy-02-standing-portrait-480.2bf4d3ecab.webp",
+        "width": 480,
+        "height": 601,
+        "bytes": 17466,
+        "sha256": "2bf4d3ecabe0bfd8c0fa3fd382a5bb16b9a2ccaae0328918965371e38cd68ca8",
+        "psnr": 45.873905
+      },
+      {
+        "src": "assets/images/midnight-navy-02-standing-portrait-768.f1e6503264.webp",
+        "width": 768,
+        "height": 961,
+        "bytes": 33700,
+        "sha256": "f1e65032640a11220f78104c02025b4192c0fa35f7f228c310c11b641470c5bd",
+        "psnr": 47.334578
+      },
+      {
+        "src": "assets/images/midnight-navy-02-standing-portrait-960.37ba539d44.webp",
+        "width": 960,
+        "height": 1201,
+        "bytes": 45850,
+        "sha256": "37ba539d443f5e9bfe91ad12949df9e01f819f8308d7ba3ef44971cdf19e9684",
+        "psnr": 48.08499
+      }
+    ],
+    "sourceSha256": "39d7546863d7c8ebdef224991dee0e10834f935fb8667d326a9d33db795448ff",
+    "deliveryScope": "owner-approved-legacy-graduation-responsive-2026-12-17",
+    "provenance": "Uncropped, aspect-preserving responsive copies of owner-approved authentic additional Legacy Navy Graduation Suit project photographs. Original uploaded WebP files retained byte-for-byte.",
+    "encoding": "WebP quality92/method6; Lanczos resize; embedded colour profile retained where present. No upscaling, cropping, colour/background editing or generated garment/customer details.",
+    "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+    "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
+  },
+  "assets/images/midnight-navy-03-seated-portrait.webp": {
+    "width": 1121,
+    "height": 1403,
+    "originalBytes": 53264,
+    "variants": [
+      {
+        "src": "assets/images/midnight-navy-03-seated-portrait-320.63129643e4.webp",
+        "width": 320,
+        "height": 400,
+        "bytes": 11814,
+        "sha256": "63129643e442342763c49cac32b6a6387355fdb31612c3d4f5d4d62a23c355fd",
+        "psnr": 43.790906
+      },
+      {
+        "src": "assets/images/midnight-navy-03-seated-portrait-480.4a4b041125.webp",
+        "width": 480,
+        "height": 601,
+        "bytes": 20054,
+        "sha256": "4a4b041125aa29e32383d311267da0754f81bae389c202b34a6dce79a01c0660",
+        "psnr": 44.854497
+      },
+      {
+        "src": "assets/images/midnight-navy-03-seated-portrait-768.5ff9f66eb0.webp",
+        "width": 768,
+        "height": 961,
+        "bytes": 39570,
+        "sha256": "5ff9f66eb011fa7faae2cb8f24db67b7f353c85952f757806712112493374b79",
+        "psnr": 46.661845
+      }
+    ],
+    "sourceSha256": "e6e3cb1f0fd52a4a879597466358a818b4d6e4ff6c01ea0501a3611daad01abb",
+    "deliveryScope": "owner-approved-legacy-graduation-responsive-2026-12-17",
+    "provenance": "Uncropped, aspect-preserving responsive copies of owner-approved authentic additional Legacy Navy Graduation Suit project photographs. Original uploaded WebP files retained byte-for-byte.",
+    "encoding": "WebP quality92/method6; Lanczos resize; embedded colour profile retained where present. No upscaling, cropping, colour/background editing or generated garment/customer details.",
+    "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+    "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
   }
 }

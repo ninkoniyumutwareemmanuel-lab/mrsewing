@@ -13,7 +13,7 @@ from fabric_collections import catalogue as fabrics
 data = catalogue()
 assert data['schemaVersion'] == 1
 assert len(data['categories']) == 9
-assert len(data['designs']) == 29
+assert len(data['designs']) == len(load()[0]) - len(data['designAliases'])
 assert data['designAliases'] == {'MS-006': 'MS-005', 'MS-007': 'MS-005'}
 assert {d['id'] for d in data['designs']} | set(data['designAliases']) == {d['id'] for d in load()[0]}
 assert not ({d['id'] for d in data['designs']} & set(data['designAliases']))
@@ -72,4 +72,4 @@ for path, content in outputs().items():
     assert path.read_text() == content, f'Projection differs: {path}'
 assert (ROOT / 'assets/universal-quotation-engine.mjs').read_bytes() == (ROOT / 'scripts/edge/universal-quotation-engine.mjs').read_bytes()
 assert 'approved-test' not in (ROOT / 'assets/universal-quotation-catalogue.json').read_text()
-print('PASS universal catalogue: authority, 29 unique designs +2 verified historical aliases, preserved routes/order, existing angles, 26+8 fabrics, 50 colours, 48 educational examples, exact projections')
+print(f'PASS universal catalogue: authority, {len(data["designs"])} unique designs +{len(data["designAliases"])} verified historical aliases, preserved routes/order, existing angles, 26+8 fabrics, 50 colours, 48 educational examples, exact projections')

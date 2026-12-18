@@ -4,7 +4,13 @@ const{pages}=await imp('functions/_lib/shop-preview-pages.js'),{handlePreview}=a
 const legacy=JSON.parse(fs.readFileSync('_data/shop-public-enquiries.json')).products.length;
 const references=JSON.parse(fs.readFileSync('_data/collection-designs.json')).designs.filter(d=>d.shopEnquiry?.enabled===true);
 assert.equal(legacy,26,'current fingerprint-approved enquiry displays; not stock or sale publication');
-assert.deepEqual(references.map(d=>d.id),['MS-174','MS-175','MS-176']);
+for(const id of ['MS-174','MS-175','MS-176'])assert(references.some(d=>d.id===id),'Preserve approved women’s reference '+id);
+assert.equal(new Set(references.map(d=>d.id)).size,references.length,'One canonical entry per design');
+for(const design of references){
+ assert.equal(design.published,true);assert.equal(design.rightsStatus,'approved');
+ assert.equal(design.shopEnquiry.approval?.approved,true);
+ assert.equal(design.shopEnquiry.availability,'Available on Backorder');
+}
 const expected=legacy+references.length;
 const next=()=>new Response('normal published-only shop',{status:404});
 for(const host of ['mrsewing-staging.pages.dev','abc.mrsewing-staging.pages.dev']){

@@ -51,6 +51,7 @@ CHECKS = [
     ('direct-enquiry', 'tests/direct-enquiry-browser.cjs', 'artifacts/direct-enquiry'),
     ('legacy-direct-forms', 'tests/legacy-direct-forms-browser.cjs', 'artifacts/legacy-direct-forms'),
     ('image-delivery', 'tests/image_delivery_browser.cjs', 'artifacts/image-delivery'),
+    ('legacy-graduation', 'tests/legacy_graduation_browser.cjs', 'artifacts/legacy-graduation'),
 ]
 # Full-page captures cover every declared route at four widths, including
 # decoding lazy images and writing mobile/desktop screenshots.

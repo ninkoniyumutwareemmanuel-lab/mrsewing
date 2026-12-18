@@ -40,8 +40,9 @@ class GalleryLoadingTests(unittest.TestCase):
 
         old=json.loads(subprocess.check_output(['git','show','732907ff:_data/collection-designs.json'],cwd=ROOT))
         current=json.loads((ROOT/'_data/collection-designs.json').read_text())
-        self.assertEqual(current['designs'][:-3],old['designs'])
-        self.assertEqual([r['id'] for r in current['designs'][-3:]],['MS-174','MS-175','MS-176'])
+        current_by_id={record['id']:record for record in current['designs']}
+        self.assertEqual([current_by_id[record['id']] for record in old['designs']],old['designs'])
+        self.assertTrue({'MS-174','MS-175','MS-176'} <= set(current_by_id))
 
     def test_source_keeps_all_photographs_and_only_one_high_priority(self):
         designs = load()[0]

@@ -19,6 +19,17 @@ import phase_one_presentation
 
 BASELINE = 'feb0e4cbfa151f2838fab657f755d783b7185cbb'
 
+def approved_later_photos():
+    """Later publication authority is explicit; preserve the original P1 scope."""
+    from media_sorting import verified_publication
+    records=json.loads((ROOT/'_data/collection-designs.json').read_text())['designs']
+    return {image['originalPath'] for record in records
+            if record.get('published') is True and record.get('rightsStatus')=='approved'
+            and record.get('publicationPermission',{}).get('approved') is True
+            and record.get('publicationPermission',{}).get('evidenceRef')
+            and record.get('metadataReviewStatus')=='approved' and not record.get('publicationBlockers')
+            and verified_publication(record) is not None for image in record['images']}
+
 
 def before(name):
     return subprocess.check_output(['git', 'show', BASELINE + ':' + name], cwd=ROOT)
@@ -30,7 +41,9 @@ class PhaseOneImageDelivery(unittest.TestCase):
         current = json.loads((ROOT / '_data/image-delivery.json').read_text())
         expected = set(delivery.approved_sources())
         self.assertEqual(len(expected), 4)
-        self.assertEqual(set(current) - set(old), expected)
+        later=(set(current)-set(old))-expected
+        self.assertTrue(later <= approved_later_photos(),'Unknown new delivery source is not approved publication')
+        self.assertEqual(set(current) - set(old), expected | later)
         for name, record in old.items():
             self.assertEqual(current[name], record, name)
         for authority in ['_data/service-hero-images.json', '_data/phase-one-presentation.json']:
@@ -72,14 +85,22 @@ class PhaseOneImageDelivery(unittest.TestCase):
         extension_check()
         media = json.loads((ROOT / '_data/homepage-media.json').read_text())['r7.jpeg']
         extension = next(row['src'] for row in media['variants'] if row['width'] == 768)
-        self.assertEqual({row['originalImagePath'] for row in added}, expected | review_paths | service_paths | {extension})
-        self.assertTrue(all(row['designId'] is None and row['galleryLocation'] is None for row in added if row['originalImagePath'] != extension))
+        manifest=json.loads((ROOT/'_data/image-delivery.json').read_text())
+        later_originals=approved_later_photos()-set(json.loads(before('_data/image-delivery.json')))-set(delivery.approved_sources())
+        later_paths=later_originals|{v['src'] for name in later_originals for v in manifest.get(name,{}).get('variants',[])}
+        self.assertEqual({row['originalImagePath'] for row in added}, expected | review_paths | service_paths | {extension} | later_paths)
+        self.assertTrue(all(row['designId'] is None and row['galleryLocation'] is None for row in added if row['originalImagePath'] != extension and row['originalImagePath'] not in later_paths))
         for row in added:
             name = row['originalImagePath']
             if name == extension:
                 parent_path = next(row['src'] for row in media['variants'] if row['width'] == 960)
                 parent = next(row for row in old['images'] if row['originalImagePath'] == parent_path)
                 self.assertEqual({key: value for key, value in row.items() if key != 'originalImagePath'}, {key: value for key, value in parent.items() if key != 'originalImagePath'})
+            elif name in later_paths:
+                approved_ids={record['id'] for record in json.loads((ROOT/'_data/collection-designs.json').read_text())['designs'] if record.get('published') and any(i['originalPath'] in later_originals for i in record['images'])}
+                self.assertIn(row['designId'],approved_ids)
+                self.assertEqual(row['rightsStatus'],'approved')
+                self.assertIn(row['provenance'],('made_by_mr_sewing','design_inspiration'))
             elif name in expected:
                 self.assertEqual(row['provenance'], 'not_a_design_record')
             elif name in review_paths:

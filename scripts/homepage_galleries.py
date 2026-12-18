@@ -69,13 +69,13 @@ def recent_work():
 def shop_category_section():
  from shop_release_hold import settings
  if not settings()['publicNavigation']:return ''
- from public_enquiries import approved
+ from public_enquiries import approved,design_references
  from build_commerce import photo
- from shop_catalog import category_route
- products=approved();cards=[]
+ from shop_catalog import category_route,ordered
+ products=ordered(approved()+design_references());cards=[]
  for category in ["Men's Suits","Women's Suits"]:
   candidates=[p for p in products if p['category']==category]
   if not candidates:continue
-  p=candidates[-1]
+  p=candidates[0]
   cards.append('<a class="home-shop-category" href="'+category_route(category)+'">'+photo(p['images'][0])+'<h3>'+escape(category)+'</h3><span>Explore in the Shop →</span></a>')
  return '<section class="home-section home-shop-categories" aria-labelledby="home-shop-title"><div class="home-shell"><div class="section-heading centered"><p class="home-eyebrow">Mr Sewing Shop</p><h2 id="home-shop-title">Shop Suit Styles</h2><p>Explore photographs and enquire with our team. Availability and quotation require confirmation.</p></div><div class="home-shop-category-grid">'+''.join(cards)+'</div></div></section>'

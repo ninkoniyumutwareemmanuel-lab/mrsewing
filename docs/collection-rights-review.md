@@ -5,7 +5,7 @@ The effective loader still requires deliberate publication/category placement. P
 Reference photographs are not evidence of stock or completed Mr Sewing work.
 Verified family views and variants retain their existing identities and source filenames.
 
-31 existing-public designs; 176 original garment records; 499 total image assets inventoried.
+32 existing-public designs; 177 original garment records; 536 total image assets inventoried.
 
 | ID | Original | Showroom | Provenance | Rights |
 | --- | --- | --- | --- | --- |
@@ -185,3 +185,4 @@ Verified family views and variants retain their existing identities and source f
 | MS-174 | `The Elegant White Power Suit.webp` | existing public display preserved | design_inspiration | approved |
 | MS-175 | `The Classic Brown Executive Suit.webp` | existing public display preserved | design_inspiration | approved |
 | MS-176 | `Lavender Elegance Suit.webp` | existing public display preserved | design_inspiration | approved |
+| MS-177 | `assets/images/legacy-graduation-03-full-suit.webp` | existing public display preserved | made_by_mr_sewing | approved |

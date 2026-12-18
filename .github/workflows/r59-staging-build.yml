@@ -67,6 +67,10 @@ jobs:
           python tests/content_offers.py
           python tests/media_publication_order.py
           python tests/gallery_publication_projections.py
+          python tests/project_publication_link.py
+          python tests/photo_publication_delivery.py
+          python tests/legacy_graduation_publication.py --rendered
+          python tests/publication_seo_projection.py
           python tests/new_womens_reference_registration.py
           python tests/phase_one_navigation_faq.py
           python tests/fabric_classification_pricing.py
@@ -216,6 +220,7 @@ jobs:
             artifacts/direct-enquiry/
             artifacts/legacy-direct-forms/
             artifacts/image-delivery/
+            artifacts/legacy-graduation/
           if-no-files-found: ignore
       - name: Verify generated outputs are committed for this exact event
         run: |

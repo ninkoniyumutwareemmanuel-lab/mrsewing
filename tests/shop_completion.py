@@ -13,9 +13,10 @@ OUT.mkdir(parents=True,exist_ok=True)
 enquiries=approved()
 assert len(enquiries)==26 and load()==[]
 references=design_references()
-assert [p['id'] for p in references]==['MS-174','MS-175','MS-176']
+assert {'MS-174','MS-175','MS-176'} <= {p['id'] for p in references}
+assert len({p['id'] for p in references})==len(references)
 display=ordered(enquiries+references)
-assert [p['id'] for p in display[:3]]==['MS-174','MS-175','MS-176']
+assert [p['id'] for p in display[:len(references)]]==[p['id'] for p in ordered(references)]
 assert all(set(p)=={'id','slug','name','category','description','images'} for p in enquiries)
 raw=json.loads((ROOT/'_data/shop-products.json').read_text())['products']
 assert all(p['publicationStatus']=='draft' and p['priceRwf'] is None and p['stockQuantity'] is None and p['availability'] is None and not p['variations'] for p in raw)
@@ -40,7 +41,7 @@ assert ordered(enquiries)==enquiries  # explicit legacy fallback; current dates 
 rendered=outputs()
 pages={('/' if path==ROOT/'index.html' else '/'+str(path.relative_to(ROOT).parent)+'/'):source for path,source in rendered.items() if path.suffix=='.html' and path.is_relative_to(ROOT/'shop')}
 listing=pages['/shop/']
-assert listing.count('data-product-card')==29
+assert listing.count('data-product-card')==len(display)
 assert 'Our catalogue is being prepared' not in listing and 'Coming Soon' not in listing
 assert 'Reference designs are not Shop stock' in listing
 assert '<option value="newest">Newest first</option>' in listing

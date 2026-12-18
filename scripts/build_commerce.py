@@ -63,7 +63,8 @@ def reference_enquiry(p):
  return p.get('referenceDesignId')==p.get('id') and p.get('availability')=='Available on Backorder'
 def draft_card(p,primary=False):
  ref=reference_enquiry(p)
- return '<a class="product-card draft-card" href="'+route(p)+'" data-product-card'+(' data-reference-design-id="'+e(p['id'])+'"' if ref else '')+' data-name="'+e((p['name']+' '+p['description']).lower())+'" data-category="'+e(p['category'])+'" data-availability="'+(p['availability'] if ref else '')+'" data-price="0"><span class="product-image-link">'+photo(p['images'][0],primary)+'</span><div class="product-card-copy"><p class="product-category">'+e(p['category'])+'</p><h2>'+e(p['name'])+'</h2>'+('<p data-reference-availability>Available on Backorder</p><p class="shop-reference-note">Custom tailoring · quotation and confirmation required</p>' if ref else '')+'<p class="product-description">'+e(p['description'])+'</p><p class="product-price-note">'+('View design &amp; request a quotation' if ref else 'View details &amp; enquire')+' <span aria-hidden="true">→</span></p></div></a>'
+ classification=('<span class="workmanship-mark">'+('Made by Mr Sewing' if p.get('provenance')=='made_by_mr_sewing' else 'Design Inspiration')+'</span>') if ref else ''
+ return '<a class="product-card draft-card" href="'+route(p)+'" data-product-card'+(' data-reference-design-id="'+e(p['id'])+'"' if ref else '')+' data-name="'+e((p['name']+' '+p['description']).lower())+'" data-category="'+e(p['category'])+'" data-availability="'+(p['availability'] if ref else '')+'" data-price="0"><span class="product-image-link">'+photo(p['images'][0],primary)+'</span><div class="product-card-copy"><p class="product-category">'+e(p['category'])+'</p><h2>'+e(p['name'])+'</h2>'+classification+('<p data-reference-availability>Available on Backorder</p><p class="shop-reference-note">Custom tailoring · quotation and confirmation required</p>' if ref else '')+'<p class="product-description">'+e(p['description'])+'</p><p class="product-price-note">'+('View design &amp; request a quotation' if ref else 'View details &amp; enquire')+' <span aria-hidden="true">→</span></p></div></a>'
 def product_photos(p):
  def enlarge(image,primary=False):
   return '<a data-enlarge href="'+e(quote(image['src'],safe='/'))+'" aria-label="Enlarge '+e(image['alt'])+'">'+photo(image,primary)+'</a>'
@@ -72,7 +73,11 @@ def enquiry_terms():
  return '<dialog id="shopEnquiryTerms" aria-labelledby="shopEnquiryTermsTitle"><button type="button" class="home-button dialog-close" data-shop-terms-close>Close</button><h2 id="shopEnquiryTermsTitle">Review Your Product Enquiry</h2><p data-shop-terms-summary></p><p>Read the '+a('/terms-and-conditions/current/','Current Terms & Conditions')+' and '+a('/privacy-policy/','Privacy Policy')+' before continuing. You can return to your enquiry after reading.</p><p>WhatsApp will open a draft for you to review and send. This does not reserve stock, confirm a purchase or make a payment.</p><label class="consent"><input type="checkbox" data-shop-terms-accept><span>I have read the current Terms & Conditions and Privacy Policy.</span></label><button type="button" class="home-button home-button-gold" data-shop-terms-continue disabled>Continue to WhatsApp</button></dialog>'
 def draft_page(p,products):
  ref=reference_enquiry(p)
- price_note=('<p data-reference-availability>Available on Backorder</p><p class="product-price-note">Custom tailoring based on this design reference, subject to assessment, quotation and confirmation. This is not ready-made stock or a claim of previous Mr Sewing production.</p><p><a class="home-text-link" data-reference-design-link href="'+e(p['designUrl'])+'">View Design Details</a></p>' if ref else '<p class="product-price-note">Contact us for the current price and available options.</p>')
+ completed=ref and p.get('provenance')=='made_by_mr_sewing'
+ reference_note=('A verified completed Mr Sewing customer project, shown as a reference for similar custom tailoring. The original customer’s garment is not for sale or ready-made stock. Any new garment is subject to assessment, quotation and confirmation.' if completed else 'Custom tailoring based on this design reference, subject to assessment, quotation and confirmation. This is not ready-made stock or a claim of previous Mr Sewing production.')
+ photograph_note=('<p class="shop-reference-note" data-reference-photograph-note>'+e(p['photographNote'])+'</p>') if completed and p.get('photographNote') else ''
+ project_link=('<p><a class="home-text-link" data-completed-project-link href="'+e(p['completedProjectUrl'])+'">View Completed Project</a></p>') if completed and p.get('completedProjectUrl') else ''
+ price_note=('<p data-reference-availability>Available on Backorder</p><p class="product-price-note">'+reference_note+'</p>'+photograph_note+'<p><a class="home-text-link" data-reference-design-link href="'+e(p['designUrl'])+'">View Design Details</a></p>'+project_link if ref else '<p class="product-price-note">Contact us for the current price and available options.</p>')
  form_title='Request a Custom-Tailoring Quotation' if ref else 'Enquire About This Product'
  guidance='Discuss fabric options, measurements, customisation and pricing. Your quantity and other requirements are preferences for our team to assess.' if ref else 'Tell us what you need. Size, colour and quantity are preferences for our team to check.'
  button='Request a Quotation' if ref else 'Contact Us on WhatsApp'
@@ -88,7 +93,17 @@ def draft_page(p,products):
   # Legacy merchandise forms/validation remain intact for their own records.
   body=re.sub(r'<form data-shop-whatsapp-form\b.*?</form>', '<p><button type="button" class="home-button home-button-gold" data-quotation-design="'+e(p['id'])+'">Request This Design</button></p><p>Configure this made-to-order reference in My Quotation. Fabric, measurements, customisation and the final amount require confirmation.</p>',body,flags=re.S)
   body=body.replace('class="product-photo-link"','class="product-photo-link" data-quotation-view="'+e(p['id'])+'"')
- return noindex(page(route(p),p['name']+' | Mr Sewing Fashion Shop',p['description']+' '+('Request a custom-tailoring quotation; no ready-made stock is confirmed.' if ref else 'Enquire on WhatsApp for confirmed options and pricing.'),body))
+ source=noindex(page(route(p),p['name']+' | Mr Sewing Fashion Shop',p['description']+' '+('Request a custom-tailoring quotation; no ready-made stock is confirmed.' if ref else 'Enquire on WhatsApp for confirmed options and pricing.'),body))
+ if ref:
+  # Reference enquiries share their approved cover, without Product/Offer/stock
+  # schema or a second social-image list. The original customer's piece is not for sale.
+  cover=p['images'][0]
+  values={'og:image':DOMAIN+quote(cover['src'],safe='/'),'twitter:image':DOMAIN+quote(cover['src'],safe='/'),
+          'og:image:alt':cover['alt'],'twitter:image:alt':cover['alt'],
+          'og:image:width':str(cover['width']),'og:image:height':str(cover['height'])}
+  for key,value in values.items():
+   source=re.sub(r'(<meta (?:property|name)="'+re.escape(key)+'" content=")[^"\n]*',lambda match:match[1]+e(value),source)
+ return source
 
 def noindex(source):
  return re.sub(r'(<meta name="robots" content=")[^"]*',r'\g<1>noindex, nofollow',source)

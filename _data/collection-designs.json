@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "nextId": 177,
+  "nextId": 178,
   "retiredIds": [],
   "designs": [
     {
@@ -6693,6 +6693,218 @@
           "source": "Owner Consolidated Final Corrections, sections 8–11; protected staging custom-tailoring quotation enquiries only"
         }
       }
+    },
+    {
+      "id": "MS-177",
+      "slug": "legacy-navy-graduation-suit",
+      "name": "Legacy Navy Graduation Suit",
+      "gender": "men",
+      "styles": [
+        "double-breasted"
+      ],
+      "occasions": [
+        "graduation",
+        "ceremonial"
+      ],
+      "colors": [
+        "Navy blue"
+      ],
+      "garmentType": "suit",
+      "description": "A custom-tailored navy-blue double-breasted suit featuring structured lapels, coordinated buttons and matching trousers, crafted by Mr Sewing for our customer's graduation celebration.",
+      "images": [
+        {
+          "src": "/assets/images/legacy-graduation-03-full-suit.webp",
+          "originalPath": "assets/images/legacy-graduation-03-full-suit.webp",
+          "width": 1121,
+          "height": 1403,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Full-length view of the customer's navy-blue double-breasted graduation suit with matching trousers and a graduation stole",
+          "viewLabel": "Full suit",
+          "published_at": "2026-12-17T19:06:26Z",
+          "published_at_evidence": "First approved photo publication with the Legacy project under exact owner upload/permission instructions; source commits a9c3e598 and7cdf9bbe.",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only. Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles."
+          }
+        },
+        {
+          "src": "/assets/images/legacy-graduation-01-portrait.webp",
+          "originalPath": "assets/images/legacy-graduation-01-portrait.webp",
+          "width": 1025,
+          "height": 1535,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Graduation portrait showing the navy suit beneath an academic gown and black cap",
+          "viewLabel": "Graduation portrait",
+          "published_at": "2026-12-17T19:06:26Z",
+          "published_at_evidence": "First approved photo publication with the Legacy project under exact owner upload/permission instructions; source commits a9c3e598 and7cdf9bbe.",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only. Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles."
+          }
+        },
+        {
+          "src": "/assets/images/legacy-graduation-02-duo.webp",
+          "originalPath": "assets/images/legacy-graduation-02-duo.webp",
+          "width": 1121,
+          "height": 1403,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Customer wearing the navy graduation suit alongside another person in a dark pinstriped suit",
+          "viewLabel": "Two-person photograph",
+          "published_at": "2026-12-17T19:06:26Z",
+          "published_at_evidence": "First approved photo publication with the Legacy project under exact owner upload/permission instructions; source commits a9c3e598 and7cdf9bbe.",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only. Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles."
+          }
+        },
+        {
+          "src": "/assets/images/legacy-graduation-04-academic-gown.webp",
+          "originalPath": "assets/images/legacy-graduation-04-academic-gown.webp",
+          "width": 1121,
+          "height": 1403,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Full-length graduation photograph showing an academic gown and cap over the navy suit",
+          "viewLabel": "Academic gown",
+          "published_at": "2026-12-17T19:06:26Z",
+          "published_at_evidence": "First approved photo publication with the Legacy project under exact owner upload/permission instructions; source commits a9c3e598 and7cdf9bbe.",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only. Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles."
+          }
+        },
+        {
+          "src": "/assets/images/legacy-graduation-05-angled-portrait.webp",
+          "originalPath": "assets/images/legacy-graduation-05-angled-portrait.webp",
+          "width": 1122,
+          "height": 1402,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Angled graduation portrait showing academic regalia over the navy suit",
+          "viewLabel": "Angled portrait",
+          "published_at": "2026-12-17T19:06:26Z",
+          "published_at_evidence": "First approved photo publication with the Legacy project under exact owner upload/permission instructions; source commits a9c3e598 and7cdf9bbe.",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only. Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles."
+          }
+        },
+        {
+          "src": "/assets/images/midnight-navy-01-cap-portrait.webp",
+          "originalPath": "assets/images/midnight-navy-01-cap-portrait.webp",
+          "width": 1121,
+          "height": 1403,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Graduation cap portrait showing a navy double-breasted blazer styled with cream trousers",
+          "viewLabel": "Blazer styling · cap portrait",
+          "published_at": "2026-12-17T19:06:26Z",
+          "published_at_evidence": "First approved photo publication with the Legacy project under exact owner upload/permission instructions; source commits a9c3e598 and7cdf9bbe.",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only. Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles."
+          }
+        },
+        {
+          "src": "/assets/images/midnight-navy-02-standing-portrait.webp",
+          "originalPath": "assets/images/midnight-navy-02-standing-portrait.webp",
+          "width": 1121,
+          "height": 1403,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Standing portrait showing a navy double-breasted blazer with cream trousers",
+          "viewLabel": "Blazer styling · standing portrait",
+          "published_at": "2026-12-17T19:06:26Z",
+          "published_at_evidence": "First approved photo publication with the Legacy project under exact owner upload/permission instructions; source commits a9c3e598 and7cdf9bbe.",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only. Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles."
+          }
+        },
+        {
+          "src": "/assets/images/midnight-navy-03-seated-portrait.webp",
+          "originalPath": "assets/images/midnight-navy-03-seated-portrait.webp",
+          "width": 1121,
+          "height": 1403,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Seated portrait showing the navy double-breasted blazer and cream trousers",
+          "viewLabel": "Blazer styling · seated portrait",
+          "published_at": "2026-12-17T19:06:26Z",
+          "published_at_evidence": "First approved photo publication with the Legacy project under exact owner upload/permission instructions; source commits a9c3e598 and7cdf9bbe.",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only. Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles."
+          }
+        }
+      ],
+      "provenance": "made_by_mr_sewing",
+      "provenanceEvidence": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only. Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles.",
+      "rightsStatus": "approved",
+      "published": true,
+      "publicationBasis": "owner_approved_completed_project",
+      "sources": [
+        "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only.",
+        "Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles."
+      ],
+      "metadataEvidence": [
+        "Owner exact title/description and five-image association; full-length cover03 explicitly selected.",
+        "Direct visual inspection17December2026 confirms navy tailoring with academic regalia, full-length suit and two-person views; no editing or identity replacement.",
+        "Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles."
+      ],
+      "groupingEvidence": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only. Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles.",
+      "sourceAnchor": "assets/images/legacy-graduation-03-full-suit.webp",
+      "classification": "completed-work",
+      "metadataReviewStatus": "approved",
+      "publicationBlockers": [],
+      "uploadCommit": "a9c3e598566825556a115ceab36ef50300c4dadf",
+      "sourceOrCreator": null,
+      "publicationPermission": {
+        "approved": true,
+        "date": "2026-12-17",
+        "evidenceRef": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only. Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles.",
+        "scope": "Owner confirms publication of all five originals, both people and visible names; completed project and relevant tailoring galleries, protected Shop quotation display. No ready-made stock or price claim. Owner additionally approves the three exact Midnight Navy photographs in the same project."
+      },
+      "published_at": "2026-12-17T19:06:26Z",
+      "published_at_evidence": "First protected staging publication prepared2026-12-17T19:06:26Z under owner explicit approval; stable canonical garment publication timestamp, not file modification, upload or caption-edit time.",
+      "mediaDateAdded": "2026-12-17",
+      "mediaDateBasis": "verified-upload",
+      "mediaDateEvidence": "Original upload commit a9c3e598566825556a115ceab36ef50300c4dadf timestamp2026-12-17T20:59:45+02:00; retained separately from first website publication.",
+      "categoryId": "men-double-breasted",
+      "categoryPlacementEvidence": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only.",
+      "shopEnquiry": {
+        "enabled": true,
+        "availability": "Available on Backorder",
+        "approval": {
+          "approved": true,
+          "date": "2026-12-17",
+          "source": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only."
+        }
+      },
+      "catalogueMetadata": {
+        "approvalStatus": "approved",
+        "approvalReference": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only.",
+        "audiences": [
+          "men"
+        ],
+        "garmentTypes": [
+          "suit"
+        ],
+        "categoryIds": [
+          "mens-suits"
+        ],
+        "styleTags": [
+          {
+            "id": "graduation",
+            "name": "Graduation & Ceremony"
+          }
+        ]
+      },
+      "photographNote": "Additional photographs show the navy double-breasted blazer styled with cream trousers. Discuss the required garment combination when requesting a quotation.",
+      "supplementaryUploadCommit": "7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0"
     }
   ]
 }

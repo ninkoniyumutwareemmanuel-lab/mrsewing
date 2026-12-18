@@ -654,5 +654,31 @@
     "rwanda": "women's three-piece suits in Rwanda",
     "global": "women's three-piece suits design references",
     "method": "V1 approved keyword ownership and source-backed page review; editorial candidates, no current volume or ranking data verified. Authoritative ownership: seo-search-intent.json."
+  },
+  {
+    "route": "/collections/designs/legacy-navy-graduation-suit/",
+    "intent": "specific garment photograph and custom-tailoring quotation",
+    "kigali": "legacy navy graduation suit custom tailoring in Kigali",
+    "rwanda": "Legacy Navy Graduation Suit custom tailoring in Rwanda",
+    "global": "Legacy Navy Graduation Suit custom-tailoring photograph reference",
+    "method": "Source-backed publication projection; editorial candidates, no current volume/ranking verified. Authoritative ownership: seo-search-intent.json.",
+    "publicationSource": {
+      "generator": "approved-photograph-publication-v1",
+      "kind": "design",
+      "id": "MS-177"
+    }
+  },
+  {
+    "route": "/our-work/legacy-navy-graduation-suit/",
+    "intent": "completed tailoring project and customer photograph gallery",
+    "kigali": "legacy navy graduation suit completed tailoring project in Kigali",
+    "rwanda": "Legacy Navy Graduation Suit completed tailoring project in Rwanda",
+    "global": "Legacy Navy Graduation Suit completed tailoring project photographs",
+    "method": "Source-backed publication projection; editorial candidates, no current volume/ranking verified. Authoritative ownership: seo-search-intent.json.",
+    "publicationSource": {
+      "generator": "approved-photograph-publication-v1",
+      "kind": "project",
+      "id": "legacy-navy-graduation-suit"
+    }
   }
 ]

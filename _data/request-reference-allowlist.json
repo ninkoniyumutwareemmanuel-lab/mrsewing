@@ -1,4 +1,69 @@
 {
+  "MS-177": {
+    "name": "Legacy Navy Graduation Suit",
+    "image": "/assets/images/legacy-graduation-03-full-suit.webp",
+    "route": "/collections/designs/legacy-navy-graduation-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/legacy-graduation-03-full-suit.webp",
+        "alt": "Full-length view of the customer's navy-blue double-breasted graduation suit with matching trousers and a graduation stole",
+        "width": 1121,
+        "height": 1403,
+        "url": "https://mrsewingfashion.com/assets/images/legacy-graduation-03-full-suit.webp"
+      },
+      {
+        "src": "/assets/images/legacy-graduation-01-portrait.webp",
+        "alt": "Graduation portrait showing the navy suit beneath an academic gown and black cap",
+        "width": 1025,
+        "height": 1535,
+        "url": "https://mrsewingfashion.com/assets/images/legacy-graduation-01-portrait.webp"
+      },
+      {
+        "src": "/assets/images/legacy-graduation-02-duo.webp",
+        "alt": "Customer wearing the navy graduation suit alongside another person in a dark pinstriped suit",
+        "width": 1121,
+        "height": 1403,
+        "url": "https://mrsewingfashion.com/assets/images/legacy-graduation-02-duo.webp"
+      },
+      {
+        "src": "/assets/images/legacy-graduation-04-academic-gown.webp",
+        "alt": "Full-length graduation photograph showing an academic gown and cap over the navy suit",
+        "width": 1121,
+        "height": 1403,
+        "url": "https://mrsewingfashion.com/assets/images/legacy-graduation-04-academic-gown.webp"
+      },
+      {
+        "src": "/assets/images/legacy-graduation-05-angled-portrait.webp",
+        "alt": "Angled graduation portrait showing academic regalia over the navy suit",
+        "width": 1122,
+        "height": 1402,
+        "url": "https://mrsewingfashion.com/assets/images/legacy-graduation-05-angled-portrait.webp"
+      },
+      {
+        "src": "/assets/images/midnight-navy-01-cap-portrait.webp",
+        "alt": "Graduation cap portrait showing a navy double-breasted blazer styled with cream trousers",
+        "width": 1121,
+        "height": 1403,
+        "url": "https://mrsewingfashion.com/assets/images/midnight-navy-01-cap-portrait.webp"
+      },
+      {
+        "src": "/assets/images/midnight-navy-02-standing-portrait.webp",
+        "alt": "Standing portrait showing a navy double-breasted blazer with cream trousers",
+        "width": 1121,
+        "height": 1403,
+        "url": "https://mrsewingfashion.com/assets/images/midnight-navy-02-standing-portrait.webp"
+      },
+      {
+        "src": "/assets/images/midnight-navy-03-seated-portrait.webp",
+        "alt": "Seated portrait showing the navy double-breasted blazer and cream trousers",
+        "width": 1121,
+        "height": 1403,
+        "url": "https://mrsewingfashion.com/assets/images/midnight-navy-03-seated-portrait.webp"
+      }
+    ],
+    "category": "Men's Double-Breasted Suits"
+  },
   "MS-174": {
     "name": "Elegant White Power Suit",
     "image": "/The%20Elegant%20White%20Power%20Suit.webp",
