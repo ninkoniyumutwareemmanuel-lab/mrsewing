@@ -70,6 +70,24 @@ def original(path):
     return subprocess.check_output(['git', 'show', BASELINE + ':' + path], cwd=ROOT)
 
 
+def assert_publication_seo_scope(case, old, current, models, field):
+    """Allow only source-gated new publication rows; freeze prior curated rows.
+
+    A generator marker alone is not authority. New routes and every field must
+    match the existing permission/index-eligible garment/project projection.
+    Existing metadata cannot escape preservation by acquiring that marker.
+    """
+    additions = set(models) - set(old) - INFORMATION_ROUTES
+    case.assertEqual(set(current) - set(old) - INFORMATION_ROUTES, additions,
+                     'Only eligible canonical publications may add SEO routes')
+    for route in additions:
+        case.assertEqual(current[route], models[route][field], route)
+    excluded = INFORMATION_ROUTES | additions
+    case.assertEqual({k:v for k,v in current.items() if k not in excluded},
+                     {k:v for k,v in old.items() if k not in INFORMATION_ROUTES})
+    return additions
+
+
 def assert_information_scope(case):
     for name in ('customer-policy-facts', 'suit-package-prices', 'tuxedo-package-prices',
                  'policy-documents', 'customer-request-backend', 'public-api', 'shop-products',
@@ -99,8 +117,9 @@ def assert_information_scope(case):
     case.assertEqual(current, old, 'Only owner-authorized shared information page organization may change')
     path = '_data/public-page-seo.json'
     old, current = json.loads(original(path)), json.loads((ROOT / path).read_text())
-    case.assertEqual({k:v for k,v in current.items() if k not in INFORMATION_ROUTES},
-                     {k:v for k,v in old.items() if k not in INFORMATION_ROUTES})
+    from publication_seo import source_models
+    publication_models = source_models()
+    assert_publication_seo_scope(case, old, current, publication_models, 'metadata')
     case.assertTrue(set(old) <= set(current), 'No established metadata route may be removed')
     for name in ('seo-search-intent', 'seo-keyword-map'):
         path = '_data/' + name + '.json'
@@ -109,7 +128,10 @@ def assert_information_scope(case):
             for key in set(old) - {'pages', 'date'}:
                 case.assertEqual(current[key], old[key], key)
             old, current = old['pages'], current['pages']
-        case.assertEqual([v for v in current if v['route'] not in INFORMATION_ROUTES],
+        additions = assert_publication_seo_scope(case,
+            {v['route']:v for v in old}, {v['route']:v for v in current},
+            publication_models, 'intent' if name == 'seo-search-intent' else 'keyword')
+        case.assertEqual([v for v in current if v['route'] not in INFORMATION_ROUTES | additions],
                          [v for v in old if v['route'] not in INFORMATION_ROUTES])
     from tracking_scope_preservation import assert_universal_measurement_extension
     assert_universal_measurement_extension(case)

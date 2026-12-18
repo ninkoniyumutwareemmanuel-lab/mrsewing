@@ -84,5 +84,23 @@ class PublicationSEO(unittest.TestCase):
         self.assertIn('8 approved project photographs',models[project]['metadata']['description'])
         self.assertFalse(any(route.startswith('/shop/') for route in models))
 
+    def test_preservation_guard_validates_new_rows_in_all_three_maps(self):
+        from ia_scope_preservation import assert_publication_seo_scope
+        for field in ('metadata','intent','keyword'):
+            old={'/existing/':{'approved':'Preserved curated row'}}
+            current={**old,**{route:model[field] for route,model in self.models.items()}}
+            self.assertEqual(assert_publication_seo_scope(self,old,current,self.models,field),
+                             set(self.models))
+            # A raw upload or forged marker is not a publication authority.
+            unapproved={**current,'/collections/designs/unapproved/':self.models[self.design][field]}
+            with self.assertRaises(AssertionError):
+                assert_publication_seo_scope(self,old,unapproved,self.models,field)
+            tampered=deepcopy(current);tampered[self.design]['unexpected']='Unapproved copy'
+            with self.assertRaises(AssertionError):
+                assert_publication_seo_scope(self,old,tampered,self.models,field)
+            rewritten=deepcopy(current);rewritten['/existing/']=deepcopy(self.models[self.design][field])
+            with self.assertRaises(AssertionError):
+                assert_publication_seo_scope(self,old,rewritten,self.models,field)
+
 
 if __name__=='__main__':unittest.main()
