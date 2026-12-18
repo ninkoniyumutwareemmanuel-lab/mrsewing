@@ -1,12 +1,24 @@
 /* Current approved enquiry storefront, not obsolete empty-catalogue fixture UI. */
-const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
+const ROOT=path.resolve(__dirname,'..');
+// Expected records come from the existing permission/publication-gated source,
+// so future approved photographs do not require another fixed card-count edit.
+const referenceEntries=JSON.parse(execFileSync('python',['-c',"import json,sys;sys.path.insert(0,'scripts');from public_enquiries import design_references;print(json.dumps(design_references()))"],{cwd:ROOT,encoding:'utf8'}));
+const referenceIds=referenceEntries.map(d=>d.id);
+assert.equal(new Set(referenceIds).size,referenceIds.length);
+for(const id of ['MS-174','MS-175','MS-176','MS-177'])assert(referenceIds.includes(id),'Preserved owner-approved reference '+id);
+const legacy=referenceEntries.find(d=>d.id==='MS-177');
+assert.equal(legacy.images.length,8);assert.equal(legacy.images[0].src,'/assets/images/legacy-graduation-03-full-suit.webp');
 function library(){for(const name of ['playwright','playwright-core','/workspace/tools/phase1/node_modules/playwright-core']){try{return require(name)}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}}throw Error('Install Playwright.');}
 const {chromium}=library(),BASE=process.env.REVIEW_BASE_URL||'http://127.0.0.1:8020',OUT=process.env.REVIEW_ARTIFACTS||path.resolve(__dirname,'../artifacts/shop-customer');
 const result={layer:'Current local published enquiry UI; WhatsApp mocked, no purchase, payment, message or provider submission',views:[],errors:[],realMessages:false};
-(async()=>{fs.mkdirSync(OUT,{recursive:true});const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined),args:['--no-sandbox']});try{const context=await browser.newContext({reducedMotion:'reduce'});await context.addInitScript(()=>{window.__opened=[];window.open=url=>{window.__opened.push(String(url));return null;}});await context.route('**/*',r=>new URL(r.request().url()).origin===BASE&&r.request().method()==='GET'?r.continue():r.abort());const page=await context.newPage();page.on('pageerror',e=>result.errors.push(e.message));const entries=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../_data/shop-public-enquiries.json'))).products,referenceEntries=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../_data/collection-designs.json'))).designs.filter(d=>d.shopEnquiry?.enabled===true);assert.deepEqual(referenceEntries.map(d=>d.id),['MS-174','MS-175','MS-176']);const expectedCount=entries.length+referenceEntries.length;
+(async()=>{fs.mkdirSync(OUT,{recursive:true});const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined),args:['--no-sandbox']});try{const context=await browser.newContext({reducedMotion:'reduce'});await context.addInitScript(()=>{window.__opened=[];window.open=url=>{window.__opened.push(String(url));return null;}});await context.route('**/*',r=>new URL(r.request().url()).origin===BASE&&r.request().method()==='GET'?r.continue():r.abort());const page=await context.newPage();page.on('pageerror',e=>result.errors.push(e.message));const entries=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../_data/shop-public-enquiries.json'))).products;const expectedCount=entries.length+referenceEntries.length;
 for(const width of [320,390,768,1440]){
  await page.setViewportSize({width,height:900});await page.goto(BASE+'/shop/');
  assert.equal(await page.locator('[data-product-card]').count(),expectedCount);
+ assert.deepEqual(await page.locator('[data-reference-design-id]').evaluateAll(nodes=>nodes.map(node=>node.dataset.referenceDesignId)),referenceIds,'Rendered reference order follows the reviewed newest-first source');
+ assert.equal(await page.locator('[data-product-card]').first().getAttribute('data-reference-design-id'),referenceIds[0]);
+ for(const card of await page.locator('[data-reference-design-id]').all())assert.match(await card.innerText(),/Available on Backorder/);
  assert.equal(await page.locator('a[href="/shop/cart/"],[data-commerce-form]').count(),0);
  await page.fill('#shopSearch','skyline');assert.equal(await page.locator('[data-product-card]:visible').count(),1);
  await page.fill('#shopSearch','');await page.locator('[data-product-card]:not([data-reference-design-id])').first().click();

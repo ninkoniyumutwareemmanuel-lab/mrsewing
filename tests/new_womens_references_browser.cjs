@@ -1,12 +1,14 @@
 /* Owner-approved references: actual local Chromium, all external traffic blocked. */
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto'),{execFileSync}=require('node:child_process');
 const {chromium}=(()=>{for(const name of [process.env.PLAYWRIGHT_MODULE,'playwright','playwright-core','/workspace/tools/phase1/node_modules/playwright-core'].filter(Boolean)){try{return require(name);}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;}}throw Error('Existing browser dependency unavailable');})();
 const ROOT=path.resolve(__dirname,'..'),BASE=process.env.REVIEW_BASE_URL||'http://127.0.0.1:8020',OUT=process.env.REVIEW_ARTIFACTS||'/tmp/mrsewing-new-womens-references';
 const source=require('../_data/collection-designs.json').designs;
 const restoredHome=require('./homepage_restoration_assertions.cjs');
 const ids=['MS-174','MS-175','MS-176'],records=ids.map(id=>source.find(d=>d.id===id));
 const prompt=require('../_data/clothing-category-config.json').referenceEnquiryPrompt;
+const allPublished=JSON.parse(execFileSync('python',['-c',"import json,sys;sys.path.insert(0,'scripts');from build_collections import load;print(json.dumps([item['id'] for item in load()[0]]))"],{cwd:ROOT,encoding:'utf8'}));
+for(const id of [...ids,'MS-177'])assert(allPublished.includes(id),'Preserved approved publication '+id);
 async function viewedPhoto(image){await image.scrollIntoViewIfNeeded();await image.page().waitForFunction(n=>!n.hasAttribute('data-image-pending')&&n.complete&&n.naturalWidth>0&&n.currentSrc&&!n.currentSrc.startsWith('data:'),await image.elementHandle());await image.evaluate(n=>n.decode());assert(await image.evaluate(n=>n.complete&&n.naturalWidth>0&&!n.currentSrc.startsWith('data:')),'Viewed photograph decodes its real source');}
 const report={layer:'Local Chromium; external providers and advertising blocked',views:[],errors:[],missing:[],outbound:[],realSubmissions:false};
 (async()=>{fs.mkdirSync(OUT,{recursive:true});const browser=await chromium.launch({executablePath:process.env.CHROMIUM_BINARY||'/usr/bin/chromium',args:['--no-sandbox']});
@@ -25,7 +27,16 @@ try{
   assert.equal(await page.locator('#design-grid article').getAttribute('data-id'),'MS-176');
   await page.locator('.show-filter-panel summary').click();
   await page.locator('#clear-filters').click();await page.waitForFunction(()=>document.querySelectorAll('#design-grid article').length>1);
-  assert.deepEqual(await page.locator('#design-grid article').evaluateAll(ns=>ns.slice(0,3).map(n=>n.dataset.id)),ids);
+  let shown=await page.locator('#design-grid article').count();
+  assert.deepEqual(await page.locator('#design-grid article').evaluateAll(ns=>ns.map(n=>n.dataset.id)),allPublished.slice(0,shown),'Clear filters restores the first source-ordered All Designs page');
+  let morePages=0;
+  while(await page.locator('#load-more').isVisible()){
+   assert(morePages++<allPublished.length,'Pagination must finish within the eligible source size');
+   await page.locator('#load-more').click();await page.waitForFunction(previous=>document.querySelectorAll('#design-grid article').length>previous,shown);
+   shown=await page.locator('#design-grid article').count();
+   assert.deepEqual(await page.locator('#design-grid article').evaluateAll(ns=>ns.map(n=>n.dataset.id)),allPublished.slice(0,shown),'Publication sorting occurs before pagination');
+  }
+  assert.deepEqual(await page.locator('#design-grid article').evaluateAll(ns=>ns.map(n=>n.dataset.id)),allPublished,'All eligible designs remain available after loading each page');
   await page.screenshot({path:path.join(OUT,'showroom-'+width+'.png')});report.views.push({width,page:'Showroom',ordering:'PASS',containment:'PASS',searchReset:'PASS'});
   await page.goto(BASE+'/',{waitUntil:'load'});
   await restoredHome.structure(page);

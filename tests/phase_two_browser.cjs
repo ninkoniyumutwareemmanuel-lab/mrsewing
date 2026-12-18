@@ -8,6 +8,7 @@ const path = require('node:path');
 const assert = require('node:assert/strict');
 const {randomBytes, createHash, randomUUID} = require('node:crypto');
 const {pathToFileURL} = require('node:url');
+const {execFileSync} = require('node:child_process');
 const ROOT = path.resolve(process.env.REVIEW_COMPILED_ROOT || path.resolve(__dirname, '..'));
 // Synthetic branch hostname exercises protected staging rules; every request is intercepted.
 const ORIGIN = 'https://phase-two-qa.mrsewing-staging.pages.dev';
@@ -850,13 +851,18 @@ async function protectedShopChecks() {
   await visit('/shop/');await ready();
   assert.equal(await page.locator('[data-commerce-form],#productSelection,a[href="/shop/cart/"]').count(),0,'Protected Shop cannot expose checkout');
   const records=page.locator('[data-reference-design-id]');
-  assert.deepEqual(await records.evaluateAll(nodes=>nodes.map(n=>n.dataset.referenceDesignId)),['MS-174','MS-175','MS-176']);
+  // Keep the three approved women's references and the one approved completed
+  // garment family; future source-gated publications extend the same display.
+  const expected=JSON.parse(execFileSync('python',['-c',"import json,sys;sys.path.insert(0,'scripts');from public_enquiries import design_references;print(json.dumps([item['id'] for item in design_references()]))"],{cwd:ROOT,encoding:'utf8'}));
+  assert.equal(new Set(expected).size,expected.length);
+  for(const id of ['MS-174','MS-175','MS-176','MS-177'])assert(expected.includes(id),'Preserved owner-approved reference '+id);
+  assert.deepEqual(await records.evaluateAll(nodes=>nodes.map(n=>n.dataset.referenceDesignId)),expected);
   for(const card of await records.all())assert.match(await card.innerText(),/Available on Backorder/);
   const hold=JSON.parse(fs.readFileSync(path.join(ROOT,'_data/shop-release.json'),'utf8'));
   // Read the existing release source only; no second server or production build is made.
   assert.equal(hold.publicNavigation,false);assert.equal(hold.publicIndexing,false);assert.equal(hold.productionAccess,'temporary-holding');
   await shot('shop-private-hold',true);
-  return {privateReferences:3,checkout:false,publicHoldSourceRetained:true,actualProductionShop:'NOT TESTED'};
+  return {privateReferences:expected.length,checkout:false,publicHoldSourceRetained:true,actualProductionShop:'NOT TESTED'};
 }
 
 // This route inventory deliberately captures complete pages. Passing geometry

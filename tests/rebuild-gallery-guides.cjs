@@ -3,6 +3,9 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const {execFileSync} = require('node:child_process');
+const publishedIds=JSON.parse(execFileSync('python',['-c',"import json,sys;sys.path.insert(0,'scripts');from build_collections import load;print(json.dumps([item['id'] for item in load()[0]]))"],{cwd:path.resolve(__dirname,'..'),encoding:'utf8'}));
+for(const id of ['MS-174','MS-175','MS-176','MS-177'])assert(publishedIds.includes(id),'Preserved approved publication '+id);
 function library() {for (const name of ['playwright','playwright-core','/workspace/tools/phase1/node_modules/playwright-core']) {try {return require(name)} catch(error) {if(error.code!=='MODULE_NOT_FOUND')throw error}}throw Error('Playwright is unavailable');}
 const { chromium } = library();
 const BASE = process.env.REVIEW_BASE_URL || 'http://127.0.0.1:8020';
@@ -17,11 +20,11 @@ const results = {layer:'Local Chromium; all external traffic blocked', views:[],
     const staticPage = await nojs.newPage();
     await staticPage.goto(BASE + '/collections/');
     const data = await staticPage.locator('#showroom-data').textContent().then(JSON.parse);
-    assert.equal(data.designs.length, 31, 'prior28plus3ownerapprovedwomenreferences');
-    assert.deepEqual(data.designs.slice(0,3).map(d=>d.id), ['MS-174','MS-175','MS-176']);
+    assert.equal(data.designs.length,publishedIds.length,'All source-gated publications remain available');
+    assert.deepEqual(data.designs.map(d=>d.id),publishedIds,'Full native gallery follows verified publication ordering');
     assert.deepEqual(await staticPage.locator('#design-grid article').evaluateAll(nodes => nodes.map(n => n.dataset.id)), data.designs.map(d => d.id));
     const nativePhotos=staticPage.locator('#design-grid img:visible');
-    assert.equal(await nativePhotos.count(),31,'Every published article exposes exactly one real original/native fallback photograph without JavaScript');
+    assert.equal(await nativePhotos.count(),publishedIds.length,'Every published article exposes exactly one real original/native fallback photograph without JavaScript');
     const nativeEvidence=[];
     for(const [index,article] of (await staticPage.locator('#design-grid article').all()).entries()){
       const design=data.designs[index],image=article.locator('img:visible');
@@ -51,7 +54,7 @@ const results = {layer:'Local Chromium; all external traffic blocked', views:[],
       await staticPage.locator('#open-photo').click();
       assert.equal(new URL(staticPage.url()).pathname, new URL(original, BASE).pathname);
     }
-    results.noJavaScript = {status:'PASS', allPublishedPhotographsAndNames:true,publishedDesignCount:31, visibleDecodedNativePhotographs:nativeEvidence, exactOriginalPhotoRequest:true, fullOriginalLink:true};
+    results.noJavaScript = {status:'PASS', allPublishedPhotographsAndNames:true,publishedDesignCount:publishedIds.length, visibleDecodedNativePhotographs:nativeEvidence, exactOriginalPhotoRequest:true, fullOriginalLink:true};
     await nojs.close();
     const context = await browser.newContext({reducedMotion:'reduce'});
     await context.route('**/*', route => new URL(route.request().url()).origin === BASE ? route.continue() : route.abort());

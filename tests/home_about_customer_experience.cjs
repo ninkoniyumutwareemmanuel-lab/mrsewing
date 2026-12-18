@@ -1,6 +1,13 @@
 /* Local Home/About browser regression. External requests and submissions are blocked. */
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
+// Resolve explicit sourceDesignId relationships through the existing authority;
+// a linked project deliberately does not maintain a second photograph array.
+const projects=JSON.parse(execFileSync('python',['-c',"import json,sys;sys.path.insert(0,'scripts');from project_catalog import projects;print(json.dumps(projects()))"],{cwd:path.resolve(__dirname,'..'),encoding:'utf8'}));
+assert.equal(new Set(projects.map(item=>item.slug)).size,projects.length);
+const legacy=projects.find(item=>item.slug==='legacy-navy-graduation-suit');
+assert.equal(legacy.sourceDesignId,'MS-177');assert.equal(legacy.images.length,8);
+assert.equal(legacy.images[0].src,'/assets/images/legacy-graduation-03-full-suit.webp');
 function browserLibrary(){for(const name of ['playwright','playwright-core','/workspace/tools/phase1/node_modules/playwright-core']){try{return require(name)}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e}}throw Error('Install the existing Playwright dependency.');}
 const {chromium}=browserLibrary();
 const restoredHome=require('./homepage_restoration_assertions.cjs');
@@ -20,7 +27,8 @@ if(!axePath){try{axePath=require.resolve('axe-core/axe.min.js')}catch{}}
   await page.goto(BASE+'/our-work/',{waitUntil:'domcontentloaded'});
   const feature=page.locator('.work-project>a').first();await feature.scrollIntoViewIfNeeded();await page.waitForFunction(()=>{const image=document.querySelector('.work-project>a img');return image?.complete&&image.naturalWidth>1&&image.currentSrc&&!/^data:/i.test(image.currentSrc)&&!image.hasAttribute('data-image-pending');});await feature.locator('img').evaluate(i=>i.decode());
   const href=await feature.getAttribute('href'),projectSlug=href.split('/').filter(Boolean).at(-1);
-  const project=require('../_data/customer-projects.json').projects.find(item=>item.slug===projectSlug);
+  const project=projects.find(item=>item.slug===projectSlug);
+  assert.equal(projectSlug,projects[0].slug,'The newest eligible completed family leads Our Work');
   assert(project?.published&&project.completedWorkEvidence&&project.publicationPermission?.approved===true,'completed-work destination remains evidence/permission gated');
   assert.equal(href,'/our-work/'+projectSlug+'/');
   const photo=feature.locator('img'),originals=project.images.map(image=>image.src);

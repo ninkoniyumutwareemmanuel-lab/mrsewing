@@ -7,7 +7,11 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {randomBytes, createHash} = require('node:crypto');
+const {execFileSync} = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..');
+const publicationExpected=JSON.parse(execFileSync('python',['-c',"import json,sys;sys.path.insert(0,'scripts');from universal_quotation import catalogue;from public_enquiries import approved,design_references;print(json.dumps({'men':next(c['designIds'] for c in catalogue()['categories'] if c['id']=='mens-suits'),'references':design_references(),'legacyShopCount':len(approved())}))"],{cwd:ROOT,encoding:'utf8'}));
+const referenceIds=publicationExpected.references.map(item=>item.id);
+for(const id of ['MS-174','MS-175','MS-176','MS-177'])assert(referenceIds.includes(id),'Preserved approved Shop reference '+id);
 const restoredHome = require('./homepage_restoration_assertions.cjs');
 const ORIGIN = 'https://mrsewing-staging.pages.dev';
 const OUT = path.resolve(process.env.REVIEW_ARTIFACTS || path.join(ROOT, 'artifacts/phase-one-acceptance'));
@@ -342,18 +346,18 @@ async function guideFaqAndPreservedCatalogues(width) {
   report.guides.push({width,reviewFabricExamples:48,illustrations:2,confirmedStock:false,faqTopics:21,faqQuestions:156,searchAndDisclosure:true,status:'PASS'});
   await visit('/mensuits/');
   const men=await page.locator('.p2-design-grid>.p2-design-card').evaluateAll(nodes=>nodes.map(node=>node.dataset.designId));
-  assert.deepEqual(men.slice(0,3),['MS-117','MS-029','MS-030']);assert.equal(men.length,new Set(men).size);assert(await page.locator('[data-quotation-filter]').count()>0);
+  assert.deepEqual(men,publicationExpected.men,'Men’s catalogue follows the canonical newest-first eligible category');for(const id of ['MS-117','MS-029','MS-030','MS-177'])assert(men.includes(id),'Preserved approved men’s design '+id);assert.equal(men.length,new Set(men).size);assert(await page.locator('[data-quotation-filter]').count()>0);
   await visit('/womensuits/');
   assert.deepEqual(await page.locator('.p2-design-grid>.p2-design-card').evaluateAll(nodes=>nodes.slice(0,3).map(node=>node.dataset.designId)),['MS-174','MS-175','MS-176']);
   await visit('/shop/');await noOverflow();
-  assert.equal(await page.locator('#shopGrid [data-product-card]').count(),29);
+  assert.equal(await page.locator('#shopGrid [data-product-card]').count(),publicationExpected.legacyShopCount+referenceIds.length);
   const references=page.locator('#shopGrid [data-reference-design-id]');
-  assert.deepEqual(await references.evaluateAll(nodes=>nodes.map(node=>node.dataset.referenceDesignId)),['MS-174','MS-175','MS-176']);
+  assert.deepEqual(await references.evaluateAll(nodes=>nodes.map(node=>node.dataset.referenceDesignId)),referenceIds);
   for(const card of await references.all())assert.equal((await card.locator('[data-reference-availability]').innerText()).trim(),'Available on Backorder');
   assert.equal(await page.locator('[data-commerce-form],#productSelection,a[href="/shop/cart/"]').count(),0);
   if([390,1440].includes(width))await shot('protected-shop-'+width);
   const designs=JSON.parse(fs.readFileSync(path.join(ROOT,'_data/collection-designs.json'),'utf8')).designs;
-  for(const id of ['MS-174','MS-175','MS-176']) {
+  for(const id of referenceIds) {
     const record=designs.find(row=>row.id===id),href='/shop/'+record.slug+'/';await visit(href);
     assert.equal((await page.locator('main h1').innerText()).trim(),record.name);
     assert.equal((await page.locator('.product-detail-description').innerText()).trim(),record.description);
@@ -365,7 +369,7 @@ async function guideFaqAndPreservedCatalogues(width) {
     assert.equal(await page.locator('[data-shop-whatsapp-form][data-enquiry-kind="tailoring-reference"]').count(),0,'The replaced reference-only form is not a second quotation engine');
     assert.equal(await page.locator('#productSelection,[data-commerce-form]').count(),0);
   }
-  report.shop.push({width,approvedReferences:['MS-174','MS-175','MS-176'],availability:'Available on Backorder',exactDescriptions:true,actualStockOrCheckout:false,menStableUnknownOrder:men,status:'PASS'});
+  report.shop.push({width,approvedReferences:referenceIds,availability:'Available on Backorder',exactDescriptions:true,actualStockOrCheckout:false,menStableUnknownOrder:men,status:'PASS'});
 }
 
 async function termsAbovePanel() {
