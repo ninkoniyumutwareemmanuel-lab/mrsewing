@@ -4,8 +4,10 @@ import hashlib
 import json
 import re
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
 BASELINE = '732907ff5bd15429855ec7a55bc1922012928efa'
 INFORMATION_ROUTES = {'/payments/', '/benefits/', '/delivery-and-collection/', '/customer-information/',
     '/collections/designs/elegant-white-power-suit/', '/collections/designs/classic-brown-executive-suit/',
