@@ -24,14 +24,15 @@ class Node extends Target{
  appendChild(child){this.append(child);return child;}
  remove(){if(this.parentNode)this.parentNode.children=this.parentNode.children.filter(n=>n!==this);this.removed=true;}
  closest(selector){if(selector.includes('selected-design-bar')&&this.className==='selected-design-bar')return this;if(selector.includes('tailoring-resume-request')&&this.className.includes('tailoring-resume-request'))return this;return null;}
- querySelector(){return null;}
+ querySelector(selector){if(selector==='[data-selected-count]'&&this.className==='selected-design-bar')return this.selectionCountNode??=new Node('span');return null;}
  querySelectorAll(){return [];}
  focus(){this.focused=true;}
 }
-function fixture(route,{store=new Map(),denied=false,now=Date.parse('2026-12-12T12:00:00Z'),loadCore=true}={}){
+function fixture(route,{store=new Map(),denied=false,now=Date.parse('2026-12-12T12:00:00Z'),loadCore=true,selectionData=data}={}){
  const window=new Target(),document=new Target(),resources=[],assigned=[],timers=new Map();let serial=0,url=new URL(route,ORIGIN),time=now;
  const location={get href(){return url.href;},set href(value){url=new URL(value,url);},get pathname(){return url.pathname;},get search(){return url.search;},get hash(){return url.hash;},get origin(){return url.origin;},assign(value){assigned.push(new URL(value,url).href);},reload(){}};
- const elements=new Map([['designSelectionData',{textContent:JSON.stringify(data)}]]);
+ const elements=new Map([['designSelectionData',{textContent:JSON.stringify(selectionData)}]]);
+ if(location.pathname==='/services/custom-tailoring/fabric/')elements.set('fabricChoiceForm',{});
  const form=location.pathname==='/request/'?{dataset:{kind:'quotation'}}:null;
  if(form){elements.set('customerRequestForm',form);elements.set('requestService',{value:'custom-tailoring'});elements.set('requestOrder',{value:'standard'});}
  document.getElementById=id=>elements.get(id)||null;document.querySelector=selector=>selector==='a.selected-design-bar'||selector==='.selected-design-bar'?document.bar||null:null;document.querySelectorAll=()=>[];
@@ -42,7 +43,7 @@ function fixture(route,{store=new Map(),denied=false,now=Date.parse('2026-12-12T
  const RealDate=Date;class TestDate extends RealDate{constructor(...args){super(...(args.length?args:[time]));}static now(){return time;}}
  Object.assign(window,{document,location,history,sessionStorage:storage,parent:window,HTMLDialogElement:function(){},crypto:{randomUUID:()=>`flow-${++serial}-${Math.random()}`}});
  const context=vm.createContext({window,document,location,history,sessionStorage:storage,URL,URLSearchParams,Event:Signal,CustomEvent:Signal,Date:TestDate,Map,Set,console,crypto:window.crypto,setTimeout:(fn,delay)=>{const id=++serial;timers.set(id,{fn,delay});return id;},clearTimeout:id=>timers.delete(id),MutationObserver:class{observe(){}}});
- const run=name=>vm.runInContext(fs.readFileSync(path.join(ROOT,'_templates',name),'utf8'),context,{filename:name});
+ const run=name=>vm.runInContext(fs.readFileSync(name==='design-selections.js'&&process.env.MR_SELECTION_BASELINE||path.join(ROOT,'_templates',name),'utf8'),context,{filename:name});
  if(loadCore)for(const name of ['selection-session.js','shared-fabric.js','design-selections.js'])run(name);
  return{window,document,location,store,resources,assigned,context,run,api:window.MrDesignSelections,advance:ms=>time+=ms,fire:(type,props={})=>document.dispatchEvent(new Signal(type,props)),complete(node,type='load'){node.dispatchEvent(new Signal(type));node['on'+type]?.();},bar(path='/services/custom-tailoring/selected-designs/'){const bar=new Node('a');bar.className='selected-design-bar';bar.href=new URL(path,ORIGIN).href;document.bar=bar;return bar;}};
 }
@@ -67,6 +68,49 @@ function coreScenarios(){
  const malformed=fixture('/mensuits/',{store:new Map([['mrsewing-design-session-v1','{broken'],['mrsewing-design-selections-v1','{broken']])});assert.deepEqual(copy(malformed.api.read()),[]);assert(malformed.api.add({design:'MS-143',photo:data.designs['MS-143'].images[0].url}));assert.equal(malformed.api.read().length,1);
  const expiryStore=new Map(),active=fixture('/mensuits/?selection='+encodeURIComponent(packed),{store:expiryStore});active.window.dispatchEvent(new Signal('pagehide'));const away=fixture('/',{store:expiryStore});away.advance(120001);assert.deepEqual(copy(away.api.read()),[],'Initial state still checks the persisted two-minute browsing expiry.');assert.deepEqual(copy(fixture('/mensuits/?selection='+encodeURIComponent(packed),{store:expiryStore,now:Date.parse('2026-12-12T12:03:00Z')}).api.read()),[],'A packed stale browsing link cannot revive an expired session.');
  return 12;
+}
+function directProjectScenarios(){
+ const html=fs.readFileSync(path.join(ROOT,'services/custom-tailoring/fabric/index.html'),'utf8');
+ const selectionData=JSON.parse(html.match(/<script id="designSelectionData" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+ const pathFor=(slug,extras={})=>{
+  const project=selectionData.projects[slug];
+  return '/services/custom-tailoring/fabric/?'+new URLSearchParams({
+   service:'custom-tailoring',order:'standard',project:slug,design:project.designRef,photo:project.images[0].url,...extras
+  });
+ };
+ const navy='legacy-navy-graduation-suit',off='off-white-graduation-suit';
+ const first=fixture(pathFor(navy),{selectionData});first.fire('DOMContentLoaded');
+ const original=copy(first.api.read());assert.equal(original.length,1);
+ assert.equal(original[0].design,'MS-177');assert.equal(original[0].project,navy);
+ assert.equal(original[0].photo,selectionData.projects[navy].images[0].url);
+ assert.equal(original[0].quantity,1);assert.equal(original[0].fabricChoice,'advice');
+ const flowA=new URL(first.location.href).searchParams.get('selectionFlow');
+ assert.ok(flowA);
+ assert(first.api.setFabricPreference({choice:'own'}));
+ const reopened=fixture(new URL(first.location.href).pathname+new URL(first.location.href).search,{selectionData,store:first.store});
+ reopened.fire('DOMContentLoaded');assert.equal(reopened.api.fabricPreference().choice,'own');
+ const next=fixture(pathFor(off),{selectionData,store:first.store});next.fire('DOMContentLoaded');
+ const newRows=copy(next.api.read());assert.equal(newRows.length,1);assert.equal(newRows[0].design,'MS-005');
+ assert.equal(newRows[0].photo,selectionData.projects[off].images[0].url);
+ const flowB=new URL(next.location.href).searchParams.get('selectionFlow');assert.notEqual(flowA,flowB);
+ assert.equal(next.api.fabricPreference(),null,'An independent project must not inherit another project’s fabric preference.');
+ const q=next.api.quotationURL();const quote=fixture(q,{selectionData,store:first.store});
+ quote.fire('DOMContentLoaded');assert.deepEqual(copy(quote.api.quoteRows()),newRows);
+ assert.equal(new URL(quote.location.href).searchParams.get('project'),off);
+ assert.equal(fixture(first.location.href,{selectionData,store:first.store}).api.fabricPreference().choice,'own');
+ for(const overrides of [{design:'MS-005'},{project:'invalid'},{photo:'https://example.invalid/fake'},{order:'express'},{service:'cleaning'}]){
+  const invalid=fixture(pathFor(navy,overrides),{selectionData});invalid.fire('DOMContentLoaded');assert.deepEqual(copy(invalid.api.read()),[]);
+ }
+ const browse=fixture('/mensuits/',{selectionData});
+ assert(browse.api.add({design:'MS-177',project:navy,photo:selectionData.projects[navy].images[0].url}));
+ const untouched=copy(browse.api.read());
+ const link=fixture(pathFor(off),{selectionData,store:browse.store});link.fire('DOMContentLoaded');
+ assert.equal(link.api.read()[0].project,off);
+ assert.deepEqual(copy(fixture('/mensuits/',{selectionData,store:browse.store}).api.read()),untouched,'Direct project links must leave the existing browse basket intact.');
+ const denied=fixture(pathFor(off),{selectionData,denied:true});denied.fire('DOMContentLoaded');
+ assert.equal(denied.api.read()[0].project,off);
+ assert.equal(fixture(denied.api.quotationURL(),{selectionData,denied:true}).api.read()[0].project,off,'The explicit URL keeps the design if browser storage is unavailable.');
+ return 10;
 }
 async function loaderScenarios(){
  const tick=async()=>{for(let i=0;i<12;i++)await Promise.resolve();};
@@ -112,4 +156,4 @@ async function loaderScenarios(){
  const denied=fixture('/mensuits/',{denied:true});assert.equal(typeof loader(denied).open,'function');assert.equal(denied.resources.length,0);checks++;
  return checks;
 }
-(async()=>{const states=coreScenarios(),loading=await loaderScenarios();console.log('PASS legacy selection loading: '+states+' state/draft checks and '+loading+' loading contracts; no browser or external transport.');})().catch(error=>{console.error(error);process.exitCode=1;});
+(async()=>{const states=coreScenarios(),projects=directProjectScenarios(),loading=await loaderScenarios();console.log('PASS legacy selection loading: '+states+' state/draft checks, '+projects+' direct-project cases and '+loading+' loading contracts; no browser or external transport.');})().catch(error=>{console.error(error);process.exitCode=1;});

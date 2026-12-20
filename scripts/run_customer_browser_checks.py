@@ -17,6 +17,7 @@ CHECKS = [
     ('homepage', 'tests/r59_tailoring_browser.cjs', 'artifacts/r59-browser'),
     ('terms', 'tests/terms_popup_browser.cjs', 'artifacts/r55-terms'),
     ('fabric', 'tests/recovery-fabric-browser.cjs', 'artifacts/recovery-fabric'),
+    ('direct-project-fabric', 'tests/direct-project-fabric.cjs', 'artifacts/direct-project-fabric'),
     ('legacy-journeys', 'tests/recovery_journeys.cjs', 'artifacts/recovery-journeys'),
     ('guided-dialog', 'tests/tailoring_request_dialog.cjs', 'artifacts/tailoring-dialog'),
     ('custom-tailoring', 'tests/custom_tailoring_landing.cjs', 'artifacts/custom-tailoring'),

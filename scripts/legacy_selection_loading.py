@@ -29,7 +29,9 @@ def assets():
 
 def tags(route, source):
     """Keep dependency order before DOMContentLoaded on every receiving page."""
-    script = lambda name: '<script data-mr-selection-module src="/assets/' + name + '.js?v=' + VERSION + '" defer></script>'
+    def script(name):
+        suffix = '-direct-project' if name == 'design-selections' and route == '/services/custom-tailoring/fabric/' else ''
+        return '<script data-mr-selection-module src="/assets/' + name + '.js?v=' + VERSION + suffix + '" defer></script>'
     form = 'id="customerRequestForm"' in source
     fabric = 'id="fabricChoiceForm"' in source or route.startswith('/guides/fabrics/')
     review = route == '/services/custom-tailoring/selected-designs/'
