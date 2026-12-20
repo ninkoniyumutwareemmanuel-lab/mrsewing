@@ -199,6 +199,29 @@ def assert_universal_measurement_extension(case):
     before = 'if(button){button.dataset.selectDesign=d.id;'
     case.assertEqual(expected.count(before), 1)
     expected = expected.replace(before, "if(button&&!button.hasAttribute('data-quotation-design')){button.dataset.selectDesign=d.id;")
+    # Allow only the reviewed direct Project → Fabric initialization.
+    # The entire existing fallback and all other handlers remain frozen.
+    before = 'function ensureQuote(){'
+    case.assertEqual(expected.count(before), 1)
+    direct_link = """
+ // A fresh portfolio link carries the selection explicitly. Hydrate it from
+ // the same published catalogue as the basket, without waiting for request
+ // scripts or closing a separate browsing session.
+ if(location.pathname==='/services/custom-tailoring/fabric/'&&params.has('project')&&
+    !['selection','selectionFlow','selectionSession','selectionEdit','expressRecovery','multiple'].some(key=>params.has(key))){
+  const project=params.get('project'),design=params.get('design'),photo=params.get('photo');
+  if(params.get('service')!=='custom-tailoring'||params.get('order')!=='standard'||
+     !Object.hasOwn(source.projects,project)||!Object.hasOwn(source.designs,design)||
+     source.projects[project].designRef!==design)return [];
+  const rows=clean([{project,design,photo,quantity:1,fabricChoice:'advice'}]);
+  if(!lifetime.restoreSnapshot({items:rows}))return [];
+  const target=lifetime.url(location.pathname+location.search+location.hash);
+  params.set('selectionFlow',new URL(target,location.origin).searchParams.get('selectionFlow'));
+  history.replaceState(null,'',target);
+  return read();
+ }
+"""
+    expected = expected.replace(before, before + direct_link + ' ')
     case.assertEqual((ROOT / name).read_text(), expected, name)
 
 
