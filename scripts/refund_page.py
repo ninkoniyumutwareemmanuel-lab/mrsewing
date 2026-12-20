@@ -2,6 +2,7 @@
 from pathlib import Path
 from html import escape
 import json,re
+from policy_page_icons import decorate_arrows
 ROOT=Path(__file__).resolve().parents[1]
 
 def decorate(body):
@@ -30,4 +31,4 @@ def decorate(body):
     sidebar='<aside class="refund-sidebar" aria-label="Refund policy sections"><nav class="refund-toc" aria-label="On this page"><p class="refund-toc-title">On this page</p>'+toc()+'</nav><div class="refund-sidebar-note">Need help with an order concern?<a href="/contact/">Contact Mr Sewing ↗</a></div></aside>'
     mobile='<details class="refund-mobile-toc"><summary>Jump to a section</summary><nav class="refund-mobile-links" aria-label="Jump to a refund policy section">'+toc()+'</nav></details>'
     actions='<div class="refund-hero-actions"><a class="refund-primary" href="/refund-policy/#refund-request">Request a Review ↗</a><a class="refund-secondary" href="/contact/">Contact Support</a></div><p class="refund-hero-note">Requests are reviewed by our team. A request is not an approved refund.</p>'
-    return '<style id="refund-v2-css">'+css+'</style><div class="refund-hero-shell"><div class="refund-hero-inner">'+hero+actions+'</div></div><div class="refund-layout">'+sidebar+'<div class="refund-content">'+mobile+config['summary']+rest+'</div></div>'
+    return decorate_arrows('<style id="refund-v2-css">'+css+'</style><div class="refund-hero-shell"><div class="refund-hero-inner">'+hero+actions+'</div></div><div class="refund-layout">'+sidebar+'<div class="refund-content">'+mobile+config['summary']+rest+'</div></div>')

@@ -1,0 +1,434 @@
+{
+  "schemaVersion": 1,
+  "authority": "Owner Phase One fabric classification and protected staging evaluation instruction, 2 December 2026",
+  "publication": "protected-staging-evaluation",
+  "commercialEligibility": "unverified; not added to request fabric allowlists or pricing tiers",
+  "summaries": {
+    "elegra": "Elegra Fabrics is Mr Sewing Fashion’s name for regular, plain or solid-colour fabric options for men’s and women’s tailoring. It is a commercial classification, not a fibre, weave or guarantee of stock.",
+    "patterned-special": "Patterned & Special Fabrics include patterned, printed, decorative or otherwise specially sourced options. Suitability, availability, sourcing, individual quotation and any effect on the completion time must be confirmed.",
+    "classification": "A fibre describes what a textile is made from; a weave or construction describes how it is made; a pattern describes its visible design. Solid colour does not necessarily mean plain weave. Elegra and Patterned & Special are separate from the existing Standard, Premium and Tier / Quality classifications.",
+    "pricing": "Eligible Elegra options follow the applicable confirmed pricing arrangement for the garment and material; different materials do not automatically share a price. Patterned & Special options and customer-supplied fabrics require individual assessment and quotation. No price eligibility is inferred from a name in this guide.",
+    "availability": "These textile names are general guidance for discussing a garment, not confirmation of local supply, fibre percentages, stock, weights or certifications. Compare actual samples in person where possible; the team can also help you review options remotely."
+  },
+  "sources": [
+    {
+      "id": "cottonworks",
+      "title": "CottonWorks fabric education",
+      "url": "https://cottonworks.com/en/topics/sourcing-manufacturing/fabric/",
+      "verification": "access-blocked",
+      "attemptedAt": "2026-12-02",
+      "observation": "Ordinary HTTPS GET blocked by runtime CONNECT403 before origin; content not independently read in this phase."
+    },
+    {
+      "id": "ecfr-fibres",
+      "title": "US eCFR 16 CFR 303.7 generic fibre names and definitions",
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-303/section-303.7",
+      "verification": "access-blocked",
+      "attemptedAt": "2026-12-02",
+      "observation": "Ordinary HTTPS GET blocked by runtime CONNECT403 before origin; content not independently read in this phase."
+    },
+    {
+      "id": "existing-openstax",
+      "title": "Previously approved repository OpenStax cotton/polyester background",
+      "url": null,
+      "verification": "repository-extract-only",
+      "observation": "Existing fabric-reference-catalogue.json supports only cotton/cellulose and polyester/polymer background. Original historical research document and live external source were not re-inspected."
+    }
+  ],
+  "fibres": [
+    {
+      "id": "wool",
+      "name": "Wool",
+      "kind": "natural animal fibre",
+      "description": "Wool refers to sheep fibre; softness, structure and drape vary with the yarn, weave and finishing.",
+      "uses": "Suits, jackets, trousers and coats.",
+      "climate": "Light, open constructions can suit warmer conditions; dense cloth is warmer.",
+      "care": "Follow the actual care label; professional assessment may be appropriate."
+    },
+    {
+      "id": "worsted-wool",
+      "name": "Worsted wool",
+      "kind": "yarn preparation and cloth family",
+      "description": "Worsted yarn is made with fibres aligned and combed; worsted suiting commonly has a smoother surface than woollen-spun cloth. It is not a separate animal fibre.",
+      "uses": "Business suits, tailored trousers and jackets.",
+      "climate": "Assess weight, lining and weave rather than the name alone.",
+      "care": "Check the cloth and garment care instructions."
+    },
+    {
+      "id": "cashmere",
+      "name": "Cashmere",
+      "kind": "natural animal hair fibre",
+      "description": "Cashmere is fine goat undercoat fibre, distinct from ordinary sheep wool; blends must be identified from the actual label.",
+      "uses": "Soft jackets, coats, knitwear and selected suiting blends.",
+      "climate": "Often selected for softness and warmth; actual construction controls comfort.",
+      "care": "Gentle handling and material-specific cleaning assessment are important."
+    },
+    {
+      "id": "wool-blends",
+      "name": "Wool and cashmere blends",
+      "kind": "blend family",
+      "description": "Blends combine named fibres to alter handle, drape or performance; a blend name does not establish its percentages or quality.",
+      "uses": "Suits, jackets, trousers and outerwear.",
+      "climate": "Review the whole blend and construction for the intended climate.",
+      "care": "Use the actual blend’s care instructions."
+    },
+    {
+      "id": "polyester",
+      "name": "Polyester",
+      "kind": "manufactured synthetic fibre",
+      "description": "Polyester can be made into many cloth constructions and blended with other fibres; it is not a particular weave.",
+      "uses": "Suits, trousers, dresses and durable everyday garments.",
+      "climate": "Airflow and comfort depend on weight, construction and lining.",
+      "care": "Assess heat sensitivity and follow the care label."
+    },
+    {
+      "id": "polyester-blends",
+      "name": "Polyester blends",
+      "kind": "blend family",
+      "description": "Polyester-cotton, polyester-viscose and polyester-wool are examples of blend descriptions, not fixed recipes.",
+      "uses": "Office wear, trousers, shirts and tailored separates.",
+      "climate": "Suitability depends on the actual blend and fabric structure.",
+      "care": "Confirm composition and recommended cleaning before treatment."
+    },
+    {
+      "id": "cotton",
+      "name": "Cotton",
+      "kind": "natural plant fibre",
+      "description": "Cotton fibre is made mainly of cellulose. Cotton cloth can be crisp, soft, light or substantial depending on its construction and finish.",
+      "uses": "Shirts, trousers, jackets and casual suits.",
+      "climate": "Lightweight, breathable constructions are useful to discuss for warm weather.",
+      "care": "Shrinkage, colourfastness and ironing requirements vary; follow the label."
+    },
+    {
+      "id": "linen",
+      "name": "Linen",
+      "kind": "natural plant fibre",
+      "description": "Linen is made from flax; it commonly has a crisp hand and visible texture, but finishes and blends vary.",
+      "uses": "Shirts, relaxed suits, trousers and occasion clothing.",
+      "climate": "Lightweight constructions are often considered for warm conditions.",
+      "care": "Creasing is characteristic; washing or professional care depends on the actual cloth."
+    },
+    {
+      "id": "viscose-rayon",
+      "name": "Viscose and rayon",
+      "kind": "regenerated cellulose fibre family",
+      "description": "Rayon is a manufactured regenerated-cellulose fibre family; viscose is one production type. These are not polyester and do not identify a weave.",
+      "uses": "Draping dresses, shirts, linings and tailored blends.",
+      "climate": "Drape and comfort depend on the actual construction and garment.",
+      "care": "Some materials are weaker when wet or sensitive to shrinkage; check the label."
+    },
+    {
+      "id": "lyocell",
+      "name": "Lyocell",
+      "kind": "regenerated cellulose fibre",
+      "description": "Lyocell is a regenerated-cellulose fibre made by a different process from viscose; a trade name should not be assumed without evidence.",
+      "uses": "Shirts, dresses, trousers and blends.",
+      "climate": "Assess weight, drape and airflow for the intended wear.",
+      "care": "Follow the material-specific care label."
+    },
+    {
+      "id": "silk",
+      "name": "Silk and silk blends",
+      "kind": "natural protein fibre and blend family",
+      "description": "Silk is a natural filament fibre; silk cloth may be plain woven, satin, crepe or another construction. Satin is not automatically silk.",
+      "uses": "Occasion garments, shirts, linings and refined blends.",
+      "climate": "Comfort and transparency vary substantially with the construction.",
+      "care": "Check water, heat and colourfastness requirements; professional assessment may be needed."
+    },
+    {
+      "id": "hemp",
+      "name": "Hemp",
+      "kind": "natural plant fibre",
+      "description": "Hemp is a bast fibre used alone or in blends; its surface and softness depend on processing and construction.",
+      "uses": "Shirts, trousers and relaxed tailored clothing.",
+      "climate": "Consider actual weight and openness for warm-weather wear.",
+      "care": "Check finishing, shrinkage and the actual care label."
+    },
+    {
+      "id": "polyamide",
+      "name": "Nylon / polyamide",
+      "kind": "manufactured synthetic fibre",
+      "description": "Polyamide fibres may appear in durable, stretch or blended cloth; the fibre name does not establish garment suitability.",
+      "uses": "Selected performance, lining and blended fabrics.",
+      "climate": "Evaluate breathability, weight and intended use individually.",
+      "care": "Follow heat and care restrictions for the actual material."
+    },
+    {
+      "id": "elastane",
+      "name": "Elastane / spandex blends",
+      "kind": "stretch component",
+      "description": "Elastane, also called spandex, is often a small stretch component of a blend rather than the whole fabric. Stretch percentage is not inferred.",
+      "uses": "Fitted trousers, shirts, dresses and stretch tailoring.",
+      "climate": "Stretch, recovery and fabric weight require sample assessment.",
+      "care": "Heat and cleaning can affect stretch recovery; follow the care label."
+    }
+  ],
+  "constructions": [
+    {
+      "id": "plain-weave",
+      "name": "Plain weave",
+      "kind": "weave",
+      "description": "Warp and weft interlace in a simple alternating structure. Plain weave can be solid-colour or patterned; it is not the same as “plain colour”.",
+      "uses": "Many shirt, lining and tailoring cloths."
+    },
+    {
+      "id": "poplin",
+      "name": "Poplin",
+      "kind": "cloth construction",
+      "description": "A closely woven plain-weave cloth often with a fine crosswise rib; its fibre composition can vary.",
+      "uses": "Shirts, blouses and lightweight garments."
+    },
+    {
+      "id": "oxford",
+      "name": "Oxford",
+      "kind": "cloth construction",
+      "description": "A basket-weave cloth family associated with shirts; weight, texture and fibre composition vary.",
+      "uses": "Shirts and selected casual garments."
+    },
+    {
+      "id": "twill",
+      "name": "Twill",
+      "kind": "weave",
+      "description": "Twill produces diagonal lines through its interlacing pattern; it can use many fibres and be solid or patterned.",
+      "uses": "Trousers, suits, jackets and workwear."
+    },
+    {
+      "id": "gabardine",
+      "name": "Gabardine",
+      "kind": "cloth construction",
+      "description": "A closely woven cloth with a pronounced steep twill face; the name does not establish fibre composition.",
+      "uses": "Structured trousers, suits and outerwear."
+    },
+    {
+      "id": "crepe",
+      "name": "Crepe",
+      "kind": "surface / cloth family",
+      "description": "Crepe describes a crinkled or pebbled surface achieved through yarn, weave or finishing methods. It is not a fibre.",
+      "uses": "Draping dresses, blouses, suits and separates."
+    },
+    {
+      "id": "satin",
+      "name": "Satin",
+      "kind": "weave",
+      "description": "Longer yarn floats produce a smoother, often lustrous face. Satin can be made from silk or manufactured fibres.",
+      "uses": "Occasionwear, dresses, linings and selected trim."
+    },
+    {
+      "id": "sateen",
+      "name": "Sateen",
+      "kind": "weave / cloth family",
+      "description": "A satin-related structure commonly used for cellulosic yarns, often with a smooth face; composition still requires verification.",
+      "uses": "Shirts, dresses and selected trousers or jackets."
+    },
+    {
+      "id": "flannel",
+      "name": "Flannel",
+      "kind": "surface / cloth family",
+      "description": "A soft cloth often raised or brushed; flannel may be wool, cotton or another fibre and is not one fixed weave.",
+      "uses": "Trousers, jackets, shirts and warmer garments."
+    },
+    {
+      "id": "velvet",
+      "name": "Velvet",
+      "kind": "pile construction",
+      "description": "Velvet has a cut pile surface; woven and knitted versions exist, and the fibre content varies.",
+      "uses": "Occasion jackets, dresses and decorative details."
+    },
+    {
+      "id": "denim",
+      "name": "Denim",
+      "kind": "cloth construction",
+      "description": "A warp-faced twill traditionally associated with cotton, now also made with other fibres or stretch blends.",
+      "uses": "Trousers, shirts, jackets and casual outfits."
+    },
+    {
+      "id": "bengaline",
+      "name": "Bengaline",
+      "kind": "ribbed cloth family",
+      "description": "A crosswise-ribbed cloth family made in varying fibres, including stretch versions; the trade name does not verify composition.",
+      "uses": "Fitted trousers, dresses and structured separates."
+    },
+    {
+      "id": "ponte",
+      "name": "Ponte / double knit",
+      "kind": "knitted construction",
+      "description": "A stable double-knit cloth family, distinct from a woven fabric; fibre blends and stretch vary.",
+      "uses": "Trousers, dresses and suitable structured garments."
+    },
+    {
+      "id": "seersucker",
+      "name": "Seersucker",
+      "kind": "puckered construction / finish",
+      "description": "Alternating puckered and smoother areas create texture; seersucker can be striped or solid-colour.",
+      "uses": "Warm-weather shirts, trousers and relaxed suits."
+    }
+  ],
+  "patterns": [
+    {
+      "id": "pinstripe",
+      "name": "Pinstripes",
+      "kind": "stripe",
+      "description": "Fine narrow stripes, often woven into suiting; stripe width, spacing and fibre vary.",
+      "uses": "Business suits, trousers and formal separates."
+    },
+    {
+      "id": "chalk-stripe",
+      "name": "Chalk stripes",
+      "kind": "stripe",
+      "description": "Broader, softer-looking stripes resembling a chalk line; they are a visual pattern, not a fibre specification.",
+      "uses": "Suits and statement tailoring."
+    },
+    {
+      "id": "windowpane",
+      "name": "Windowpane checks",
+      "kind": "check",
+      "description": "Widely spaced crossing lines form large open squares.",
+      "uses": "Suits, jackets and trousers."
+    },
+    {
+      "id": "glen-check",
+      "name": "Glen checks",
+      "kind": "check",
+      "description": "Small checks and contrasting patterned areas combine into a larger check design.",
+      "uses": "Suits, jackets and tailored separates."
+    },
+    {
+      "id": "prince-of-wales",
+      "name": "Prince of Wales checks",
+      "kind": "check",
+      "description": "A name commonly associated with Glen-check designs, sometimes with a coloured overcheck; terminology varies between suppliers.",
+      "uses": "Suits and jackets."
+    },
+    {
+      "id": "gingham",
+      "name": "Gingham",
+      "kind": "check",
+      "description": "Even checks formed by intersecting bands, commonly with a light and a contrasting colour; composition is not implied.",
+      "uses": "Shirts, dresses and casual outfits."
+    },
+    {
+      "id": "plaid-tartan",
+      "name": "Plaid and tartan",
+      "kind": "check / band pattern",
+      "description": "Crossing bands of different widths and colours produce a check arrangement. Specific tartans can carry cultural identities.",
+      "uses": "Jackets, trousers, skirts and coordinated outfits."
+    },
+    {
+      "id": "houndstooth",
+      "name": "Houndstooth",
+      "kind": "broken check",
+      "description": "A broken-check design with pointed shapes, often produced in a twill structure.",
+      "uses": "Suits, jackets and statement separates."
+    },
+    {
+      "id": "herringbone",
+      "name": "Herringbone",
+      "kind": "directional weave pattern",
+      "description": "Alternating twill directions create a zigzag effect; this can be subtle in a single colour or contrast strongly.",
+      "uses": "Suits, jackets, trousers and coats."
+    },
+    {
+      "id": "birdseye",
+      "name": "Birdseye",
+      "kind": "small geometric texture",
+      "description": "A small repeating dot or eye-like geometric effect; weaving and fibre choices vary.",
+      "uses": "Suits and tailored separates."
+    },
+    {
+      "id": "jacquard",
+      "name": "Patterned jacquard",
+      "kind": "pattern-producing method",
+      "description": "Jacquard refers to controlled pattern weaving, not a fibre or one design. It can create many figured surfaces.",
+      "uses": "Occasion garments, jackets and decorative tailoring."
+    },
+    {
+      "id": "brocade",
+      "name": "Brocade",
+      "kind": "figured decorative cloth",
+      "description": "An ornate figured cloth with a raised or contrasting design, often made using jacquard techniques.",
+      "uses": "Occasion jackets, dresses and statement outfits."
+    },
+    {
+      "id": "kitenge",
+      "name": "Kitenge and African wax prints",
+      "kind": "printed cloth family",
+      "description": "Names used for colourful printed cloth associated with African dress; the name does not verify fibre, wax process or origin.",
+      "uses": "Complete outfits, dresses, shirts and statement details."
+    },
+    {
+      "id": "floral",
+      "name": "Floral prints",
+      "kind": "printed / figured motif",
+      "description": "Flower and plant motifs may be printed or woven; repeat size and placement affect garment cutting.",
+      "uses": "Shirts, dresses and coordinated occasion outfits."
+    },
+    {
+      "id": "geometric",
+      "name": "Geometric prints",
+      "kind": "printed / figured motif",
+      "description": "Repeating shapes, lines or abstract structures; pattern placement and matching may affect the quotation.",
+      "uses": "Shirts, trousers, dresses and complete outfits."
+    },
+    {
+      "id": "damask",
+      "name": "Damask",
+      "kind": "figured weave",
+      "description": "A figured woven cloth often using contrast between weave surfaces; it does not identify a fibre.",
+      "uses": "Occasion garments and decorative pieces."
+    },
+    {
+      "id": "paisley",
+      "name": "Paisley",
+      "kind": "curved motif",
+      "description": "A repeated curved, droplet-like motif that can be printed or woven.",
+      "uses": "Shirts, linings and occasion details."
+    },
+    {
+      "id": "polka-dot",
+      "name": "Polka dots",
+      "kind": "repeating motif",
+      "description": "Repeated round dots in varying scales and spacing.",
+      "uses": "Shirts, dresses and coordinated outfits."
+    },
+    {
+      "id": "shadow-stripe",
+      "name": "Shadow stripes",
+      "kind": "tonal stripe",
+      "description": "Stripes formed by subtle colour or surface contrasts; the technique and composition vary.",
+      "uses": "Understated business and occasion tailoring."
+    },
+    {
+      "id": "textured-special",
+      "name": "Textured and embellished special fabrics",
+      "kind": "decorative category",
+      "description": "Raised textures, sequins, embroidery and other decorative treatments require individual construction and care assessment.",
+      "uses": "Occasion garments and individually assessed details."
+    }
+  ],
+  "illustrations": [
+    {
+      "id": "solid",
+      "src": "/assets/customer-guides/fabric-star-480.webp",
+      "alt": "Burgundy solid-colour textile texture, shown as an illustration",
+      "width": 480,
+      "height": 320,
+      "classification": "elegra",
+      "sha256": "7e38d214fe1112c836b918f1b153c9297ac677a9c3605dba85b0166790edf1e7",
+      "caption": "Illustrative textile appearance — not a verified supplier sample, composition or stock photograph.",
+      "rightsBasis": "Existing repository asset; owner repository-media authorization22Nov plus explicit PhaseOne illustration permission2Dec. Not an independent third-party licence audit.",
+      "replacementMechanism": "Replace this single source record with a reviewed inventory-registered illustration; never infer material identity from a picture."
+    },
+    {
+      "id": "pattern",
+      "src": "/assets/customer-guides/fabric-wool-480.webp",
+      "alt": "Grey herringbone textile texture, shown as an illustration",
+      "width": 480,
+      "height": 320,
+      "classification": "patterned-special",
+      "sha256": "28fed3c890c12790483a7bb4aca86aedf85f3f80a29143f7961a3285518fdabb",
+      "caption": "Illustrative textile appearance — not a verified supplier sample, composition or stock photograph.",
+      "rightsBasis": "Existing repository asset; owner repository-media authorization22Nov plus explicit PhaseOne illustration permission2Dec. Not an independent third-party licence audit.",
+      "replacementMechanism": "Replace this single source record with a reviewed inventory-registered illustration; never infer material identity from a picture."
+    }
+  ]
+}

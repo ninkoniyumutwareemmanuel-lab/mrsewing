@@ -1,0 +1,6 @@
+/* Initial browsing controls use the same rules as the retained complete journey. */
+.selected-design-bar{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:80;max-width:calc(100% - 24px);width:max-content;background:#181818;color:#f1d17a;border:1px solid #d4af37;border-radius:10px;padding:12px 18px;box-shadow:0 4px 20px #0006;display:flex;gap:16px;align-items:center;min-height:56px;text-decoration:none;font-weight:bold;line-height:1.4}.selected-design-bar[hidden]{display:none}.selected-design-bar>span:first-child{font-size:13px}.selected-design-bar>span:last-child{font-size:14px}.selected-design-bar:focus-visible{outline:3px solid #e2bc62;outline-offset:3px}.selected-design-bar:hover{background:#252018}
+.suit-design-item>button{width:100%;min-height:48px;margin-top:10px}.suit-design-item{min-width:0}.suit-design-item .suit-design-card{height:auto}.batch-primary-fabric{display:none!important}
+@media(max-width:430px){.selected-design-bar{padding:8px 12px;gap:10px}.selected-design-bar>span:first-child{font-size:11px}.selected-design-bar>span:last-child{font-size:12px}}
+html.has-selected-designs body{padding-bottom:110px}html.has-selected-designs{scroll-padding-bottom:110px}html.has-selected-designs :focus{scroll-margin-bottom:110px}
+.tailoring-resume-request{margin:16px 0;min-height:44px}

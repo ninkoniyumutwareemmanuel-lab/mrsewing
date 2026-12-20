@@ -1,7 +1,7 @@
 /* Website source boundary. It is deliberately independent of indexing/host rules.
  * The public release exporter also omits these paths for static hosts where
  * Pages Functions do not execute. Public Git history is not made private here. */
-const INTERNAL=new Set(['_data','_templates','_media','scripts','tests','docs','functions','.github','.git','.agents','.codex','.aws']);
+const INTERNAL=new Set(['_data','_templates','_media','scripts','tests','docs','functions','.github','.git','.agents','.codex','.aws','staff','artifacts','node_modules','.wrangler']);
 export async function onRequest(context){
  const url=new URL(context.request.url);
  let path=url.pathname;

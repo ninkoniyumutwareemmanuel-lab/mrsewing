@@ -41,6 +41,16 @@ def public_indexing(root=ROOT):
     return settings(root)['publicIndexing']
 
 
+def private_review_navigation(root=ROOT):
+    """Explicit authenticated rebuild opt-in; never changes production release."""
+    path = Path(root) / '_data/rebuild-preview.json'
+    if not path.is_file():
+        return False
+    value = json.loads(path.read_text())
+    return (value.get('enabled') is True and value.get('shopReviewEnabled') is True
+            and value.get('submissionsEnabled') is False and value.get('trackingEnabled') is False)
+
+
 def holding_page(route, root=ROOT):
     """Stable 200/noindex bookmark fallback, only in a prepared production export."""
     if settings(root)['productionAccess'] != 'temporary-holding':

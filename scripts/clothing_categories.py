@@ -27,3 +27,11 @@ def active(designs):
 def nav(designs, selected='all'):
     entries=active(designs)
     return '<a href="/collections/"'+(' aria-current="page"' if selected=='all' else '')+'>All Designs</a>'+''.join('<a href="'+escape(row['url'],quote=True)+'">'+escape(row['name'])+'</a>' for row in entries)
+
+
+def reference_enquiry_prompt():
+    """Owner-approved reference-design invitation, shared without a photo list."""
+    value=json.loads((ROOT/'_data/clothing-category-config.json').read_text())['referenceEnquiryPrompt']
+    if not isinstance(value,str) or not value.strip():
+        raise ValueError('Design enquiry prompt must be descriptive text')
+    return value

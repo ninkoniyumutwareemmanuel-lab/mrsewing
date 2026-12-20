@@ -2,7 +2,16 @@
 <html lang="en">
 <head>
   <script data-legacy-url>if (location.pathname === "/measurement-submission.html") location.replace("/measurement-submission/" + location.search + location.hash);</script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script data-mr-technical-health>/* Local operational counters only: no messages, URLs, form values, storage,
+ * network, advertising transport or third-party collection. */
+(()=>{'use strict';
+ if(window.MrTechnicalHealth)return;
+ const counts={script_error:0,resource_load_error:0,promise_rejection:0};
+ const record=code=>{counts[code]=Math.min(1000,counts[code]+1);};
+ window.addEventListener('error',event=>record(event.target&&event.target!==window?'resource_load_error':'script_error'),true);
+ window.addEventListener('unhandledrejection',()=>record('promise_rejection'));
+ window.MrTechnicalHealth=Object.freeze({snapshot:()=>Object.freeze({...counts}),externalCollection:false});
+})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Submit Suit Measurements | Mr Sewing Fashion, Kigali</title>
 
@@ -22,20 +31,20 @@
     <link rel="apple-touch-icon" href="MR LOGO.jpeg">
 
     <!-- Open Graph / Link Preview Tags -->
-    <meta property="og:site_name" content="Mr. Sewing">
-    <meta property="og:title" content="Submit Suit Measurements | Mr Sewing Fashion, Kigali">
-    <meta property="og:description" content="Send your suit size or measurements to Mr Sewing Fashion in Kigali, Rwanda. Add garment preferences and contact details so we can review your tailoring request.">
-    <meta property="og:image" content="https://mrsewingfashion.com/MR%20LOGO.jpeg">
-    <meta property="og:image:alt" content="Mr. Sewing logo - bespoke suits in Kigali, Rwanda">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://mrsewingfashion.com/measurement-submission/">
+
+
+
+
+
+
+
     <meta property="og:locale" content="en_US">
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Submit Suit Measurements | Mr Sewing Fashion, Kigali">
-    <meta name="twitter:description" content="Send your suit size or measurements to Mr Sewing Fashion in Kigali, Rwanda. Add garment preferences and contact details so we can review your tailoring request.">
-    <meta name="twitter:image" content="https://mrsewingfashion.com/MR%20LOGO.jpeg">
+
+
+
+
 
     <!-- Google Structured Data -->
     <script type="application/ld+json">
@@ -337,7 +346,7 @@
     .form-note a{color:#d4af37;text-underline-offset:3px}.footer-bottom-copy>p{color:#a0a0a0!important}</style>
   <script src="assets/navigation.js" defer></script>
   <script src="assets/forms.js" defer></script>
-<meta name="robots" content="noindex, follow"><script data-staging-indexing>if(location.hostname.endsWith(".pages.dev")){const m=document.querySelector('meta[name="robots"]');if(m)m.content="noindex, nofollow";}</script><script src="/assets/whatsapp-consent.js" defer></script><link rel="stylesheet" href="/assets/customer-tracking.css?v=20261127"><script src="/assets/meta-event-adapter.js?v=20261127" defer></script><script src="/assets/customer-tracking.js?v=20261127" defer></script><script src="/assets/enquiry-measurement.js?v=release-20261126" defer></script><link rel="stylesheet" href="/assets/customer-interactions.css"><script src="/assets/customer-interactions.js?v=tracking-20261127" defer></script><meta data-legacy-canonical-redirect http-equiv="refresh" content="0;url=/measurement-submission/"></head>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mr Sewing Fashion"><meta property="og:title" content="Submit Suit Measurements | Mr Sewing Fashion, Kigali"><meta property="og:description" content="Send your suit size or measurements to Mr Sewing Fashion in Kigali, Rwanda. Add garment preferences and contact details so we can review your tailoring request."><meta property="og:url" content="https://mrsewingfashion.com/measurement-submission/"><meta property="og:image" content="https://mrsewingfashion.com/MR%20LOGO.jpeg"><meta property="og:image:alt" content="Mr. Sewing logo - bespoke suits in Kigali, Rwanda"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Submit Suit Measurements | Mr Sewing Fashion, Kigali"><meta name="twitter:description" content="Send your suit size or measurements to Mr Sewing Fashion in Kigali, Rwanda. Add garment preferences and contact details so we can review your tailoring request."><meta name="twitter:image" content="https://mrsewingfashion.com/MR%20LOGO.jpeg"><meta name="twitter:image:alt" content="Mr. Sewing logo - bespoke suits in Kigali, Rwanda"><meta name="robots" content="noindex, follow"><script data-staging-indexing>if(location.hostname.endsWith(".pages.dev")){const m=document.querySelector('meta[name="robots"]');if(m)m.content="noindex, nofollow";}</script><script src="/assets/whatsapp-consent.js" defer></script><link rel="stylesheet" href="/assets/customer-tracking.css?v=20261127"><script src="/assets/meta-event-adapter.js?v=20261127" defer></script><script src="/assets/customer-tracking.js?v=20261127" defer></script><script src="/assets/enquiry-measurement.js?v=release-20261126" defer></script><link rel="stylesheet" href="/assets/customer-interactions.css"><script src="/assets/customer-interactions.js?v=tracking-20261127" defer></script><meta data-legacy-canonical-redirect http-equiv="refresh" content="0;url=/measurement-submission/"></head>
 <body id="top">
 
     <!-- Shared Header Component -->
@@ -500,7 +509,7 @@
                 <div class="terms-container">
                     <label class="terms-check">
                         <input type="checkbox" id="formTermsAgree" required>
-                        <span>I have read and agree to the <a href="/terms-and-conditions/" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</span>
+                        <span>I have read and agree to the <a href="/terms-and-conditions/current/" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</span>
                     </label>
                 </div>
 
@@ -529,7 +538,7 @@
             <p>You will continue to WhatsApp to chat with Mr. Sewing and place your order.</p>
             <label class="terms-check">
                 <input type="checkbox" id="termsAgree">
-                <span>I have read and agree to the <a href="/terms-and-conditions/" id="termsLink" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</span>
+                <span>I have read and agree to the <a href="/terms-and-conditions/current/" id="termsLink" target="_blank" rel="noopener">Terms &amp; Conditions</a>.</span>
             </label>
             <a href="/whatsapp/?text=Hey+Mr.+Sewing%2C+I+need+to+place+an+order." target="_blank" rel="noopener" class="whatsapp-btn" id="whatsappBtn" aria-disabled="true"><i class="fab fa-whatsapp"></i> Continue to WhatsApp</a>
             <div class="terms-hint" id="termsHint"></div>
@@ -607,5 +616,5 @@
         })();
     </script>
 
-</body>
+<script src="/assets/contextual-terms.js?v=20261202" defer></script></body>
 </html>

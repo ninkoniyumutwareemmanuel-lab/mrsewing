@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from prepare_release_candidate import INTERNAL, path_for, prepare, projection
+from prepare_release_candidate import INTERNAL, STAGING_ONLY_PREFIXES, path_for, prepare, projection
 
 
 class ReleaseCandidateTests(unittest.TestCase):
@@ -23,6 +23,7 @@ class ReleaseCandidateTests(unittest.TestCase):
             self.assertFalse(set(Path(name).parts) & INTERNAL, name)
             self.assertFalse(name.endswith('.pdf'), name)
             self.assertNotIn('assets/policy-documents/', name)
+            self.assertFalse(name.startswith(STAGING_ONLY_PREFIXES),name)
         for name in ('index.html', 'mensuits/index.html', 'womensuits/index.html',
                      'collections/index.html', 'guides/fabrics/index.html',
                      'services/custom-tailoring/index.html', 'sitemap.xml', 'robots.txt'):
@@ -36,13 +37,48 @@ class ReleaseCandidateTests(unittest.TestCase):
         headers = self.files['_headers'].decode()
         self.assertIn('https://mrsewing-staging.pages.dev/*', headers)
         self.assertNotIn('https://mrsewingfashion.com/*', headers)
+        if (ROOT / 'CNAME').is_file():
+            self.assertEqual(self.files['CNAME'], (ROOT / 'CNAME').read_bytes(), 'Preserve the existing static-host domain file')
 
-    def test_staging_projection_keeps_exact_review_reader(self):
+    def test_staging_pdf_roots_keep_separate_unchanged_effective_consent(self):
         files, _ = projection(mode='staging')
-        name = 'terms-and-conditions/index.html'
-        self.assertEqual(files[name], (ROOT / name).read_bytes())
+        compatibility = 'terms-and-conditions/index.html'
+        effective = 'terms-and-conditions/current/index.html'
+        review = 'terms-and-conditions/review/index.html'
+        self.assertEqual(files[compatibility], (ROOT / compatibility).read_bytes())
+        self.assertIn('termsPdfDialog', files[compatibility].decode())
+        self.assertIn('authorized for staging review, not the officially effective Terms',
+                      files[compatibility].decode())
+        self.assertEqual(files[effective], (ROOT / effective).read_bytes())
+        self.assertNotIn('termsPdfDialog', files[effective].decode())
+        self.assertEqual(files[review], (ROOT / review).read_bytes())
         self.assertIn('assets/policy-documents/terms-and-conditions/1.2.pdf', list(files))
-        self.assertIn('termsPdfDialog', files[name].decode())
+        self.assertIn('termsPdfDialog', files[review].decode())
+        self.assertNotIn(review,self.files)
+        terms=json.loads((ROOT / '_data/policy-documents.json').read_text())['documents']['terms-and-conditions']
+        self.assertIsNone(terms['currentVersion'])
+        self.assertEqual(terms['versions'], [])
+        received=terms['receivedVersions'][-1]
+        self.assertEqual(received['version'], '1.2')
+        self.assertEqual(received['approvalStatus'], 'approved-for-staging-review')
+        self.assertIsNone(received['effectiveDate'])
+
+    def test_review_route_exclusion_does_not_rely_on_noindex(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            (root/'index.html').write_text('<main>Public fixture</main>')
+            (root/'_data').mkdir()
+            (root/'_data/shop-release.json').write_bytes((ROOT/'_data/shop-release.json').read_bytes())
+            review=root/'terms-and-conditions/review'
+            review.mkdir(parents=True)
+            # Deliberately no robots tag: publication exclusion is structural.
+            (review/'index.html').write_text('<main>Unactivated private review</main>')
+            (review/'extra.html').write_text('<main>Another private review view</main>')
+            production,_=projection(root,mode='production')
+            staging,_=projection(root,mode='staging')
+            self.assertFalse(any(p.startswith(STAGING_ONLY_PREFIXES) for p in production))
+            self.assertIn('terms-and-conditions/review/index.html',staging)
+            self.assertIn('terms-and-conditions/review/extra.html',staging)
 
     def test_missing_asset_fails_closed_and_output_preserves_previous(self):
         with tempfile.TemporaryDirectory() as folder:

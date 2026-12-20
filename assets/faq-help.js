@@ -14,7 +14,7 @@
   function open() { return mobile.matches && button.getAttribute('aria-expanded') === 'true'; }
   function setBackground(blocked) {
     if (blocked) {
-      for (const node of document.querySelectorAll('main,body>footer,#site-footer,.selected-design-bar')) {
+      for (const node of document.querySelectorAll('main,body>footer,#site-footer,.selected-design-bar,.mr-service-tools[data-service-experience],.mr-service-contact-bar[data-service-contact-bar]')) {
         if (background.has(node)) continue;
         background.set(node, node.inert);
         node.inert = true;

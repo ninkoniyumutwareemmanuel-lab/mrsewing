@@ -233,5 +233,52 @@
     "scope": "Existing v1.1 domestic Standard/Express payments, individually approved Standard lower-advance exception, three-calendar-day full settlement, notified suspension, case-by-case cancellation/refund and verified receipt; existing service and international exceptions remain",
     "confirmedAgreements": "Existing customer agreements retain their accepted terms, subject to applicable mandatory law",
     "legalReview": "No completed legal review asserted"
+  },
+  "programmes": {
+    "scope": "qualifying suits only",
+    "customerDiscountCombination": "single highest eligible discount; no stacking",
+    "referralCommissionSeparate": true,
+    "humanReviewRequired": true,
+    "loyalty": {
+      "discountPercent": 3,
+      "minimumSeparatePurchases": 2,
+      "multipleSuitsInFirstOrderAreSeparatePurchases": false,
+      "purchaseHistoryVerifiedByTeam": true,
+      "approvalDate": "2026-11-06",
+      "approvalSource": "Owner Loyalty, Referral and E-commerce Shop task R13; C38/C43 reaffirmed",
+      "approvalStatus": "APPROVED WITH CONDITIONS"
+    },
+    "referral": {
+      "customerDiscountPercent": 2,
+      "commissionPerQualifyingSuitRwf": 6000,
+      "newCustomerOnly": true,
+      "firstQualifyingOrderOnly": true,
+      "nonCustomerReferrersEligible": true,
+      "attributionBeforeFirstDeposit": true,
+      "oneReferrerOnly": true,
+      "selfReferralsEligible": false,
+      "commissionRequiresCompletedOrder": true,
+      "commissionRequiresFullPayment": true,
+      "commissionRequiresHandover": true,
+      "repeatCommission": false,
+      "payoutDeadlineDays": null,
+      "approvalDate": "2026-11-06",
+      "approvalSource": "Owner Loyalty, Referral and E-commerce Shop task R13; C39/C40/C43 reaffirmed",
+      "approvalStatus": "APPROVED WITH CONDITIONS",
+      "attributionSourceStatus": "Owner-supplied R13 operating requirements; original operating reference unavailable",
+      "payoutStatus": "Deadline withheld pending original applicable terms verification"
+    },
+    "group": {
+      "discountPercent": 3,
+      "minimumCustomers": 2,
+      "qualifyingOrdersPlacedTogether": true,
+      "requestConditionsConfirmedByTeam": true,
+      "approvalDate": "2026-11-05",
+      "approvalSource": "Owner Master Website Development and Customer Information Implementation section23; C42",
+      "approvalStatus": "APPROVED WITH CONDITIONS",
+      "unresolved": "Exact group request procedure remains subject to team confirmation"
+    },
+    "sourceCoverage": "Preserved dated explicit owner-instruction records; original 1November2026 commercial policy and referral operating references unavailable",
+    "implementationScope": "Existing customer information only; no automatic discount, membership, participation, referral code, commission or payment engine"
   }
 }

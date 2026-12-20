@@ -38,7 +38,9 @@ from route_recovery import alias
 from customer_site import outputs
 files=outputs()
 assert files[R/'why-choose/index.html']==files[R/'why-choose.html']
-assert files[R/'showroom/index.html']==alias('/collections/','Showroom — Explore Clothing Designs',True)
+from site_shell import destination
+assert destination('showroom')['label']=='Outfits'
+assert files[R/'showroom/index.html']==alias('/collections/',destination('showroom')['label']+' — Explore Clothing Designs',True)
 assert 'u.searchParams.get("audience")' in files[R/'showroom/index.html']
 assert 'u.search+u.hash' in files[R/'showroom/index.html']
 assert '/happy-customers/ /our-work/ 301' in __import__('build_public_routes').outputs()[R/'_redirects']

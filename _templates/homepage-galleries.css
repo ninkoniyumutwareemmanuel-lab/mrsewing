@@ -17,3 +17,5 @@
 /* R64: tapping/focusing a moving gallery pauses/resumes it; button-free surface. */
 .moving-gallery{cursor:pointer}
 .moving-gallery:focus-visible{outline:3px solid #805d21;outline-offset:3px}
+
+.reference-enquiry-prompt .home-text-link{color:#654710;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}

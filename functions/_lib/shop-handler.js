@@ -27,6 +27,8 @@ export function validate(body, products) {
   if (!c || typeof c !== "object" || Array.isArray(c))
     throw Error("Customer details required.");
   if (c.botcheck) throw Error("Request could not be confirmed.");
+  if (typeof c["Email Address"] === "string" && /[\r\n]/.test(c["Email Address"]))
+    throw Error("Check Email Address.");
   const customer = {
     "Full Name": text(c, "Full Name", 160, true),
     "Phone / WhatsApp": text(c, "Phone / WhatsApp", 40, true),
@@ -42,7 +44,7 @@ export function validate(body, products) {
     throw Error("Check Phone / WhatsApp.");
   if (
     customer["Email Address"] &&
-    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customer["Email Address"])
+    !/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/.test(customer["Email Address"])
   )
     throw Error("Check Email Address.");
   if (body.kind === "referral") {

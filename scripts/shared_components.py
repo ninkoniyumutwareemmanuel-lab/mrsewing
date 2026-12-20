@@ -37,7 +37,24 @@ def menu_script():
 def component_css():
     return shared_css(site_css())+'\n'+(ROOT/'_templates/homepage-phase1.css').read_text()+'\n'+(SHARED/'navigation.css').read_text()+'\n.request-context-note{background:#151514;color:#ead099;border:1px solid #8d6d2c;padding:14px;font-size:14px;line-height:1.6;margin:20px auto;max-width:1100px}'
 
-def shared_css(source):
+# These are reusable shell and interaction components, including states that are
+# absent until navigation, support or quotation dialogs are opened. Selection is
+# by the source component family, never by initial DOM or coverage observations.
+_BROWSE_COMPONENTS = re.compile(r'^(?:\.line-icon\b|\.centered\b|\.section-action\b|\.home-info-bar\b|\.faq-search-link\b|\.mobile-quote\b|\.top-quote\b|\.services-dropdown\b|#home-navigation\b|\.home-nav-|\.support-footer|\.quotation-|\.quote-|\.honey-field\b|#(?:quote|support)Success\b|\.direct-note\b|\.modal-|\.terms-check\b|\.terms-hint\b|\.whatsapp-btn\b)')
+
+def browse_component_css():
+    """Reuse original common rules on the dedicated clothing browse templates.
+
+    Home keeps both complete original stylesheets. The browse renderers own
+    their p1/p2/service sections; retain shared forms, modals and every navigation
+    rule as well as the common visual primitives. Keep the original sheet order
+    so navigation and phase-one overrides have the same cascade as before.
+    """
+    return (shared_css((SHARED/'site.css').read_text(), _BROWSE_COMPONENTS)
+            +'\n'+(SHARED/'navigation.css').read_text()
+            +'\n'+shared_css((ROOT/'_templates/homepage-phase1.css').read_text(), _BROWSE_COMPONENTS))
+
+def shared_css(source, extra_selectors=None):
     """Select common design rules without shipping homepage gallery/hero styles.
 
 The approved stylesheet uses ordinary rules and nested @media only. Unknown
@@ -65,25 +82,26 @@ at-rules fail explicitly so a future design change cannot silently corrupt CSS.
         if depth:raise ValueError('Unbalanced approved CSS')
         body = source[start+1:end-1]
         if selector.startswith('@media'):
-            nested = shared_css(body)
+            nested = shared_css(body, extra_selectors)
             if nested.strip():output.append(selector + ' {\n' + nested + '\n}')
         elif selector.startswith('@'):
             raise ValueError('Unsupported design at-rule: ' + selector)
         else:
-            selectors = [s.strip() for s in selector.split(',') if common.match(s.strip())]
+            selectors = [s.strip() for s in selector.split(',') if common.match(s.strip()) or (extra_selectors and extra_selectors.match(s.strip()))]
             if selectors:output.append(', '.join(selectors) + ' {' + body + '}')
         pos = end
     return '\n'.join(output)
 
 
 def services_picker(label='Explore Our Services'):
-    """Use the preserved five service destinations in the About Us picker."""
+    """Use the same centrally managed service destinations as the header."""
     from html import escape
-    source=(ROOT/'_templates/services-picker-source.html').read_text()
+    from site_shell import render, configuration
+    source=render('header')
     match=re.search(r'<li class="services-dropdown"(?:\s[^>]*)?>\s*(<details(?:\s[^>]*)?>.*?</details>)\s*</li>',source,re.S)
     if not match:raise ValueError('The approved header Services component was not found')
     fragment=match[1]
-    if len(re.findall(r'<a\b',fragment))!=5:raise ValueError('Expected the five approved Services destinations')
+    if len(re.findall(r'<a\b',fragment))!=len(configuration()['serviceNavigation']):raise ValueError('Services picker disagrees with the central header')
     fragment=fragment.replace('<details>','<details class="about-services-picker" data-service-picker>',1)
     fragment=re.sub(r'<summary>.*?</summary>',lambda _: '<summary class="home-button home-button-gold" role="button" aria-expanded="false">'+escape(label)+' <span aria-hidden="true">⌄</span></summary>',fragment,count=1,flags=re.S)
     from customer_interface import navigation_labels

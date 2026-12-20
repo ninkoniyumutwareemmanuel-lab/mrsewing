@@ -15,6 +15,8 @@ def facts():
  from suit_pricing import starting_text,minimum,all_benefits,cleaning_benefits,gift_benefits
  data['services']['custom-tailoring']['approvedOrdinaryStartingSuitPricesRwf']={'menTwoPiece':minimum('men','twoPieceRwf'),'menThreePiece':minimum('men','threePieceRwf'),'womenTwoPiece':minimum('women','twoPieceRwf'),'womenThreePiece':minimum('women','threePieceRwf')}
  data['texts'].update({'policyMensStarting':starting_text('men'),'policyWomensStarting':starting_text('women'),'policyAllSuitBenefits':all_benefits(),'policyCleaningBenefits':cleaning_benefits(),'policyGiftBenefits':gift_benefits()})
+ from programme_policies import wording
+ data['texts'].update(wording(data))
  data['texts']['policySuitPrices']=' '.join(lines)+' These are complete garment starting prices, not fabric-only prices. Your selected fabric, design, inclusions and service requirements are reviewed before the final quotation is confirmed.'
  return data
 def sections(service):

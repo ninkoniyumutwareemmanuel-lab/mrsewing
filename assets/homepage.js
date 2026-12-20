@@ -1,3 +1,15 @@
+/* Only a random token/reference is retained while acceptance is uncertain.
+ * Contact fields and private body fingerprints stay in memory, never storage.
+ */
+window.MrEnquirySubmission||=function(storageKey){
+ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,reference=/^MSQ-\d{8}-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+ let pending=null,requestId='',requestKey='';
+ try{const value=JSON.parse(sessionStorage.getItem(storageKey)||'null');if(value&&typeof value.requestId==='string'&&uuid.test(value.requestId)&&(value.reference===undefined||typeof value.reference==='string'&&reference.test(value.reference)))pending={requestId:value.requestId,...(value.reference?{reference:value.reference}:{})};}catch{}
+ function write(){try{if(pending)sessionStorage.setItem(storageKey,JSON.stringify(pending));else sessionStorage.removeItem(storageKey);}catch{}}
+ function tokenized(value){const key=JSON.stringify(value);if(requestKey!==key){requestKey=key;requestId=id();}return{...value,requestId};}
+ function id(){if(crypto.randomUUID)return crypto.randomUUID();const bytes=crypto.getRandomValues(new Uint8Array(16));bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;const hex=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);}
+ return{get locked(){return !!pending;},body:tokenized,providerBody(value){const {requestId,...fields}=tokenized(value);return{...fields,'Request Token':requestId};},providerOutcome(response,value){if(response?.ok===true&&value?.success===true)return 'accepted';if(Number.isInteger(response?.status)&&response.status>=200&&response.status<500&&value?.success===false)return 'rejected';return 'uncertain';},mark(value){pending={requestId:requestId||pending?.requestId||id(),...(typeof value==='string'&&reference.test(value)?{reference:value}:{})};write();},clear(){pending=null;write();},accepted(value){return value?.success===true&&typeof value.reference==='string'&&reference.test(value.reference);},retryable(value){return value?.success===false&&value.retryAllowed===true&&value.operatorFollowUp===false&&['SUBMISSION_REJECTED','SUBMISSION_NOT_SENT'].includes(value.code);},notice(){return 'Acceptance could not be confirmed. Your request may have arrived. Contact Customer Support before another submission to avoid a duplicate enquiry.'+(pending?.reference?' Support reference: '+pending.reference:pending?.requestId?' Request token: '+pending.requestId:'');}};
+};
 /* Shared navigation: native links/disclosures plus a focus-safe mobile menu. */
 (function setupHomepageMenu() {
   const button = document.querySelector('.home-menu-toggle');
@@ -14,7 +26,7 @@
   function open() { return mobile.matches && button.getAttribute('aria-expanded') === 'true'; }
   function setBackground(blocked) {
     if (blocked) {
-      for (const node of document.querySelectorAll('main,body>footer,#site-footer,.selected-design-bar')) {
+      for (const node of document.querySelectorAll('main,body>footer,#site-footer,.selected-design-bar,.mr-service-tools[data-service-experience],.mr-service-contact-bar[data-service-contact-bar]')) {
         if (background.has(node)) continue;
         background.set(node, node.inert);
         node.inert = true;
@@ -106,14 +118,15 @@ if(location.hash==='#quotation')location.replace('/booking/');
 // Both enquiries reuse the existing approved provider, with independent pending and success state.
 function setupEnquiry(prefix,formId){
  const form=document.getElementById(formId);if(!form)return;
- const button=form.querySelector('[type=submit]'),phone=document.getElementById(prefix+'Phone'),message=document.getElementById(prefix+'Message'),status=document.getElementById(prefix+'Status'),success=document.getElementById(prefix+'Success');let pending=false;const label=button.innerHTML;
+ const button=form.querySelector('[type=submit]'),phone=document.getElementById(prefix+'Phone'),message=document.getElementById(prefix+'Message'),status=document.getElementById(prefix+'Status'),success=document.getElementById(prefix+'Success'),submission=window.MrEnquirySubmission('mrsewing:direct-enquiry-pending:'+location.pathname+':'+form.id);let pending=false,submitted=false;const label=button.innerHTML;
+ if(submission.locked){button.disabled=true;status.textContent=submission.notice();}
  function validate(){const name=form.elements['Full Name'];name.setCustomValidity(name.value.trim()?'':'Please enter your name.');const value=phone.value.trim(),digits=value.replace(/\D/g,'').length;phone.setCustomValidity(/^[0-9+\-\s().]+$/.test(value)&&digits>=7&&digits<=15?'':'Enter a valid phone number including your country code.');message.setCustomValidity(message.value.trim()?'':'Please tell us how we can help.');}
  form.elements['Full Name'].addEventListener('input',validate);phone.addEventListener('input',validate);message.addEventListener('input',validate);
- form.addEventListener('submit',async e=>{e.preventDefault();validate();if(pending||!form.reportValidity())return;if(form.elements.botcheck.value){status.textContent='We could not confirm your request. Please contact us directly.';return;}
- const data=Object.fromEntries(new FormData(form));delete data.botcheck;const email=data['Email Address'].trim();data['Email Address']=email||'Not provided';if(email)data.replyto=email;data['Terms Consent']='Agreed';data['Customer Message']=message.value.trim();pending=true;button.disabled=true;button.textContent='Sending…';form.setAttribute('aria-busy','true');status.textContent='Sending your request. Please wait.';const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
- try{const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:controller.signal});const result=await response.json();if(!response.ok||result.success!==true)throw new Error('Not confirmed');status.textContent='';form.hidden=true;success.hidden=false;success.focus();}
- catch(error){status.textContent=error.name==='AbortError'?'We could not confirm delivery before the connection timed out. Your request may have arrived. Please contact us on WhatsApp before trying again.':'We could not confirm your request. Your entries are preserved. Please try again or contact us directly on WhatsApp.';}
- finally{clearTimeout(timer);pending=false;button.disabled=false;button.innerHTML=label;form.removeAttribute('aria-busy');}
+ form.addEventListener('submit',async e=>{e.preventDefault();if(pending||submitted)return;if(submission.locked){button.disabled=true;status.textContent=submission.notice();return;}validate();if(!form.reportValidity())return;if(form.elements.botcheck.value){status.textContent='We could not confirm your request. Please contact us directly.';return;}
+ let data=Object.fromEntries(new FormData(form));delete data.botcheck;const email=data['Email Address'].trim();data['Email Address']=email||'Not provided';if(email)data.replyto=email;data['Terms Consent']='Agreed';data['Customer Message']=message.value.trim();data=submission.providerBody(data);submission.mark();pending=true;button.disabled=true;button.textContent='Sending…';form.setAttribute('aria-busy','true');status.textContent='Sending your request. Please wait.';const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
+ try{const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data),signal:controller.signal});const result=await response.json(),outcome=submission.providerOutcome(response,result);if(outcome!=='accepted')throw Object.assign(new Error('Not confirmed'),{retryAllowed:outcome==='rejected'});submission.clear();submitted=true;status.textContent='';form.hidden=true;success.hidden=false;success.focus();}
+ catch(error){if(error.retryAllowed===true)submission.clear();status.textContent=submission.locked?submission.notice():'The submission service rejected this request. Your entries are preserved; review them and try again.';}
+ finally{clearTimeout(timer);pending=false;button.disabled=submitted||submission.locked;button.innerHTML=label;form.removeAttribute('aria-busy');}
  });
 }
 setupEnquiry('support','supportForm');
@@ -124,6 +137,8 @@ setupEnquiry('support','supportForm');
  const videos=[...document.querySelectorAll('.tailoring-video-card video[data-tailoring-loop]')];
  if(!videos.length)return;
  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const connection=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ let automaticReady=false;
  const manualPause=new WeakSet(),visible=new WeakMap();
  function reflect(v){
    const playing=!v.paused;
@@ -133,7 +148,7 @@ setupEnquiry('support','supportForm');
  function stop(v){v.pause();reflect(v);}
  function play(v,manual=false){
    if(document.hidden||!visible.get(v))return;
-   if(!manual&&(reduce.matches||manualPause.has(v)))return;
+   if(!manual&&(!automaticReady||reduce.matches||connection?.saveData===true||manualPause.has(v)))return;
    v.muted=true;
    try{
      const task=v.play();
@@ -168,10 +183,25 @@ setupEnquiry('support','supportForm');
  if(observer)videos.forEach(v=>observer.observe(v));
  else videos.forEach(v=>{visible.set(v,true);play(v);});
  function reconcile(){videos.forEach(v=>{
-   if(document.hidden||reduce.matches)stop(v);else play(v);
+   if(document.hidden||reduce.matches||connection?.saveData===true)stop(v);else play(v);
  });}
+ // Posters remain usable immediately. Start background playback only after
+ // the critical portrait has decoded and had a paint opportunity, rather
+ // than competing with its download/render. Explicit tap/key play never waits.
+ function scheduleAutomatic(){
+   const portrait=document.querySelector('.hero-lcp');
+   const decoded=portrait?.decode?portrait.decode().catch(()=>{}):Promise.resolve();
+   decoded.then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     const ready=()=>{automaticReady=true;reconcile();};
+     if('requestIdleCallback' in window)window.requestIdleCallback(ready,{timeout:1800});
+     else setTimeout(ready,0);
+   })));
+ }
+ if(document.readyState==='complete')scheduleAutomatic();
+ else window.addEventListener('load',scheduleAutomatic,{once:true});
  document.addEventListener('visibilitychange',reconcile);
  reduce.addEventListener('change',reconcile);
+ connection?.addEventListener?.('change',reconcile);
  window.addEventListener('pagehide',()=>videos.forEach(stop));
 })();
 /* Three original text slides; four-second rotation with passive touch hold and transient focus/hover pause. */
@@ -222,4 +252,27 @@ reorder();root.dataset.enhanced='true';root.querySelector('.carousel-controls').
  document.addEventListener('keydown',e=>{
    if(e.key==='Escape')rows.forEach(row=>state(row,true));
  });
+})();
+/* One native swipeable gallery: source order stays newest first, no clones or
+   hydrated image replacement. Motion is optional and never blocks navigation. */
+(()=>{'use strict';
+ const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)');
+ for(const gallery of document.querySelectorAll('[data-phase-gallery]')){
+  if(gallery.dataset.phaseGalleryReady)continue;gallery.dataset.phaseGalleryReady='true';
+  const track=gallery.querySelector('[data-phase-gallery-track]'),pause=gallery.querySelector('[data-phase-gallery-pause]');if(!track||!pause)continue;
+  let paused=!!reduced?.matches,visible=false,direction=1,timer;
+  const state=()=>{pause.setAttribute('aria-pressed',String(paused));pause.textContent=paused?'Resume movement':'Pause movement';};
+  const stop=()=>{paused=true;state();};
+  const step=sign=>{stop();track.scrollBy({left:sign*Math.max(180,track.clientWidth*.7),behavior:reduced?.matches?'auto':'smooth'});};
+  pause.addEventListener('click',()=>{paused=!paused;state();});
+  gallery.querySelector('[data-phase-gallery-prev]')?.addEventListener('click',()=>step(-1));
+  gallery.querySelector('[data-phase-gallery-next]')?.addEventListener('click',()=>step(1));
+  track.addEventListener('pointerdown',stop,{passive:true});track.addEventListener('touchstart',stop,{passive:true});track.addEventListener('wheel',stop,{passive:true});track.addEventListener('focusin',stop);
+  track.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();step(event.key==='ArrowLeft'?-1:1);}else if(event.key==='Home'||event.key==='End'){event.preventDefault();stop();track.scrollLeft=event.key==='Home'?0:track.scrollWidth;}else if(event.key==='Escape')stop();});
+  reduced?.addEventListener?.('change',()=>{if(reduced.matches)stop();});
+  if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);},{rootMargin:'50px'});observer.observe(gallery);}else visible=true;
+  const start=()=>{if(timer)return;timer=setInterval(()=>{if(paused||!visible||document.hidden||reduced?.matches||track.contains(document.activeElement))return;const end=track.scrollWidth-track.clientWidth;if(end<=2)return;if(track.scrollLeft>=end-1)direction=-1;else if(track.scrollLeft<=0)direction=1;track.scrollLeft+=direction;},80);};
+  window.addEventListener('pagehide',()=>{clearInterval(timer);timer=null;});
+  window.addEventListener('pageshow',start);start();state();
+ }
 })();

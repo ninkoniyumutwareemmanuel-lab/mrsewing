@@ -93,9 +93,10 @@
         "MS-006",
         "MS-083",
         "MS-096",
-        "MS-143"
+        "MS-143",
+        "MS-174"
       ],
-      "coverDesignId": "MS-143",
+      "coverDesignId": "MS-174",
       "assetStatus": "owner-approved reference available"
     },
     {
@@ -106,9 +107,11 @@
       "description": "Explore overlapping-front tailoring with two button columns.",
       "route": "/womensuits/double-breasted/",
       "designIds": [
-        "MS-144"
+        "MS-144",
+        "MS-175",
+        "MS-176"
       ],
-      "coverDesignId": "MS-144",
+      "coverDesignId": "MS-175",
       "assetStatus": "owner-approved reference available"
     },
     {
@@ -282,6 +285,21 @@
       "label": "Cream Four-Pocket Kaunda Jacket",
       "classificationEvidence": "Original m-kaundasuits.html record and owner-confirmed Men’s Kaunda category,12 November2026; original photographs visually reviewed.",
       "publicationEvidence": "Owner R40 explicit eight-photograph approval,12 November2026; KAUNDA_PUBLICATION_APPROVAL_2026-11-12.json"
+    },
+    "MS-174": {
+      "label": "Elegant White Power Suit",
+      "classificationEvidence": "A single visible front fastening and overlapping fitted blazer with wide-leg trousers; direct image review 1 December 2026.",
+      "publicationEvidence": "Owner 1 December 2026 new women's suit references instruction authorizes these three exact uploads as reference-design publications and homepage features. Original upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00. Owner-represented website permission, not an independent creator/licence audit or completed Mr Sewing workmanship claim."
+    },
+    "MS-175": {
+      "label": "Classic Brown Executive Suit",
+      "classificationEvidence": "Two button columns on the double-breasted brown blazer, straight-leg trousers and coordinating tie; direct image review 1 December 2026.",
+      "publicationEvidence": "Owner 1 December 2026 new women's suit references instruction authorizes these three exact uploads as reference-design publications and homepage features. Original upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00. Owner-represented website permission, not an independent creator/licence audit or completed Mr Sewing workmanship claim."
+    },
+    "MS-176": {
+      "label": "Lavender Elegance Suit",
+      "classificationEvidence": "Two button columns on the lavender double-breasted blazer, a fitted waist and wide-leg trousers; direct image review 1 December 2026.",
+      "publicationEvidence": "Owner 1 December 2026 new women's suit references instruction authorizes these three exact uploads as reference-design publications and homepage features. Original upload d0117202f27ec5fa219b05ff5a32cae6fbc968c8 at 2026-12-01T16:21:42+02:00. Owner-represented website permission, not an independent creator/licence audit or completed Mr Sewing workmanship claim."
     }
   },
   "preparedAssignments": {

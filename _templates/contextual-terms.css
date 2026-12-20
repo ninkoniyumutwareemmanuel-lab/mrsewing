@@ -1,0 +1,16 @@
+/* Contextual compatibility shell. The PDF reader itself retains Main's CSS. */
+.mr-terms-context{box-sizing:border-box;position:fixed!important;inset:0!important;margin:0!important;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;padding:0!important;border:0!important;border-radius:0!important;background:#171819;color:#f6f3ee;overflow:hidden;z-index:2147483647!important}
+.mr-terms-context[open]{display:flex!important;flex-direction:column}
+.mr-terms-context::backdrop{background:#070707}
+.mr-terms-context-header{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;min-height:56px;padding:6px 12px;background:#222426;border-bottom:1px solid #47423a}
+.mr-terms-context-title{margin:0;color:#f6f3ee;font:500 clamp(14px,2.5vw,17px)/1.4 Arial,Helvetica,sans-serif;letter-spacing:0}
+.mr-terms-context-close{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:44px;min-height:44px;border:0;border-radius:4px;background:transparent;color:#f6f3ee;cursor:pointer;font:400 28px/1 Arial,Helvetica,sans-serif}
+.mr-terms-context-close:hover{background:#3a3b3d;color:#f0c75a}
+.mr-terms-context :focus-visible{outline:3px solid #edc55a;outline-offset:-3px}
+.mr-terms-context-body{position:relative;flex:1;min-height:0;overflow:hidden}
+.mr-terms-context-frame{display:block;width:100%;height:100%;border:0;background:#171819}
+.mr-terms-context-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:20px;text-align:center;background:#171819;color:#f6f3ee;font:400 16px/1.6 Arial,Helvetica,sans-serif}
+.mr-terms-context-loading[hidden]{display:none}
+.mr-terms-context-loading a{color:#edc55a;text-decoration:underline}
+.mr-terms-context[data-document-kind="review"]>.mr-terms-context-header{display:none}
+body.mr-terms-context-open{overflow:hidden!important}

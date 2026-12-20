@@ -40,9 +40,10 @@ assert.deepEqual(JSON.parse(JSON.stringify(tracks[2].slice(2))),[{intent_channel
 assert.deepEqual(JSON.parse(JSON.stringify(tracks[3].slice(2))),[{intent_channel:'telephone'},{eventID:'call-one'}]);
 assert.equal(tracks.filter(row=>row[3].eventID==='enquiry-one').length,1,'same success never counts quote and lead twice');
 assert(!/PRIVATE|private@example|private\.jpg|MS-031|"value"|currency|user_data|external_id|fbp|fbc/.test(JSON.stringify(tracks)),'no arbitrary matching/PII/form fields');
-const count=tracks.length;active.consent(false);active.emit('lead_form_success','withdrawn');assert.equal(active.queue().filter(row=>row[0]==='track').length,count);assert(active.queue().some(row=>row[0]==='consent'&&row[1]==='revoke'));
+active.consent(false);active.emit('lead_form_success','withdrawn');assert.equal(active.queue().filter(row=>['track','trackCustom'].includes(row[0])).length,0,'delayed SDK events are discarded on withdrawal');assert(active.queue().some(row=>row[0]==='consent'&&row[1]==='revoke'));assert(active.queue().some(row=>row[0]==='init'),'configuration remains queued');
 active.consent(true);active.emit('lead_form_success','after-regrant',{service:'garment-care'});assert.equal(active.scripts.length,1);assert.equal(active.queue().filter(row=>row[0]==='init').length,1);
-active.setSafe(false);active.emit('lead_form_success','unsafe-after-load');assert.equal(active.queue().filter(row=>row[0]==='track').length,count+1,'safe context is rechecked for every event');
+active.emit('page_view','page-one');active.emit('quote_request_success','enquiry-one');assert.equal(active.queue().filter(row=>row[0]==='track').length,1,'discarded PageView/Lead keep their event-ID dedupe after regrant');
+active.setSafe(false);active.emit('lead_form_success','unsafe-after-load');assert.equal(active.queue().filter(row=>row[0]==='track').length,1,'safe context is rechecked for every event');
 active.scripts[0].onerror();assert.equal(active.window.__mrMetaEventAdapter.scriptFailed,true);
 const unknown=scenario({existing:true});unknown.consent(true);unknown.emit('page_view');assert.equal(unknown.scripts.length,0);assert.equal(unknown.window.__mrMetaEventAdapter.blockedExistingPixel,true);
 const alias=scenario({existingAlias:true});alias.consent(true);assert.equal(alias.scripts.length,0);assert.equal(alias.window.__mrMetaEventAdapter.blockedExistingPixel,true);
@@ -52,5 +53,5 @@ console.log('PASS Meta adapter: fresh unified consent/safe-context/official top 
 const extended=scenario();extended.consent(true);extended.emit('page_view','baseline-one');extended.emit('directions_click','old-scope');assert.equal(extended.queue().filter(row=>row[0]==='trackCustom').length,0);
 extended.expand();extended.emit('directions_click','directions-one');extended.emit('directions_click','directions-one');extended.scroll();extended.scroll();
 const custom=extended.queue().filter(row=>row[0]==='trackCustom');assert.equal(custom.filter(row=>row[1]==='PublicPageView').length,1);assert.equal(custom.filter(row=>row[1]==='DirectionsClick').length,1);assert.equal(custom.filter(row=>row[1]==='ScrollDepth').length,4);
-extended.consent(false);extended.scroll();extended.emit('directions_click','revoked');assert.equal(extended.queue().filter(row=>row[0]==='trackCustom').length,custom.length);
+extended.consent(false);extended.scroll();extended.emit('directions_click','revoked');assert.equal(extended.queue().filter(row=>row[0]==='trackCustom').length,0,'delayed custom activity is also discarded');
 console.log('PASS expanded Meta activity: fresh consent gate, repeated event ID suppression, scroll milestone dedupe and withdrawal. No platform requests.');

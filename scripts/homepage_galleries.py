@@ -4,25 +4,23 @@ import math,re
 
 def collection_items(gender):
  from build_collections import load
- from suit_references import categories,references,model
+ from suit_references import categories,audience_designs,model
  designs=load()[0];labels=model()['references'];items=[];seen=set();eligible={}
  for category in categories():
-  if category['gender']!=gender or category.get('homepagePreview') is False:continue
-  for design in references(category,designs):
-   eligible.setdefault(design['id'],category['title'])
- # Maintain the one source-driven verified-date order across categories. Photos within a design remain grouped.
- for design in designs:
-  if design['id'] not in eligible:continue
-  for photo in design['images']:
+  if category['gender']!=gender:continue
+  for ident in category['designIds']:eligible.setdefault(ident,category['title'])
+ # Shared publication order precedes the full-family photo projection.
+ for design in audience_designs(gender,designs,homepage=True):
+  for photo_index,photo in enumerate(design['images']):
    if photo['src'] in seen:continue
-   seen.add(photo['src']);items.append({'id':design['id'],'photo':photo,'caption':labels.get(design['id'],{}).get('label') or design['name'],'category':eligible[design['id']],'kind':'design'})
+   seen.add(photo['src']);items.append({'id':design['id'],'photo':photo,'photoIndex':photo_index,'caption':labels.get(design['id'],{}).get('label') or design['name'],'category':eligible[design['id']],'kind':'design'})
  return items
 
 def project_items():
  from build_journey import projects
  from media_sorting import newest_first
  eligible=newest_first(projects())
- return [{'id':p['slug'],'photo':photo,'caption':p['title'],'category':'Completed Mr Sewing project','kind':'project'} for p in eligible for photo in p['images']]
+ return [{'id':p['slug'],'photo':photo,'photoIndex':photo_index,'caption':p['title'],'category':'Completed Mr Sewing project','kind':'project'} for p in eligible for photo_index,photo in enumerate(p['images'])]
 
 def gallery(items,name):
  from build_collections import picture
@@ -35,7 +33,7 @@ def gallery(items,name):
   for n,item in enumerate(tiles):
    duplicate=bool(group or n>=len(items));photo=item['photo'];html=picture(photo) if item['kind']=='design' else project_picture(photo,sizes='(max-width:600px) 174px,260px')
    html=re.sub(r'sizes="[^"]*"','sizes="(max-width:600px) 174px,260px"',html)
-   cards.append('<figure class="moving-gallery-card" data-photo-source="'+escape(photo['src'],quote=True)+'" data-reference="'+escape(item['id'],quote=True)+'"'+(' aria-hidden="true"' if duplicate else '')+'>'+html+'<figcaption>'+escape(item['caption'])+'</figcaption></figure>')
+   cards.append('<figure class="moving-gallery-card" data-photo-source="'+escape(photo['src'],quote=True)+'" data-reference="'+escape(item['id'],quote=True)+'" data-public-photo-index="'+str(item['photoIndex'])+'"'+(' aria-hidden="true"' if duplicate else '')+'>'+html+'<figcaption>'+escape(item['caption'])+'</figcaption></figure>')
   groups.append('<div class="moving-gallery-group"'+(' aria-hidden="true"' if group else '')+'>'+''.join(cards)+'</div>')
  return '<div class="moving-gallery" data-moving-gallery data-gallery-title="'+escape(name,quote=True)+'" role="region" tabindex="0" aria-keyshortcuts="Enter Space Escape" aria-label="'+escape(name,quote=True)+' photograph gallery"><button type="button" class="gallery-motion-control" data-gallery-motion-control aria-pressed="false">Pause moving photographs</button><div class="moving-gallery-track" style="--gallery-duration:'+str(len(tiles)*10)+'s">'+''.join(groups)+'</div></div>'
 
@@ -43,22 +41,41 @@ def suit_section():
  result='<section id="suit-collections" class="home-section suit-collections"><div class="home-shell"><div class="section-heading centered"><p class="home-eyebrow">Find your inspiration</p><h2>Explore Our <em>Suit Collections</em></h2><p>Discover men\'s and women\'s suit styles and find inspiration for your next outfit.</p></div>'
  for gender,title in [('men',"Men's Suits"),('women',"Women's Suits")]:
   text="Explore men's suits in Kigali, from single-breasted styles to three-piece tailoring and formalwear." if gender=='men' else "Find inspiration for women's suits in Kigali, including tailored trousers, skirt suits and three-piece styles."
-  result+='<section class="collection-preview" aria-labelledby="'+gender+'-gallery-heading"><h3 id="'+gender+'-gallery-heading">'+escape(title)+'</h3><p>'+text+'</p>'+gallery(collection_items(gender),title)+'<div class="section-action"><a class="home-button home-button-gold" href="/collections/?gender='+gender+'">View All '+escape(title)+'</a></div></section>'
+  enquiry=''
+  if gender=='women':
+   from clothing_categories import reference_enquiry_prompt
+   from service_landings import whatsapp_url
+   enquiry='<p class="reference-enquiry-prompt">'+escape(reference_enquiry_prompt())+' <a class="home-text-link" href="'+escape(whatsapp_url('suits'),quote=True)+'">Contact Us on WhatsApp</a></p>'
+  result+='<section class="collection-preview" aria-labelledby="'+gender+'-gallery-heading"><h3 id="'+gender+'-gallery-heading">'+escape(title)+'</h3><p>'+text+'</p>'+gallery(collection_items(gender),title)+enquiry+'<div class="section-action"><a class="home-button home-button-gold" href="/collections/?gender='+gender+'">View All '+escape(title)+'</a></div></section>'
  return result+'</div></section>'
 def moments_gallery():
  return gallery(project_items(),'Completed Mr Sewing tailoring projects')+'<div class="section-action"><a class="home-button home-button-gold" href="/our-work/">Explore Our Work</a></div>'
+
+def recent_work():
+ """A compact proof preview from the same eligible project families, not references."""
+ from build_journey import projects,project_picture
+ from media_sorting import newest_first
+ from homepage_content import content,heading
+ copy=content()['recentWork']
+ items=newest_first(projects())[:2]
+ if not items:return ''
+ cards=[]
+ for project in items:
+  photo=project_picture(project['images'][0],sizes='(min-width: 900px) 560px, 50vw')
+  cards.append('<a class="home-work-card" href="/our-work/'+escape(project['slug'],quote=True)+'/"><figure>'+photo+'<figcaption><span>'+escape(copy['title'])+'</span><strong>'+escape(project['title'])+'</strong></figcaption></figure></a>')
+ return '<section class="home-section home-work-preview" aria-labelledby="home-work-title"><div class="home-shell">'+heading(copy,'home-work-title')+'<div class="home-work-grid">'+''.join(cards)+'</div><div class="section-action"><a class="tailor-text-link" href="/our-work/">'+escape(copy['action'])+' →</a></div></div></section>'
 
 
 def shop_category_section():
  from shop_release_hold import settings
  if not settings()['publicNavigation']:return ''
- from public_enquiries import approved
+ from public_enquiries import approved,design_references
  from build_commerce import photo
- from shop_catalog import category_route
- products=approved();cards=[]
+ from shop_catalog import category_route,ordered
+ products=ordered(approved()+design_references());cards=[]
  for category in ["Men's Suits","Women's Suits"]:
   candidates=[p for p in products if p['category']==category]
   if not candidates:continue
-  p=candidates[-1]
+  p=candidates[0]
   cards.append('<a class="home-shop-category" href="'+category_route(category)+'">'+photo(p['images'][0])+'<h3>'+escape(category)+'</h3><span>Explore in the Shop →</span></a>')
  return '<section class="home-section home-shop-categories" aria-labelledby="home-shop-title"><div class="home-shell"><div class="section-heading centered"><p class="home-eyebrow">Mr Sewing Shop</p><h2 id="home-shop-title">Shop Suit Styles</h2><p>Explore photographs and enquire with our team. Availability and quotation require confirmation.</p></div><div class="home-shop-category-grid">'+''.join(cards)+'</div></div></section>'

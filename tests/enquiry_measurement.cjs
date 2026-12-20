@@ -35,7 +35,11 @@ const original=main.api;vm.runInNewContext(source,main.context);assert.equal(mai
 const config=JSON.parse(fs.readFileSync('_data/advertising-measurement.json'));
 assert.equal(config.externalEventsEnabled,true);assert.equal(config.googleAds.conversionId,'18587874562');assert.equal(config.gtm.containerId,'GTM-WHR49M4D');assert.equal(config.ga4.enabled,false);assert.equal(config.googleAds.enhancedConversions,false);
 const request=fs.readFileSync('_templates/customer-site.js','utf8');
-assert(request.indexOf('result.success!==true')<request.indexOf('MrEnquiryMeasurement?.providerAccepted'));
+const outcomeGate=request.indexOf("if(outcome!=='accepted')throw");
+const acceptedCallback=request.indexOf('MrEnquiryMeasurement?.providerAccepted');
+assert(outcomeGate>=0&&acceptedCallback>outcomeGate,'The explicit accepted outcome gate must precede the enquiry callback.');
+assert(request.includes("enquirySubmission.providerOutcome(r,result)"),'Direct-provider acceptance must use the tested acknowledgement classifier.');
 assert.equal((request.match(/MrEnquiryMeasurement\?\.providerAccepted/g)||[]).length,1);
-assert(request.includes('if(!window.MrRequestUploads?.configured)window.MrEnquiryMeasurement?.providerAccepted'),'disabled/private storage never masquerades as verified public provider acceptance');
+assert(request.includes('if(serviceQuotation||!window.MrRequestUploads?.configured)window.MrEnquiryMeasurement?.providerAccepted'),'only the public provider path emits verified public acceptance');
+assert(request.includes('if(window.MrRequestUploads?.configured&&!serviceQuotation){stored=await window.MrRequestUploads.submit(payload());}'),'adaptive service quotations always retain the validated public provider path');
 console.log('PASS first-party accepted-enquiry/secondary WhatsApp signals, in-memory deduplication, same-origin top-frame dispatch, allowlisted non-PII fields, no network/storage/vendor events, signal layer remains non-network; unified transport tested separately. Actual Ads receipt NOT TESTED.');

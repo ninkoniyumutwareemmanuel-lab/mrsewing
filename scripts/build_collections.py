@@ -28,6 +28,9 @@ def ordered_designs(designs):
 
 def load():
     content=json.loads((ROOT/'_data/collection-designs.json').read_text());registry=json.loads((ROOT/'_data/collection-id-registry.json').read_text())
+    from project_catalog import projects
+    approved_projects=projects()
+    evidence={i['src']:p for p in approved_projects for i in p['images'] if i.get('permissionEvidenceRef') and i.get('projectAssociationEvidenceRef')}
     ids=set(); slugs=set(); originals=set();published=[]
     assert content["schemaVersion"]==1
     optim=json.loads((ROOT/'_data/image-delivery.json').read_text());avif=json.loads((ROOT/'_data/homepage-media.json').read_text())
@@ -48,9 +51,13 @@ def load():
         if len(record['images'])>1:assert record.get('groupingEvidence'),'Multi-image grouping needs evidence'
         images=[]
         for image in record['images']:
+            if record['published'] and 'publicationPermission' in image:
+                permission=image['publicationPermission']
+                assert permission.get('approved') is True and permission.get('evidenceRef'),'Unverified individual photograph cannot be published'
             path=ROOT/image['src'].lstrip('/');assert path.resolve().is_relative_to(ROOT) and path.is_file() and image['alt'] and image['width']>0 and image['height']>0,(ident,path)
             assert re.fullmatch(r'(?:center|top|bottom|left|right|\d{1,3}% \d{1,3}%)',image['position'])
             if '%' in image['position']:assert all(0<=int(v.rstrip('%'))<=100 for v in image['position'].split())
+            if 'fit' in image:assert image['fit']=='contain', 'Only reviewed full-garment containment is supported'
             original=image['originalPath'];originals.add(original)
             variants=optim.get(original,{}).get('variants',[])
             fallback=[v for v in variants if v['src'].endswith('.webp') and v['width']<=960]
@@ -60,20 +67,18 @@ def load():
             avifs=[{'src':'/'+v['src'],'width':v['width']} for v in avif.get(original,{}).get('variants',[]) if v['width']<=960]
             for v in candidates+avifs:assert (ROOT/v['src'].lstrip('/')).is_file(),v
             images.append({**{k:image[k] for k in ['position','width','height']},'alt':({'r4.jpeg':'Person wearing a light jacket and matching trousers','r7.jpeg':'Person wearing a light jacket with navy trousers','h1.jpeg':'Person wearing an off-white suit','h2.jpeg':'Side view of a person in an off-white suit','h3.jpeg':'Person holding a diploma scroll'}.get(image['originalPath']) or ('Garment photograph shown for design inspiration' if image['alt'].lower().startswith('tailoring design') else re.sub(r'\s*[—·-]\s*MS-\d+\s*$','',image['alt']))),'src':quote(image['src'],safe='/'),'thumb':quote(candidates[0]['src'],safe='/'),'srcset':', '.join(quote(v['src'],safe='/')+' '+str(v['width'])+'w' for v in candidates),'avif':', '.join(quote(v['src'],safe='/')+' '+str(v['width'])+'w' for v in avifs)})
-            images[-1].update({key:image[key] for key in ['viewLabel','catalogueNo'] if key in image})
+            images[-1].update({key:image[key] for key in ['viewLabel','catalogueNo','fit'] if key in image})
         # Existing-public display is not publication permission (owner 5 Nov §28).
-        approved_projects=[p for p in json.loads((ROOT/'_data/customer-projects.json').read_text())['projects'] if p.get('published') and p.get('completedWorkEvidence') and p.get('publicationPermission',{}).get('approved') and p['publicationPermission'].get('evidenceRef')]
-        evidence={i['src']:p for p in approved_projects for i in p['images'] if i.get('permissionEvidenceRef') and i.get('projectAssociationEvidenceRef')}
         permitted=record['rightsStatus']=='approved' or all(i['src'] in evidence for i in record['images'])
         if record.get('family') and record['published']:
             permission=record.get('publicationPermission',{})
             assert record['rightsStatus']=='approved' and permission.get('approved') is True and permission.get('evidenceRef'), 'Family publication needs recorded permission'
             assert record.get('metadataReviewStatus')=='approved' and not record.get('publicationBlockers'), 'Family metadata/placement requires final review'
-            category_data=json.loads((ROOT/'_data/suit-reference-categories.json').read_text())
-            assert any(record['id'] in category['designIds'] for category in category_data['categories']), 'Prepared family must have deliberate published category placement'
+            from suit_references import categories as publication_categories
+            assert any(record['id'] in category['designIds'] for category in publication_categories()), 'Prepared family must have deliberate published category placement'
         if record['published'] and permitted:
             item={k:record[k] for k in ['id','slug','name','gender','styles','occasions','colors','garmentType','description','provenance']}|{'images':images}
-            item.update({key:record[key] for key in ['family','catalogueNumbers','metadataReviewStatus','publicationBlockers','proposedCategoryId'] if key in record})
+            item.update({key:record[key] for key in ['family','catalogueNumbers','metadataReviewStatus','publicationBlockers','proposedCategoryId','categoryId'] if key in record})
             project=evidence.get(record['images'][0]['src'])
             if project:item.update(name=project['title'],description=project['context'],provenance='made_by_mr_sewing')
             # These two category assignments were explicitly owner-approved in the homepage brief.
@@ -104,7 +109,8 @@ def load():
 
 def picture(image,eager=False):
     attrs=f'width="{image["width"]}" height="{image["height"]}" alt="{escape(image["alt"],quote=True)}" decoding="async" loading="'+('eager" fetchpriority="high"' if eager else 'lazy"')
-    src=f'<img src="{image["thumb"]}" srcset="{image["srcset"]}" sizes="{SIZES if not eager else "(min-width: 768px) 680px, 100vw"}" {attrs} style="object-position:{image["position"]}">'
+    fit=';object-fit:contain;background:#000' if image.get('fit')=='contain' else ''
+    src=f'<img src="{image["thumb"]}" srcset="{image["srcset"]}" sizes="{SIZES if not eager else "(min-width: 768px) 680px, 100vw"}" {attrs} style="object-position:{image["position"]}{fit}">'
     return ('<picture><source type="image/avif" srcset="'+image['avif']+'" sizes="'+(SIZES if not eager else '(min-width: 768px) 680px, 100vw')+'">'+src+'</picture>') if image['avif'] else src
 
 def design_name(d):
@@ -139,10 +145,11 @@ def design_route(d):
 def design_description(d):
     return d['description'] or 'A starting point for your personal tailoring consultation. Share the photograph with us to discuss your preferences and what is possible.'
 
-def card(design,eager=False):
+def card(design,eager=False,priority=False):
     photo=picture(design["images"][0])
     if eager:photo=photo.replace('loading="lazy"','loading="eager"')
-    return f'<article class="show-card" data-id="{design["id"]}"><a class="design-preview view-details-btn" href="{design_route(design)}">{photo}<span class="show-card-copy">{escape(design_name(design))}</span><span class="show-workmanship">{workmanship_label(design)}</span></a></article>'
+    if priority:photo=photo.replace('loading="eager"','loading="eager" fetchpriority="high"',1)
+    return f'<article class="show-card" data-id="{design["id"]}"><a class="design-preview view-details-btn" data-quotation-view="{design["id"]}" href="{design_route(design)}">{photo}<span class="show-card-copy">{escape(design_name(design))}</span><span class="show-workmanship">{workmanship_label(design)}</span></a><p class="show-quotation-status">Made to order · quotation required</p><button type="button" class="home-button" data-quotation-design="{design["id"]}">Request This Design</button></article>'
 
 def chrome(route):
     header=delivery(re.sub(r'<img\b[^>]*>',reserve_image_space,shared.header(route)),'header')
@@ -162,6 +169,27 @@ def public_data(d):
 def json_script(data):
     return json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 
+def gallery_preloads(designs):
+    """Discover one matching first photograph before the large gallery body.
+
+    Hints derive from the same ordered registry, including filtered gender
+    entry points. Advanced/search/legacy-design contexts retain normal image
+    discovery instead of preloading a potentially unrelated photograph.
+    """
+    hints={}
+    prepared=[public_data(d) for d in designs]
+    for gender in ('all','men','women'):
+        first=next((d for d in prepared if gender=='all' or d['gender']==gender),None)
+        if first is None:continue
+        image=first['images'][0]
+        hints[gender]={'imagesrcset':image['avif'] or image['srcset'],'imagesizes':SIZES,
+                       **({'type':'image/avif'} if image['avif'] else {})}
+    return ('<script data-gallery-priority>(()=>{const p=new URL(location.href).searchParams;'
+            'if(["q","style","occasion","garment","design"].some(k=>p.get(k))||/^#design-/.test(location.hash))return;'
+            'const hints='+json_script(hints)+';const key=p.get("gender");const hint=Object.hasOwn(hints,key)?hints[key]:hints.all;if(!hint)return;'
+            'const link=document.createElement("link");link.rel="preload";link.as="image";link.setAttribute("fetchpriority","high");'
+            'for(const[k,v]of Object.entries(hint))link.setAttribute(k,v);document.head.append(link);})();</script>')
+
 def render(name,gender,title,designs):
     if gender in ['men','women']:
         from suit_references import landing
@@ -172,9 +200,12 @@ def render(name,gender,title,designs):
     options=lambda key:''.join('<option value="'+escape(v,quote=True)+'">'+escape(v.replace('-',' ').title())+'</option>' for v in sorted({v for d in selected for v in d[key]} | ({'graduation','wedding','civil-wedding'} if key=='occasions' else set())))
     from clothing_categories import nav as clothing_nav
     nav=clothing_nav(designs)
-    values={'header':header,'footer':footer,'title':escape('Showroom' if gender=='all' else title),'page_title':escape(seo['title'],quote=True),'description':escape(seo['description'],quote=True),'route':route,'legacy_redirect':legacy_script(name),'styles':shared.component_css()+'\n'+ICON_CSS+'\n'+(ROOT/'_templates/collections.css').read_text(),'cards':''.join(card(d,i<4) for i,d in enumerate(selected[:12])),'styles_options':options('styles'),'occasions_options':options('occasions'),'data':json_script({'designs':[public_data(d) for d in selected],'defaultGender':gender}),'fallback':''.join('<li><a href="'+design_route(d)+'">'+escape(design_name(d))+'</a></li>' for d in selected),'count':str(len(selected)),'collection_nav':nav}
+    # Every eligible design is a crawlable photograph/name card before JS runs.
+    # The enhanced browser applies its existing filters and 12-card pagination.
+    values={'header':header,'footer':footer,'title':escape(__import__('site_shell').destination('showroom')['label'] if gender=='all' else title),'page_title':escape(seo['title'],quote=True),'description':escape(seo['description'],quote=True),'route':route,'legacy_redirect':legacy_script(name),'styles':shared.component_css()+'\n'+ICON_CSS+'\n'+(ROOT/'_templates/collections.css').read_text(),'cards':''.join(card(d,i<4,i==0) for i,d in enumerate(selected)),'styles_options':options('styles'),'occasions_options':options('occasions'),'data':json_script({'designs':[public_data(d) for d in selected],'defaultGender':gender}),'fallback':''.join('<li><a href="'+design_route(d)+'">'+escape(design_name(d))+'</a></li>' for d in selected),'count':str(len(selected)),'collection_nav':nav}
     schema={'@context':'https://schema.org','@type':'CollectionPage','@id':'https://mrsewingfashion.com'+route+'#webpage','url':'https://mrsewingfashion.com'+route,'name':seo['title'],'description':seo['description'],'about':{'@id':'https://mrsewingfashion.com/#organization'},'mainEntity':{'@type':'ItemList','numberOfItems':len(selected),'itemListElement':[{'@type':'ListItem','position':i+1,'name':design_name(d),'url':'https://mrsewingfashion.com'+design_route(d)} for i,d in enumerate(selected)]}}
     values['schema']=json_script(schema)
+    values['gallery_preloads']=gallery_preloads(selected)
     html=fill('collections.html',values)
     if gender!='all':
         html=re.sub(r'<nav class="show-collection-links".*?</nav>', '<p class="gallery-special"><a href="/services/custom-tailoring/special-order/?category='+gender+'&amp;order=special">Special Order — Send Your Own Design</a></p>',html,flags=re.S)
@@ -215,6 +246,13 @@ def recommendations(d,designs):
     return similar,more
 
 def render_design(d,designs):
+    # Keep historical photo-specific URLs while presenting every already
+    # permission-checked angle on the canonical project's existing detail page.
+    from portfolio_requests import model as portfolio_model
+    from universal_quotation import published_design_media
+    media,aliases,_=published_design_media(designs,portfolio_model())
+    if d['id'] not in aliases:
+        d={**d,'images':[{'thumb':photo['src'],'srcset':photo['src']+' '+str(photo['width'])+'w','avif':'','position':'center',**photo} for photo in media[d['id']]]}
     from suit_references import assignment,model as suit_model
     assigned=assignment(d['id'])
     if assigned:
@@ -226,7 +264,15 @@ def render_design(d,designs):
     image=d['images'][0]
     # No unsupported Product/offers/ownership claims.
     schema={'@context':'https://schema.org','@type':'WebPage','name':name+' | Mr Sewing','url':url,'description':design_description(d),'primaryImageOfPage':{'@type':'ImageObject','contentUrl':'https://mrsewingfashion.com'+image['src']}}
-    values={'header':header,'footer':footer,'route':route,'name':escape(name),'meta_title':escape(name+' — Design | Mr Sewing Fashion',quote=True),'meta_description':escape('Explore '+name.lower()+' with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences.',quote=True),'description':escape(design_description(d),quote=True),'workmanship':workmanship_label(d),'styles':shared.component_css()+'\n'+ICON_CSS+'\n'+(ROOT/'_templates/collections.css').read_text(),'photo':picture(image,True),'image':image['src'],'image_alt':escape(image['alt'],quote=True),'whatsapp':'/services/custom-tailoring/fabric/?'+urlencode({'service':'custom-tailoring','order':'standard','design':d['id'],'experience':'standard'}),'schema':json_script(schema),'data':json_script({'design':public_data(d)}),'similar':''.join(card(other) for other in similar) or '<p class="related-empty">'+('There are no other approved designs in this category yet.' if assigned else 'Explore the suit categories for more design inspiration.')+'</p>','more':''.join(card(other) for other in more) or '<p class="related-empty">Explore the suit categories for more design inspiration.</p>','thumbnails':''.join('<button type="button" data-photo="'+str(i)+'" aria-label="View photograph '+str(i+1)+'">'+picture(photo)+'</button>' for i,photo in enumerate(d['images'])) if len(d['images'])>1 else ''}
+    from selected_designs import image_url
+    selection={'service':'custom-tailoring','order':'standard','design':d['id'],'photo':image_url(image['src']),'experience':'standard'}
+    if assigned:selection.update(category=assigned['gender'],suitCategory=assigned['id'])
+    def identified_picture(photo,index,eager=False):
+        return picture(photo,eager).replace('<img ','<img data-public-design-id="'+escape(d['id'],quote=True)+'" data-public-photo-index="'+str(index)+'" ',1)
+    thumbnails=''.join('<button type="button" data-photo="'+str(i)+'" aria-label="View photograph '+str(i+1)+'">'+identified_picture(photo,i)+'</button>' for i,photo in enumerate(d['images'])) if len(d['images'])>1 else ''
+    if len(d['images'])>1:
+        thumbnails+='<noscript><nav aria-label="Full garment photographs">'+''.join('<a class="home-text-link" href="'+escape(photo['src'],quote=True)+'">View photograph '+str(i+1)+'</a>' for i,photo in enumerate(d['images']))+'</nav></noscript>'
+    values={'header':header,'footer':footer,'route':route,'name':escape(name),'meta_title':escape(name+' — Design | Mr Sewing Fashion',quote=True),'meta_description':escape('Explore '+name.lower()+' with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences.',quote=True),'description':escape(design_description(d),quote=True),'workmanship':workmanship_label(d),'styles':shared.component_css()+'\n'+ICON_CSS+'\n'+(ROOT/'_templates/collections.css').read_text(),'photo':identified_picture(image,0,True),'image':image['src'],'image_alt':escape(image['alt'],quote=True),'whatsapp':escape('/services/custom-tailoring/fabric/?'+urlencode(selection),quote=True),'schema':json_script(schema),'data':json_script({'design':public_data(d)}),'similar':''.join(card(other) for other in similar) or '<p class="related-empty">'+('There are no other approved designs in this category yet.' if assigned else 'Explore the suit categories for more design inspiration.')+'</p>','more':''.join(card(other) for other in more) or '<p class="related-empty">Explore the suit categories for more design inspiration.</p>','thumbnails':thumbnails}
     html=fill('collection-design.html',values)
     from suit_references import assignment,category_label
     c=assignment(d['id'])
@@ -234,7 +280,7 @@ def render_design(d,designs):
         html=html.replace('</head>','<link rel="stylesheet" href="/assets/suit-references.css"></head>')
         html=html.replace('href="/services/custom-tailoring/">← Custom Tailoring &amp; Suits','href="'+c['route']+'">← Back')
         from customer_navigation import breadcrumb
-        crumbs=[('Custom Tailoring & Suits','/services/custom-tailoring/'),("Men's Suits" if c['gender']=='men' else "Women's Suits",'/mensuits/' if c['gender']=='men' else '/womensuits/'),(c['title'],c['route']),(name,None)]
+        crumbs=[('Suits','/suits/'),("Men's Suits" if c['gender']=='men' else "Women's Suits",'/mensuits/' if c['gender']=='men' else '/womensuits/'),(c['title'],c['route']),(name,None)]
         trail=breadcrumb(crumbs)
         trail=trail.replace('href="'+c['route']+'"','class="design-back" href="'+c['route']+'"')
         html=re.sub(r'<a class="design-back"[^>]*>.*?</a>',lambda _:trail,html,count=1)

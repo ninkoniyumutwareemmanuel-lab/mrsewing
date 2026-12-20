@@ -6950,6 +6950,1571 @@
       "legacyReferences": [
         "scripts/render_terms_page_images.py"
       ]
+    },
+    {
+      "originalImagePath": "The Elegant White Power Suit.webp",
+      "sourceOriginal": "The Elegant White Power Suit.webp",
+      "designId": "MS-174",
+      "galleryLocation": "/collections/designs/elegant-white-power-suit/",
+      "groupedWithOtherPhotographs": false,
+      "provenance": "design_inspiration",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "/womensuits/single-breasted/",
+        "/collections/"
+      ]
+    },
+    {
+      "originalImagePath": "The Classic Brown Executive Suit.webp",
+      "sourceOriginal": "The Classic Brown Executive Suit.webp",
+      "designId": "MS-175",
+      "galleryLocation": "/collections/designs/classic-brown-executive-suit/",
+      "groupedWithOtherPhotographs": false,
+      "provenance": "design_inspiration",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "/womensuits/double-breasted/",
+        "/collections/"
+      ]
+    },
+    {
+      "originalImagePath": "Lavender Elegance Suit.webp",
+      "sourceOriginal": "Lavender Elegance Suit.webp",
+      "designId": "MS-176",
+      "galleryLocation": "/collections/designs/lavender-elegance-suit/",
+      "groupedWithOtherPhotographs": false,
+      "provenance": "design_inspiration",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "/womensuits/double-breasted/",
+        "/collections/"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-custom-tailoring-320.2d47eb45db.webp",
+      "sourceOriginal": "hero-custom-tailoring.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-custom-tailoring-480.52174880b8.webp",
+      "sourceOriginal": "hero-custom-tailoring.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-custom-tailoring-768.897ee8936f.webp",
+      "sourceOriginal": "hero-custom-tailoring.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-custom-tailoring-1024.92f9312d76.webp",
+      "sourceOriginal": "hero-custom-tailoring.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-alterations-320.bac107e26a.webp",
+      "sourceOriginal": "hero-alterations.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-alterations-480.6e69399c3a.webp",
+      "sourceOriginal": "hero-alterations.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-alterations-768.a1f0e5ec67.webp",
+      "sourceOriginal": "hero-alterations.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-garment-care-320.8c8e60a8f1.webp",
+      "sourceOriginal": "hero-garment-care.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-garment-care-480.1d307d1d74.webp",
+      "sourceOriginal": "hero-garment-care.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/hero-garment-care-768.47ac98979d.webp",
+      "sourceOriginal": "hero-garment-care.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/classic-white-fitted-formal-dress-shirt-320.3eacdc7ff1.webp",
+      "sourceOriginal": "classic-white-fitted-formal-dress-shirt.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/classic-white-fitted-formal-dress-shirt-480.919480749c.webp",
+      "sourceOriginal": "classic-white-fitted-formal-dress-shirt.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/classic-white-fitted-formal-dress-shirt-768.c6f8519a6c.webp",
+      "sourceOriginal": "classic-white-fitted-formal-dress-shirt.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/classic-white-fitted-formal-dress-shirt-1024.2848b879a9.webp",
+      "sourceOriginal": "classic-white-fitted-formal-dress-shirt.webp",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "not_a_design_record",
+      "rightsStatus": "not_assessed_non_garment",
+      "missing": false,
+      "excludedReason": "Supporting responsive copy of an existing approved illustration; no garment/merchandise publication.",
+      "legacyReferences": [
+        "_data/image-delivery.json",
+        "scripts/phase_one_image_delivery.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-trousers-classic.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-trousers-pleated.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-trousers-slim-fit.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-trousers-wide-leg.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-trousers-linen.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-trousers-tuxedo.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-trousers-casual.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-trousers-classic.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-trousers-pleated.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-trousers-slim-fit.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-trousers-wide-leg.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-trousers-linen.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-trousers-casual.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-shirts-formal.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-shirts-business.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/mens-shirts-casual.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-shirts-blouses-formal.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-shirts-blouses-business.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/womens-shirts-blouses-casual.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/complete-outfits-coordinated-outfits.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/complete-outfits-wedding-outfits.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/complete-outfits-umurenge-outfits.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/jackets-separates-blazers.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/jackets-separates-jackets.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/jackets-separates-bomber-jackets.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/uniforms-group-orders-companies.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/uniforms-group-orders-choirs.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/uniforms-group-orders-churches.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/review-fixtures/uniforms-group-orders-wedding-groups.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_review_illustration",
+      "rightsStatus": "original_authorized_staging_illustration",
+      "missing": false,
+      "reviewOnly": true,
+      "excludedReason": "Original illustration for protected visual review only; not a photograph, commercial design, stock or confirmed capability.",
+      "legacyReferences": [
+        "scripts/catalogue_review_fixtures.py"
+      ]
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/alterations-shortening.svg",
+      "sourceOriginal": "assets/service-illustrations/alterations-shortening.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/alterations-resizing.svg",
+      "sourceOriginal": "assets/service-illustrations/alterations-resizing.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/alterations-restyling.svg",
+      "sourceOriginal": "assets/service-illustrations/alterations-restyling.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/alterations-seams.svg",
+      "sourceOriginal": "assets/service-illustrations/alterations-seams.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/alterations-repairs.svg",
+      "sourceOriginal": "assets/service-illustrations/alterations-repairs.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/alterations-zip.svg",
+      "sourceOriginal": "assets/service-illustrations/alterations-zip.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/garment-care-washing.svg",
+      "sourceOriginal": "assets/service-illustrations/garment-care-washing.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/garment-care-dry-cleaning.svg",
+      "sourceOriginal": "assets/service-illustrations/garment-care-dry-cleaning.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/garment-care-pressing.svg",
+      "sourceOriginal": "assets/service-illustrations/garment-care-pressing.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/garment-care-stain.svg",
+      "sourceOriginal": "assets/service-illustrations/garment-care-stain.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/garment-care-special-fabric.svg",
+      "sourceOriginal": "assets/service-illustrations/garment-care-special-fabric.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/service-illustrations/garment-care-combined.svg",
+      "sourceOriginal": "assets/service-illustrations/garment-care-combined.svg",
+      "designId": null,
+      "galleryLocation": null,
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original_staging_service_illustration",
+      "rightsStatus": "owner_authorized_original_staging_illustration",
+      "missing": false,
+      "excludedReason": "Explanatory service illustration only; not a garment design, completed customer work or merchandise. Owner4December2026 illustration authorization.",
+      "legacyReferences": []
+    },
+    {
+      "originalImagePath": "assets/homepage/r7-768.43fb9e3e2a.avif",
+      "sourceOriginal": "r7.jpeg",
+      "designId": "MS-117",
+      "galleryLocation": "/collections/?design=MS-117",
+      "groupedWithOtherPhotographs": false,
+      "provenance": "unverified",
+      "rightsStatus": "review_required",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "suits.html",
+        "index.html",
+        "happy-customers.html",
+        "reviews.html",
+        "_data/homepage-media.json",
+        "_data/image-delivery.json",
+        "_templates/homepage-sections.html"
+      ]
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-01-portrait.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-01-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "completed_work_original",
+      "sha256": "504195c63e424f0010be2d67be8765d77b19f3e8fafe7ae03a9ec5ab0b778257",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-01-portrait-320.c9c10322b5.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-01-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "c9c10322b50135b1bb8e031120f9e82be6f632479d9da1cd333b3c4e8cc5cee0",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-01-portrait-480.fe3ddf9066.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-01-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "fe3ddf90662a3185103a21746536ce7a8f50121cda272a83d54c2afb9a8bdf87",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-01-portrait-768.ea857d3005.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-01-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "ea857d300581622e593a776bf6c8e4d62655cd38b42947f52440e3dabf35e68f",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-02-duo.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-02-duo.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "completed_work_original",
+      "sha256": "bc92a7b3c4aed9ba92cc1c0b299d82217bcbbd577f5956732d1e903beabc9e8f",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-02-duo-320.79d58159d7.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-02-duo.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "79d58159d7aa6d2d53e22dd8a99ef804b1d56ad27cb8194a276be12aa471590b",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-02-duo-480.44264c2c2d.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-02-duo.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "44264c2c2da5366efc7156e79c6ccfbe0e4aeb95e94972e0e11f21c6a81b33b8",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-02-duo-768.987c28dd34.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-02-duo.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "987c28dd3404b79253180bd889e28c9e6450ccacc39bbfc0197605e4f13ba282",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-02-duo-960.f8417d31ed.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-02-duo.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "f8417d31ed92957395f6f83b3bce320067f4c02c2f65e4b487f3259e6588b8d1",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-03-full-suit.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-03-full-suit.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "completed_work_original",
+      "sha256": "3d2e30215a64b0c345a833ef9055c8f686fa93585ad28aa3354b7d1f542ce742",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-03-full-suit-320.e24796c091.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-03-full-suit.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "e24796c0912943ad32ab600ba885eb237654f3dccae11dbfaf4afe546cc66f57",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-03-full-suit-480.f50c78bbee.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-03-full-suit.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "f50c78bbee2086db5b8b2fc93106ada4caaaabdde1260ea4e312d3bfb4ffff6f",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-03-full-suit-768.2ed950c41f.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-03-full-suit.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "2ed950c41f34882cfa5cd36ee6b9aaf4621742f74fa5ae5d87182d7da488a678",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-04-academic-gown.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-04-academic-gown.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "completed_work_original",
+      "sha256": "be788ee2ef62601cc8eaafea51769468fb0d313b37f05887d0199c456ea30b27",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-04-academic-gown-320.27a3dfbbaa.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-04-academic-gown.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "27a3dfbbaa52122bb2c32931373a6f2ae925b3088cb3edc6d4368ec0c7ee5651",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-04-academic-gown-480.21585695df.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-04-academic-gown.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "21585695dfab824d435193ba5daa282b49376ca749db9592f6cabc1ccb711ba7",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-04-academic-gown-768.5b8132da0d.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-04-academic-gown.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "5b8132da0de5d8bb33683ed652e7efd04e586e5e501489f9a3c94bd2f781a219",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-04-academic-gown-960.917dc8b540.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-04-academic-gown.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "917dc8b540e7a3674b22c0248438a6c95f50bd9243c4e024e6d86ce476ce2cdc",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-05-angled-portrait.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-05-angled-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "completed_work_original",
+      "sha256": "2b6111072cb2a0f87d553c53e157fadd736ee25dc35f2237412519cd693fead2",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-05-angled-portrait-320.da43177a77.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-05-angled-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "da43177a77d80f2aa3e477f785e3f925739188d90b0abb3c1f94a04af2db022f",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-05-angled-portrait-480.55d177c229.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-05-angled-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "55d177c2297dbd132a585f4c9e0f98a533f98d8f9dfc65e40e9db2f33e120514",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-05-angled-portrait-768.ab22f56495.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-05-angled-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "ab22f56495f66248117ce4cf7aae91598416aecb38af09bc8649ec6bd093543e",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/legacy-graduation-05-angled-portrait-960.1713edf48b.webp",
+      "sourceOriginal": "assets/images/legacy-graduation-05-angled-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "1713edf48b80b2d6b6800c7d43f6e0461d08307bb8e2297edc7934fc9486a130",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit a9c3e598566825556a115ceab36ef50300c4dadf",
+      "projectAssociationEvidenceRef": "Owner identifies these five original photographs as one completed Legacy Navy Graduation Suit project; full-length03 is the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/midnight-navy-01-cap-portrait.webp",
+      "sourceOriginal": "assets/images/midnight-navy-01-cap-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "completed_work_original",
+      "sha256": "a5549f3a4c3c5d156078943fafb6d8afd4fba407eae18bf487cca79ec48c8d5f",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+      "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/midnight-navy-01-cap-portrait-320.58028aee37.webp",
+      "sourceOriginal": "assets/images/midnight-navy-01-cap-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "58028aee371705be7ffa0f46b5ff92785b2966a71daeeb478bd1933fd5dff7bb",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+      "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/midnight-navy-01-cap-portrait-480.efa7954b02.webp",
+      "sourceOriginal": "assets/images/midnight-navy-01-cap-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "efa7954b0244846d890c577489983d9547cce86d379051c06d0d01c18e9445a6",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+      "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/midnight-navy-01-cap-portrait-768.22132cfed4.webp",
+      "sourceOriginal": "assets/images/midnight-navy-01-cap-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "22132cfed4dd0c00390a6f1f39ff720bbef9b7ea4a2113d1096805d00b1fd1fe",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+      "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/midnight-navy-01-cap-portrait-960.ed74ec1ef0.webp",
+      "sourceOriginal": "assets/images/midnight-navy-01-cap-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "ed74ec1ef0591d692fb3a60fd3b5411409f2befe57f58834ac9830d26487feb5",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+      "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/midnight-navy-02-standing-portrait.webp",
+      "sourceOriginal": "assets/images/midnight-navy-02-standing-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "completed_work_original",
+      "sha256": "39d7546863d7c8ebdef224991dee0e10834f935fb8667d326a9d33db795448ff",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+      "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/midnight-navy-02-standing-portrait-320.fab554b771.webp",
+      "sourceOriginal": "assets/images/midnight-navy-02-standing-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "fab554b771b58992d3c2149d5d5c27167a8a5f658daf5d35a930be60636aed68",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+      "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/midnight-navy-02-standing-portrait-480.2bf4d3ecab.webp",
+      "sourceOriginal": "assets/images/midnight-navy-02-standing-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "2bf4d3ecabe0bfd8c0fa3fd382a5bb16b9a2ccaae0328918965371e38cd68ca8",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+      "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/midnight-navy-02-standing-portrait-768.f1e6503264.webp",
+      "sourceOriginal": "assets/images/midnight-navy-02-standing-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "f1e65032640a11220f78104c02025b4192c0fa35f7f228c310c11b641470c5bd",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+      "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/midnight-navy-02-standing-portrait-960.37ba539d44.webp",
+      "sourceOriginal": "assets/images/midnight-navy-02-standing-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "37ba539d443f5e9bfe91ad12949df9e01f819f8308d7ba3ef44971cdf19e9684",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+      "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/midnight-navy-03-seated-portrait.webp",
+      "sourceOriginal": "assets/images/midnight-navy-03-seated-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "completed_work_original",
+      "sha256": "e6e3cb1f0fd52a4a879597466358a818b4d6e4ff6c01ea0501a3611daad01abb",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+      "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/midnight-navy-03-seated-portrait-320.63129643e4.webp",
+      "sourceOriginal": "assets/images/midnight-navy-03-seated-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "63129643e442342763c49cac32b6a6387355fdb31612c3d4f5d4d62a23c355fd",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+      "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/midnight-navy-03-seated-portrait-480.4a4b041125.webp",
+      "sourceOriginal": "assets/images/midnight-navy-03-seated-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "4a4b041125aa29e32383d311267da0754f81bae389c202b34a6dce79a01c0660",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+      "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
+    },
+    {
+      "originalImagePath": "assets/images/midnight-navy-03-seated-portrait-768.5ff9f66eb0.webp",
+      "sourceOriginal": "assets/images/midnight-navy-03-seated-portrait.webp",
+      "designId": "MS-177",
+      "galleryLocation": "/collections/designs/legacy-navy-graduation-suit/",
+      "groupedWithOtherPhotographs": true,
+      "provenance": "made_by_mr_sewing",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "_data/collection-designs.json",
+        "_data/customer-projects.json",
+        "_data/image-delivery.json"
+      ],
+      "role": "responsive_derivative",
+      "sha256": "5ff9f66eb011fa7faae2cb8f24db67b7f353c85952f757806712112493374b79",
+      "permissionEvidenceRef": "Current owner Legacy Graduation photo-publication directive and explicit permission confirmation for both visible people and visible names; retained original upload commit 7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0",
+      "projectAssociationEvidenceRef": "Owner explicitly links these three additional navy double-breasted blazer and cream-trouser photographs to the existing Legacy Navy Graduation Suit project and same canonicalMS177; original Legacy full-length03 remains the approved cover."
     }
   ],
   "missingLegacyReferences": [],
@@ -6976,6 +8541,9 @@
     "Burgundy Grace Women's Single-Breasted Suit.webp": "82089f9d5a4ead423ab7cf17898c1c8f11d3efe1737f5f78be2f0fe6c7bbee1d",
     "Midnight Elegance Women's Double-Breasted Suit.webp": "306b627eeda0a730fc894ddef34afb8efff4367b4a757d6c7df651b7c9630580",
     "Burgundy Royale Women's Skirt Suit.webp": "87b25bf913d841bfedae578cc6f64425030f462c600da52a1f4525b9b20c5277",
-    "Camel Grace Women's Three-Piece Suit.webp": "8a1c65752e5c9a36b91dc77215e066cf822189f0dd6f5e47df875cf241dcde5a"
+    "Camel Grace Women's Three-Piece Suit.webp": "8a1c65752e5c9a36b91dc77215e066cf822189f0dd6f5e47df875cf241dcde5a",
+    "The Elegant White Power Suit.webp": "d6fc054f9f23a492cf777a90fb12bfb96cc23071f9fa3dde37d4b2258c6384f8",
+    "The Classic Brown Executive Suit.webp": "164045f98adf3fc1e018b0ef2b87cbccb616dc19d031b0cfc137dd7de7c6ace6",
+    "Lavender Elegance Suit.webp": "d2936a36049525a49e69b569351e353ba6f0aa99f3d0c0adf681c5a3deeb9f49"
   }
 }

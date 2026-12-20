@@ -6,7 +6,20 @@
   const url=new URL(d.url,location.origin).href;
   let ctx={};try{ctx=JSON.parse(sessionStorage.getItem('mrsewing-request-context-v1')||'{}');}catch{}const params=new URLSearchParams(location.search);document.querySelector('.design-enquiry').href='/services/custom-tailoring/fabric/?'+new URLSearchParams({service:'custom-tailoring',order:'standard',design:d.id,photo:new URL(d.images[0].src,'https://mrsewingfashion.com').href,experience:(params.get('experience')||ctx.experience)==='vip'?'vip':'standard',priority:(params.get('priority')||ctx.priority)==='express'?'express':'standard',...(d.suitCategory?{category:d.gender,suitCategory:d.suitCategory}:{})});if(d.categoryUrl)document.querySelector('.design-back').href=d.categoryUrl;
   let index=0,previousOverflow='',opener=null,sharing=false;
-  function photo(){const i=d.images[index];const link=document.querySelector('.design-enquiry'),u=new URL(link.href);u.searchParams.set('photo',new URL(i.src,'https://mrsewingfashion.com').href);link.href=u.href;window.mrRequestContext?.update({photo:new URL(i.src,'https://mrsewingfashion.com').href});const thumb=document.querySelector('[data-photo="'+index+'"] picture'),current=$('open-photo').querySelector('picture');if(thumb&&current){const copy=thumb.cloneNode(true);for(const node of copy.querySelectorAll('img,source'))node.sizes='(min-width:768px) 680px,100vw';copy.querySelector('img').loading='eager';current.replaceWith(copy);}img.src=i.src;img.alt=i.alt;img.width=i.width;img.height=i.height;$('photo-count').textContent=`${index+1} / ${d.images.length}`;$('photo-previous').disabled=$('photo-next').disabled=d.images.length<2;}
+  function photo(){
+    const i=d.images[index],link=document.querySelector('.design-enquiry'),u=new URL(link.href);
+    u.searchParams.set('photo',new URL(i.src,'https://mrsewingfashion.com').href);link.href=u.href;
+    window.mrRequestContext?.update({photo:new URL(i.src,'https://mrsewingfashion.com').href});
+    const thumb=document.querySelector('[data-photo="'+index+'"] picture'),current=$('open-photo').querySelector('picture');
+    if(thumb&&current){
+      const copy=thumb.cloneNode(true);for(const node of copy.querySelectorAll('img,source'))node.sizes='(min-width:768px) 680px,100vw';
+      copy.querySelector('img').loading='eager';current.replaceWith(copy);window.MrImageScheduling?.reveal(copy);
+    }
+    $('open-photo').dataset.publicPhotoIndex=String(index);img.dataset.publicDesignId=d.id;img.dataset.publicPhotoIndex=String(index);
+    img.src=i.src;img.alt=i.alt;img.width=i.width;img.height=i.height;
+    $('photo-count').textContent=`${index+1} / ${d.images.length}`;$('photo-previous').disabled=$('photo-next').disabled=d.images.length<2;
+    window.dispatchEvent(new CustomEvent('mrsewing:quotation-safe-view'));
+  }
   function open(i=0,source=$('open-photo')){index=i;opener=source;previousOverflow=document.body.style.overflow;photo();dialog.showModal();document.body.style.overflow='hidden';$('close-photo').focus();}
   function next(delta){index=(index+delta+d.images.length)%d.images.length;photo();}
   $('open-photo').addEventListener('click',e=>{e.preventDefault();open(index);});

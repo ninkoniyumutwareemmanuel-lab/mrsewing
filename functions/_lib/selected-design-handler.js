@@ -1,11 +1,15 @@
 /* Email-only selected-design validation. No files, private records, payments or reservations. */
 import {validateFields} from '../../scripts/edge/customer-requests.mjs';
+import {applyEffectiveTerms} from './terms-consent.js';
 import {fabrics} from '../../scripts/edge/request-data.mjs';
 import {colours,patterns} from './fabric-preferences.js';
-import {validateQuotationDetails,applyQuotationDetails,specialOrderFields} from './quotation-details.js';
+import {validateQuotationDetails,applyQuotationDetails,specialOrderFields,directSuitOrderFields} from './quotation-details.js';
+import {serviceRequestFields} from './service-details.js';
+import {prepareUniversalQuotation,submitUniversalQuotation,submitCanonicalEnquiry} from './universal-quotation.js';
 const TIME_ZONE='Africa/Kigali (UTC+02:00)';
 const friendly=name=>String(name).replace(/\s*[—·-]\s*MS-\d+\b/g,'').trim();
 const reply=(status,body)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'}});
+const notSent=(status,error)=>reply(status,{success:false,code:'SUBMISSION_NOT_SENT',retryAllowed:true,operatorFollowUp:false,error});
 function checkFabric(fields){
  if(fields['Fabric Choice']==='Customer fabric choice'){const f=Object.hasOwn(fabrics,fields['Fabric Reference']||'')?fabrics[fields['Fabric Reference']]:null;if(!f||fields['Suit Audience']&&f.category!==fields['Suit Audience'])throw Error('Choose an approved fabric for this suit category or request advice.');fields['Selected Fabric']=f.name;fields['Fabric Category']=f.category==='women'?'Women’s Suits':'Men’s Suits';fields['Fabric Tier']='Tier '+f.tier;fields['Fabric Availability']='Availability and final quotation require confirmation';}
  else if(fields['Fabric Choice']==='Help Me Choose Fabric'){for(const k of ['Fabric Reference','Selected Fabric','Fabric Category','Fabric Tier'])delete fields[k];fields['Fabric Assistance']='Requested';}else if(fields['Fabric Choice']==='Customer-Supplied Fabric'){for(const k of ['Fabric Reference','Selected Fabric','Fabric Category','Fabric Tier','Fabric Assistance'])delete fields[k];fields['Fabric Preference']='Customer-Supplied Fabric';fields['Fabric Availability']='Customer-supplied fabric suitability requires assessment';}else throw Error('Complete fabric selection or request fabric advice.');
@@ -42,6 +46,7 @@ function applySharedPreference(fields,value){
 function customerRequirements(raw,{city}={}){
  if(!raw||Array.isArray(raw)||typeof raw!=='object')throw Error('Invalid request fields.');
  const required=(key,max)=>{const value=raw[key];if(typeof value!=='string'||!value.trim()||value.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value))throw Error('Complete '+key.toLowerCase()+'.');return value.trim();};
+ for(const [key,max]of [['Full Name',160],['Phone Number',40],['Email Address',254]]){const value=raw[key];if(value!==undefined&&(typeof value!=='string'||value.length>max||/[\u0000-\u001f\u007f]/.test(value)))throw Error('Review '+key.toLowerCase()+'.');}
  const country=required('Country',160),delivery=city===undefined?required('Delivery Location / Address',500):'',date=required('Requested Completion Date',10),time=required('Requested Completion Time',5);
  const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
  if(!match)throw Error('Enter a valid requested completion date.');
@@ -57,17 +62,36 @@ function selectedFields(raw){
  for(const key of ['Order Priority','After-hours Request','Garment Type','Other Garment','Fabric Preferences','Preferred Date','Preferred Time'])delete fields[key];
  return checkFabric(fields);
 }
-export async function handleSelected(request,key,fetcher=fetch,now=Date.now()){
- const url=new URL(request.url),host=url.hostname;if(!['mrsewingfashion.com','mrsewing-staging.pages.dev','localhost','127.0.0.1'].includes(host)&&!host.endsWith('.mrsewing-staging.pages.dev'))return reply(403,{success:false,error:'Unrecognised website.'});
- if(request.method!=='POST')return reply(405,{success:false,error:'POST required.'});if(request.headers.get('Origin')&&request.headers.get('Origin')!==url.origin)return reply(403,{success:false,error:'Submit from this website.'});
- if(request.headers.get('Content-Type')?.split(';')[0]!=='application/json')return reply(415,{success:false,error:'Only a text-based JSON request is supported. No photograph files are accepted.'});
- let fields;try{const reader=request.body?.getReader();if(!reader)throw Error('Request required.');let total=0;const parts=[];while(true){const chunk=await reader.read();if(chunk.done)break;total+=chunk.value.length;if(total>30000){await reader.cancel();return reply(413,{success:false,error:'Request too large.'});}parts.push(chunk.value);}const bytes=new Uint8Array(total);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length;}const body=JSON.parse(new TextDecoder().decode(bytes));if(!body||typeof body!=='object'||Array.isArray(body))throw Error('Invalid request.');if(body.termsAccepted!==true||body.botcheck)throw Error('Terms acceptance and valid request required.');
- const v2=body.quotationDetails===undefined?null:validateQuotationDetails(body.quotationDetails,body.fields||{},now),special=v2?.mode==='special';
- if(body.fields?.Service!=='Custom Tailoring & Suits'||body.fields?.['Design Order Type']!==(special?'Special Order':'Standard Order')||!special&&(!body.fields?.['Design Reference']||!body.fields?.['Selected Photograph URL']))throw Error('Choose the tailoring order and complete its requirements.');
- if(special){
+export async function handleSelected(request,key,fetcher=fetch,now=Date.now(),developmentContext){
+ const url=new URL(request.url),host=url.hostname;if(!['mrsewingfashion.com','mrsewing-staging.pages.dev','localhost','127.0.0.1'].includes(host)&&!host.endsWith('.mrsewing-staging.pages.dev'))return notSent(403,'Unrecognised website.');
+ if(request.method!=='POST')return notSent(405,'POST required.');if(request.headers.get('Origin')&&request.headers.get('Origin')!==url.origin)return notSent(403,'Submit from this website.');
+ if(request.headers.get('Content-Type')?.split(';')[0]!=='application/json')return notSent(415,'Only a text-based JSON request is supported. No photograph files are accepted.');
+ let fields,universal,legacyRequestId;try{const reader=request.body?.getReader();if(!reader)throw Error('Request required.');let total=0;const parts=[];while(true){const chunk=await reader.read();if(chunk.done)break;total+=chunk.value.length;if(total>30000){await reader.cancel();return notSent(413,'Request too large.');}parts.push(chunk.value);}const bytes=new Uint8Array(total);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length;}const body=JSON.parse(new TextDecoder().decode(bytes));if(!body||typeof body!=='object'||Array.isArray(body))throw Error('Invalid request.');if(body.termsAccepted!==true||body.botcheck)throw Error('Terms acceptance and valid request required.');
+ if(body.universalQuotation===undefined&&body.requestId!==undefined){if(typeof body.requestId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.requestId))throw Error('Use a valid enquiry request reference.');legacyRequestId=body.requestId.toLowerCase();delete body.requestId;}
+ if(body.universalQuotation!==undefined){
+  universal=prepareUniversalQuotation(body,{host,developmentContext,now});fields=universal.fields;
+ }else if(body.serviceDetails!==undefined){
+  fields=serviceRequestFields(body);
+ }else{
+ const v2=body.quotationDetails===undefined?null:validateQuotationDetails(body.quotationDetails,body.fields||{},now),special=v2?.mode==='special',direct=v2?.mode==='direct-suit';
+ if(body.fields?.Service!=='Custom Tailoring & Suits'||body.fields?.['Design Order Type']!==(direct?'Direct Suit Enquiry':special?'Special Order':'Standard Order')||!special&&!direct&&(!body.fields?.['Design Reference']||!body.fields?.['Selected Photograph URL']))throw Error('Choose the tailoring order and complete its requirements.');
+ // Location components are validated separately; applyQuotationDetails rebuilds their full combined label.
+ if(direct){
+  if(body.selections!==undefined||body.files!==undefined||body.attachments!==undefined||['Design Reference','Selected Photograph URL','Selected Photograph URLs','Design Image','Design Link','Portfolio Reference','Selected Designs'].some(name=>body.fields[name]))throw Error('Direct suit enquiries use your requirements or design advice, not website selections or file attachments.');
+  const order=directSuitOrderFields(body.fields),raw=customerRequirements(body.fields,{city:v2.city});
+  fields=validateFields({...raw,Location:v2.city,Quantity:order.quantity,'Customer Message':order.description||'Direct suit enquiry','Order Priority':'Standard Priority'});
+  for(const name of ['Order Priority','After-hours Request','Fabric Preferences','Preferred Date','Preferred Time','Design Reference','Design Name','Design Link','Design Image','Selected Photograph URL','Portfolio Reference','Garment Type','Other Garment','Suit Category','Suit Category Reference'])delete fields[name];
+  fields.Country=raw.Country;fields['Requested Completion Date']=raw['Requested Completion Date'];fields['Requested Completion Time']=raw['Requested Completion Time'];fields['Requested Completion Time Zone']=TIME_ZONE;
+  fields['Suit Audience']=order.audienceLabel;fields['Suit Type']=order.typeLabel;fields['Suit Style']=order.styleLabel;fields['Design Assistance']=order.referenceLabel;fields['Design Description']=order.description;fields['Additional Information']=order.additional;fields['Total Garments']=order.quantity;fields['Selected Design Count']='0';
+  const choices={'Customer fabric choice':'now','Help Me Choose Fabric':'advice','Customer-Supplied Fabric':'own'},choice=choices[body.fields['Fabric Choice']];
+  const pref=body.fabricPreference===undefined?sharedPreference({choice,fabricRef:choice==='now'?body.fields['Fabric Reference']||'':'',colour:'',colourDescription:''},{special:true}):sharedPreference(body.fabricPreference,{special:true});
+  if(pref.choice==='now'&&!pref.fabricRef)throw Error('Choose an approved fabric or request fabric advice.');
+  if(pref.choice==='now'&&['men','women'].includes(order.audience)&&fabrics[pref.fabricRef]?.category!==order.audience&&!fabrics[pref.fabricRef]?.collection)throw Error('Choose a fabric for the selected suit audience or request fabric advice.');
+  applySharedPreference(fields,pref);fields['Fabric Preference Scope']='Direct suit enquiry; material suitability assessed for the requested suit';fields['Picture Sharing']=order.reference==='reference'?'Share your reference pictures separately through WhatsApp; attach pictures manually and press Send. No files accompany this request.':'Design advice requested; no website photograph or picture upload is required.';
+ }else if(special){
   if(body.selections!==undefined||body.fields?.['Design Reference']||body.fields?.['Selected Photograph URL']||body.fields?.['Portfolio Reference'])throw Error('Special Tailoring uses your garment description, not selected website photographs.');
   const order=specialOrderFields(body.fields),raw=customerRequirements(body.fields,{city:v2.city});
-  fields=validateFields({...raw,Location:v2.city+', '+v2.country,Quantity:order.quantity,'Customer Message':order.description,'Order Priority':'Standard Priority'});
+  fields=validateFields({...raw,Location:v2.city,Quantity:order.quantity,'Customer Message':order.description,'Order Priority':'Standard Priority'});
   for(const name of ['Order Priority','After-hours Request','Fabric Preferences','Preferred Date','Preferred Time','Design Reference','Design Name','Design Link','Design Image','Selected Photograph URL','Portfolio Reference','Garment Type','Other Garment'])delete fields[name];
   fields.Country=raw.Country;fields['Requested Completion Date']=raw['Requested Completion Date'];fields['Requested Completion Time']=raw['Requested Completion Time'];fields['Requested Completion Time Zone']=TIME_ZONE;
   fields['Garment Type']=order.label;if(order.other)fields['Other Garment']=order.other;fields['Design Description']=order.description;fields['Additional Information']=order.additional;fields['Total Garments']=order.quantity;fields['Selected Design Count']='0';
@@ -104,7 +128,18 @@ export async function handleSelected(request,key,fetcher=fetch,now=Date.now()){
  if(v2){applyQuotationDetails(fields,v2,Number(fields.Quantity));delete fields['Customer Message'];}
  fields['Requested Completion Deadline']=fields['Requested Completion Date']+' '+fields['Requested Completion Time']+' '+TIME_ZONE;fields['Deadline Status']='Requested only; feasibility and completion date/time require business confirmation.';
  fields.Consent=v2?'Terms & Conditions and Privacy Policy accepted; request for human review only':'Terms accepted; request for human review only';
- }catch(error){return reply(400,{success:false,error:error instanceof SyntaxError?'Invalid request.':error.message});}
- if(!key)return reply(503,{success:false,error:'Submission is not configured. No request was confirmed.'});
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const r=await fetcher('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:key,subject:fields['Design Order Type']==='Special Order'?'Special Tailoring Quotation Request - Mr Sewing':'Selected Design Quotation Request - Mr Sewing',from_name:'Mr Sewing Website',...fields,...(fields['Email Address']?{replyto:fields['Email Address']}:{}),botcheck:''}),signal:controller.signal});const result=await r.json();if(!r.ok||result.success!==true)return reply(502,{success:false,error:'The submission service did not confirm acceptance.'});return reply(200,{success:true});}catch{return reply(502,{success:false,error:'We could not confirm submission. It may have arrived; contact Customer Support before retrying.'});}finally{clearTimeout(timer);}
+ }
+ applyEffectiveTerms(fields);
+ }catch(error){return notSent(400,error instanceof SyntaxError?'Invalid request.':error.message);}
+ if(!key)return notSent(503,'Submission is not configured. No request was confirmed.');
+ const send=async(providerFields,acknowledgement)=>{
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const r=await fetcher('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:key,subject:universal?'My Quotation Request - Mr Sewing':providerFields['Service Request Scope']?(providerFields.Service==='Clothing Alterations & Repairs'?'Alterations & Repairs':'Garment Care')+' Quotation Request - Mr Sewing':providerFields['Design Order Type']==='Direct Suit Enquiry'?'Direct Suit Quotation Request - Mr Sewing':providerFields['Design Order Type']==='Special Order'?'Special Tailoring Quotation Request - Mr Sewing':'Selected Design Quotation Request - Mr Sewing',from_name:'Mr Sewing Website',...providerFields,...(providerFields['Email Address']?{replyto:providerFields['Email Address']}:{}),botcheck:''}),signal:controller.signal});const result=await r.json();
+ // A 5xx, missing/invalid acknowledgement or transport interruption can follow
+ // acceptance. Only an explicit non-5xx rejection is safe to retry automatically.
+ if(r.ok&&result?.success===true)return {status:200,deliveryState:'accepted',body:acknowledgement||{success:true}};
+ if(r.status<500&&result?.success===false)return {status:502,deliveryState:'rejected',body:{success:false,error:'The submission service did not confirm acceptance.'}};
+ return {status:502,deliveryState:'uncertain',body:{success:false,error:'We could not confirm submission. It may have arrived; contact Customer Support before retrying.'}};
+ }catch{return {status:502,deliveryState:'uncertain',body:{success:false,error:'We could not confirm submission. It may have arrived; contact Customer Support before retrying.'}};}finally{clearTimeout(timer);}
+ };
+ const result=universal?await submitUniversalQuotation(universal,send,now):legacyRequestId?await submitCanonicalEnquiry({requestId:legacyRequestId,fields,normalized:{fields}},send,now):await send(fields);return reply(result.status,result.body);
 }

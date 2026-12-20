@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://mrsewingfashion.com/</loc></url>
   <url><loc>https://mrsewingfashion.com/about/</loc></url>
+  <url><loc>https://mrsewingfashion.com/suits/</loc></url>
+  <url><loc>https://mrsewingfashion.com/collections/</loc></url>
   <url><loc>https://mrsewingfashion.com/mensuits/</loc></url>
   <url><loc>https://mrsewingfashion.com/womensuits/</loc></url>
   <url><loc>https://mrsewingfashion.com/services/custom-tailoring/</loc></url>
@@ -9,10 +11,16 @@
   <url><loc>https://mrsewingfashion.com/measurements/</loc></url>
   <url><loc>https://mrsewingfashion.com/contact/</loc></url>
   <url><loc>https://mrsewingfashion.com/faq/</loc></url>
+  <url><loc>https://mrsewingfashion.com/privacy-policy/</loc></url>
+  <url><loc>https://mrsewingfashion.com/refund-policy/</loc></url>
   <url><loc>https://mrsewingfashion.com/loyalty-program/</loc></url>
   <url><loc>https://mrsewingfashion.com/referral-program/</loc></url>
   <url><loc>https://mrsewingfashion.com/services/vip/</loc></url>
   <url><loc>https://mrsewingfashion.com/guides/fabrics/</loc></url>
+  <url><loc>https://mrsewingfashion.com/customer-information/</loc></url>
+  <url><loc>https://mrsewingfashion.com/payments/</loc></url>
+  <url><loc>https://mrsewingfashion.com/delivery-and-collection/</loc></url>
+  <url><loc>https://mrsewingfashion.com/benefits/</loc></url>
   <url><loc>https://mrsewingfashion.com/mensuits/single-breasted/</loc></url>
   <url><loc>https://mrsewingfashion.com/mensuits/double-breasted/</loc></url>
   <url><loc>https://mrsewingfashion.com/mensuits/tuxedos-formalwear/</loc></url>
@@ -25,6 +33,10 @@
   <url><loc>https://mrsewingfashion.com/our-work/</loc></url>
   <url><loc>https://mrsewingfashion.com/services/alterations/</loc></url>
   <url><loc>https://mrsewingfashion.com/services/garment-care/</loc></url>
+  <url><loc>https://mrsewingfashion.com/collections/designs/legacy-navy-graduation-suit/</loc></url>
+  <url><loc>https://mrsewingfashion.com/collections/designs/elegant-white-power-suit/</loc></url>
+  <url><loc>https://mrsewingfashion.com/collections/designs/classic-brown-executive-suit/</loc></url>
+  <url><loc>https://mrsewingfashion.com/collections/designs/lavender-elegance-suit/</loc></url>
   <url><loc>https://mrsewingfashion.com/collections/designs/ms-096/</loc></url>
   <url><loc>https://mrsewingfashion.com/collections/designs/ms-117/</loc></url>
   <url><loc>https://mrsewingfashion.com/collections/designs/ms-005/</loc></url>
@@ -52,9 +64,24 @@
   <url><loc>https://mrsewingfashion.com/collections/designs/sky-blue-elegance-suit/</loc></url>
   <url><loc>https://mrsewingfashion.com/collections/designs/rose-elegance-suit/</loc></url>
   <url><loc>https://mrsewingfashion.com/collections/designs/royal-blue-executive-womens-three-piece/</loc></url>
+  <url><loc>https://mrsewingfashion.com/our-work/legacy-navy-graduation-suit/</loc></url>
   <url><loc>https://mrsewingfashion.com/our-work/off-white-graduation-suit/</loc></url>
   <url><loc>https://mrsewingfashion.com/our-work/light-grey-and-navy/</loc></url>
   <url><loc>https://mrsewingfashion.com/our-work/soft-ivory-tailoring/</loc></url>
   <url><loc>https://mrsewingfashion.com/our-work/cobalt-blue-suit/</loc></url>
   <url><loc>https://mrsewingfashion.com/our-work/blue-jacket-black-trousers/</loc></url>
+  <url><loc>https://mrsewingfashion.com/clothing/complete-outfits/</loc></url>
+  <url><loc>https://mrsewingfashion.com/clothing/jackets-separates/</loc></url>
+  <url><loc>https://mrsewingfashion.com/clothing/mens-shirts/</loc></url>
+  <url><loc>https://mrsewingfashion.com/clothing/mens-trousers/</loc></url>
+  <url><loc>https://mrsewingfashion.com/clothing/womens-shirts-blouses/</loc></url>
+  <url><loc>https://mrsewingfashion.com/clothing/womens-trousers/</loc></url>
+  <url><loc>https://mrsewingfashion.com/guides/fabrics/americano/</loc></url>
+  <url><loc>https://mrsewingfashion.com/guides/fabrics/cotton/</loc></url>
+  <url><loc>https://mrsewingfashion.com/guides/fabrics/linen/</loc></url>
+  <url><loc>https://mrsewingfashion.com/guides/fabrics/polyester/</loc></url>
+  <url><loc>https://mrsewingfashion.com/guides/fabrics/star/</loc></url>
+  <url><loc>https://mrsewingfashion.com/guides/fabrics/super/</loc></url>
+  <url><loc>https://mrsewingfashion.com/guides/fabrics/wool/</loc></url>
+  <url><loc>https://mrsewingfashion.com/uniforms-group-orders/</loc></url>
 </urlset>

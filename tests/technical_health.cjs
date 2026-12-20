@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const source=fs.readFileSync('_templates/technical-health.js','utf8'),listeners={};
+let networks=0,stores=0;
+const window={addEventListener(name,fn){(listeners[name]??=[]).push(fn);}};
+Object.defineProperty(window,'localStorage',{get(){stores++;throw Error('Storage forbidden');}});
+window.fetch=()=>{networks++;throw Error('Network forbidden');};
+const context=vm.createContext({window,Object});vm.runInContext(source,context);
+assert.deepEqual(JSON.parse(JSON.stringify(window.MrTechnicalHealth.snapshot())),{script_error:0,resource_load_error:0,promise_rejection:0});
+listeners.error[0]({target:window,message:'PRIVATE message',filename:'https://example.test/?email=private'});
+listeners.error[0]({target:{tagName:'IMG',src:'https://example.test/private'}});
+listeners.unhandledrejection[0]({get reason(){throw Error('Never inspect rejection details');}});
+const result=window.MrTechnicalHealth.snapshot();assert(Object.isFrozen(result));
+assert.deepEqual(JSON.parse(JSON.stringify(result)),{script_error:1,resource_load_error:1,promise_rejection:1});
+assert(!JSON.stringify(result).includes('private'));assert.equal(window.MrTechnicalHealth.externalCollection,false);
+for(let i=0;i<1200;i++)listeners.error[0]({target:window});assert.equal(window.MrTechnicalHealth.snapshot().script_error,1000);
+vm.runInContext(source,context);assert.equal(listeners.error.length,1);assert.equal(networks,0);assert.equal(stores,0);
+console.log('PASS: bounded local-only diagnostics, no private error details, network/storage, duplication or swallowed errors.');

@@ -1,9 +1,9 @@
-/* WhatsApp chat opens directly; Terms are accessible in the site footer. */
+/* WhatsApp chat opens directly; current Terms use the shared contextual reader. */
 (()=>{'use strict';let photo,opener;
 function dialog(id,title){const d=document.createElement('dialog');d.id=id;d.className='customer-dialog';d.setAttribute('aria-labelledby',id+'-title');d.innerHTML='<button type="button" class="dialog-close" aria-label="Close dialog">Close</button><h2 id="'+id+'-title">'+title+'</h2>';d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('close',()=>{opener?.focus({preventScroll:true});});document.body.append(d);return d;}
 function openWhatsApp(text){const u=new URL('https://wa.me/250787411501');if(text)u.searchParams.set('text',String(text).slice(0,6000));window.MrEnquiryMeasurement?.whatsappClick();window.open(u.href,'_blank','noopener');}
 window.MrSewingWhatsApp={open:openWhatsApp};
-/* Existing footer Policies menu remains the sole footer Terms navigation. */
+/* Shared document review keeps explicit agreement separate from contact intent. */
 document.addEventListener('click',e=>{
  const link=e.target.closest?.('[data-enlarge]');if(!link)return;const u=new URL(link.href,location.href);
  if(u.origin!==location.origin||!/^https?:$/.test(u.protocol))return;
@@ -24,9 +24,10 @@ document.addEventListener('click',e=>{
 (()=>{'use strict';
  if(window.self!==window.top)return; // Never nest a popup inside the form iframe.
  let popup,frame,closeButton,titleNode,loadingNode,opener;
- const supported=path=>path==='/booking/'||path==='/booking.html'||path==='/request/'||path==='/request.html'||/^\/request\/[^/]+\/$/.test(path);
+ const customRequest=path=>path==='/services/custom-tailoring/special-order/';
+ const supported=path=>path==='/booking/'||path==='/booking.html'||path==='/request/'||path==='/request.html'||/^\/request\/[^/]+\/$/.test(path)||customRequest(path);
  const kind=path=>path.startsWith('/booking')?'consultation':'quotation';
- const isRequestForm=path=>path.startsWith('/request/')||path==='/request.html'||path.startsWith('/booking/');
+ const isRequestForm=path=>path.startsWith('/request/')||path==='/request.html'||path.startsWith('/booking/')||customRequest(path);
  const frameStyle=`
  html{scroll-behavior:auto!important;scroll-padding-top:0!important}
  body{margin:0!important;padding:0!important;min-height:0!important;overflow:auto!important}
@@ -99,11 +100,24 @@ document.addEventListener('click',e=>{
  function open(link,url){
    if(!popup)makeDialog();
    opener=link;
+   const src=new URL(url.href);src.searchParams.set('popup','1');
+   const target=src.pathname+src.search+src.hash;
+   // Reopen the same unfinished form in place. Rebuilding its iframe discards
+   // conditional field state before the existing draft adapter can restore it.
+   // A different route/context or a completed request always loads afresh.
+   let resume=false;
+   try{
+     const prior=new URL(frame.getAttribute('src'),location.origin),next=new URL(src.href);
+     // The shared context controller annotates a clicked Special link with
+     // these fixed route facts. They do not start a different custom request.
+     if(customRequest(src.pathname))for(const key of ['service','experience','order']){prior.searchParams.delete(key);next.searchParams.delete(key);}
+     resume=prior.href===next.href&&frame.contentWindow.location.pathname===src.pathname&&!!frame.contentDocument.getElementById('customerRequestForm')&&frame.contentDocument.getElementById('requestSuccess')?.hidden===true;
+   }catch(_){}
+   if(resume){if(!popup.open)popup.showModal();closeButton.focus({preventScroll:true});return;}
    titleNode.textContent=kind(url.pathname)==='consultation'?'Book a Consultation':'Request a Quotation';
    loadingNode.textContent='Opening your form…';loadingNode.hidden=false;
    frame.style.visibility='hidden';
-   const src=new URL(url.href);src.searchParams.set('popup','1');
-   frame.src=src.pathname+src.search+src.hash;
+   frame.src=target;
    if(!popup.open)popup.showModal();
    closeButton.focus({preventScroll:true});
  }
@@ -111,8 +125,16 @@ document.addEventListener('click',e=>{
    if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
    const link=event.target.closest?.('a[href]');
    if(!link||link.hasAttribute('download')||(link.target&&link.target!=='_self'))return;
+   if(link.matches('[data-quotation-open],[data-quotation-design],[data-quotation-view]'))return;
    let url;try{url=new URL(link.href,location.href);}catch{return;}
    if(url.origin!==location.origin||!supported(url.pathname))return;
-   event.preventDefault();open(link,url);
+   event.preventDefault();
+   // The existing request-context capture listener annotates this link later
+   // in the same click. Open only after that normalization so the first and
+   // resumed form use the same public context and retain the live iframe.
+   setTimeout(()=>{
+     let normalized;try{normalized=new URL(link.href,location.href);}catch{return;}
+     if(normalized.origin===location.origin&&supported(normalized.pathname))open(link,normalized);
+   },0);
  },true);
 })();

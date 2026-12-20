@@ -54,6 +54,9 @@ def service_picture(service,eager=False):
     return '<img class="service-card-image" src="/'+src+'" srcset="'+srcset+'" sizes="(min-width: 1100px) 360px, (min-width: 700px) 45vw, 90vw" alt="'+alt+'" width="'+str(width)+'" height="'+str(height)+'" loading="'+('eager' if eager else 'lazy')+'" decoding="async">'
 
 def overview(data):
+    return __import__('phase_two_pages').render_services()
+
+def phase_one_overview(data):
     from customer_site import overview as release_overview
     return release_overview()
 
@@ -65,6 +68,8 @@ def legacy_overview(data):
     return page('/services/',title,desc,content,'CollectionPage')
 
 def service_page(service):
+    if service['id']=='mobile-fitting':
+        return __import__('phase_two_pages').render_onsite()
     if service['id']=='custom-tailoring':
         from custom_tailoring import render
         return render()
@@ -75,9 +80,14 @@ def service_page(service):
     if service['id'] in ['wedding-tailoring','graduation-tailoring','express']:
         route=service['route']
         if service['id']=='express':
-            return frame(route,'Express Priority Requests','Understand availability, confirmation and the approved Standard-Service priority surcharges.',intro('Express Priority Requests','Priority is a separate choice within your service request, not an additional primary service category.')+section('Express and after-hours arrangements',release_data()['pages']['/customer-information/']['sections'][3]['paragraphs'])+related())
+            from customer_navigation import breadcrumb
+            content=breadcrumb([('Home','/'),('Customer Information','/customer-information/'),('Express Service',None)])+intro('Express Service','Discuss a faster service within Custom Tailoring, Suits, Alterations & Repairs or Garment Care. Availability and the required deadline need individual assessment.')
+            content+=section('Plan an urgent request',['Choose the relevant service and include the exact date and time you need the garment. A request does not confirm Express availability or a completion date.'])
+            content+='<nav class="release-related" aria-label="Express conditions">'+link('/customer-information/#express','Express Service Conditions','home-button home-button-gold')+link('/customer-information/#after-hours','After-Hours & Overnight')+link('/customer-information/#hours','Opening Hours')+link('/customer-information/#contact','Contact & Locations')+link('/customer-information/','Customer Information')+'</nav>'
+            content+='<section class="release-section"><h2>Choose the Service You Need</h2><nav class="release-related" aria-label="Services with assessed Express availability">'+link('/services/custom-tailoring/','Custom Tailoring')+link('/suits/','Suits')+link('/services/alterations/','Alterations & Repairs')+link('/services/garment-care/','Garment Care')+'</nav></section>'
+            return frame(route,'Express Priority Requests','Understand availability, confirmation and the approved Standard-Service priority surcharges.',content)
         title='Ceremony Tailoring' if service['id']=='wedding-tailoring' else 'Graduation Tailoring'
-        return frame(route,title,'Discuss '+title.lower()+' design, measurements and individually confirmed arrangements for your occasion.',intro(title,'Choose your tailoring service experience and design, then confirm the requirements and quotation for your occasion.')+link('/services/custom-tailoring/','Custom Tailoring & Suits','home-button home-button-gold')+related())
+        return frame(route,title,'Discuss '+title.lower()+' design, measurements and individually confirmed arrangements for your occasion.',intro(title,'Choose your tailoring service experience and design, then confirm the requirements and quotation for your occasion.')+link('/services/custom-tailoring/','Custom Tailoring & Suits','home-button home-button-gold')+service_projects(route)+related())
     route=service['route'];kind=service['id']
     content='<div class="service-kind-'+kind+'"><section class="journey-intro"><p class="home-eyebrow">A personal service · Kigali</p><h1>'+escape(service['title'])+'</h1><p>'+escape(service['intro'])+'</p></section><section class="service-feature" aria-label="Service introduction">'+service_picture(service,True)+'<div><h2>'+{'custom-tailoring':'Your wardrobe. Your expression.','wedding-tailoring':'For a moment that matters.','graduation-tailoring':'Mark your milestone.','mobile-fitting':'A fitting around your day.','alterations':'A considered refinement.','express':'Tell us your exact deadline.'}.get(kind,'Made personal.')+'</h2><p>'+escape(service['audience'])+'</p><p class="journey-image-note">'+('Measurement illustration; not a customer appointment photograph.' if kind in ['mobile-fitting','alterations'] else 'Garment design inspiration; not a documented customer project.')+'</p></div></section><div class="service-layout"><div class="service-copy">'
     for title,text in service['sections']:content+='<section><h2>'+escape(title)+'</h2><p>'+escape(text)+'</p></section>'
@@ -132,6 +142,14 @@ def project_picture(image,eager=False,sizes='(min-width: 1000px) 900px, 90vw'):
     tag='<img src="'+escape(src,quote=True)+'" srcset="'+escape(srcset,quote=True)+'" sizes="'+sizes+'" alt="'+escape(image['alt'],quote=True)+'" width="'+str(image['width'])+'" height="'+str(image['height'])+'" loading="'+('eager' if eager else 'lazy')+'"'+(' fetchpriority="high"' if eager else '')+' decoding="async">'
     return tag
 
+def service_projects(route):
+    from project_catalog import for_service
+    approved=for_service(route)
+    if not approved:return ''
+    cards=''.join('<article class="work-project"><a href="/our-work/'+escape(p['slug'],quote=True)+'/">'+project_picture(p['images'][0],sizes='(min-width: 1000px) 380px, 90vw')+'<h3>'+escape(p['title'])+'</h3><span class="workmanship-mark">Made by Mr Sewing</span></a></article>' for p in approved[:3])
+    style=(ROOT/'_templates/service-project-preview.css').read_text()
+    return '<style data-service-project-preview>'+style+'</style><section class="service-completed-projects" aria-labelledby="service-projects-title"><h2 id="service-projects-title">Completed Tailoring Projects</h2><div class="work-project-grid">'+cards+'</div></section>'
+
 def project_page(p):
     from portfolio_requests import enquiry as portfolio_enquiry
     route='/our-work/'+p['slug']+'/'
@@ -142,6 +160,7 @@ def project_page(p):
     for k,v in vals.items():content=content.replace('{{'+k+'}}',v)
     from customer_navigation import breadcrumb
     content=breadcrumb([('Home','/'),('Our Work','/our-work/'),(p['title'],None)])+content
+    content+='<nav class="work-links" aria-label="Tailoring request guidance"><a class="home-text-link" href="/guides/fabrics/">Fabrics &amp; Customisation</a><a class="home-text-link" href="/measurements/">Measurements &amp; Fittings</a><a class="home-text-link" href="/customer-information/">Customer Information</a><a class="home-text-link" href="/customer-information/#payments">Payment Conditions</a></nav>'
     others=[o for o in projects() if o['slug']!=p['slug']]
     content+='<section class="work-more"><h2>Explore More of Our Work</h2><div class="work-project-grid">'+''.join('<article class="work-project"><a href="/our-work/'+o['slug']+'/">'+project_picture(o['images'][0])+'<h3>'+escape(o['title'])+'</h3><span class="workmanship-mark">Made by Mr Sewing</span></a></article>' for o in others)+'</div></section>'
     content+='<dialog id="project-viewer" class="project-viewer" aria-label="Completed project photographs"><button type="button" id="project-close">Close photograph</button><img alt="">'+portfolio_enquiry(p)+'<div class="project-viewer-controls"><button type="button" id="project-previous" aria-label="Previous photograph">←</button><p id="project-photo-count" role="status" aria-live="polite"></p><button type="button" id="project-next" aria-label="Next photograph">→</button></div></dialog><script id="project-photos" type="application/json">'+json.dumps([{k:i[k] for k in ['src','alt','width','height']}|{'url':__import__('selected_designs').image_url(i['src'])} for i in p['images']]).replace('<','\\u003c')+'</script>'
@@ -155,7 +174,7 @@ def work_page(approved):
     if approved:
         content+='<div class="work-project-grid">'+''.join('<article class="work-project"><a href="/our-work/'+p['slug']+'/">'+project_picture(p['images'][0],n==0,'(min-width: 1100px) 380px, (min-width: 700px) 45vw, 45vw')+'<h2>'+escape(p['title'])+'</h2><span class="workmanship-mark">Made by Mr Sewing</span></a></article>' for n,p in enumerate(approved))+'</div>'
     else:content+='<section class="work-note"><div><p class="home-eyebrow">Stories, shared with care</p><h2>Details matter.<br>Permission does too.</h2></div><p>Our individual customer project features are being prepared. We publish a story only when the completed work, photograph association and permission to share are confirmed. In the meantime, explore the design collection for inspiration or talk with us about your own tailoring plans.</p></section>'
-    content+='<nav class="work-links" aria-label="Continue exploring"><a class="home-text-link" href="/collections/">Browse Designs <span class="home-arrow" aria-hidden="true"></span></a></nav></div>'
+    content+='<nav class="work-links" aria-label="Continue exploring"><a class="home-text-link" href="/collections/">Browse Designs <span class="home-arrow" aria-hidden="true"></span></a><a class="home-text-link" href="/suits/">Suit Tailoring Information</a><a class="home-text-link" href="/customer-information/">Customer Information</a></nav></div>'
     return page('/our-work/','Our Work & Customer Projects | Mr Sewing Fashion','Explore how Mr Sewing presents customer tailoring projects with confirmed details and permission, or discover design inspiration and tailoring services in Kigali.',content,'CollectionPage')
 
 def outputs():

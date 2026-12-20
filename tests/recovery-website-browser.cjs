@@ -44,10 +44,10 @@ const ROUTES=['/','/about/','/contact/','/services/','/services/custom-tailoring
   await page.goto(BASE+'/showroom/?'+new URLSearchParams({audience:'women',design:'MS-143',service:'custom-tailoring',photo:exactPhoto})+'#designs');
   await page.waitForURL(u=>u.pathname.startsWith('/collections/designs/'));
   const detailContext=await page.evaluate(()=>mrRequestContext.read());assert.equal(detailContext.design,'MS-143');assert.equal(detailContext.service,'custom-tailoring');assert.equal(detailContext.photo,exactPhoto);assert.equal(new URL(page.url()).hash,'#designs');result.interactions.legacyDesignContext='PASS existingexactdetailredirect preservesvaliddesign/photo/servicecontext; normalpublicURLcleaningretained';
-  await page.goto(BASE+'/terms-and-conditions/');const dialog=page.locator('#termsPdfDialog');await dialog.waitFor({state:'visible'});
+  await page.goto(BASE+'/terms-and-conditions/');assert.equal(await page.locator('#termsPdfDialog').count(),0,'effective Terms root is not the review PDF');await page.goto(BASE+'/terms-and-conditions/review/');const dialog=page.locator('#termsPdfDialog');await dialog.waitFor({state:'visible'});
   const open=page.getByRole('link',{name:'Open the staging-review PDF in a new tab'}),download=page.getByRole('link',{name:'Download the original staging-review PDF'});assert.equal(await open.getAttribute('href'),await download.getAttribute('href'));
   const before=await page.locator('[data-terms-scroll]').evaluate(n=>n.scrollTop);await page.locator('[data-terms-scroll]').evaluate(n=>n.scrollTop=500);assert((await page.locator('[data-terms-scroll]').evaluate(n=>n.scrollTop))>before);
-  await Promise.all([page.waitForURL(u=>u.pathname!=='/terms-and-conditions/',{waitUntil:'load'}),page.keyboard.press('Escape')]);assert.equal(await page.locator('#termsPdfDialog:visible').count(),0);result.interactions.termsReader='PASS scrolling/directPDF/downloadidentity/keyboardcloseandnavigation';
+  await Promise.all([page.waitForURL(u=>u.pathname!=='/terms-and-conditions/review/',{waitUntil:'load'}),page.keyboard.press('Escape')]);assert.equal(await page.locator('#termsPdfDialog:visible').count(),0);result.interactions.termsReader='PASS scrolling/directPDF/downloadidentity/keyboardcloseandnavigation';
   // Scan actual principal content; this records violations without claiming full conformance.
   const axe='/workspace/tools/homepage-qa/node_modules/axe-core/axe.min.js';
   if(fs.existsSync(axe))for(const route of ['/','/services/custom-tailoring/','/guides/fabrics/','/faq/']){

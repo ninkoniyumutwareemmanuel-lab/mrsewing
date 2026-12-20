@@ -25,7 +25,8 @@ for p in root.rglob('*.html'):
  pages+=1;doc=Parser();doc.feed(p.read_text())
  rows.extend({'file':str(p),'href':href} for href in doc.links)
 print(json.dumps({'pages':pages,'links':rows}))`;
- const data=JSON.parse(execFileSync('python3',['-c',python],{cwd:ROOT,encoding:'utf8'}));
+ // Inspect every link without truncating the larger server-rendered catalogue.
+ const data=JSON.parse(execFileSync('python3',['-c',python],{cwd:ROOT,encoding:'utf8',maxBuffer:16*1024*1024}));
  const counts={telephone:0,email:0,whatsappHelper:0,whatsappDirect:0};
  for(const row of data.links){const u=new URL(row.href,'https://mrsewingfashion.com');
   if(u.protocol==='tel:'){assert.equal(decodeURIComponent(u.pathname).replace(/\D/g,''),officialPhone,row.file);counts.telephone++;}

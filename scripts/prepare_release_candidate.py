@@ -18,6 +18,9 @@ from urllib.parse import unquote, urlsplit, urljoin
 ROOT=Path(__file__).resolve().parents[1]
 INTERNAL={'_data','_templates','_media','scripts','tests','docs','functions','.github','.git','.agents','.codex','.aws','staff','artifacts','node_modules','.wrangler'}
 FRAGMENTS={'header.html','footer.html','hero.html','why-mtm.html'}
+# These review documents are protected-staging content, not public release pages.
+STAGING_ONLY_PREFIXES=('terms-and-conditions/review/',)
+STAGING_ONLY_ASSET_PREFIXES=('assets/review-fixtures/',)
 DOMAIN='mrsewingfashion.com'
 
 def path_for(raw, relative, root):
@@ -47,13 +50,70 @@ class References(HTMLParser):
             self.paths.extend(item.strip().split()[0] for item in a['srcset'].split(',') if item.strip())
     handle_startendtag=handle_starttag
 
+def without_review_blocks(source, label):
+    start='<!-- staging-'+label+':start -->'
+    end='<!-- staging-'+label+':end -->'
+    while start in source:
+        begin=source.index(start)
+        finish=source.find(end,begin+len(start))
+        if finish < 0 or start in source[begin+len(start):finish] or end in source[:begin]:
+            raise ValueError('Malformed staging '+label+' boundary')
+        source=source[:begin]+source[finish+len(end):]
+    if end in source:raise ValueError('Unmatched staging '+label+' boundary')
+    return source
+
+
+def without_fabric_evaluation(source):
+    """Keep the owner-evaluation catalogue out of a future public release.
+
+    Approved general fabric terminology remains public. This bounded block is
+    a staging presentation, not supplier stock or commercial eligibility.
+    Malformed markers fail rather than silently dropping unrelated content.
+    """
+    return without_review_blocks(without_review_blocks(source,'fabric-evaluation'),'catalogue-review')
+
+def public_review_projection(name, value):
+    if name.endswith('.html'):
+        return without_fabric_evaluation(value.decode()).encode()
+    if name.endswith('.json'):
+        data=json.loads(value)
+        changed=False
+        if name=='assets/universal-quotation-catalogue.json':
+            # The identical-design schedule and expanded educational inventory
+            # are protected owner-review material, never activated by export.
+            data['rules']['quantityDiscounts']=[]
+            data['educationalFabrics']=[]
+            data.pop('reviewFixtures',None)
+            for category in data.get('categories',[]):
+                category.pop('reviewFixtureIds',None)
+                category['styles']=[style for style in category.get('styles',[]) if style.get('id')=='all' or style.get('designIds')]
+                for style in category['styles']:style.pop('reviewFixtureIds',None)
+            data['publication']='production-prepared-not-activated'
+            changed=True
+        def clean(item):
+            nonlocal changed
+            if isinstance(item,str):
+                result=without_fabric_evaluation(item)
+                changed=changed or result!=item
+                return result
+            if isinstance(item,list):return [clean(child) for child in item]
+            if isinstance(item,dict):return {key:clean(child) for key,child in item.items()}
+            return item
+        result=clean(data)
+        if changed:return (json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n').encode()
+    return value
+
 def projection(root=ROOT, mode='production'):
     root=Path(root).resolve();out={};excluded=[]
     for p in root.rglob('*.html'):
         rel=p.relative_to(root)
         if any(part in INTERNAL or part.startswith('.') for part in rel.parts)or str(rel)in FRAGMENTS:continue
+        if mode=='production' and str(rel).startswith(STAGING_ONLY_PREFIXES):continue
         out[str(rel)]=p.read_bytes()
     if mode=='production':
+        from shop_release_hold import public_page_navigation
+        for name in out:
+            out[name]=public_review_projection(name,public_page_navigation(out[name].decode(),root=root).encode())
         from terms_reader import production_terms_html
         for name in ('terms-and-conditions/index.html','terms-and-conditions.html'):
             if name in out:out[name]=production_terms_html(root=root).encode()
@@ -63,9 +123,21 @@ def projection(root=ROOT, mode='production'):
                 if name.startswith('shop/')and name.endswith('/index.html'):
                     out[name]=holding_page('/'+name.removesuffix('index.html'),root=root).encode()
     elif mode!='staging':raise ValueError('Unsupported candidate mode')
-    for name in ('robots.txt','sitemap.xml','favicon.ico','favicon-16x16.png','favicon-32x32.png','apple-touch-icon.png','site.webmanifest','build-info.json','_headers','_redirects'):
+    # Preserve the existing static-host custom-domain file byte-for-byte. This
+    # does not create a domain, edit DNS or configure the API Pages project.
+    for name in ('robots.txt','sitemap.xml','favicon.ico','favicon-16x16.png','favicon-32x32.png','apple-touch-icon.png','site.webmanifest','build-info.json','_headers','_redirects') + (('CNAME',) if mode=='production' else ()):
         p=root/name
         if p.is_file():out[name]=p.read_bytes()
+    if mode == 'production' and 'build-info.json' in out and (root / '.git').exists():
+        # A clean source export needs a verifiable identity on static hosts too;
+        # GitHub Pages does not run the Cloudflare release-marker generator.
+        commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+        if not re.fullmatch(r'[a-f0-9]{40}', commit):
+            raise ValueError('Invalid production source commit')
+        marker = json.loads(out['build-info.json'])
+        marker.update(branch='main', commit=commit,
+                      note='Public artifact source identity; deployment and external receipt require independent verification.')
+        out['build-info.json'] = (json.dumps(marker, separators=(',', ':')) + '\n').encode()
     if mode=='production'and'_redirects'in out:
         # Held, unpublished media has no equivalent public replacement. Retain
         # genuine page aliases, but let omitted media return404 rather than302to200.
@@ -78,6 +150,7 @@ def projection(root=ROOT, mode='production'):
         if name in visited:continue
         visited.add(name)
         if Path(name).suffix.lower()not in ('.html','.css','.js','.mjs','.json','.webmanifest'):continue
+        if mode=='production':out[name]=public_review_projection(name,out[name])
         text=out[name].decode(errors='replace');strong=[]
         if name.endswith('.html'):
             doc=References();doc.feed(text)
@@ -88,13 +161,20 @@ def projection(root=ROOT, mode='production'):
             strong.extend(urljoin(base,raw)for raw in re.findall(r'''\bfetch\(\s*["']([^"']+)["']''',text))
         elif name.endswith('.css'):
             strong.extend(re.findall(r'url\(\s*[\"\']?([^\)\"\']+)',text,re.I))
+        if name.endswith(('.js','.mjs')):
+            # Native modules are required dependencies too. A missing dynamic
+            # import must fail packaging rather than become an authenticated404.
+            strong.extend(re.findall(r'''\bimport\(\s*["']([^"']+)["']\s*\)''',text))
         # Embedded catalogue JSON and script-loaded assets must retain exact
         # original photographs. Missing constructed/prefix strings aren't files.
-        literals=re.findall(r'''["']((?:https://mrsewingfashion\.com)?/[^"'<>\s]+\.(?:avif|webp|jpe?g|png|gif|svg|ico|mp4|webm|woff2?|ttf|css|js|json|pdf)(?:\?[^"'<>]*)?)["']''',text,re.I)
+        literals=re.findall(r'''["']((?:https://mrsewingfashion\.com)?/[^"'<>\s]+\.(?:avif|webp|jpe?g|png|gif|svg|ico|mp4|webm|woff2?|ttf|css|js|mjs|json|pdf)(?:\?[^"'<>]*)?)["']''',text,re.I)
         for raw,required in [(x,True)for x in strong]+[(x,False)for x in literals]:
             rel=path_for(raw,name,root)
             if rel is None:continue
             target=root/rel;key=str(rel)
+            if mode=='production' and key.startswith(STAGING_ONLY_ASSET_PREFIXES):
+                if required:raise ValueError('Staging review illustration referenced by production candidate: '+key)
+                excluded.append(key);continue
             if target.suffix.lower()=='.html'and key not in FRAGMENTS:continue  # Public pages were seeded; fragments can be required runtime assets.
             if mode=='production'and(key.startswith('assets/policy-documents/')or key.lower().endswith('.pdf')):
                 if required:raise ValueError('Unactivated document referenced by production candidate: '+key)
@@ -128,7 +208,7 @@ def prepare(output,mode='production',root=ROOT,check=False):
         target=output/'runtime'/rel;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(value);runtime.append(rel)
     try:commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True,stderr=subprocess.DEVNULL).strip();dirty=bool(subprocess.check_output(['git','status','--porcelain'],cwd=root,text=True).strip())
     except subprocess.CalledProcessError:commit=None;dirty=None
-    manifest={'mode':mode,'sourceCommit':commit,'sourceWorkingTreeDirty':dirty,'deploymentPerformed':False,'publicFiles':{name:{'bytes':len(value),'sha256':hashlib.sha256(value).hexdigest()}for name,value in sorted(files.items())},'runtimeBuildInputs':runtime,'runtimeWarning':'runtime/ is private compiler input, never upload it as public static files. Compatible Pages API and binding verification is a separate release gate.','excludedUnactivatedDocuments':excluded,'termsStatus':'Preserved current effective HTML; no review PDF activation'if mode=='production'else'Existing staging review reader retained','headersStatus':'Host-specific staging noindex preserved; no production-wide noindex added'}
+    manifest={'mode':mode,'sourceCommit':commit,'sourceWorkingTreeDirty':dirty,'deploymentPerformed':False,'publicFiles':{name:{'bytes':len(value),'sha256':hashlib.sha256(value).hexdigest()}for name,value in sorted(files.items())},'runtimeBuildInputs':runtime,'runtimeWarning':'runtime/ is private compiler input, never upload it as public static files. Compatible Pages API and binding verification is a separate release gate.','excludedUnactivatedDocuments':excluded,'termsStatus':'Preserved current effective HTML; no review PDF activation'if mode=='production'else'Effective HTML at normal Terms root; PDF reader retained only at protected review route','headersStatus':'Host-specific staging noindex preserved; no production-wide noindex added'}
     (output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');return manifest
 
 def main():

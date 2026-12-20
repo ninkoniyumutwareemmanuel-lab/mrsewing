@@ -26,6 +26,8 @@ for name in pages:
     canonical = '<link rel="canonical" href="' + DOMAIN + target + '"'
     assert canonical in legacy, (name, "legacy canonical mismatch")
     assert canonical in clean, (name, "clean canonical mismatch")
+    if name in aliases:
+        assert '<meta name="robots" content="noindex, follow">' in clean, (name, 'redirected alias must not be independently indexed')
     tested += 1
 
 headers = (ROOT / "_headers").read_text()

@@ -1,3 +1,40 @@
+#17December2026 — exacteight-photo publication continuation
+
+Create2026-12-17-01 from preserved2026-12-12-01; append owner directive/followups, exactuploadcommit/cover/permission/projectassociation authority and missingHandbook limitation. No business price/policy/legalactivation. Earlier snapshots/hashhistory retained.
+
+## 2026-12-10-01 — record 4 December corrections and mandatory visual supplement
+
+Preserved the immutable 2026-12-03-01 snapshot and its full previous manifest/hash in the new dated reference. Added explicitly sanitized, inherited-paraphrase summaries for C01–C25 and S01–S46; updated the current pointer, master, source matrix, unresolved register, page/communication scope, approval gates and manifest together. The latest visual authority restores original Main d690's eleven substantive Home sections through maintained sources; completes nine category visual architectures, metadata-driven future approved content, selected-design configuration/live-price/variants and illustrated services; and preserves the seven-activity independent On-site package plus all held commercial/legal/payment states. Original labelled review illustrations and isolated calculation fixtures remain noncommercial and production-excluded. Performance, seven-warning Meta source investigation, isolated acceptance, requirement-specific evidence and independent review remain required. This record does not assert current candidate build/test/visual/hosted completion or change production, legal terms, business facts or external accounts.
+
+## 3December2026 — Express assessment clarification
+
+Owner approves universal website Express assessment requests for Alterations/Care alongside WhatsApp; no confirmed deadline, unverified price or payment activation.
+
+## 2026-12-03-01 — consolidated Phase Two authorization
+
+Preserved `2026-12-02-02` verbatim in its original directory and carried all files into the new dated snapshot. Prepended latest scope/authority/status/page/communication notes, added explicit57-section instruction summary, customer-safe commercial configuration and activation registers and pre-writing brief. Four independent services and approved standalone12rate/sevenactivity package supersede add-on-only/oldordinarymobile presentation; staging-only identical-design5%/10% experiment is distinct from effective bulk/loyalty/referral rules. Conditional linkedcomplimentary/100k/10k/extended rates, CheckFix scope/prices, tax/payment verification and cancellation/legal changes remain inactive. Exact effectivePDF still unavailable; no policy/runtime/legal/source facts were silently overwritten. New assignment authorizes continuation from completed6425ad0e without inventing separate owner-review evidence. Root will checkpoint, implement, test and hand off protected staging; this documentation does not claim implementation/deployment/receipt/indexing.
+
+## 2026-12-02-02 — owner-approved Phase One layouts and shared experience
+
+Newapproved3service/Home/Custom/AlterCaresequences,contextualin-panelinformation/permanentcontacts/Pricing/On-site/fabricreview/FAQ/photography/minimalfooter. ExistingcommercialpriceholdandTermsPDFstatuspreserved;categorydetailedredesignreservedPhaseTwo. Pre-phase61WIPfilesbackedup; noMain/live/accountschange. Previousdatedsnapshotsretained.
+
+## 2026-12-02-01 — scoped final corrections
+
+Latest owner5a65372c baseline: exact Main Terms reader/contextual presentation approval distinct from reviewPDF legal status; retain effective agreement fallback, remove ordinaryTerms navigation; explicit174–176 protectedShop Backorder enquiries; sharedpublication/newestMen feature; policy/FAQ preservation and template inventory. No commercial/legal activation, generalredesign, Main/production/accounts change. Previous2026-12-01-01 snapshot preserved.
+
+# 1 December 2026 — 2026-12-01-01
+Owner authorizes source-preserving service information architecture and focused visual refinement from732907ff on protected staging only. Current pointer/source matrix/unresolved/page map updated together; historical versions retained. No commercial or effective legal amendment.
+
+Additional owner CONTENT-001–007 review appended to current scope; latest explicit dated commercial authority must be established before any benefit changes. No new arrangement inferred.
+
+## Controlled technical corrections —2026-11-30-01
+
+Latest owner approves only NAV001/PAY001-003/TS-CONSENT001/TECH005 against6936bbad. New dated reference preserves historical versions and unchanged business authorities. No Main/live/account/policy activation.
+
+#29November2026—complete protected rebuild
+
+Created2026-11-29-01; retained28-02 history. Latest owner approves all remaining pages/flows and dropdown repair for consolidated review, central shared-information room, private Shop and explicit per-page SEO. No changed prices/policies/legal activation or production/account authority.
+
 # Reference history
 
 ## 2026-11-05 — initial version-controlled baseline
@@ -172,3 +209,15 @@ Preserved previous snapshots as exact prefixes. Recorded temporary Shop navigati
 
 ##2026-11-27-01 — owner26Nov finaltracking/conditionalrelease
 Preservepriorprefixes;recordexactGoogleIDs,supportedminimaltracking,freshconsent,privacy/attribution,existingMeta/noinventedCAPI andconditionalMaingates. No commercialpolicy/PDF/Shopactivation/spend change. Account/origin/isolatedreceipt remains separate evidence.
+
+##2026-11-28-01 — V1 rebuild Phase1 acceptance and Phase2A
+Owner accepts private homepage foundation and authorizes only Custom Tailoring next. Preserve all older snapshots and approved commercial facts. Record independent S01/I01 ownership and permanent commit/deploy/link/report/review-stop requirement. No Main/live or advertising changes.
+
+##2026-11-28-02 — Service architecture clarification and Phase2B
+Newowner directive authorizes independentSuits and required sharedfoundations, removesCombined main-department role, schedulesShopdevelopment and preservescommercial/security gates. Previoussnapshots retained as prefixes; no new prices/legal policy or productionauthorization.
+
+## 2026-11-30-02
+Accepted technical audit implemented under new scoped owner authorization from9cb4a07b. Prior decisions preserved. No financial/legal approval inferred; protected staging only.
+
+
+12 December2026: snapshot2026-12-12-01 adds latest final staging-readiness instruction; previous dated references retained unchanged. Main reconciliation and verified corrections authorized on staging only. No commercial/legal/account/production activation.

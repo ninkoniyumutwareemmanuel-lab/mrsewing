@@ -24,6 +24,16 @@ Existing dataset adapter supports PageView/ViewContent/Contact/Lead with stable 
 
 Full build/check, workspace/consent/Meta/attribution tests and existing security/SEO/sitemap/Shop/eleven browser suites required. Synthetic SDKs/providers only; no real notifications, purchases or advertising conversions. Account import/Preview/receipt and origin checks stay BLOCKED where unavailable.
 
+## 29 November 2026 — current Main/staging source reconciliation
+
+Main PR #10 (`d69023f5`, parent `824ae5f1`) and its staging port (`21ae37f0`, parent `834984c1`) contain the same tracking templates, tests and two privacy-disclosure changes. They change no Google destination IDs, conversion labels or account configuration. Their generated files retain different Main/rebuild context; rebuild outputs must be regenerated from the authoritative sources.
+
+The existing unified consent remains valid for its previous scope. Expanded Meta public activity requires a new accepted choice with `scope: public-activity-v2`; earlier accepted choices are prompted again before the additional activity is allowed. The adapter can queue approved public paths/sections, fixed service/design identifiers, public FAQ/gallery interactions, scroll milestones and visible-page engagement. It excludes search text, arbitrary image URLs and form contents, keeps private/unsafe contexts suppressed and retains existing positive-provider-only Lead/event-ID deduplication. Queuing any baseline or additional event does not prove Meta receipt.
+
+The rebuild adds narrow observation of replaced/loaded Showroom grid photographs, preserving approved design IDs, the existing bounded custom-activity dedupe, visibility checks and consent/safe-context guards. Removal releases old observation targets; withdrawal disconnects both observers. Synthetic source tests cover those behaviors and fresh-scope consent, without loading a real SDK.
+
+Coverage limits remain explicit: style/occasion filter URLs fail the existing safe-query gate, so those filtered-gallery events are suppressed. The imported homepage gallery handler targets the motion-control button and does not cover the current whole-gallery click/keyboard controls. Public activity coverage is therefore partial. Protected rebuild staging keeps authentication/noindex, submissions and production tracking disabled; actual account publication, browser/server deduplication and Google/Meta receipt remain unverified. This reconciliation authorizes no Main/live publication or external-account change.
+
 Workspace is an API-schema-checked draft; actual import/parser, unrelated workspace review, publication and receipt need account access. Merge-only. WhatsApp primary initially; call/directions secondary; quote/lead primary with one per enquiry; appointment paused. No changes to USD1.50budget/bidding/targeting/status. USD1setup values are not revenue and are not sent by code.
 
 Current network blocks actual Pages/production/provider/platform origins; no isolated inbox/account connections. Stop before Main while critical evidence is missing. Preserve staging commit/preview/public-only artifact, current Terms and rollback plan. Verify publishing output/runtime before any authorized Main push; mocks and green provider receipts are not actual-origin proof.

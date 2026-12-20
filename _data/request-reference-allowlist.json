@@ -1,4 +1,117 @@
 {
+  "MS-177": {
+    "name": "Legacy Navy Graduation Suit",
+    "image": "/assets/images/legacy-graduation-03-full-suit.webp",
+    "route": "/collections/designs/legacy-navy-graduation-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/legacy-graduation-03-full-suit.webp",
+        "alt": "Full-length view of the customer's navy-blue double-breasted graduation suit with matching trousers and a graduation stole",
+        "width": 1121,
+        "height": 1403,
+        "url": "https://mrsewingfashion.com/assets/images/legacy-graduation-03-full-suit.webp"
+      },
+      {
+        "src": "/assets/images/legacy-graduation-01-portrait.webp",
+        "alt": "Graduation portrait showing the navy suit beneath an academic gown and black cap",
+        "width": 1025,
+        "height": 1535,
+        "url": "https://mrsewingfashion.com/assets/images/legacy-graduation-01-portrait.webp"
+      },
+      {
+        "src": "/assets/images/legacy-graduation-02-duo.webp",
+        "alt": "Customer wearing the navy graduation suit alongside another person in a dark pinstriped suit",
+        "width": 1121,
+        "height": 1403,
+        "url": "https://mrsewingfashion.com/assets/images/legacy-graduation-02-duo.webp"
+      },
+      {
+        "src": "/assets/images/legacy-graduation-04-academic-gown.webp",
+        "alt": "Full-length graduation photograph showing an academic gown and cap over the navy suit",
+        "width": 1121,
+        "height": 1403,
+        "url": "https://mrsewingfashion.com/assets/images/legacy-graduation-04-academic-gown.webp"
+      },
+      {
+        "src": "/assets/images/legacy-graduation-05-angled-portrait.webp",
+        "alt": "Angled graduation portrait showing academic regalia over the navy suit",
+        "width": 1122,
+        "height": 1402,
+        "url": "https://mrsewingfashion.com/assets/images/legacy-graduation-05-angled-portrait.webp"
+      },
+      {
+        "src": "/assets/images/midnight-navy-01-cap-portrait.webp",
+        "alt": "Graduation cap portrait showing a navy double-breasted blazer styled with cream trousers",
+        "width": 1121,
+        "height": 1403,
+        "url": "https://mrsewingfashion.com/assets/images/midnight-navy-01-cap-portrait.webp"
+      },
+      {
+        "src": "/assets/images/midnight-navy-02-standing-portrait.webp",
+        "alt": "Standing portrait showing a navy double-breasted blazer with cream trousers",
+        "width": 1121,
+        "height": 1403,
+        "url": "https://mrsewingfashion.com/assets/images/midnight-navy-02-standing-portrait.webp"
+      },
+      {
+        "src": "/assets/images/midnight-navy-03-seated-portrait.webp",
+        "alt": "Seated portrait showing the navy double-breasted blazer and cream trousers",
+        "width": 1121,
+        "height": 1403,
+        "url": "https://mrsewingfashion.com/assets/images/midnight-navy-03-seated-portrait.webp"
+      }
+    ],
+    "category": "Men's Double-Breasted Suits"
+  },
+  "MS-174": {
+    "name": "Elegant White Power Suit",
+    "image": "/The%20Elegant%20White%20Power%20Suit.webp",
+    "route": "/collections/designs/elegant-white-power-suit/",
+    "audience": "women",
+    "images": [
+      {
+        "src": "/The%20Elegant%20White%20Power%20Suit.webp",
+        "alt": "White women's pantsuit on a black mannequin, with a fitted overlapping-front blazer and wide-leg trousers against a black background",
+        "width": 956,
+        "height": 1646,
+        "url": "https://mrsewingfashion.com/The%20Elegant%20White%20Power%20Suit.webp"
+      }
+    ],
+    "category": "Women's Single-Breasted Suits"
+  },
+  "MS-175": {
+    "name": "Classic Brown Executive Suit",
+    "image": "/The%20Classic%20Brown%20Executive%20Suit.webp",
+    "route": "/collections/designs/classic-brown-executive-suit/",
+    "audience": "women",
+    "images": [
+      {
+        "src": "/The%20Classic%20Brown%20Executive%20Suit.webp",
+        "alt": "Brown women's double-breasted suit with straight-leg trousers, a white shirt and coordinating brown tie against a black background",
+        "width": 1060,
+        "height": 1484,
+        "url": "https://mrsewingfashion.com/The%20Classic%20Brown%20Executive%20Suit.webp"
+      }
+    ],
+    "category": "Women's Double-Breasted Suits"
+  },
+  "MS-176": {
+    "name": "Lavender Elegance Suit",
+    "image": "/Lavender%20Elegance%20Suit.webp",
+    "route": "/collections/designs/lavender-elegance-suit/",
+    "audience": "women",
+    "images": [
+      {
+        "src": "/Lavender%20Elegance%20Suit.webp",
+        "alt": "Lavender women's double-breasted pantsuit with a fitted-waist blazer and wide-leg trousers against a black background",
+        "width": 1122,
+        "height": 1402,
+        "url": "https://mrsewingfashion.com/Lavender%20Elegance%20Suit.webp"
+      }
+    ],
+    "category": "Women's Double-Breasted Suits"
+  },
   "MS-096": {
     "name": "Light single-breasted tailoring",
     "image": "/r4.jpeg",

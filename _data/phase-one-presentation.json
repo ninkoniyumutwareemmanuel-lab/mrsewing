@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "ownerInstruction": "Owner Phase One approved website design and main service implementation, 2 December 2026",
+  "categories": [
+    {
+      "id": "mensuits",
+      "name": "Men’s Suits",
+      "href": "/mensuits/",
+      "action": "Explore Men’s Suits",
+      "audience": "men",
+      "description": "Custom suit styles for your measurements and occasion."
+    },
+    {
+      "id": "womensuits",
+      "name": "Women’s Suits",
+      "href": "/womensuits/",
+      "action": "Explore Women’s Suits",
+      "audience": "women",
+      "description": "Explore tailored suit designs and discuss your preferred fit."
+    },
+    {
+      "id": "shirts",
+      "name": "Custom Shirts",
+      "href": "/services/custom-tailoring/special-order/",
+      "action": "Request a Shirt Quotation",
+      "description": "Discuss a shirt made around your design, fabric and measurements.",
+      "illustration": {
+        "src": "/classic-white-fitted-formal-dress-shirt.webp",
+        "alt": "Illustrative folded white dress shirt with dark buttons",
+        "width": 1108,
+        "height": 1420,
+        "sha256": "1819c7c98cd95d03fb536dc077becef7e91bec3b1ca82ebb3926f75db789637e",
+        "classification": "illustrative-reference",
+        "rightsBasis": "Owner Phase One section17 authorizes suitable existing repository illustrations for protected staging; no stock or manufacture claim.",
+        "source": "Existing original repository image; supplier branding is preserved, not added."
+      }
+    },
+    {
+      "id": "complete-outfits",
+      "name": "Complete Outfits",
+      "href": "/collections/",
+      "action": "Explore Outfits",
+      "audience": "women",
+      "description": "Find coordinated clothing inspiration for a personalised tailoring enquiry."
+    }
+  ]
+}

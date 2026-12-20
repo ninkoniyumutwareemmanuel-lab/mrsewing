@@ -22,7 +22,7 @@ def policy():
 def public_texts(source):
     result = dict(source)
     if policy()['servicePricesVisible']:
-        return result
+        return current_onsite_texts(result)
     for key in ['policyMobileMeasurement', 'policyMobileConsultation', 'policyMobileAssistance']:
         result[key] = re.sub(r':\s*[\d,]+\s+RWF\b', ' is individually quoted', source[key])
     result['policyTransport'] = re.sub(
@@ -44,4 +44,30 @@ def public_texts(source):
         result[key] = label + ' ordinary suits are individually quoted after review of the fabric, design and order requirements.'
     result['policySuitPrices'] = ('Ordinary suits are quoted by the applicable Tier / Quality and confirmed garment requirements. '
         'Men’s tuxedos retain their separate package conditions and quotation. These are complete garments, not fabric-only purchases.')
+    return current_onsite_texts(result)
+
+
+def current_onsite_texts(source):
+    """Latest scoped On-site authority; historical/effective legal bytes stay.
+
+    The approved independent package supersedes the three former public visit
+    products. Pending order-linked eligibility never becomes a free entitlement
+    or an activated transport tariff through this presentation adapter.
+    """
+    from universal_quotation import configuration
+    info = configuration()['onsite']
+    result = dict(source)
+    result['policyMobileMeasurement'] = (
+        'On-site assistance related to a Custom Tailoring order requires staff verification of the related order, '
+        'payment, agreed scope and appointment. Complimentary eligibility and any additional charges require confirmation; '
+        'a customer declaration alone does not qualify an appointment.')
+    result['policyMobileConsultation'] = (
+        'Independent On-site Service reserves one complete professional appointment package. All ' + str(len(info['activities'])) + ' included activities '
+        'share the agreed region-and-duration fee; no separate task or personnel surcharge applies. '
+        'See On-site Service for the approved base rate card. Availability, workload, tax treatment and the final payable amount require confirmation.')
+    result['policyMobileAssistance'] = (
+        'Standard independent On-site appointments reserve ' + str(min(info['durations'])) + ' to ' + str(max(info['durations'])) + ' hours within ' + info['startTime'] + '–' + info['endTime'] + ' ' + info['timezone'] + ' time, '
+        'excluding travel. The team assesses participants and workload before confirmation. '
+        'Additional hours, visits, garment work and other services require separate agreement; '
+        'order-linked arrangements are assessed under their applicable service conditions.')
     return result

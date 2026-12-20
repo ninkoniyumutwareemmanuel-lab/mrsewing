@@ -11,24 +11,60 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from shop_release_hold import settings, public_navigation, public_page_navigation, holding_page, http_headers
+from shop_release_hold import settings, public_navigation, public_page_navigation, holding_page, http_headers, private_review_navigation
 from custom_tailoring import component
 from prepare_release_candidate import projection
+from homepage_content import render_sections
+from html import unescape
+from html.parser import HTMLParser
+from urllib.parse import parse_qs, urlsplit
 
 
 class ShopReleasePreparationTests(unittest.TestCase):
-    def test_actual_navigation_is_removed_and_hero_is_preserved(self):
+    def test_shop_hold_survives_owner_approved_main_home_restoration(self):
         self.assertFalse(settings()['publicNavigation'])
+        self.assertTrue(private_review_navigation())
+        self.assertIn('/shop/', component('header'))
         for source in [component('header'), component('footer'),
                        (ROOT / 'header.html').read_text(), (ROOT / 'footer.html').read_text()]:
-            self.assertNotRegex(source, r'''<a\b[^>]*href=["']/shop(?:/|["'])''')
+            self.assertNotRegex(public_page_navigation(source), r'''<a\b[^>]*href=["']/shop(?:/|["'])''')
         probe = '<header><ul><li><a href="/shop/">Shop <span>More</span></a></li><li><a href="/contact/">Contact Us</a></li></ul></header>'
         self.assertEqual(public_page_navigation(probe), '<header><ul><li><a href="/contact/">Contact Us</a></li></ul></header>')
         self.assertNotIn('/shop/', public_navigation('<a class="button" href="https://mrsewingfashion.com/shop/">Shop</a>'))
         masthead = '<header class="shop-masthead"><a href="/shop/">Home</a></header>'
         self.assertEqual(public_page_navigation(masthead), masthead)
-        hero = '_templates/homepage-tailoring.html'
-        self.assertEqual((ROOT / hero).read_bytes(), subprocess.check_output(['git', 'show', '7808a5a1:' + hero], cwd=ROOT))
+        # Owner4December restores the exact Main acquisition composition while
+        # retaining the original photograph and all Shop-publication safeguards.
+        reference = subprocess.check_output(['git', 'show', 'd69023f5d6b1aa240696dbf98cb82517b0bc3964:_templates/homepage-tailoring.html'], cwd=ROOT, text=True)
+        reference = re.search(r'<section class="hero-section.*?</section>', reference, re.S)[0]
+        current = render_sections()['hero']
+        plain = lambda source: ' '.join(unescape(re.sub(r'<[^>]+>', ' ', source)).split())
+        copy=json.loads((ROOT / '_data/homepage-content.json').read_text())['hero']
+        self.assertEqual(copy['title'], 'Professional Tailoring')
+        self.assertEqual(copy['emphasis'], '& Custom-Made Clothing')
+        self.assertEqual(copy['description'], 'Custom suits and clothing, made to suit your design, style and measurements.')
+        self.assertIn(copy['title'], plain(current))
+        self.assertIn(copy['description'], plain(current))
+        self.assertNotIn('/shop/', current)
+        class Hero(HTMLParser):
+            def __init__(self, source):
+                super().__init__(); self.images=[]; self.links=[]; self.feed(source)
+            def handle_starttag(self, tag, attrs):
+                item=dict(attrs)
+                if tag=='img': self.images.append(item)
+                if tag=='a':
+                    url=urlsplit(item['href'])
+                    self.links.append((url.path,parse_qs(url.query),url.fragment,item.get('class')))
+        self.assertEqual(Hero(current).images, Hero(reference).images)
+        actions=Hero(current).links
+        self.assertEqual(len(actions), 3)
+        self.assertEqual([(item[0],item[1],item[2]) for item in actions], [
+            ('/whatsapp/', {'text': ['Hello Mr Sewing Fashion, I would like to discuss my clothing design and a quotation.']}, ''),
+            ('/collections/', {}, ''),
+            ('/services/custom-tailoring/', {}, '')])
+        self.assertIn('Send Your Design on WhatsApp', plain(current))
+        self.assertIn('data-whatsapp-modal', current)
+        self.assertIn('Explore Clothing Designs', plain(current))
 
     def test_sitemap_and_all_direct_staging_pages_are_excluded(self):
         urls = [node.text for node in ET.parse(ROOT / 'sitemap.xml').findall('.//{*}loc')]
@@ -52,7 +88,12 @@ class ShopReleasePreparationTests(unittest.TestCase):
             if any(part.startswith('.') or part in excluded for part in relative.parts):
                 continue
             source = path.read_text()
-            self.assertEqual(public_page_navigation(source), source, 'Prominent Shop navigation remains: ' + str(relative))
+            if not private_review_navigation():
+                self.assertEqual(public_page_navigation(source), source, 'Prominent Shop navigation remains: ' + str(relative))
+        produced, _ = projection(mode='production')
+        for name, value in produced.items():
+            if name.endswith('.html'):
+                self.assertEqual(public_page_navigation(value.decode()), value.decode(), 'Production Shop navigation remains: '+name)
 
     def test_production_uses_only_holding_views_at_existing_urls(self):
         files, _ = projection()
@@ -72,9 +113,22 @@ class ShopReleasePreparationTests(unittest.TestCase):
         staged, _ = projection(mode='staging')
         self.assertIn('data-shop-whatsapp-form', staged['shop/sky-blue-elegance-suit/index.html'].decode())
 
+    def test_authorized_owned_email_fix_preserves_other_shop_receiving_rules(self):
+        # TECH-005 authorizes customer email parity, not publication/stock,
+        # prices, referral processing or provider changes. Protect those exact
+        # source regions alongside the behavioral invalid/valid email matrix.
+        current = (ROOT / 'functions/_lib/shop-handler.js').read_text()
+        previous = subprocess.check_output(['git', 'show', '7808a5a1:functions/_lib/shop-handler.js'], cwd=ROOT, text=True)
+        prefix = '  if (c.botcheck) throw Error("Request could not be confirmed.");'
+        self.assertEqual(current[:current.index(prefix)+len(prefix)], previous[:previous.index(prefix)+len(prefix)])
+        begin, end = '  const customer =', '  if (\n    customer["Email Address"]'
+        self.assertEqual(current[current.index(begin):current.index(end)], previous[previous.index(begin):previous.index(end)])
+        suffix = '  if (body.kind === "referral")'
+        self.assertEqual(current[current.index(suffix):], previous[previous.index(suffix):])
+
     def test_existing_shop_data_and_receiving_functions_remain(self):
         for name in ['_data/shop-products.json', '_data/shop-public-enquiries.json', 'functions/api/shop-request.js',
-                     'functions/_lib/shop-handler.js', 'functions/_lib/shop-runtime.js', 'functions/shop/[[path]].js']:
+                     'functions/_lib/shop-runtime.js', 'functions/shop/[[path]].js']:
             self.assertEqual((ROOT / name).read_bytes(), subprocess.check_output(['git', 'show', '7808a5a1:' + name], cwd=ROOT), name)
         terms = 'terms-and-conditions/current/index.html'
         legal_body = lambda source: re.search(r'<main\b[^>]*>(.*?)</main>', source, re.S)[1]

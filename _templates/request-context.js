@@ -2,10 +2,13 @@
 (()=>{'use strict';if(window.mrRequestContext)return;
 const publicPages=new Set(/* public-browse-routes */[]);
 const paths={'custom-tailoring':'/services/custom-tailoring/','alterations':'/services/alterations/','garment-care':'/services/garment-care/','mobile-fitting':'/services/mobile-fitting/','vip':'/services/vip/'};
-const enums={photo:/* selected-photo-urls */[],project:/* portfolio-reference-ids */[],service:Object.keys(paths),experience:['standard','vip'],order:['standard','special','general'],priority:['standard','express'],afterHours:['yes','no'],category:['men','women'],fabricChoice:['now','advice','own'],fabricRef:/* fabric-reference-ids */[],suitCategory:/* suit-category-ids */[]},key='mrsewing-request-context-v1';
+const enums={photo:/* selected-photo-urls */[],project:/* portfolio-reference-ids */[],service:Object.keys(paths),experience:['standard','vip'],order:['standard','special','general','direct-suit'],priority:['standard','express'],afterHours:['yes','no'],category:['men','women'],fabricChoice:['now','advice','own'],fabricRef:/* fabric-reference-ids */[],suitCategory:/* suit-category-ids */[]},key='mrsewing-request-context-v1';
 function clean(x){const y={};for(const k of Object.keys(enums))if(enums[k].includes(x?.[k]))y[k]=x[k];if(/^MS-\d{3,}$/.test(x?.design||''))y.design=x.design;if(['advice','own'].includes(y.fabricChoice)||y.fabricRef&&/^(men|women)-/.test(y.fabricRef)&&y.category&&!y.fabricRef.startsWith(y.category+'-'))delete y.fabricRef;if(y.suitCategory&&y.category&&!y.suitCategory.startsWith(y.category+'-'))delete y.suitCategory;return y;}
 let saved={};try{saved=clean(JSON.parse(sessionStorage.getItem(key)||'{}'));}catch{}
-const params=new URLSearchParams(location.search),incoming=clean(Object.fromEntries(params));
+const params=new URLSearchParams(location.search),directSuit=location.pathname==='/request/custom-tailoring/'&&params.get('suit')==='1';
+const selectionParams=['selection','selectionFlow','selectionSession','selectionEdit','sharedFabric','multiple','expressRecovery'];
+if(directSuit){for(const k of [...Object.keys(enums),'design',...selectionParams])params.delete(k);history.replaceState(null,'',location.pathname+'?'+params+location.hash);}
+const incoming=clean(Object.fromEntries(params));
 if(incoming.design&&incoming.design!==saved.design&&!incoming.photo)delete saved.photo;if(incoming.project&&incoming.project!==saved.project&&!incoming.photo)delete saved.photo;
 let state={...saved,...incoming};
 function erase(s,keys){for(const k of keys)delete s[k];}
@@ -17,11 +20,13 @@ if(location.pathname.endsWith('/special-order/')){if(state.order!=='special'){er
 if(location.pathname==='/request/'&&!params.has('project'))delete state.project;
 const dedicated=location.pathname.match(/^\/request\/([^/]+)\/$/);
 if(dedicated&&paths[dedicated[1]]){state.service=dedicated[1];state.experience=state.service==='vip'?'vip':'standard';state.order='general';erase(state,selectionKeys);if(dedicated[1]==='custom-tailoring'&&incoming.fabricChoice==='own')state.fabricChoice='own';}
+if(directSuit){state.service='custom-tailoring';state.experience='standard';state.order='direct-suit';erase(state,[...selectionKeys,'priority','afterHours']);}
 if(location.pathname==='/request/'&&params.get('general')==='1'){state.order='general';erase(state,selectionKeys);}
 function write(){try{sessionStorage.setItem(key,JSON.stringify(clean(state)));}catch{}}
 write();window.mrRequestContext={read:()=>({...state}),update:x=>{state=clean({...state,...x});write();},clear:()=>{state={};try{sessionStorage.removeItem(key);}catch{}}};
 document.addEventListener('click',event=>{const a=event.target.closest('a[href]');if(!a||a.hasAttribute('data-own-fabric'))return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!/^\/(?:request\/|mensuits\/|womensuits\/|collections\/|services\/custom-tailoring\/)/.test(u.pathname))return;
 if(publicPages.has(u.pathname)){state=clean({...state,...clean(Object.fromEntries(u.searchParams))});for(const k of [...Object.keys(enums),'design'])u.searchParams.delete(k);a.href=u.pathname+u.search+u.hash;write();return;}
+if(u.pathname==='/request/custom-tailoring/'&&u.searchParams.get('suit')==='1'){state={service:'custom-tailoring',experience:'standard',order:'direct-suit'};for(const k of [...Object.keys(enums),'design',...selectionParams])u.searchParams.delete(k);a.href=u.pathname+u.search+u.hash;write();return;}
 const explicit=clean(Object.fromEntries(u.searchParams)),next={...state,...explicit};if(explicit.design&&explicit.design!==state.design&&!explicit.photo)delete next.photo;if(a.classList.contains('request-back'))for(const k of [...Object.keys(enums),'design'])u.searchParams.delete(k);
 if(u.pathname.endsWith('/special-order/')){if(next.order!=='special')erase(next,['fabricChoice','fabricRef']);next.order='special';erase(next,['design','project','photo','suitCategory']);}
 if(u.pathname==='/mensuits/'||u.pathname==='/womensuits/'){next.category=u.pathname==='/mensuits/'?'men':'women';next.order='standard';erase(next,['design','project','photo','suitCategory']);}

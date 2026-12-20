@@ -3,6 +3,26 @@ from pathlib import Path
 import json,re
 ROOT=Path(__file__).resolve().parents[1]
 STATUSES=('Available in Stock','Available on Backorder','Out of Stock')
+def ordered(products, evidence=None):
+ """Apply the shared publication-date policy without exposing internal evidence.
+
+ Shop enquiry fingerprints deliberately omit publication metadata. Read the
+ authoritative records only for ordering; their commercial/publication gates
+ remain the responsibility of load() and public_enquiries.approved(). Legacy
+ records without verified dates retain the approved catalogue's source order.
+ """
+ from media_sorting import newest_first
+ if evidence is None:
+  raw=json.loads((ROOT/'_data/shop-products.json').read_text())['products']
+  evidence={p['id']:p for p in raw}
+  # Reference enquiries retain their own design identities and publication
+  # chronology. Shop approval or an edited description is not a new media date.
+  design_source=ROOT/'_data/collection-designs.json'
+  if design_source.is_file():
+   reference_ids={p['id'] for p in products if p.get('referenceDesignId')==p['id']}
+   evidence.update({p['id']:p for p in json.loads(design_source.read_text())['designs'] if p['id'] in reference_ids})
+ return newest_first(products,evidence=evidence)
+
 def load(source=None):
  data=source if source is not None else json.loads((ROOT/'_data/shop-products.json').read_text())
  assert data.get('schemaVersion')==1 and isinstance(data.get('products'),list),'Unsupported catalogue'
@@ -42,7 +62,7 @@ def load(source=None):
   assert sum(v['stockQuantity'] for v in p['variations'])==p['stockQuantity'],'Stock totals inconsistent'
   assert p['availability']=='Available in Stock' and p['stockQuantity']>0 or p['availability']!='Available in Stock' and p['stockQuantity']==0,'Stock/status conflict'
   out.append(p)
- return out
+ return ordered(out,{p['id']:p for p in data['products']})
 
 def route(p):return '/shop/'+p['slug']+'/'
 

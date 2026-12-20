@@ -64,7 +64,7 @@
         continue;
       }
       seen.add(id);
-      const quantity = Math.min(x.quantity, i.v.stockQuantity);
+      const quantity = Math.min(x.quantity, i.v.stockQuantity, 1000);
       if (quantity !== x.quantity) adjusted = true;
       clean.push({ ...x, quantity });
     }
@@ -123,15 +123,21 @@
   }
   const grid = $("#shopGrid");
   if (grid) {
-    const cards = [...grid.children];
+    // Server HTML already follows the shared, evidence-backed publication order.
+    // Preserve that order when resetting after a name/price sort.
+    const cards = [...grid.children],
+      publicationOrder = new Map(cards.map((card, index) => [card, index])),
+      normalise = (value) => value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     function filter() {
-      const text = $("#shopSearch").value.trim().toLowerCase(),
+      const terms = normalise($("#shopSearch").value).trim().split(/\s+/).filter(Boolean),
         cat = ($("#shopCategory")?.value || grid.dataset.category || ""),
         availability = ($("#shopAvailability")?.value || ""),
-        sort = ($("#shopSort")?.value || "name");
+        sort = ($("#shopSort")?.value || "newest");
       cards
         .sort((a, b) =>
-          sort === "name"
+          sort === "newest"
+            ? publicationOrder.get(a) - publicationOrder.get(b)
+            : sort === "name"
             ? a.dataset.name.localeCompare(b.dataset.name)
             : (a.dataset.price === "0") - (b.dataset.price === "0") ||
               (sort === "price-asc"
@@ -140,19 +146,30 @@
         )
         .forEach((c) => {
           c.hidden = !(
-            c.dataset.name.includes(text) &&
+            terms.every((term) => normalise(c.dataset.name + " " + c.dataset.category).includes(term)) &&
             (!cat || c.dataset.category === cat) &&
             (!availability || c.dataset.availability === availability)
           );
           grid.append(c);
         });
       const count = cards.filter((c) => !c.hidden).length;
-      $("#shopCount").textContent = count + " products";
+      $("#shopCount").textContent = count + " product" + (count === 1 ? "" : "s");
       $("#shopEmpty").hidden = count > 0;
     }
     ["shopSearch", "shopCategory", "shopAvailability", "shopSort"].forEach(
       (id) => $("#" + id)?.addEventListener("input", filter),
     );
+    $(".shop-search")?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      filter();
+      grid.scrollIntoView({ block: "start" });
+    });
+    $("[data-shop-reset]")?.addEventListener("click", () => {
+      $("#shopSearch").value = "";
+      if ($("#shopSort")) $("#shopSort").value = "newest";
+      filter();
+      $("#shopSearch").focus();
+    });
     filter();
   }
   const selection = $("#productSelection"),
@@ -164,8 +181,8 @@
     variation.addEventListener("change", () => {
       const v = p.variations.find((v) => v.id === variation.value);
       if (p.availability === "Available in Stock" && v)
-        quantity.max = String(v.stockQuantity);
-      else quantity.removeAttribute("max");
+        quantity.max = String(Math.min(v.stockQuantity, 1000));
+      else quantity.max = "1000";
     });
     selection.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -196,12 +213,13 @@
           (x) => x.productId === p.id && x.variationId === v.id,
         ),
         total = (existing?.quantity || 0) + q;
-      if (total > v.stockQuantity)
+      const maximum = Math.min(v.stockQuantity, 1000);
+      if (total > maximum)
         return status(
           $("#productStatus"),
-          "Only " +
-            v.stockQuantity +
-            " recorded for this variation. Check your cart quantity.",
+          "You can request up to " +
+            maximum +
+            " of this variation at a time. Check your cart quantity.",
         );
       if (existing) existing.quantity = total;
       else cart.push({ productId: p.id, variationId: v.id, quantity: q });
@@ -250,7 +268,8 @@
       const input = document.createElement("input");
       input.type = "number";
       input.min = "1";
-      input.max = String(i.v.stockQuantity);
+      const maximum = Math.min(i.v.stockQuantity, 1000);
+      input.max = String(maximum);
       input.step = "1";
       input.value = x.quantity;
       input.setAttribute(
@@ -259,8 +278,8 @@
       );
       input.addEventListener("change", () => {
         const q = Number(input.value);
-        if (!Number.isSafeInteger(q) || q < 1 || q > i.v.stockQuantity) {
-          input.setCustomValidity("Choose between 1 and " + i.v.stockQuantity);
+        if (!Number.isSafeInteger(q) || q < 1 || q > maximum) {
+          input.setCustomValidity("Choose between 1 and " + maximum);
           input.reportValidity();
           return;
         }
@@ -350,13 +369,21 @@
       for (const el of form.querySelectorAll("input,textarea"))
         el.setCustomValidity("");
       const name = form.elements["Full Name"],
-        phone = form.elements["Phone / WhatsApp"];
+        phone = form.elements["Phone / WhatsApp"],
+        email = form.elements["Email Address"];
       if (!name.value.trim()) name.setCustomValidity("Enter your full name.");
       if (
         !/^[+\d\s().-]{7,40}$/.test(phone.value) ||
         phone.value.replace(/\D/g, "").length < 7
       )
         phone.setCustomValidity("Enter a valid phone or WhatsApp number.");
+      const emailValue = email.value.trim();
+      if (
+        emailValue &&
+        (emailValue.length > 254 ||
+          !/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/.test(emailValue))
+      )
+        email.setCustomValidity("Enter a valid email address or leave this optional field empty.");
       if (!form.reportValidity()) return false;
       if (kind !== "referral" && !context(kind).items.length) {
         status(message, "Choose a product before submitting.");
@@ -480,7 +507,58 @@
     });
   });
 })();
-/* Manual product enquiries: no payment, stock reservation or automatic sending. */
-(()=>{document.querySelectorAll('[data-shop-whatsapp-form]').forEach(form=>form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;const error=form.querySelector('[data-shop-whatsapp-error]'),quantity=Number(form.elements.quantity.value);if(!Number.isSafeInteger(quantity)||quantity<1||quantity>999){error.textContent='Enter a whole quantity between 1 and 999.';return;}if(!window.MrSewingWhatsApp){error.textContent='WhatsApp enquiry is temporarily unavailable. Please try again or contact our team.';return;}error.textContent='';const text='Hello Mr Sewing Fashion, I would like to enquire about purchasing '+form.dataset.productName+'.\nProduct: '+form.dataset.productUrl+'\nRequested quantity: '+quantity+'\nPreferred payment: '+form.elements.payment.value+'\nPreferences: '+(form.elements.preferences.value.trim()||'Please advise')+'\nPlease confirm availability, options, final price and payment instructions.';window.MrSewingWhatsApp.open(text,form.querySelector('[type=submit]'));}));})();
+/* Manual product enquiries: current Terms review, then a customer-sent draft. */
+(() => {
+  const dialog = document.getElementById("shopEnquiryTerms");
+  if (!dialog) return;
+  const accept = dialog.querySelector("[data-shop-terms-accept]"),
+    next = dialog.querySelector("[data-shop-terms-continue]"),
+    summary = dialog.querySelector("[data-shop-terms-summary]");
+  let opener = null, prepared = "";
+  const close = () => dialog.close();
+  dialog.querySelector("[data-shop-terms-close]").addEventListener("click", close);
+  dialog.addEventListener("close", () => {
+    prepared = "";
+    accept.checked = false;
+    next.disabled = true;
+    opener?.focus({ preventScroll: true });
+  });
+  accept.addEventListener("change", () => { next.disabled = !accept.checked; });
+  next.addEventListener("click", () => {
+    if (!accept.checked || !prepared || next.disabled) return;
+    next.disabled = true;
+    window.MrSewingWhatsApp.open(prepared, opener);
+    close();
+  });
+  document.querySelectorAll("[data-shop-whatsapp-form]").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity() || dialog.open) return;
+      const error = form.querySelector("[data-shop-whatsapp-error]"),
+        quantity = Number(form.elements.quantity.value);
+      if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 999) {
+        error.textContent = "Enter a whole quantity between 1 and 999.";
+        return;
+      }
+      if (!window.MrSewingWhatsApp?.open) {
+        error.textContent = "WhatsApp enquiry is temporarily unavailable. Please try again or contact our team.";
+        return;
+      }
+      error.textContent = "";
+      opener = form.querySelector("[type=submit]");
+      const reference = form.dataset.enquiryKind === "tailoring-reference";
+      prepared = (reference
+        ? "Hello Mr Sewing Fashion, I would like to request a custom-tailoring quotation based on " + form.dataset.productName + ".\nDesign reference: " + form.dataset.designReferenceUrl + "\nEnquiry details: " + form.dataset.productUrl
+        : "Hello Mr Sewing Fashion, I would like to enquire about purchasing " + form.dataset.productName + ".\nProduct: " + form.dataset.productUrl)
+        + "\nRequested quantity: " + quantity + "\nPreferred payment: " + form.elements.payment.value + "\nPreferences: " + (form.elements.preferences.value.trim() || "Please advise")
+        + (reference ? "\nPlease discuss fabric options, measurements, customisation and pricing. I understand the garment and quotation require confirmation." : "\nPlease confirm availability, options, final price and payment instructions.");
+      summary.textContent = form.dataset.productName + " — requested quantity: " + quantity + ". Payment preference: " + form.elements.payment.value + ".";
+      accept.checked = false;
+      next.disabled = true;
+      dialog.showModal();
+      dialog.querySelector("[data-shop-terms-close]").focus();
+    });
+  });
+})();
 
 (()=>{document.querySelectorAll('[data-share-product]').forEach(button=>button.addEventListener('click',async()=>{const status=document.querySelector('[data-share-status]');try{await navigator.clipboard.writeText(button.dataset.shareProduct);status.textContent='Product link copied.';}catch{status.textContent='Product link: '+button.dataset.shareProduct;}}));})();

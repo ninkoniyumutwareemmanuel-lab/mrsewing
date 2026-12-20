@@ -1,0 +1,8 @@
+/* Only the explicitly placed completed-project preview; no global restyling. */
+.service-completed-projects{margin-top:2.5rem}
+.service-completed-projects .work-project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),360px));gap:24px}
+.service-completed-projects .work-project{margin:0}
+.service-completed-projects .work-project a{display:block;color:inherit;text-decoration:none}
+.service-completed-projects .work-project img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#11140f}
+.service-completed-projects .work-project h3{margin:14px 0 6px;font-size:1.15rem;line-height:1.4}
+.service-completed-projects .workmanship-mark{font-size:.85rem;color:#d4af37}

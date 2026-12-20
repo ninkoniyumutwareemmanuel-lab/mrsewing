@@ -20,7 +20,7 @@ const report={scope:'Current local generated release; actual production HTTP/Goo
    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),canonical);
    assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/^index, follow$/,'intended production source remains indexable');
    assert.equal(await page.locator('main h1').count(),1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-   assert.equal(await page.locator('header a[href="/shop/"],footer a[href="/shop/"]').count(),0);
+   assert.equal(await page.locator('header a[href="/shop/"],footer a[href="/shop/"]').count(),1,'Authenticated rebuild includes Shop review; production hold tested separately');
    if(width===390)await page.screenshot({path:path.join(OUT,route.split('/').filter(Boolean).join('-')+'-390.png')});
    report.views.push({route,width,queryPreserved:true,canonical,status:'PASS'});
   }

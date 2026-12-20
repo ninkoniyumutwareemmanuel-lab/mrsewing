@@ -1,0 +1,23 @@
+/* Essential quotation launcher only; full modal styling loads on customer intent. */
+.mr-quotation-launcher{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:900;border:1px solid #d5b877;border-radius:999px;background:#151515;color:#f0d499;padding:.85rem 1.2rem;min-height:48px;font-family:inherit;font-size:15px;font-weight:600;line-height:1.3;box-shadow:0 5px 24px #0007;cursor:pointer}
+.mr-quotation-open .mr-quotation-launcher{visibility:hidden}
+.mr-q-announcement{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);max-width:min(90vw,620px);background:#181818;color:#f3ddad;border-radius:8px;z-index:901;text-align:center;font-family:inherit;font-size:15px;font-weight:500;line-height:1.5;pointer-events:none}
+.mr-q-announcement:not(:empty){padding:.8rem 1.1rem;box-shadow:0 3px 15px #0005}
+.mr-quotation-launcher:focus-visible{outline:2px solid #f6d590;outline-offset:3px}
+@media(max-width:600px){.mr-quotation-launcher{right:.7rem;bottom:calc(.7rem + env(safe-area-inset-bottom));font-size:14px}}
+@media(max-width:699px){
+  .mr-service-contact-bar[data-quotation-docked]{grid-template-columns:minmax(0,.9fr) minmax(0,.95fr) minmax(0,1.3fr) minmax(0,1.1fr)}
+  .mr-service-contact-bar[data-quotation-docked]>a{min-width:0;padding-inline:3px}
+  .mr-service-contact-bar[data-quotation-docked]>.mr-quotation-launcher{position:static;display:flex;align-items:center;justify-content:center;min-width:0;min-height:63px;margin:0;padding:8px 5px;border:0;border-radius:0;background:#151513;color:#f0d499;font:600 12px/1.3 Arial,sans-serif;text-align:center;white-space:normal;box-shadow:none;z-index:auto}
+  .mr-service-contact-bar[data-quotation-docked]>.mr-quotation-launcher:hover{filter:brightness(1.12)}
+  .mr-service-contact-bar[data-quotation-docked]>.mr-quotation-launcher:focus-visible{outline-offset:-4px}
+}
+
+/* Keep essential contact/consent/reader actions above optional page widgets. */
+body:has([data-service-contact-bar]) .mr-quotation-launcher{bottom:calc(76px + env(safe-area-inset-bottom))}
+body.mr-quotation-open .mr-service-tools,body.mr-quotation-open .mr-service-contact-bar,body.mr-quotation-open .selected-designs-bar{visibility:hidden!important}
+body.mr-terms-context-open .mr-quotation-launcher,body.mr-service-info-open .mr-quotation-launcher,body.mr-navigation-open .mr-quotation-launcher,body:has(.mr-tracking-consent) .mr-quotation-launcher,body:has(#mrCustomerFormPopup[open]) .mr-quotation-launcher{visibility:hidden!important}
+body.mr-terms-context-open .mr-q-assistance{visibility:hidden!important}
+.show-card .show-quotation-status{font-size:13px;line-height:1.5;margin:10px 0;color:#e3dac6}
+.show-card>[data-quotation-design]{margin:0 0 14px;min-height:44px;width:100%;box-sizing:border-box}
+@media(max-width:599px){.mr-quotation-launcher{right:12px;max-width:calc(100vw - 24px);font-size:13px;padding:10px 14px}}

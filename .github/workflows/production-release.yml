@@ -1,0 +1,99 @@
+name: Production public frontend release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: production-public-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    outputs:
+      source_sha: ${{ steps.source.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Record exact source
+        id: source
+        run: echo "sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+      - name: Verify production boundaries and isolated backend compatibility
+        env:
+          PAIR_EVIDENCE_PATH: ${{ runner.temp }}/production-compatibility.json
+        run: |
+          python tests/production_release_boundary.py
+          python tests/release_candidate.py
+          python tests/shop_release_preparation.py
+          python tests/fabric_evaluation_release.py
+          node tests/release-pair-compatibility.mjs
+      - name: Prepare existing public frontend and matched runtime
+        run: |
+          python scripts/prepare_release_pair.py prepare --output "$RUNNER_TEMP/production-pair" --compatibility-report "$RUNNER_TEMP/production-compatibility.json"
+          python scripts/prepare_release_pair.py verify --output "$RUNNER_TEMP/production-pair" --against-source
+      - name: Retain compatible release evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-release-pair
+          path: |
+            ${{ runner.temp }}/production-pair/manifest.json
+            ${{ runner.temp }}/production-pair/pair-manifest.json
+            ${{ runner.temp }}/production-pair/compatibility-report.json
+          retention-days: 30
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/production-pair/public
+  api-ready:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Wait for this exact existing Cloudflare API deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          RELEASE_SHA: ${{ needs.build.outputs.source_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 60); do
+            checks=$(gh api "repos/$REPOSITORY/commits/$RELEASE_SHA/check-runs")
+            state=$(jq -r --arg sha "$RELEASE_SHA" '[.check_runs[] | select(.name == "Cloudflare Pages" and .app.slug == "cloudflare-workers-and-pages" and .head_sha == $sha and ((.details_url // "") | contains("/pages/view/mrsewing-staging/")))] | sort_by(.started_at) | last | if . == null then "waiting" elif .status != "completed" then "waiting" else .conclusion end' <<< "$checks")
+            if [ "$state" = "success" ]; then
+              echo "Provider reports compatible API deployment for $RELEASE_SHA; actual inbox and hosted checks remain separate."
+              exit 0
+            fi
+            if [ "$state" != "waiting" ]; then
+              echo "API deployment did not succeed: $state. Existing public frontend remains deployed."
+              exit 1
+            fi
+            sleep 10
+          done
+          echo "Timed out waiting for exact-commit API deployment; public frontend was not deployed."
+          exit 1
+  deploy:
+    needs: [build, api-ready]
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish only the validated public artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

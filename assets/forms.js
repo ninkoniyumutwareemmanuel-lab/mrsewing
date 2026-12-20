@@ -1,5 +1,19 @@
+/* Only a random token/reference is retained while acceptance is uncertain.
+ * Contact fields and private body fingerprints stay in memory, never storage.
+ */
+window.MrEnquirySubmission||=function(storageKey){
+ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,reference=/^MSQ-\d{8}-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+ let pending=null,requestId='',requestKey='';
+ try{const value=JSON.parse(sessionStorage.getItem(storageKey)||'null');if(value&&typeof value.requestId==='string'&&uuid.test(value.requestId)&&(value.reference===undefined||typeof value.reference==='string'&&reference.test(value.reference)))pending={requestId:value.requestId,...(value.reference?{reference:value.reference}:{})};}catch{}
+ function write(){try{if(pending)sessionStorage.setItem(storageKey,JSON.stringify(pending));else sessionStorage.removeItem(storageKey);}catch{}}
+ function tokenized(value){const key=JSON.stringify(value);if(requestKey!==key){requestKey=key;requestId=id();}return{...value,requestId};}
+ function id(){if(crypto.randomUUID)return crypto.randomUUID();const bytes=crypto.getRandomValues(new Uint8Array(16));bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;const hex=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);}
+ return{get locked(){return !!pending;},body:tokenized,providerBody(value){const {requestId,...fields}=tokenized(value);return{...fields,'Request Token':requestId};},providerOutcome(response,value){if(response?.ok===true&&value?.success===true)return 'accepted';if(Number.isInteger(response?.status)&&response.status>=200&&response.status<500&&value?.success===false)return 'rejected';return 'uncertain';},mark(value){pending={requestId:requestId||pending?.requestId||id(),...(typeof value==='string'&&reference.test(value)?{reference:value}:{})};write();},clear(){pending=null;write();},accepted(value){return value?.success===true&&typeof value.reference==='string'&&reference.test(value.reference);},retryable(value){return value?.success===false&&value.retryAllowed===true&&value.operatorFollowUp===false&&['SUBMISSION_REJECTED','SUBMISSION_NOT_SENT'].includes(value.code);},notice(){return 'Acceptance could not be confirmed. Your request may have arrived. Contact Customer Support before another submission to avoid a duplicate enquiry.'+(pending?.reference?' Support reference: '+pending.reference:pending?.requestId?' Request token: '+pending.requestId:'');}};
+};
+
 /* Shared consultation/measurement submission controller. */
 (() => {
+ function initialise(){
   const form = document.querySelector('#bookingForm, #submissionForm');
   if (!form) return;
   const selection = new URLSearchParams(location.search);
@@ -62,12 +76,19 @@
     timeInput.addEventListener('change', validateHours);
     updateHours();
   }
-  let pending = false;
+  let pending = false, submitted = false, submission;
+  const guard = () => submission || (submission = window.MrEnquirySubmission?.('mrsewing:direct-enquiry-pending:' + location.pathname + ':' + form.id));
+  const initial = guard();
+  if (initial?.locked) { button.disabled = true; status.textContent = initial.notice(); }
   const label = button.textContent;
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (pending || submitted) return;
+    const state = guard();
+    if (!state) { button.disabled = true; status.textContent = 'Submission is unavailable. Please contact Customer Support.'; return; }
+    if (state.locked) { button.disabled = true; status.textContent = state.notice(); return; }
     validateHours();
-    if (pending || !form.reportValidity() || (terms && !terms.checked)) return;
+    if (!form.reportValidity() || (terms && !terms.checked)) return;
     if (form.id === 'submissionForm') {
       const hasSize = document.getElementById('standardSize').value.trim();
       const hasMeasurement = Array.from({ length:12 }, (_, i) => document.getElementById('m' + (i + 1))).some(input => input.value.trim());
@@ -79,12 +100,14 @@
         return;
       }
     }
-    const data = Object.fromEntries(new FormData(form));
+    let data = Object.fromEntries(new FormData(form));
     const emailField = form.id === 'submissionForm' ? 'Email' : 'Email Address';
     const email = (data[emailField] || '').trim();
     data[emailField] = email || 'Not provided';
     if (email) data.replyto = email;
     if ('Customer Message' in data && !data['Customer Message'].trim()) data['Customer Message'] = 'No message provided';
+    data = state.providerBody(data);
+    state.mark();
     pending = true;
     button.disabled = true;
     button.textContent = 'Sending…';
@@ -98,7 +121,10 @@
         body:JSON.stringify(data), signal:controller.signal
       });
       const result = await response.json();
-      if (!response.ok || result.success !== true) throw new Error('Submission not confirmed');
+      const outcome = state.providerOutcome(response, result);
+      if (outcome !== 'accepted') throw Object.assign(new Error('Submission not confirmed'), {retryAllowed: outcome === 'rejected'});
+      state.clear();
+      submitted = true;
       form.hidden = true;
       form.style.display = 'none';
       success.style.display = 'block';
@@ -106,17 +132,19 @@
       success.setAttribute('tabindex', '-1');
       success.focus();
     } catch (error) {
-      status.textContent = error.name === 'AbortError'
-        ? 'We could not confirm delivery before the connection timed out. Your request may have arrived. Please contact us on WhatsApp before trying again.'
-        : 'We could not confirm your request. Your entries are preserved. Please try again or contact us directly on WhatsApp.';
+      if (error.retryAllowed === true) state.clear();
+      status.textContent = state.locked ? state.notice()
+        : 'The submission service rejected this request. Your entries are preserved; review them and try again.';
     } finally {
       clearTimeout(timeout);
       pending = false;
       form.removeAttribute('aria-busy');
-      button.disabled = !!terms && !terms.checked;
+      button.disabled = submitted || !!guard()?.locked || !!terms && !terms.checked;
       button.textContent = label;
     }
   });
   // Changing consent must not unlock a request already being sent.
-  terms?.addEventListener('change', () => { button.disabled = pending || !terms.checked; });
+  terms?.addEventListener('change', () => { button.disabled = pending || submitted || !!guard()?.locked || !terms.checked; });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialise,{once:true});else initialise();
 })();
