@@ -226,6 +226,155 @@
       "provenance": "Owner-supplied Gemini background variants; owner confirmed public permission for unbranded design references on December 26, 2026; not verified completed Mr Sewing work. Accessories are styling only.",
       "width": 1080,
       "height": 1440
+    },
+    {
+      "name": "Taupe Three-Piece Suit with Double-Breasted Waistcoat",
+      "image": "/assets/images/taupe-three-piece-double-breasted-waistcoat-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/taupe-three-piece-double-breasted-waistcoat-white-studio.webp",
+          "alt": "Taupe three-piece suit with double-breasted waistcoat and matching trousers against a white studio background.",
+          "variant": "white background — same design and similar view"
+        }
+      ],
+      "description": "Light taupe single-breasted jacket with notch lapels, dark buttons and a double-breasted waistcoat paired with matching tapered trousers; styled with a white shirt, patterned tie and lapel jewelry.",
+      "alt": "Taupe three-piece suit with double-breasted waistcoat and matching trousers against a black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Three-piece suits",
+      "related_categories": [
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied Gemini background variant(s), design reference only; not verified completed Mr Sewing work. Styling accessories not included.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Camel Brown Double-Breasted Two-Piece Suit",
+      "image": "/assets/images/camel-brown-double-breasted-two-piece-suit-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/camel-brown-double-breasted-two-piece-suit-black-studio.webp",
+          "alt": "Camel-brown double-breasted suit with dark buttons and white shirt against a black studio background.",
+          "variant": "black background — same design and similar view"
+        }
+      ],
+      "description": "A camel-brown double-breasted jacket with six dark buttons, broad lapels and flap pockets paired with matching trousers, styled with a white open-collar shirt.",
+      "alt": "Camel-brown double-breasted suit with dark buttons and white shirt against a white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Double-breasted suits",
+      "related_categories": [
+        "Two-piece suits"
+      ],
+      "provenance": "Owner-supplied Gemini background variant(s), design reference only; not verified completed Mr Sewing work. Styling accessories not included.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Pleated-Panel Tunic & Trousers with Ochre Accent",
+      "image": "/assets/images/white-pleated-panel-tunic-ochre-trim-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-pleated-panel-tunic-ochre-trim-white-studio.webp",
+          "alt": "White long-sleeved pleated-panel tunic with ochre trim and matching trousers against a white studio background.",
+          "variant": "white background — same design and similar view"
+        }
+      ],
+      "description": "A white long-sleeved round-neck tunic with a pleated front panel, fine ochre vertical trim, a contrasting chest accent, side slit and matching white trousers.",
+      "alt": "White long-sleeved pleated-panel tunic with ochre trim and matching trousers against a black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers",
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied Gemini background variant(s), design reference only; not verified completed Mr Sewing work. Styling accessories not included.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Curved Gold-Trim Band-Collar Tunic & Trousers",
+      "image": "/assets/images/white-curved-gold-trim-band-collar-tunic-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-curved-gold-trim-band-collar-tunic-white-studio.webp",
+          "alt": "White long-sleeved gold-trim band-collar tunic and matching white trousers against a white studio background.",
+          "variant": "white background — same design and similar view"
+        }
+      ],
+      "description": "A long white band-collar tunic with a narrow gold-tone placket accent and curved contrasting side detail, paired with matching slim trousers.",
+      "alt": "White long-sleeved gold-trim band-collar tunic and matching white trousers against a black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers",
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied Gemini background variant(s), design reference only; not verified completed Mr Sewing work. Styling accessories not included.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Geometric Gold-Trim Coordinated Group Outfits",
+      "image": "/assets/images/white-geometric-gold-trim-group-outfits-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-geometric-gold-trim-group-outfits-white-studio.webp",
+          "alt": "Three models in coordinated white short-sleeved tunics with gold geometric trim and matching trousers against a white studio background.",
+          "variant": "white background — same design and similar view"
+        }
+      ],
+      "description": "Three coordinated white short-sleeved tunics with round necklines, vertical gold-tone geometric detailing and matching white trousers; a coordinated group styling reference.",
+      "alt": "Three models in coordinated white short-sleeved tunics with gold geometric trim and matching trousers against a black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's coordinated group outfits",
+      "related_categories": [
+        "Wedding & Ceremony Tailoring",
+        "Uniforms & Group Orders"
+      ],
+      "provenance": "Owner-supplied Gemini background variant(s), design reference only; not verified completed Mr Sewing work. Styling accessories not included.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "White Short-Sleeve Gold-Button Tunic & Trousers",
+      "image": "/assets/images/white-short-sleeve-gold-button-tunic-trousers-black-studio.webp",
+      "description": "A white short-sleeved longline tunic with a round collar, front gold-tone buttons, chest pocket and buttoned lower side detailing, paired with matching tapered trousers.",
+      "alt": "White short-sleeve gold-button tunic with chest pocket and matching trousers against a black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers",
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied Gemini background variant(s), design reference only; not verified completed Mr Sewing work. Styling accessories not included.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Navy Double-Breasted Jackets & White Trousers Group Look",
+      "image": "/assets/images/navy-double-breasted-white-trouser-group-outfits-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-double-breasted-white-trouser-group-outfits-black-studio.webp",
+          "alt": "Group of six models wearing navy double-breasted jackets, white trousers and navy ties against a black studio background.",
+          "variant": "black background — same design and similar view"
+        }
+      ],
+      "description": "A coordinated formal group look with navy double-breasted jackets, white trousers, white shirts, navy ties and matching pocket squares. The contrast between jacket and trousers is the focal point.",
+      "alt": "Group of six models wearing navy double-breasted jackets, white trousers and navy ties against a white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's coordinated formal group outfits",
+      "related_categories": [
+        "Jackets & Separates",
+        "Wedding & Ceremony Tailoring",
+        "Uniforms & Group Orders"
+      ],
+      "provenance": "Owner-supplied Gemini background variant(s), design reference only; not verified completed Mr Sewing work. Styling accessories not included.",
+      "width": 1440,
+      "height": 1080
     }
   ]
 }
