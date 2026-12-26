@@ -745,6 +745,198 @@
       "provenance": "Owner-supplied unbranded Gemini-generated design reference received 26 Dec 2026 18:52 CAT; not verified completed Mr Sewing work. Confirm special design, fabric and quote individually; accessories styling only.",
       "width": 1440,
       "height": 1080
+    },
+    {
+      "name": "Sand Gold-Button Blazer & Navy Trousers",
+      "image": "/assets/images/sand-gold-button-double-breasted-blazer-navy-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/sand-gold-button-double-breasted-blazer-navy-trousers-white-studio.webp",
+          "alt": "Sand double-breasted blazer with gold buttons, navy trousers and navy tie on a mannequin, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A sand-beige double-breasted blazer with peak lapels, six gold-tone buttons, large rounded patch pockets, styled with navy trousers and a pale shirt. Small lapel jewelry is styling only.",
+      "alt": "Sand double-breasted blazer with gold buttons, navy trousers and navy tie on a mannequin, black studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's double-breasted blazer",
+      "related_categories": [
+        "Complete Outfits",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work; styling accessories shown are illustrative. Design-reference usage cleared by owner on Dec 26, 2026.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "Solid-Colour Double-Breasted Ceremony Suit",
+      "image": "/assets/images/solid-ceremony-double-breasted-suit-red-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-red-white-studio.webp",
+          "alt": "Red double-breasted suit with matching trousers beside mannequin, patterned tie and lapel jewelry, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-pink-black-studio.webp",
+          "alt": "pink double-breasted suit jacket with matching trousers, patterned tie and decorative lapel jewelry, black studio background.",
+          "variant": "pink colour — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-pink-white-studio.webp",
+          "alt": "pink double-breasted suit jacket with matching trousers, patterned tie and decorative lapel jewelry, white studio background.",
+          "variant": "pink colour — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-burgundy-black-studio.webp",
+          "alt": "burgundy double-breasted suit jacket with matching trousers, patterned tie and decorative lapel jewelry, black studio background.",
+          "variant": "burgundy colour — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-burgundy-white-studio.webp",
+          "alt": "burgundy double-breasted suit jacket with matching trousers, patterned tie and decorative lapel jewelry, white studio background.",
+          "variant": "burgundy colour — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A matched formal double-breasted suit with peak lapels, dark buttons and flap pockets. Red, pink and burgundy colour references share the same cut. Matching trousers are displayed alongside the jacket; shoes, chain and accessories are styling only.",
+      "alt": "Red double-breasted suit with matching trousers beside mannequin, patterned tie and lapel jewelry, black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Double-breasted suits",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work; styling accessories shown are illustrative. Design-reference usage cleared by owner on Dec 26, 2026.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "Ivory Topstitched Patch-Pocket Blazer",
+      "image": "/assets/images/ivory-topstitched-patch-pocket-blazer-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/ivory-topstitched-patch-pocket-blazer-white-studio.webp",
+          "alt": "Ivory blazer with rounded patch pockets and visible topstitching on mannequin, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "An ivory single-breasted blazer with broad lapels, contrast-toned front and cuff buttons, rounded patch pockets and prominent edge stitching.",
+      "alt": "Ivory blazer with rounded patch pockets and visible topstitching on mannequin, black studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's single-breasted blazer",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work; styling accessories shown are illustrative. Design-reference usage cleared by owner on Dec 26, 2026.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "Ivory & Black Sash-Buckle Formal Outfit",
+      "image": "/assets/images/ivory-black-sash-buckle-formal-outfit-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/ivory-black-sash-buckle-formal-outfit-white-studio.webp",
+          "alt": "Ivory formal jacket with black waist sash and buckle, black trousers and a decorative pin on a mannequin, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "An ivory jacket with slim black-edged lapels, an asymmetric black draped waist panel fastened by a gold-tone buckle and black trousers. The turtleneck and floral pin are styling only; special design requires individual assessment.",
+      "alt": "Ivory formal jacket with black waist sash and buckle, black trousers and a decorative pin on a mannequin, black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Special occasion tailored outfits",
+      "related_categories": [
+        "Jackets & Separates",
+        "Men's Suits"
+      ],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work; styling accessories shown are illustrative. Design-reference usage cleared by owner on Dec 26, 2026.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "Sand & Chocolate Contrast Peak-Lapel Tuxedo",
+      "image": "/assets/images/sand-chocolate-contrast-peak-lapel-tuxedo-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/sand-chocolate-contrast-peak-lapel-tuxedo-white-studio.webp",
+          "alt": "Sand jacket with dark brown peak lapels and brown trousers on a mannequin, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A sand-coloured double-breasted formal jacket with broad chocolate-brown contrast peak lapels, four dark buttons, contrast pocket welts and brown trousers. Tie and shirt are styling references only.",
+      "alt": "Sand jacket with dark brown peak lapels and brown trousers on a mannequin, black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Tuxedos & Formalwear",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work; styling accessories shown are illustrative. Design-reference usage cleared by owner on Dec 26, 2026.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "Taupe Textured Blazer & Brown Trousers",
+      "image": "/assets/images/taupe-textured-double-breasted-blazer-brown-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/taupe-textured-double-breasted-blazer-brown-trousers-white-studio.webp",
+          "alt": "Taupe textured double-breasted blazer with brown trousers on a mannequin, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A taupe textured double-breasted jacket with broad peak lapels, dark buttons and flap pockets, paired with brown trousers. Coordinating dark tie and decorative chain pin are styling only.",
+      "alt": "Taupe textured double-breasted blazer with brown trousers on a mannequin, black studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's double-breasted blazer",
+      "related_categories": [
+        "Complete Outfits"
+      ],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work; styling accessories shown are illustrative. Design-reference usage cleared by owner on Dec 26, 2026.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "Velvet-Look Gold-Button Blazer & Cream Trousers",
+      "image": "/assets/images/velvet-look-double-breasted-blazer-black-cream-trousers-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/velvet-look-double-breasted-blazer-black-cream-trousers-black-studio.webp",
+          "alt": "Black velvet-look double-breasted blazer with gold buttons and cream trousers on a mannequin, black studio background.",
+          "variant": "same design — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/velvet-look-double-breasted-blazer-burgundy-cream-trousers-white-studio.webp",
+          "alt": "Burgundy velvet-look double-breasted blazer with gold-tone buttons and cream trousers, white studio background.",
+          "variant": "burgundy colour — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A plush velvet-look double-breasted blazer with gold-tone buttons and flap pockets, cream trousers and open-collar white shirt. Shown in black and burgundy variants; actual fabric, garment details and quote depend on selection.",
+      "alt": "Black velvet-look double-breasted blazer with gold buttons and cream trousers on a mannequin, white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's double-breasted blazer",
+      "related_categories": [
+        "Complete Outfits"
+      ],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work; styling accessories shown are illustrative. Design-reference usage cleared by owner on Dec 26, 2026.",
+      "width": 1440,
+      "height": 1080
     }
   ]
 }
