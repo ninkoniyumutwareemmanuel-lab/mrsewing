@@ -22,6 +22,24 @@
       "provenance": "AI-generated original design illustration based on owner-supplied reference; not completed Mr Sewing work",
       "width": 1080,
       "height": 1440
+    },
+    {
+      "name": "Mustard Gold Three-Piece Suit",
+      "image": "/assets/images/mustard-gold-three-piece-suit-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/mustard-gold-three-piece-suit-white-studio.webp",
+          "alt": "Mustard-gold three-piece suit with navy tie and pocket square on a mannequin against a white background.",
+          "variant": "white background — same front view"
+        }
+      ],
+      "description": "A mustard-gold matched three-piece suit with a single-breasted jacket, peak lapels, buttoned waistcoat and matching trousers, styled with a white shirt and navy accessories.",
+      "alt": "Mustard-gold three-piece suit with matching waistcoat and trousers, navy tie and pocket square on a mannequin against a black background.",
+      "category": "Men's Suits",
+      "subtype": "Three-piece suits",
+      "provenance": "Owner-supplied Gemini-generated design reference; not verified completed Mr Sewing work. Both backgrounds show the same garment; accessories are styling only.",
+      "width": 1080,
+      "height": 1440
     }
   ]
 }
