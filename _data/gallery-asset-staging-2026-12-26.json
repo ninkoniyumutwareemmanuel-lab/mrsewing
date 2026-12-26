@@ -1,5 +1,5 @@
 {
-  "status": "Owner-cleared design references for Codex private review; 45 design families, 124 images including grouped variants. No production deployment. Newest intake 2026-12-26 19:14 CAT; duplicate brown blazer pair skipped; ivory blazer detail and three-quarter views grouped with existing family.",
+  "status": "Owner-cleared design reference assets for private review: 51 design families, 138 photos; latest intake 2026-12-26 19:24 CAT. Not production.",
   "designs": [
     {
       "name": "Midnight Navy Gold-Button Double-Breasted Blazer",
@@ -1206,6 +1206,152 @@
       "width": 1440,
       "height": 1080,
       "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Navy Two-Button Skirt Suit",
+      "image": "/assets/images/navy-two-button-skirt-suit-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-two-button-skirt-suit-front-black-studio.webp",
+          "alt": "Navy Two-Button Skirt Suit, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1080,
+          "height": 1440
+        }
+      ],
+      "description": "A fitted navy single-breasted two-button jacket with notch lapels, flap pockets and matching straight skirt. The white pocket square is styling only.",
+      "alt": "Navy Two-Button Skirt Suit, front view on white studio background.",
+      "category": "Women's Suits",
+      "subtype": "Skirt suits",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "uploaded_at": "2026-12-26T19:24:27+02:00"
+    },
+    {
+      "name": "White Black-Button Double-Breasted Pantsuit",
+      "image": "/assets/images/white-black-button-double-breasted-pantsuit-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-black-button-double-breasted-pantsuit-front-white-studio.webp",
+          "alt": "White Black-Button Double-Breasted Pantsuit, front view on white studio background.",
+          "variant": "front — white background",
+          "width": 1080,
+          "height": 1440
+        }
+      ],
+      "description": "A white tailored double-breasted blazer with four contrasting black buttons, notch lapels and flap pockets, paired with matching straight-to-flared trousers.",
+      "alt": "White Black-Button Double-Breasted Pantsuit, front view on black studio background.",
+      "category": "Women's Suits",
+      "subtype": "Double-breasted trouser suits",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "uploaded_at": "2026-12-26T19:24:27+02:00"
+    },
+    {
+      "name": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers",
+      "image": "/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-model-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-garment-only-white-studio.webp",
+          "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, garment-only view on white studio background.",
+          "variant": "garment-only — white background",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "image": "/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-garment-only-black-studio.webp",
+          "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, garment-only view on black studio background.",
+          "variant": "garment-only — black background",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "image": "/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-model-black-studio.webp",
+          "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, model view on black studio background.",
+          "variant": "model — black background",
+          "width": 1080,
+          "height": 1440
+        }
+      ],
+      "description": "A blue loose, wide-sleeved round-neck tunic with a substantial tonal geometric embroidered-look front panel and coordinated trousers. Model and garment-only references show variations in the geometric motif.",
+      "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, model view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial tunics and trousers",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "uploaded_at": "2026-12-26T19:24:27+02:00"
+    },
+    {
+      "name": "Chocolate Horizontal-Trim Ceremony Tunic & Trousers",
+      "image": "/assets/images/chocolate-horizontal-trim-ceremony-tunic-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/chocolate-horizontal-trim-ceremony-tunic-front-black-studio.webp",
+          "alt": "Chocolate Horizontal-Trim Ceremony Tunic & Trousers, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1080,
+          "height": 1440
+        }
+      ],
+      "description": "A dark chocolate short-sleeve round-neck tunic with contrasting decorative embroidery along the half placket and tonal horizontal patterned bands, paired with matching trousers with coordinated bands.",
+      "alt": "Chocolate Horizontal-Trim Ceremony Tunic & Trousers, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "uploaded_at": "2026-12-26T19:24:27+02:00"
+    },
+    {
+      "name": "Pale Yellow Geometric-Trim Tunic & Trousers",
+      "image": "/assets/images/pale-yellow-geometric-trim-tunic-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/pale-yellow-geometric-trim-tunic-front-white-studio.webp",
+          "alt": "Pale Yellow Geometric-Trim Tunic & Trousers, front view on white studio background.",
+          "variant": "front — white background",
+          "width": 1080,
+          "height": 1440
+        }
+      ],
+      "description": "A pale yellow short-sleeved tunic with a narrow band collar, geometric contrast-trimmed half placket and rounded chest pocket, paired with matching trousers. The cap and jewelry are styling references.",
+      "alt": "Pale Yellow Geometric-Trim Tunic & Trousers, front view on black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "uploaded_at": "2026-12-26T19:24:27+02:00"
+    },
+    {
+      "name": "White Classic Ceremony Tunic & Trousers",
+      "image": "/assets/images/white-classic-ceremony-tunic-trousers-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-classic-ceremony-tunic-trousers-front-white-studio.webp",
+          "alt": "White Classic Ceremony Tunic & Trousers, front view on white studio background.",
+          "variant": "front — white background",
+          "width": 1080,
+          "height": 1440
+        }
+      ],
+      "description": "A white relaxed elbow-length sleeve tunic with round collar, concealed half placket and chest pocket, paired with cropped straight trousers. The cap, beads, cane and shoes are styling references only.",
+      "alt": "White Classic Ceremony Tunic & Trousers, front view on black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "uploaded_at": "2026-12-26T19:24:27+02:00"
     }
   ]
 }
