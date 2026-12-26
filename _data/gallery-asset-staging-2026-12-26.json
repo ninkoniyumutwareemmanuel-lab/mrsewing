@@ -1,0 +1,27 @@
+{
+  "status": "staged design references only; no production publication",
+  "designs": [
+    {
+      "name": "Midnight Navy Gold-Button Double-Breasted Blazer",
+      "image": "/assets/images/midnight-navy-gold-button-double-breasted-blazer.webp",
+      "description": "A deep navy double-breasted blazer with peak lapels, structured shoulders, gold-tone buttons and flap pockets, styled with a white top and blue jeans.",
+      "alt": "Navy double-breasted blazer with gold buttons, white top and blue jeans on a studio model.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's double-breasted blazer",
+      "provenance": "AI-generated original design illustration based on owner-supplied reference; not completed Mr Sewing work",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Navy Gold-Button Single-Breasted Blazer",
+      "image": "/assets/images/navy-gold-button-single-breasted-blazer.webp",
+      "description": "A navy single-breasted blazer with notch lapels and gold-tone buttons, styled open over a white shirt and blue jeans.",
+      "alt": "Navy single-breasted blazer, white shirt and blue jeans on a studio model.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's single-breasted blazer",
+      "provenance": "AI-generated original design illustration based on owner-supplied reference; not completed Mr Sewing work",
+      "width": 1080,
+      "height": 1440
+    }
+  ]
+}
