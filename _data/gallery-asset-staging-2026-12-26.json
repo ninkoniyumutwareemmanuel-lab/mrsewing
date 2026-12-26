@@ -1,5 +1,5 @@
 {
-  "status": "staged design references only; no production publication",
+  "status": "Owner-cleared design references for Codex private review; 45 design families, 124 images including grouped variants. No production deployment. Newest intake 2026-12-26 19:14 CAT; duplicate brown blazer pair skipped; ivory blazer detail and three-quarter views grouped with existing family.",
   "designs": [
     {
       "name": "Midnight Navy Gold-Button Double-Breasted Blazer",
@@ -891,9 +891,37 @@
           "variant": "same design — white background",
           "width": 1440,
           "height": 1080
+        },
+        {
+          "image": "/assets/images/ivory-topstitched-patch-pocket-blazer-lapel-detail-black-studio.webp",
+          "alt": "Close-up of ivory blazer notch lapels, prominent edge topstitching, rounded chest patch pocket and tan-tone front button, black studio background.",
+          "variant": "lapel-detail — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/ivory-topstitched-patch-pocket-blazer-lapel-detail-white-studio.webp",
+          "alt": "Close-up of ivory blazer notch lapels, prominent edge topstitching, rounded chest patch pocket and tan-tone front button, white studio background.",
+          "variant": "lapel-detail — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/ivory-topstitched-patch-pocket-blazer-three-quarter-black-studio.webp",
+          "alt": "Three-quarter view of ivory blazer with prominent topstitching, rounded patch pockets, pale shirt and tan tie, black studio background.",
+          "variant": "three-quarter — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/ivory-topstitched-patch-pocket-blazer-three-quarter-white-studio.webp",
+          "alt": "Three-quarter view of ivory blazer with prominent topstitching, rounded patch pockets, pale shirt and tan tie, white studio background.",
+          "variant": "three-quarter — white background",
+          "width": 1440,
+          "height": 1080
         }
       ],
-      "description": "An ivory single-breasted blazer with broad lapels, contrast-toned front and cuff buttons, rounded patch pockets and prominent edge stitching.",
+      "description": "An ivory single-breasted blazer with broad lapels, contrast-toned front and cuff buttons, rounded patch pockets and prominent edge stitching. Additional views show the jacket with a pale shirt and tan tie, plus close-ups of the lapels, topstitching and chest pocket.",
       "alt": "Ivory blazer with rounded patch pockets and visible topstitching on mannequin, black studio background.",
       "category": "Jackets & Separates",
       "subtype": "Men's single-breasted blazer",
@@ -999,6 +1027,185 @@
       "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work; styling accessories shown are illustrative. Design-reference usage cleared by owner on Dec 26, 2026.",
       "width": 1440,
       "height": 1080
+    },
+    {
+      "name": "White Diagonal-Embellished Formal Jacket",
+      "image": "/assets/images/white-diagonal-embellished-formal-jacket-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-diagonal-embellished-formal-jacket-white-studio.webp",
+          "alt": "White Diagonal-Embellished Formal Jacket, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A white formal jacket with a diagonal contrasting embellished front panel and coordinating cuffs, styled with a white shirt and black bow tie. Trousers are not pictured.",
+      "alt": "White Diagonal-Embellished Formal Jacket, black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Tuxedos & Formalwear",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Teal Four-Pocket Kaunda Outfit",
+      "image": "/assets/images/teal-four-pocket-kaunda-outfit-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/teal-four-pocket-kaunda-outfit-black-studio.webp",
+          "alt": "Teal Four-Pocket Kaunda Outfit, black studio background.",
+          "variant": "same design — black background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A teal short-sleeved collared jacket-style shirt with four buttoned flap pockets, chest pleat detailing and waist tabs, paired with matching trousers.",
+      "alt": "Teal Four-Pocket Kaunda Outfit, white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Kaunda and safari-style outfits",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Grey Notch-Lapel Jacket & Waistcoat",
+      "image": "/assets/images/grey-waistcoat-suit-styling-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/grey-waistcoat-suit-styling-black-studio.webp",
+          "alt": "Grey Notch-Lapel Jacket & Waistcoat, black studio background.",
+          "variant": "same design — black background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A grey single-breasted notch-lapel jacket paired with a matching buttoned waistcoat, styled with a patterned tie and floral lapel pin. Trousers are not pictured.",
+      "alt": "Grey Notch-Lapel Jacket & Waistcoat, white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Three-piece suit styling",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Black Classic Peak-Lapel Tuxedo",
+      "image": "/assets/images/black-classic-peak-lapel-tuxedo-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-classic-peak-lapel-tuxedo-black-studio.webp",
+          "alt": "Black Classic Peak-Lapel Tuxedo, black studio background.",
+          "variant": "same design — black background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A black single-button dinner jacket with broad peak lapels, a white formal shirt and black bow tie; matching dark trousers are partially visible.",
+      "alt": "Black Classic Peak-Lapel Tuxedo, white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Tuxedos & Formalwear",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Royal Blue Pale-Button Double-Breasted Suit",
+      "image": "/assets/images/royal-blue-pale-button-double-breasted-suit-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/royal-blue-pale-button-double-breasted-suit-black-studio.webp",
+          "alt": "Royal Blue Pale-Button Double-Breasted Suit, black studio background.",
+          "variant": "same design — black background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A royal-blue double-breasted peak-lapel jacket with pale buttons and matching trousers, styled with a patterned tie and decorative lapel pin.",
+      "alt": "Royal Blue Pale-Button Double-Breasted Suit, white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Double-breasted suits",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Navy Classic Two-Button Business Suit",
+      "image": "/assets/images/navy-classic-two-button-business-suit-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-classic-two-button-business-suit-black-studio.webp",
+          "alt": "Navy Classic Two-Button Business Suit, black studio background.",
+          "variant": "same design — black background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A navy single-breasted two-button jacket with notch lapels, flap pockets and matching straight-leg trousers; styled with a white shirt and striped tie.",
+      "alt": "Navy Classic Two-Button Business Suit, white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Two-piece suits",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Peach Beige Longline Pantsuit",
+      "image": "/assets/images/peach-beige-longline-pantsuit-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/peach-beige-longline-pantsuit-white-studio.webp",
+          "alt": "Peach Beige Longline Pantsuit, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A pale peach-beige tailored single-button longline blazer with broad lapels and flap pockets, paired with tapered matching ankle-length trousers.",
+      "alt": "Peach Beige Longline Pantsuit, black studio background.",
+      "category": "Women's Suits",
+      "subtype": "Two-piece trouser suits",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Grey Three-Piece Women's Pantsuit",
+      "image": "/assets/images/grey-three-piece-womens-pantsuit-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/grey-three-piece-womens-pantsuit-white-studio.webp",
+          "alt": "Grey Three-Piece Women's Pantsuit, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A grey notch-lapel blazer, matching button-front waistcoat and tapered ankle-length trousers, styled with a white top; handbag and shoes are styling only.",
+      "alt": "Grey Three-Piece Women's Pantsuit, black studio background.",
+      "category": "Women's Suits",
+      "subtype": "Three-piece trouser suits",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
     }
   ]
 }
