@@ -444,6 +444,96 @@
       "provenance": "Owner-supplied Gemini background variants; owner expressly cleared the visible decorative emblems and public design-reference use Dec 26, 2026; not completed Mr Sewing work.",
       "width": 1080,
       "height": 1440
+    },
+    {
+      "name": "Black Academic Gown with Royal Blue and Gold Hood",
+      "image": "/assets/images/black-graduation-gown-blue-gold-hood-front-back.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-graduation-gown-blue-gold-hood-mens-styling.webp",
+          "alt": "Black academic gown, royal blue hood, gold edging and mortarboard styled on a male model.",
+          "variant": "full-length men's styling",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "image": "/assets/images/black-graduation-gown-blue-gold-hood-womens-styling.webp",
+          "alt": "Black academic gown with blue and gold hood and mortarboard styled on a female model.",
+          "variant": "full-length women's styling",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "image": "/assets/images/black-graduation-gown-plain-front.webp",
+          "alt": "Front view of plain black academic gown, hanging sleeves and open front on mannequin.",
+          "variant": "plain gown front, hood and cap removed",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "image": "/assets/images/black-graduation-gown-plain-back.webp",
+          "alt": "Back view of plain black academic gown showing gathered shoulders and draped sleeves.",
+          "variant": "plain gown back, hood and cap removed",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "image": "/assets/images/black-graduation-gown-mortarboard-back.webp",
+          "alt": "Black academic gown and black mortarboard with tassel from the rear, without hood.",
+          "variant": "gown and mortarboard rear view without hood",
+          "width": 960,
+          "height": 1440
+        }
+      ],
+      "description": "A formal black graduation gown with gathered shoulders and flowing sleeves, coordinated with a royal blue academic hood edged in gold and a black mortarboard with tassel. Reference views show front, back, optional components and styling on men and women.",
+      "alt": "Front and back of black graduation gown with royal blue gold-edged hood and black mortarboard on mannequins.",
+      "category": "Uniforms & Group Orders",
+      "subtype": "Graduation gowns and academic regalia",
+      "related_categories": [
+        "Graduation Apparel",
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied design reference, not verified completed Mr Sewing work; styling and accessories shown are illustrative, confirm exact order specifications.",
+      "width": 960,
+      "height": 1440
+    },
+    {
+      "name": "Geometric Gold-Trim Band-Collar Shirt",
+      "image": "/assets/images/navy-gold-geometric-trim-band-collar-shirt.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-gold-geometric-trim-band-collar-shirt.webp",
+          "alt": "Black long-sleeved band-collar shirt with geometric gold-tone vertical trim.",
+          "variant": "black color variant",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "image": "/assets/images/white-gold-geometric-trim-band-collar-shirt.webp",
+          "alt": "White long-sleeved band-collar shirt with two gold-tone geometric trim strips and contrasting collar buttons.",
+          "variant": "white color variant with contrasting buttons",
+          "width": 1080,
+          "height": 1440
+        }
+      ],
+      "description": "A long-sleeved band-collar shirt with a seam-defined upper chest, two narrow gold-tone geometric trim strips and a streamlined front. The design is shown in navy, black and white color variants; collar and button details vary.",
+      "alt": "Navy long-sleeved band-collar shirt with gold-tone geometric upper chest trim.",
+      "category": "Men's Shirts",
+      "subtype": "Long-sleeved special-design shirts",
+      "provenance": "Owner-supplied design reference, not verified completed Mr Sewing work; styling and accessories shown are illustrative, confirm exact order specifications.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Pinstripe Shirt with Slate Blue Geometric Panel",
+      "image": "/assets/images/white-pinstripe-slate-blue-geometric-panel-shirt.webp",
+      "description": "A white long-sleeved band-collar shirt with fine vertical pinstripes, black buttons, curved hem and a striking slate-blue geometric chest panel with an angled inner edge.",
+      "alt": "White pinstriped long-sleeved band-collar shirt with slate-blue geometric chest panel and black buttons against black.",
+      "category": "Men's Shirts",
+      "subtype": "Long-sleeved special-design shirts",
+      "provenance": "Owner-supplied design reference, not verified completed Mr Sewing work; styling and accessories shown are illustrative, confirm exact order specifications.",
+      "width": 1080,
+      "height": 1440
     }
   ]
 }
