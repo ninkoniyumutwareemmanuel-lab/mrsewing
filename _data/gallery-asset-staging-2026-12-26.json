@@ -375,6 +375,75 @@
       "provenance": "Owner-supplied Gemini background variant(s), design reference only; not verified completed Mr Sewing work. Styling accessories not included.",
       "width": 1440,
       "height": 1080
+    },
+    {
+      "name": "White Textured Shirt & Trousers with Black Scroll Panel",
+      "image": "/assets/images/white-black-scroll-panel-shirt-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-black-scroll-panel-shirt-trousers-white-studio.webp",
+          "alt": "White textured short-sleeved shirt with black scroll panel and matching trousers against a white studio background.",
+          "variant": "white background — closer view of same design"
+        }
+      ],
+      "description": "A white textured short-sleeved button-front shirt with a pointed collar, long black scroll-pattern panel along one side, contrasting chest accent and matching tapered trousers.",
+      "alt": "White textured short-sleeved shirt with black scroll panel and matching trousers against a black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers",
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner expressly cleared the visible decorative emblems and public design-reference use Dec 26, 2026; not completed Mr Sewing work.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Double Gold-Stripe Tunic & Trousers",
+      "image": "/assets/images/white-double-gold-stripe-tunic-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-double-gold-stripe-tunic-trousers-white-studio.webp",
+          "alt": "White longline shirt with two vertical gold-tone stripes and matching white trousers against a white studio background.",
+          "variant": "white background — same design and similar front view"
+        }
+      ],
+      "description": "A white short-sleeved longline button-down collar tunic with two narrow gold-tone vertical stripes, a small decorative chest emblem and matching trousers with contrast side trim.",
+      "alt": "White longline shirt with two vertical gold-tone stripes and matching white trousers against a black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers",
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner expressly cleared the visible decorative emblems and public design-reference use Dec 26, 2026; not completed Mr Sewing work.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Grid-Textured Short-Sleeve Shirt & Trousers",
+      "image": "/assets/images/white-grid-textured-short-sleeve-shirt-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-grid-textured-short-sleeve-shirt-trousers-white-studio.webp",
+          "alt": "White grid-textured short-sleeved shirt with gold-tone collar detail and matching white trousers against a white studio background.",
+          "variant": "white background — same design and similar front view"
+        }
+      ],
+      "description": "A coordinated white grid-textured short-sleeved button-front shirt with open resort collar, gold-tone collar tips and a small decorative chest emblem, paired with matching tapered trousers.",
+      "alt": "White grid-textured short-sleeved shirt with gold-tone collar detail and matching white trousers against a black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers",
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner expressly cleared the visible decorative emblems and public design-reference use Dec 26, 2026; not completed Mr Sewing work.",
+      "width": 1080,
+      "height": 1440
     }
   ]
 }
