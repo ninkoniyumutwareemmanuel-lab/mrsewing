@@ -40,6 +40,21 @@
       "provenance": "Owner-supplied Gemini-generated design reference; not verified completed Mr Sewing work. Both backgrounds show the same garment; accessories are styling only.",
       "width": 1080,
       "height": 1440
+    },
+    {
+      "name": "Ivory Band-Collar Shirt & Trousers",
+      "image": "/assets/images/ivory-band-collar-shirt-matching-trousers.webp",
+      "description": "A coordinated ivory casual outfit featuring a long-sleeved band-collar button-front shirt with a chest pocket and matching tapered trousers.",
+      "alt": "Ivory band-collar long-sleeved shirt with a chest pocket and matching ivory trousers, shown on a model against a dark studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-approved design reference, permission to use image publicly confirmed December 26, 2026; not completed Mr Sewing work.",
+      "width": 1080,
+      "height": 1440
     }
   ]
 }
