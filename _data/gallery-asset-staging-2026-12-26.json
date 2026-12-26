@@ -556,11 +556,11 @@
     {
       "name": "Chocolate Pinstripe Double-Breasted Blazer",
       "image": "/assets/images/chocolate-pinstripe-double-breasted-blazer-front-white-studio.webp",
-      "description": "A chocolate-brown pinstripe double-breasted blazer with peak lapels and flap pockets, styled with beige trousers.",
+      "description": "A chocolate-brown pinstripe double-breasted blazer with peak lapels and flap pockets, styled with beige trousers. Additional warm brown, navy, olive, white and black pinstripe variants feature the same six-button, peak-lapel, flap-pocket tailoring family; the black version is shown with matching trousers. The styling accessories are illustrative.",
       "alt": "Chocolate Pinstripe Double-Breasted Blazer, front, white studio background.",
       "category": "Jackets & Separates",
       "subtype": "Men's double-breasted blazer",
-      "provenance": "Owner-cleared Gemini-generated design reference, not verified completed Mr Sewing work. Alternate views and colour/background variants belong to one design family; accessories are styling only.",
+      "provenance": "Owner-cleared Gemini-generated design reference, not verified completed Mr Sewing work. Alternate views and colour/background variants belong to one design family; accessories are styling only. Additional approved unbranded design inspiration, received 26 Dec 2026 18:52 CAT; group with existing design, never duplicate gallery cards.",
       "width": 1080,
       "height": 1440,
       "alternate_images": [
@@ -568,7 +568,80 @@
           "image": "/assets/images/chocolate-pinstripe-double-breasted-blazer-front-black-studio.webp",
           "alt": "Chocolate Pinstripe Double-Breasted Blazer, front, black studio background.",
           "variant": "front — black background"
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-warm-brown-black-studio.webp",
+          "alt": "Warm brown pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, black studio background.",
+          "variant": "warm brown colour and black background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-warm-brown-white-studio.webp",
+          "alt": "Warm brown pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, white studio background.",
+          "variant": "warm brown colour and white background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-navy-white-studio.webp",
+          "alt": "Navy pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, white studio background.",
+          "variant": "navy colour and white background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-navy-black-studio.webp",
+          "alt": "Navy pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, black studio background.",
+          "variant": "navy colour and black background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-olive-white-studio.webp",
+          "alt": "Olive pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, white studio background.",
+          "variant": "olive colour and white background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-olive-black-studio.webp",
+          "alt": "Olive pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, black studio background.",
+          "variant": "olive colour and black background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-white-black-studio.webp",
+          "alt": "White pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, black studio background.",
+          "variant": "white colour and black background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-white-white-studio.webp",
+          "alt": "White pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, white studio background.",
+          "variant": "white colour and white background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-black-white-studio.webp",
+          "alt": "Black pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, white studio background.",
+          "variant": "black colour and white background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-black-black-studio.webp",
+          "alt": "Black pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, black studio background.",
+          "variant": "black colour and black background — front",
+          "width": 1440,
+          "height": 1080
         }
+      ],
+      "related_categories": [
+        "Men's Suits"
       ]
     },
     {
@@ -652,6 +725,26 @@
         "Men's Trousers",
         "Women's Trousers"
       ]
+    },
+    {
+      "name": "Ivory Black-Piping Double-Breasted Tuxedo",
+      "image": "/assets/images/ivory-black-piping-double-breasted-tuxedo-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/ivory-black-piping-double-breasted-tuxedo-white-studio.webp",
+          "alt": "Ivory double-breasted tuxedo jacket with black shawl-lapel piping, black bow tie and black trousers on a mannequin, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "An ivory double-breasted dinner jacket with contrasting black piping along the shawl lapel and pockets, four black front buttons and black trousers. Bow tie and shirt are styling references only.",
+      "alt": "Ivory double-breasted tuxedo jacket with black piping and black trousers on a mannequin, black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Tuxedos & Formalwear",
+      "provenance": "Owner-supplied unbranded Gemini-generated design reference received 26 Dec 2026 18:52 CAT; not verified completed Mr Sewing work. Confirm special design, fabric and quote individually; accessories styling only.",
+      "width": 1440,
+      "height": 1080
     }
   ]
 }
