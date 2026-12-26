@@ -54,6 +54,177 @@
       ],
       "provenance": "Owner-approved design reference, permission to use image publicly confirmed December 26, 2026; not completed Mr Sewing work.",
       "width": 1080,
+      "height": 1440,
+      "alternate_images": [
+        {
+          "image": "/assets/images/ivory-band-collar-shirt-matching-trousers-white-studio.webp",
+          "alt": "Ivory band-collar long-sleeved shirt with chest pocket and matching ivory trousers against a white studio background.",
+          "variant": "white background — same design and similar front view"
+        }
+      ]
+    },
+    {
+      "name": "White Textured Shirt & Straight-Leg Trousers",
+      "image": "/assets/images/white-ribbed-shirt-straight-leg-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-ribbed-shirt-straight-leg-trousers-white-studio.webp",
+          "alt": "White vertically textured long-sleeved shirt and matching straight-leg trousers against a white background.",
+          "variant": "white background — same view"
+        }
+      ],
+      "description": "A white long-sleeved spread-collar shirt with fine vertical texture, button front and rounded hem, paired with matching straight-leg trousers.",
+      "alt": "White vertically textured long-sleeved shirt and matching straight-leg trousers against a black background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner confirmed public permission for unbranded design references on December 26, 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Relaxed Shirt & Wide-Leg Trousers",
+      "image": "/assets/images/white-relaxed-shirt-wide-leg-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-relaxed-shirt-wide-leg-trousers-white-studio.webp",
+          "alt": "White open-collar shirt and relaxed wide-leg white trousers against a white background.",
+          "variant": "white background — same view"
+        }
+      ],
+      "description": "A relaxed white long-sleeved button-front shirt with an open collar, paired with wide-leg white trousers.",
+      "alt": "White open-collar shirt and relaxed wide-leg white trousers against a black background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner confirmed public permission for unbranded design references on December 26, 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Short-Sleeve Shirt & Sky Blue Trousers",
+      "image": "/assets/images/white-short-sleeve-shirt-sky-blue-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-short-sleeve-shirt-sky-blue-trousers-white-studio.webp",
+          "alt": "White short-sleeved shirt and sky-blue straight-leg trousers against a white background.",
+          "variant": "white background — same view"
+        }
+      ],
+      "description": "A white short-sleeved collared shirt with a straight hem and textured appearance, styled with sky-blue straight-leg trousers.",
+      "alt": "White short-sleeved shirt and sky-blue straight-leg trousers against a black background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner confirmed public permission for unbranded design references on December 26, 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Sand Band-Collar Shirt & Cuffed Trousers",
+      "image": "/assets/images/sand-band-collar-shirt-cuffed-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/sand-band-collar-shirt-cuffed-trousers-white-studio.webp",
+          "alt": "Light sand band-collar shirt and matching cuffed trousers against a white background.",
+          "variant": "white background — same view"
+        }
+      ],
+      "description": "A light sand long-sleeved band-collar shirt with an open neckline, paired with matching tapered trousers finished with turn-ups.",
+      "alt": "Light sand band-collar shirt and matching cuffed trousers against a black background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner confirmed public permission for unbranded design references on December 26, 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Chocolate Brown Layered Top & Burnt Orange Trousers",
+      "image": "/assets/images/chocolate-brown-layered-top-burnt-orange-trousers-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/chocolate-brown-layered-top-burnt-orange-trousers-black-studio.webp",
+          "alt": "Chocolate-brown layered-look top with contrast orange edging and burnt-orange trousers against a black background.",
+          "variant": "black background — same view"
+        }
+      ],
+      "description": "A chocolate-brown short-sleeved layered-look top with orange edging and lower-front buttons, styled with burnt-orange straight-leg trousers.",
+      "alt": "Chocolate-brown layered-look top with contrast orange edging and burnt-orange trousers against a white background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner confirmed public permission for unbranded design references on December 26, 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Sage Half-Placket Shirt & Ivory Pleated Trousers",
+      "image": "/assets/images/sage-half-placket-shirt-ivory-pleated-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/sage-half-placket-shirt-ivory-pleated-trousers-white-studio.webp",
+          "alt": "Sage-green half-placket shirt and ivory high-waisted pleated trousers against a white background.",
+          "variant": "white background — same view"
+        }
+      ],
+      "description": "A sage-green long-sleeved button-down collar shirt with a partial front placket and chest pocket, paired with high-waisted ivory pleated trousers with cuffs.",
+      "alt": "Sage-green half-placket shirt and ivory high-waisted pleated trousers against a black background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner confirmed public permission for unbranded design references on December 26, 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Beige Decorative Flap-Pocket Shirt & Matching Trousers",
+      "image": "/assets/images/beige-flap-pocket-shirt-matching-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/beige-flap-pocket-shirt-matching-trousers-white-studio.webp",
+          "alt": "Beige long-sleeved shirt with decorated chest flap pockets and matching trousers against a white background.",
+          "variant": "white background — same view"
+        },
+        {
+          "image": "/assets/images/beige-flap-pocket-shirt-three-quarter-black-studio.webp",
+          "alt": "Three-quarter close view of beige shirt showing decorative chest pockets, cuff and front details against a black background.",
+          "variant": "three-quarter shirt detail — black background"
+        },
+        {
+          "image": "/assets/images/beige-flap-pocket-shirt-three-quarter-white-studio.webp",
+          "alt": "Three-quarter close view of beige shirt showing decorative chest pockets and cuff against a white background.",
+          "variant": "three-quarter shirt detail — white background"
+        }
+      ],
+      "description": "A coordinated beige long-sleeved shirt-and-trouser ensemble with pointed collar, concealed-looking front placket, two buttoned chest flap pockets with decorative vertical detailing and matching tapered trousers.",
+      "alt": "Beige long-sleeved shirt with decorated chest flap pockets and matching trousers against a black background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner confirmed public permission for unbranded design references on December 26, 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
       "height": 1440
     }
   ]
