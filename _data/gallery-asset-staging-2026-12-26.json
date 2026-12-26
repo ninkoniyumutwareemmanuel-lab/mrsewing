@@ -534,6 +534,124 @@
       "provenance": "Owner-supplied design reference, not verified completed Mr Sewing work; styling and accessories shown are illustrative, confirm exact order specifications.",
       "width": 1080,
       "height": 1440
+    },
+    {
+      "name": "Scarlet Gold-Button Double-Breasted Blazer",
+      "image": "/assets/images/scarlet-gold-button-double-breasted-blazer-front-black-studio.webp",
+      "description": "A scarlet double-breasted blazer with peak lapels, gold-tone buttons and flap pockets, styled with black trousers.",
+      "alt": "Scarlet Gold-Button Double-Breasted Blazer, front, black studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's double-breasted blazer",
+      "provenance": "Owner-cleared Gemini-generated design reference, not verified completed Mr Sewing work. Alternate views and colour/background variants belong to one design family; accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "alternate_images": [
+        {
+          "image": "/assets/images/scarlet-gold-button-double-breasted-blazer-front-white-studio.webp",
+          "alt": "Scarlet Gold-Button Double-Breasted Blazer, front, white studio background.",
+          "variant": "front — white background"
+        }
+      ]
+    },
+    {
+      "name": "Chocolate Pinstripe Double-Breasted Blazer",
+      "image": "/assets/images/chocolate-pinstripe-double-breasted-blazer-front-white-studio.webp",
+      "description": "A chocolate-brown pinstripe double-breasted blazer with peak lapels and flap pockets, styled with beige trousers.",
+      "alt": "Chocolate Pinstripe Double-Breasted Blazer, front, white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's double-breasted blazer",
+      "provenance": "Owner-cleared Gemini-generated design reference, not verified completed Mr Sewing work. Alternate views and colour/background variants belong to one design family; accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "alternate_images": [
+        {
+          "image": "/assets/images/chocolate-pinstripe-double-breasted-blazer-front-black-studio.webp",
+          "alt": "Chocolate Pinstripe Double-Breasted Blazer, front, black studio background.",
+          "variant": "front — black background"
+        }
+      ]
+    },
+    {
+      "name": "Diamond-Lattice Peak-Lapel Tuxedo",
+      "image": "/assets/images/diamond-lattice-peak-lapel-tuxedo-ivory-jacket-front-black-studio.webp",
+      "description": "A formal one-button tuxedo design with diamond-lattice embellished peak lapels, a matching waistcoat and bow-tie styling; shown in ivory and black colour variants.",
+      "alt": "Diamond-Lattice Peak-Lapel Tuxedo, ivory jacket front, black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Wedding and ceremony tuxedos",
+      "provenance": "Owner-cleared Gemini-generated design reference, not verified completed Mr Sewing work. Alternate views and colour/background variants belong to one design family; accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "alternate_images": [
+        {
+          "image": "/assets/images/diamond-lattice-peak-lapel-tuxedo-ivory-jacket-front-white-studio.webp",
+          "alt": "Diamond-Lattice Peak-Lapel Tuxedo, ivory jacket front, white studio background.",
+          "variant": "ivory jacket front — white background"
+        },
+        {
+          "image": "/assets/images/diamond-lattice-peak-lapel-tuxedo-black-three-piece-front-white-studio.webp",
+          "alt": "Diamond-Lattice Peak-Lapel Tuxedo, black three piece front, white studio background.",
+          "variant": "black three piece front — white background"
+        },
+        {
+          "image": "/assets/images/diamond-lattice-peak-lapel-tuxedo-black-three-piece-three-quarter-black-studio.webp",
+          "alt": "Diamond-Lattice Peak-Lapel Tuxedo, black three piece three quarter, black studio background.",
+          "variant": "black three piece three quarter — black background"
+        }
+      ],
+      "related_categories": [
+        "Wedding & Ceremony"
+      ]
+    },
+    {
+      "name": "Asymmetric Buckle-Closure Suit",
+      "image": "/assets/images/asymmetric-buckle-closure-suit-black-suit-front-white-studio.webp",
+      "description": "A shaped suit with asymmetric wrap-front notch lapels, metallic buckle closure at the waist, matching wrist buckles and flap pockets; illustrated in black and light grey.",
+      "alt": "Asymmetric Buckle-Closure Suit, black suit front, white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Special-design two-piece suits",
+      "provenance": "Owner-cleared Gemini-generated design reference, not verified completed Mr Sewing work. Alternate views and colour/background variants belong to one design family; accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "alternate_images": [
+        {
+          "image": "/assets/images/asymmetric-buckle-closure-suit-black-suit-front-black-studio.webp",
+          "alt": "Asymmetric Buckle-Closure Suit, black suit front, black studio background.",
+          "variant": "black suit front — black background"
+        },
+        {
+          "image": "/assets/images/asymmetric-buckle-closure-suit-grey-suit-front-black-studio.webp",
+          "alt": "Asymmetric Buckle-Closure Suit, grey suit front, black studio background.",
+          "variant": "grey suit front — black background"
+        },
+        {
+          "image": "/assets/images/asymmetric-buckle-closure-suit-grey-suit-front-white-studio.webp",
+          "alt": "Asymmetric Buckle-Closure Suit, grey suit front, white studio background.",
+          "variant": "grey suit front — white background"
+        }
+      ]
+    },
+    {
+      "name": "Navy & Tan Coordinated Couple Separates",
+      "image": "/assets/images/navy-tan-coordinated-couple-separates-couple-full-length-white-studio.webp",
+      "description": "Two coordinated outfits featuring a navy gold-button blazer with cream trousers and a brown checked double-breasted blazer with tan trousers; accessories are styling only.",
+      "alt": "Navy & Tan Coordinated Couple Separates, couple full length, white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Coordinated formal separates",
+      "provenance": "Owner-cleared Gemini-generated design reference, not verified completed Mr Sewing work. Alternate views and colour/background variants belong to one design family; accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-tan-coordinated-couple-separates-couple-full-length-black-studio.webp",
+          "alt": "Navy & Tan Coordinated Couple Separates, couple full length, black studio background.",
+          "variant": "couple full length — black background"
+        }
+      ],
+      "related_categories": [
+        "Jackets & Separates",
+        "Men's Trousers",
+        "Women's Trousers"
+      ]
     }
   ]
 }
