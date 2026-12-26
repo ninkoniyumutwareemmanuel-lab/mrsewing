@@ -4,13 +4,75 @@
     {
       "name": "Midnight Navy Gold-Button Double-Breasted Blazer",
       "image": "/assets/images/midnight-navy-gold-button-double-breasted-blazer.webp",
-      "description": "A deep navy double-breasted blazer with peak lapels, structured shoulders, gold-tone buttons and flap pockets, styled with a white top and blue jeans.",
+      "description": "A deep navy double-breasted blazer with peak lapels, structured shoulders, gold-tone buttons and flap pockets, styled with a white top and blue jeans. Additional styling variants show navy, olive, burgundy and brown double-breasted gold-button jackets with contrasting cream, white or tan trousers. Shirt, turtleneck, tie, pocket square, lapel pins and shoes are styling only; verify materials and garment specifications when ordering.",
       "alt": "Navy double-breasted blazer with gold buttons, white top and blue jeans on a studio model.",
       "category": "Jackets & Separates",
       "subtype": "Men's double-breasted blazer",
-      "provenance": "AI-generated original design illustration based on owner-supplied reference; not completed Mr Sewing work",
+      "provenance": "AI-generated original design illustration based on owner-supplied reference; not completed Mr Sewing work Owner explicitly cleared the eight decorative lapel-pin reference photos on Dec 26, 2026; group as colour/styling variants and preserve stable design ID.",
       "width": 1080,
-      "height": 1440
+      "height": 1440,
+      "alternate_images": [
+        {
+          "image": "/assets/images/gold-button-double-breasted-olive-white-trousers-white-studio.webp",
+          "alt": "olive gold-button double-breasted blazer with matching tie and white trousers, white studio background.",
+          "variant": "olive colour and contrasting trouser styling — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-olive-white-trousers-black-studio.webp",
+          "alt": "olive gold-button double-breasted blazer with matching tie and white trousers, black studio background.",
+          "variant": "olive colour and contrasting trouser styling — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-burgundy-cream-trousers-white-studio.webp",
+          "alt": "burgundy gold-button double-breasted blazer with matching turtleneck and cream trousers, white studio background.",
+          "variant": "burgundy colour and contrasting trouser styling — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-burgundy-cream-trousers-black-studio.webp",
+          "alt": "burgundy gold-button double-breasted blazer with matching turtleneck and cream trousers, black studio background.",
+          "variant": "burgundy colour and contrasting trouser styling — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-navy-cream-trousers-white-studio.webp",
+          "alt": "navy gold-button double-breasted blazer with open-collar white shirt and cream cuffed trousers, white studio background.",
+          "variant": "navy colour and contrasting trouser styling — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-navy-cream-trousers-black-studio.webp",
+          "alt": "navy gold-button double-breasted blazer with open-collar white shirt and cream cuffed trousers, black studio background.",
+          "variant": "navy colour and contrasting trouser styling — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-brown-tan-trousers-white-studio.webp",
+          "alt": "brown gold-button double-breasted blazer with patterned tie and tan trousers, front opening styled to show lining, white studio background.",
+          "variant": "brown colour and contrasting trouser styling — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-brown-tan-trousers-black-studio.webp",
+          "alt": "brown gold-button double-breasted blazer with patterned tie and tan trousers, front opening styled to show lining, black studio background.",
+          "variant": "brown colour and contrasting trouser styling — black background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "related_categories": [
+        "Complete Outfits",
+        "Men's Trousers"
+      ]
     },
     {
       "name": "Navy Gold-Button Single-Breasted Blazer",
