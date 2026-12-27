@@ -2118,17 +2118,31 @@
           "variant": "front — black background",
           "width": 1752,
           "height": 2336
+        },
+        {
+          "image": "/assets/images/black-clerical-cassock-roman-collar-model-white-studio.webp",
+          "alt": "Full-length black clerical cassock with Roman collar, shown on a model on white studio background.",
+          "variant": "model wearing cassock — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/black-clerical-cassock-roman-collar-model-black-studio.webp",
+          "alt": "Full-length black clerical cassock with Roman collar, shown on a model on black studio background.",
+          "variant": "model wearing cassock — black background",
+          "width": 1752,
+          "height": 2336
         }
       ],
-      "description": "Full-length black clerical cassock with standing collar, front button row and a waist sash, displayed on a headless mannequin. Accessories shown are styling references only.",
+      "description": "Full-length black clerical cassock with standing collar, front button row and a waist sash, displayed on a headless mannequin. Accessories shown are styling references only. Additional model reference shows a button-front black cassock with Roman collar worn full length.",
       "alt": "Black Clerical Cassock with Sash, front view on white studio background.",
       "category": "Uniforms & Group Orders",
       "subtype": "Clerical garments",
       "related_categories": [],
-      "provenance": "Owner-authorized Gemini background-isolated design reference from Solid Background Isolation; visually compared to source on Dec 27 2026; not verified completed Mr Sewing work.",
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Solid Background Isolation; visually compared to source on Dec 27 2026; not verified completed Mr Sewing work. Owner explicitly cleared the model's likeness for website use Dec 27 2026.",
       "width": 1752,
       "height": 2336,
-      "uploaded_at": "2026-12-27T09:59:00+02:00"
+      "uploaded_at": "2026-12-27T10:00:00+02:00"
     },
     {
       "name": "Black Clerical Cassock with Shoulder Cape",
