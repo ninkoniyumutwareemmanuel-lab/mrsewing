@@ -618,7 +618,7 @@
     {
       "name": "Chocolate Pinstripe Double-Breasted Blazer",
       "image": "/assets/images/chocolate-pinstripe-double-breasted-blazer-front-white-studio.webp",
-      "description": "A chocolate-brown pinstripe double-breasted blazer with peak lapels and flap pockets, styled with beige trousers. Additional warm brown, navy, olive, white and black pinstripe variants feature the same six-button, peak-lapel, flap-pocket tailoring family; the black version is shown with matching trousers. The styling accessories are illustrative.",
+      "description": "A chocolate-brown pinstripe double-breasted blazer with peak lapels and flap pockets, styled with beige trousers. Additional warm brown, navy, olive, white and black pinstripe variants feature the same six-button, peak-lapel, flap-pocket tailoring family; the black version is shown with matching trousers. The styling accessories are illustrative. Additional deep green, light tan and ivory portrait studio variations preserve the supplied jacket crops.",
       "alt": "Chocolate Pinstripe Double-Breasted Blazer, front, white studio background.",
       "category": "Jackets & Separates",
       "subtype": "Men's double-breasted blazer",
@@ -700,11 +700,54 @@
           "variant": "black colour and black background — front",
           "width": 1440,
           "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-deep-green-new-portrait-white-studio.webp",
+          "alt": "deep green pinstriped double-breasted jacket, portrait mannequin display on white background.",
+          "variant": "deep green new portrait styling — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-deep-green-new-portrait-black-studio.webp",
+          "alt": "deep green pinstriped double-breasted jacket, portrait mannequin display on black background.",
+          "variant": "deep green new portrait styling — black background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-light-tan-new-portrait-white-studio.webp",
+          "alt": "light tan pinstriped double-breasted jacket, portrait mannequin display on white background.",
+          "variant": "light tan new portrait styling — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-light-tan-new-portrait-black-studio.webp",
+          "alt": "light tan pinstriped double-breasted jacket, portrait mannequin display on black background.",
+          "variant": "light tan new portrait styling — black background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-ivory-new-portrait-white-studio.webp",
+          "alt": "ivory pinstriped double-breasted jacket, portrait mannequin display on white background.",
+          "variant": "ivory new portrait styling — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-ivory-new-portrait-black-studio.webp",
+          "alt": "ivory pinstriped double-breasted jacket, portrait mannequin display on black background.",
+          "variant": "ivory new portrait styling — black background",
+          "width": 1752,
+          "height": 2336
         }
       ],
       "related_categories": [
         "Men's Suits"
-      ]
+      ],
+      "uploaded_at": "2026-12-27T09:54:00+02:00"
     },
     {
       "name": "Diamond-Lattice Peak-Lapel Tuxedo",
@@ -1838,6 +1881,148 @@
       "width": 1752,
       "height": 2336,
       "uploaded_at": "2026-12-27T09:32:00+02:00"
+    },
+    {
+      "name": "Black Scroll-Trim Velvet Dinner Jacket",
+      "image": "/assets/images/black-scroll-trim-velvet-dinner-jacket-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-scroll-trim-velvet-dinner-jacket-front-black-studio.webp",
+          "alt": "Black Scroll-Trim Velvet Dinner Jacket, on mannequin against black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Black velvet-look dinner jacket with sweeping tonal cord or satin-style scroll detailing, black bow tie and original mannequin presentation. Trousers are not pictured. Accessories shown are styling references only.",
+      "alt": "Black Scroll-Trim Velvet Dinner Jacket, on mannequin against white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's formal dinner jackets",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Fashion Studio Workflow; visually compared to the supplied reference Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:54:00+02:00"
+    },
+    {
+      "name": "Black Tonal Brocade Jacket & Waistcoat",
+      "image": "/assets/images/black-tonal-brocade-jacket-waistcoat-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-tonal-brocade-jacket-waistcoat-front-black-studio.webp",
+          "alt": "Black Tonal Brocade Jacket & Waistcoat, on mannequin against black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Black tonal textured formal jacket with matching waistcoat, dark shirt and bow tie; decorative lapel styling as pictured. Trousers are not pictured. Accessories shown are styling references only.",
+      "alt": "Black Tonal Brocade Jacket & Waistcoat, on mannequin against white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's formal dinner jackets",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Fashion Studio Workflow; visually compared to the supplied reference Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:54:00+02:00"
+    },
+    {
+      "name": "Navy Beaded-Shoulder Dinner Jacket & Waistcoat",
+      "image": "/assets/images/navy-beaded-shoulder-dinner-jacket-waistcoat-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-beaded-shoulder-dinner-jacket-waistcoat-front-black-studio.webp",
+          "alt": "Navy Beaded-Shoulder Dinner Jacket & Waistcoat, on mannequin against black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Navy formal jacket with elaborate dark beaded shoulder and sleeve detailing, contrasting lapels and matching waistcoat. Trousers are not pictured. Accessories shown are styling references only.",
+      "alt": "Navy Beaded-Shoulder Dinner Jacket & Waistcoat, on mannequin against white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's formal dinner jackets",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Fashion Studio Workflow; visually compared to the supplied reference Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:54:00+02:00"
+    },
+    {
+      "name": "Black Velvet-Look Gold-Button Shawl-Collar Jacket",
+      "image": "/assets/images/black-velvet-look-gold-button-shawl-collar-jacket-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-velvet-look-gold-button-shawl-collar-jacket-front-black-studio.webp",
+          "alt": "Black Velvet-Look Gold-Button Shawl-Collar Jacket, on mannequin against black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Black velvet-look double-breasted jacket with wide tonal shawl collar and gold-tone front buttons. Trousers are not pictured. Accessories shown are styling references only.",
+      "alt": "Black Velvet-Look Gold-Button Shawl-Collar Jacket, on mannequin against white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's formal dinner jackets",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Fashion Studio Workflow; visually compared to the supplied reference Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:54:00+02:00"
+    },
+    {
+      "name": "Ivory Black-Edged Shawl Collar Dinner Jacket",
+      "image": "/assets/images/ivory-black-edged-shawl-collar-dinner-jacket-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/ivory-black-edged-shawl-collar-dinner-jacket-front-white-studio.webp",
+          "alt": "Ivory Black-Edged Shawl Collar Dinner Jacket, on mannequin against white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Ivory single-button formal jacket with black piping along the shawl collar and pockets, white pleated-front shirt and black bow tie. Trousers are not pictured. Accessories shown are styling references only.",
+      "alt": "Ivory Black-Edged Shawl Collar Dinner Jacket, on mannequin against black studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's formal dinner jackets",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Fashion Studio Workflow; visually compared to the supplied reference Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:54:00+02:00"
+    },
+    {
+      "name": "White Pleated-Front Formal Dress Shirt",
+      "image": "/assets/images/white-pleated-front-formal-dress-shirt-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-pleated-front-formal-dress-shirt-front-white-studio.webp",
+          "alt": "White Pleated-Front Formal Dress Shirt, on mannequin against white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "White formal dress shirt with pleated front, long sleeves and black bow tie styling, shown on a torso mannequin. Accessories shown are styling references only.",
+      "alt": "White Pleated-Front Formal Dress Shirt, on mannequin against black studio background.",
+      "category": "Men's Shirts",
+      "subtype": "Formal shirts",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Fashion Studio Workflow; visually compared to the supplied reference Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:54:00+02:00"
     }
   ]
 }
