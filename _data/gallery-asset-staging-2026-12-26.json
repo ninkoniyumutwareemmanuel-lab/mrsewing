@@ -1,6 +1,46 @@
 {
-  "status": "Owner-cleared Gemini-generated design reference assets for private review: 97 design families, 250 photos; latest intake 2026-12-27 14:57 CAT. Original 1752×2336 WebP retained for newly downloaded Gemini references. Not production.",
+  "status": "Owner-cleared design reference assets for private review: 99 design families, 256 photos; latest intake 2026-12-27 15:02 CAT. Original 1752×2336 WebP retained for newly downloaded Gemini references. Not production.",
   "designs": [
+    {
+      "name": "Silver Grey Double-Breasted Suit",
+      "image": "/assets/images/silver-grey-double-breasted-orange-tie-front-white-studio.webp",
+      "description": "Silver-grey finely textured double-breasted suit with peak lapels, six dark buttons and matching trousers partially visible, styled with an orange striped tie and coordinated pocket square. Accessories shown are styling references only.",
+      "alt": "Silver-grey double-breasted suit with orange striped tie on a headless mannequin, white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Double-breasted two-piece suits",
+      "provenance": "Owner-supplied garment reference prepared by Gemini; design inspiration only, not verified completed Mr Sewing work. Styling accessories shown are not included by default.",
+      "width": 1752,
+      "height": 2336,
+      "alternate_images": [
+        {
+          "image": "/assets/images/silver-grey-double-breasted-orange-tie-front-black-studio.webp",
+          "alt": "Silver-grey double-breasted suit with orange striped tie on a headless mannequin, black studio background.",
+          "variant": "front — black studio background",
+          "width": 1752,
+          "height": 2336
+        }
+      ]
+    },
+    {
+      "name": "Deep Teal Gold-Button Double-Breasted Suit",
+      "image": "/assets/images/deep-teal-gold-button-double-breasted-suit-front-white-studio.webp",
+      "description": "Deep teal double-breasted suit jacket with six gold-tone buttons, peak-style lapels, flap pockets, matching trousers partly visible, white shirt and dark tie. Accessories are styling references only.",
+      "alt": "Deep teal gold-button double-breasted jacket and matching trousers in cropped studio view, white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Double-breasted two-piece suits",
+      "provenance": "Owner-supplied garment reference prepared by Gemini; design inspiration only, not verified completed Mr Sewing work. Styling accessories shown are not included by default.",
+      "width": 1752,
+      "height": 2336,
+      "alternate_images": [
+        {
+          "image": "/assets/images/deep-teal-gold-button-double-breasted-suit-front-black-studio.webp",
+          "alt": "Deep teal gold-button double-breasted jacket and matching trousers in cropped studio view, black studio background.",
+          "variant": "front — black studio background",
+          "width": 1752,
+          "height": 2336
+        }
+      ]
+    },
     {
       "name": "Midnight Navy Gold-Button Double-Breasted Blazer",
       "image": "/assets/images/midnight-navy-gold-button-double-breasted-blazer.webp",
@@ -1222,9 +1262,23 @@
           "variant": "same design — black background",
           "width": 1440,
           "height": 1080
+        },
+        {
+          "image": "/assets/images/navy-classic-suit-open-collar-front-white-studio.webp",
+          "alt": "Navy single-breasted suit with an open-collar white shirt and matching trousers, white studio background.",
+          "variant": "open-collar navy styling — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/navy-classic-suit-open-collar-front-black-studio.webp",
+          "alt": "Navy single-breasted suit with an open-collar white shirt and matching trousers, black studio background.",
+          "variant": "open-collar navy styling — black background",
+          "width": 1752,
+          "height": 2336
         }
       ],
-      "description": "A navy single-breasted two-button jacket with notch lapels, flap pockets and matching straight-leg trousers; styled with a white shirt and striped tie.",
+      "description": "A navy single-breasted two-button jacket with notch lapels, flap pockets and matching straight-leg trousers; styled with a white shirt and striped tie. Additional open-collar styling is shown in vivid navy with matching trousers; accessories are styling only.",
       "alt": "Navy Classic Two-Button Business Suit, white studio background.",
       "category": "Men's Suits",
       "subtype": "Two-piece suits",
