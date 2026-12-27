@@ -1,0 +1,62 @@
+{
+  "status": "Owner-approved genuine work staging for a future verified private review only. Do not deploy from this branch.",
+  "projects": [
+    {
+      "id": "royal-blue-crimson-family-ceremony-2026-12-27",
+      "name": "Royal Blue & Crimson Coordinated Family Ceremony Outfits",
+      "image": "/assets/images/royal-blue-and-crimson-family-ceremony-family-cover.jpg",
+      "alt": "Four coordinated family ceremony outfits: crimson dresses and blue suits with red accents.",
+      "width": 853,
+      "height": 1280,
+      "alternate_images": [
+        {
+          "image": "/assets/images/royal-blue-and-crimson-family-ceremony-woman-crimson-dress.jpg",
+          "alt": "Crimson floor-length ceremony dress with embellished bodice, patterned sleeves and folded shoulder detail.",
+          "width": 853,
+          "height": 1280,
+          "variant": "woman-crimson-dress"
+        },
+        {
+          "image": "/assets/images/royal-blue-and-crimson-family-ceremony-man-blue-suit.jpg",
+          "alt": "Navy-blue two-piece suit styled with a white shirt, red tie and pocket square.",
+          "width": 853,
+          "height": 1280,
+          "variant": "man-blue-suit"
+        },
+        {
+          "image": "/assets/images/royal-blue-and-crimson-family-ceremony-children-pair.jpg",
+          "alt": "Two coordinated children's ceremony outfits, blue suit with red tie and crimson dress with matching jacket.",
+          "width": 830,
+          "height": 1244,
+          "variant": "children-pair"
+        },
+        {
+          "image": "/assets/images/royal-blue-and-crimson-family-ceremony-boy-blue-suit.jpg",
+          "alt": "Royal blue suit, white shirt, red tie and red pocket square on child.",
+          "width": 853,
+          "height": 1280,
+          "variant": "boy-blue-suit"
+        },
+        {
+          "image": "/assets/images/royal-blue-and-crimson-family-ceremony-girl-red-dress.jpg",
+          "alt": "Crimson formal dress with matching cropped jacket, waist bow and silver-tone belt on child.",
+          "width": 853,
+          "height": 1280,
+          "variant": "girl-red-dress"
+        }
+      ],
+      "description": "Genuine Mr Sewing Fashion work featuring coordinated family ceremony clothing: blue tailored suits with red tie and pocket-square accents, a crimson embellished floor-length dress, and a coordinating child's dress with cropped jacket, waist bow and silver-tone belt. All six original photographs show this same coordinated family project.",
+      "category": "Wedding & Ceremony Tailoring",
+      "related_categories": [
+        "Men's Suits",
+        "Complete Outfits"
+      ],
+      "provenance": "Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names.",
+      "uploaded_at": "2026-12-27T10:02:00+02:00",
+      "seo_title": "Coordinated Family Ceremony Outfits | Mr Sewing Fashion Kigali",
+      "seo_description": "See coordinated royal blue suits and crimson ceremony dresses made by Mr Sewing Fashion in Kigali, with original family and individual photographs.",
+      "social_caption": "One occasion, one coordinated look. 💙❤️ Royal blue suits and crimson ceremony dresses, custom made by Mr Sewing Fashion. See our work at mrsewingfashion.com. #MrSewingFashion #KigaliTailor #CustomTailoring #FamilyOutfits #CeremonyWear",
+      "tiktok_caption": "Royal blue + crimson, coordinated family ceremony looks made by Mr Sewing. 💙❤️ #MrSewingFashion #KigaliTailor #CustomTailoring #FamilyOutfits"
+    }
+  ]
+}
