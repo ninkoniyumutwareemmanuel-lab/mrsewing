@@ -1,5 +1,5 @@
 {
-  "status": "Owner-cleared design reference assets for private review: 51 design families, 138 photos; latest intake 2026-12-26 19:24 CAT. Not production.",
+  "status": "Owner-cleared design reference assets for private review: 57 design families, 150 photos; latest intake 2026-12-27 08:54 CAT. Original 1752×2336 WebP retained for newly downloaded Gemini references. Not production.",
   "designs": [
     {
       "name": "Midnight Navy Gold-Button Double-Breasted Blazer",
@@ -1352,6 +1352,138 @@
       "width": 1080,
       "height": 1440,
       "uploaded_at": "2026-12-26T19:24:27+02:00"
+    },
+    {
+      "name": "Navy Geometric-Trim Long Tunic & Trousers",
+      "image": "/assets/images/navy-geometric-trim-long-tunic-trousers-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-geometric-trim-long-tunic-trousers-front-black-studio.webp",
+          "alt": "Navy Geometric-Trim Long Tunic & Trousers, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "A navy long-sleeved round-neck tunic with a long contrasting geometric-embroidered front panel and chest trim, paired with tapered matching trousers. Cap, shoes, jewellery and other accessories shown are styling references only.",
+      "alt": "Navy Geometric-Trim Long Tunic & Trousers, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T08:54:00+02:00"
+    },
+    {
+      "name": "Black Tonal-Embroidered Long Tunic & Trousers",
+      "image": "/assets/images/black-tonal-embroidered-long-tunic-trousers-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-tonal-embroidered-long-tunic-trousers-front-black-studio.webp",
+          "alt": "Black Tonal-Embroidered Long Tunic & Trousers, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "A black long-sleeved round-neck tunic with subtle tonal embroidery down the front and a straight side-vented hem, paired with black tapered trousers. Cap, shoes, jewellery and other accessories shown are styling references only.",
+      "alt": "Black Tonal-Embroidered Long Tunic & Trousers, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T08:54:00+02:00"
+    },
+    {
+      "name": "Pale Yellow Geometric-Embroidered Agbada",
+      "image": "/assets/images/pale-yellow-geometric-embroidered-agbada-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/pale-yellow-geometric-embroidered-agbada-front-white-studio.webp",
+          "alt": "Pale Yellow Geometric-Embroidered Agbada, front view on white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "A pale yellow wide-sleeved ceremonial agbada with contrasting geometric embroidery on the chest panel, coordinated underlying tunic and trousers. Cap, shoes, jewellery and other accessories shown are styling references only.",
+      "alt": "Pale Yellow Geometric-Embroidered Agbada, front view on black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T08:54:00+02:00"
+    },
+    {
+      "name": "Navy and Sky-Blue Embroidered Agbada",
+      "image": "/assets/images/navy-sky-blue-embroidered-agbada-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-sky-blue-embroidered-agbada-front-black-studio.webp",
+          "alt": "Navy and Sky-Blue Embroidered Agbada, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "A navy wide-sleeved ceremonial agbada with light blue embroidered motifs, matching light blue inner sleeves and trousers. Cap, shoes, jewellery and other accessories shown are styling references only.",
+      "alt": "Navy and Sky-Blue Embroidered Agbada, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T08:54:00+02:00"
+    },
+    {
+      "name": "Deep Teal Embroidered Panel Tunic & Trousers",
+      "image": "/assets/images/deep-teal-embroidered-panel-tunic-trousers-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/deep-teal-embroidered-panel-tunic-trousers-front-black-studio.webp",
+          "alt": "Deep Teal Embroidered Panel Tunic & Trousers, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "A deep teal long-sleeved round-neck tunic with two contrasting linear embroidered front panels, paired with matching tapered trousers. Cap, shoes, jewellery and other accessories shown are styling references only.",
+      "alt": "Deep Teal Embroidered Panel Tunic & Trousers, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T08:54:00+02:00"
+    },
+    {
+      "name": "Black Gold Chain-Trim Tunic & Trousers",
+      "image": "/assets/images/black-gold-chain-trim-tunic-trousers-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-gold-chain-trim-tunic-trousers-front-black-studio.webp",
+          "alt": "Black Gold Chain-Trim Tunic & Trousers, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "A black long-sleeved round-neck tunic with gold chain-pattern embroidery along its long half placket and chest pocket trim, paired with matching trousers. Cap, shoes, jewellery and other accessories shown are styling references only.",
+      "alt": "Black Gold Chain-Trim Tunic & Trousers, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T08:54:00+02:00"
     }
   ]
 }
