@@ -1,6 +1,29 @@
 {
-  "status": "Owner-cleared design reference assets for private review: 100 design families, 262 photos; latest intake 2026-12-27 15:12 CAT. Original 1752×2336 WebP retained for newly downloaded Gemini references. Not production.",
+  "status": "Owner-cleared design reference assets for private review: 101 design families, 272 photos; latest intake 2026-12-27 15:23 CAT. Original 1752×2336 WebP retained for newly downloaded Gemini references. Not production.",
   "designs": [
+    {
+      "name": "Burnt Orange Three-Piece Ceremony Suit",
+      "image": "/assets/images/burnt-orange-three-piece-ceremony-suit-front-black-studio.webp",
+      "description": "A bright burnt-orange three-piece formal suit with a tailored jacket, visible matching waistcoat and trousers, coordinated orange tie and pocket square. The reference preserves the original head-cropped full-length view. Accessories are styling only.",
+      "alt": "Burnt-orange three-piece suit with matching waistcoat, trousers and tie in a head-cropped full-length view, black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Three-piece suits",
+      "related_categories": [
+        "Wedding & Ceremony"
+      ],
+      "provenance": "Owner-supplied garment reference background-edited by Gemini; design inspiration only, not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "alternate_images": [
+        {
+          "image": "/assets/images/burnt-orange-three-piece-ceremony-suit-front-white-studio.webp",
+          "alt": "Burnt-orange three-piece suit, head-cropped full-length view, white studio background.",
+          "variant": "front — white studio background",
+          "width": 1752,
+          "height": 2336
+        }
+      ]
+    },
     {
       "name": "Coordinated Navy Traditional Group Outfits",
       "image": "/assets/images/navy-coordinated-tunic-group-outfits-white-studio.webp",
@@ -48,7 +71,7 @@
     {
       "name": "Deep Teal Gold-Button Double-Breasted Suit",
       "image": "/assets/images/deep-teal-gold-button-double-breasted-suit-front-white-studio.webp",
-      "description": "Deep teal double-breasted suit jacket with six gold-tone buttons, peak-style lapels, flap pockets, matching trousers partly visible, white shirt and dark tie. Accessories are styling references only.",
+      "description": "Deep teal double-breasted suit jacket with six gold-tone buttons, peak-style lapels, flap pockets, matching trousers partly visible, white shirt and dark tie. Accessories are styling references only. A forest-green color variation has six gold-tone buttons and coordinated trousers, styled with a copper-toned tie.",
       "alt": "Deep teal gold-button double-breasted jacket and matching trousers in cropped studio view, white studio background.",
       "category": "Men's Suits",
       "subtype": "Double-breasted two-piece suits",
@@ -60,6 +83,20 @@
           "image": "/assets/images/deep-teal-gold-button-double-breasted-suit-front-black-studio.webp",
           "alt": "Deep teal gold-button double-breasted jacket and matching trousers in cropped studio view, black studio background.",
           "variant": "front — black studio background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-suit-forest-green-front-white-studio.webp",
+          "alt": "Forest green gold-button double-breasted suit, white studio background.",
+          "variant": "forest green suit front — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-suit-forest-green-front-black-studio.webp",
+          "alt": "Forest green gold-button double-breasted suit, black studio background.",
+          "variant": "forest green suit front — black background",
           "width": 1752,
           "height": 2336
         }
@@ -396,9 +433,23 @@
           "variant": "warm brown tie styling — black background",
           "width": 1752,
           "height": 2336
+        },
+        {
+          "image": "/assets/images/camel-brown-double-breasted-suit-deep-brown-front-white-studio.webp",
+          "alt": "Deep brown double-breasted suit with tonal tie, white studio background.",
+          "variant": "deep brown tie styling — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/camel-brown-double-breasted-suit-deep-brown-front-black-studio.webp",
+          "alt": "Deep brown double-breasted suit with tonal tie, black studio background.",
+          "variant": "deep brown tie styling — black background",
+          "width": 1752,
+          "height": 2336
         }
       ],
-      "description": "A camel-brown double-breasted jacket with six dark buttons, broad lapels and flap pockets paired with matching trousers, styled with a white open-collar shirt. A warm caramel-brown closed-jacket styling variant has coordinated tie and white pocket square; matching trousers only partially visible.",
+      "description": "A camel-brown double-breasted jacket with six dark buttons, broad lapels and flap pockets paired with matching trousers, styled with a white open-collar shirt. A warm caramel-brown closed-jacket styling variant has coordinated tie and white pocket square; matching trousers only partially visible. A deeper chocolate-brown shade shows the same formal closed-jacket styling with coordinated tie and pocket square.",
       "alt": "Camel-brown double-breasted suit with dark buttons and white shirt against a white studio background.",
       "category": "Men's Suits",
       "subtype": "Double-breasted suits",
@@ -1033,9 +1084,37 @@
           "variant": "dark olive suit front — black background",
           "width": 1752,
           "height": 2336
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-midnight-navy-front-white-studio.webp",
+          "alt": "Midnight navy double-breasted suit with warm-toned tie, white studio background.",
+          "variant": "midnight navy cropped studio view — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-midnight-navy-front-black-studio.webp",
+          "alt": "Midnight navy double-breasted suit with warm-toned tie, black studio background.",
+          "variant": "midnight navy cropped studio view — black background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-lavender-front-white-studio.webp",
+          "alt": "Lavender double-breasted suit showing matching trousers, white studio background.",
+          "variant": "lavender suit front — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-lavender-front-black-studio.webp",
+          "alt": "Lavender double-breasted suit showing matching trousers, black studio background.",
+          "variant": "lavender suit front — black background",
+          "width": 1752,
+          "height": 2336
         }
       ],
-      "description": "A matched formal double-breasted suit with peak lapels, dark buttons and flap pockets. Red, pink and burgundy colour references share the same cut. Matching trousers are displayed alongside the jacket; shoes, chain and accessories are styling only. Deep olive-green cropped studio styling is also shown with matching trousers partly visible and a patterned tie.",
+      "description": "A matched formal double-breasted suit with peak lapels, dark buttons and flap pockets. Red, pink and burgundy colour references share the same cut. Matching trousers are displayed alongside the jacket; shoes, chain and accessories are styling only. Deep olive-green cropped studio styling is also shown with matching trousers partly visible and a patterned tie. Midnight navy colour reference with a warm-toned tie and pale pocket square is shown shoulder-to-upper thigh; trousers only partially visible. A lavender colour variant features darker buttons, matching trousers and patterned tie.",
       "alt": "Red double-breasted suit with matching trousers beside mannequin, patterned tie and lapel jewelry, black studio background.",
       "category": "Men's Suits",
       "subtype": "Double-breasted suits",
