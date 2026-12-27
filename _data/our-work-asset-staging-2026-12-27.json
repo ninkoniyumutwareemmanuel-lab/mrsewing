@@ -57,6 +57,73 @@
       "seo_description": "See coordinated royal blue suits and crimson ceremony dresses made by Mr Sewing Fashion in Kigali, with original family and individual photographs.",
       "social_caption": "One occasion, one coordinated look. 💙❤️ Royal blue suits and crimson ceremony dresses, custom made by Mr Sewing Fashion. See our work at mrsewingfashion.com. #MrSewingFashion #KigaliTailor #CustomTailoring #FamilyOutfits #CeremonyWear",
       "tiktok_caption": "Royal blue + crimson, coordinated family ceremony looks made by Mr Sewing. 💙❤️ #MrSewingFashion #KigaliTailor #CustomTailoring #FamilyOutfits"
+    },
+    {
+      "id": "graduation-ceremony-coordinated-couple-2026-12-27",
+      "name": "Graduation Ceremony — Coordinated Couple",
+      "image": "/assets/images/graduation-ceremony-coordinated-couple-original.jpg",
+      "alt": "Graduation Ceremony — Coordinated Couple, original photo.",
+      "width": 864,
+      "height": 1080,
+      "alternate_images": [
+        {
+          "image": "/assets/images/graduation-ceremony-coordinated-couple-background-edited-white.webp",
+          "alt": "Graduation Ceremony — Coordinated Couple, background edited white studio version.",
+          "width": 1752,
+          "height": 2336,
+          "variant": "background-edited-white"
+        },
+        {
+          "image": "/assets/images/graduation-ceremony-coordinated-couple-background-edited-black.webp",
+          "alt": "Graduation Ceremony — Coordinated Couple, background edited black studio version.",
+          "width": 1752,
+          "height": 2336,
+          "variant": "background-edited-black"
+        }
+      ],
+      "description": "Genuine Mr Sewing work for a graduation ceremony, featuring black academic wear with gold trim and a white shirt with coordinated dark trousers.",
+      "category": "Graduation Apparel",
+      "related_categories": [
+        "Uniforms & Group Orders",
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names.",
+      "uploaded_at": "2026-12-27T10:09:00+02:00",
+      "seo_title": "Graduation Ceremony — Coordinated Couple | Mr Sewing Fashion Kigali",
+      "seo_description": "Genuine Mr Sewing work for a graduation ceremony, featuring black academic wear with gold trim and a white shirt with coordinated dark trousers. View genuine Mr Sewing tailoring projects."
+    },
+    {
+      "id": "white-ceremony-shirt-dark-trousers-2026-12-27",
+      "name": "White Ceremony Shirt & Dark Trousers",
+      "image": "/assets/images/white-ceremony-shirt-dark-trousers-original.jpg",
+      "alt": "White Ceremony Shirt & Dark Trousers, original photo.",
+      "width": 1436,
+      "height": 1796,
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-ceremony-shirt-dark-trousers-background-edited-white.webp",
+          "alt": "White Ceremony Shirt & Dark Trousers, background edited white studio version.",
+          "width": 1752,
+          "height": 2336,
+          "variant": "background-edited-white"
+        },
+        {
+          "image": "/assets/images/white-ceremony-shirt-dark-trousers-background-edited-black.webp",
+          "alt": "White Ceremony Shirt & Dark Trousers, background edited black studio version.",
+          "width": 1752,
+          "height": 2336,
+          "variant": "background-edited-black"
+        }
+      ],
+      "description": "Genuine Mr Sewing work featuring a white long-sleeved formal shirt and dark tailored trousers, captured in an original full-length studio portrait.",
+      "category": "Men's Shirts",
+      "related_categories": [
+        "Complete Outfits"
+      ],
+      "provenance": "Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names.",
+      "uploaded_at": "2026-12-27T10:09:00+02:00",
+      "seo_title": "White Ceremony Shirt & Dark Trousers | Mr Sewing Fashion Kigali",
+      "seo_description": "Genuine Mr Sewing work featuring a white long-sleeved formal shirt and dark tailored trousers, captured in an original full-length studio portrait. View genuine Mr Sewing tailoring projects."
     }
   ]
 }
