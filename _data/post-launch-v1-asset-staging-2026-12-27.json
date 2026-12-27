@@ -3,9 +3,9 @@
   "stage": "Asset preparation only. DO NOT use in V20. Fetch only after verified V20 public launch.",
   "base_reference_commit": "def93a353c4a5d6b8778f9cd8e375d023a274831",
   "total_received": 120,
-  "ready_count": 37,
-  "held_count": 79,
-  "excluded_count": 4,
+  "ready_count": 111,
+  "held_count": 0,
+  "excluded_count": 9,
   "designs": [
     {
       "name": "Navy Satin Peak-Lapel Dinner Jacket",
@@ -530,6 +530,1097 @@
           "variant": "black studio background."
         }
       ]
+    },
+    {
+      "name": "Olive Green Single-Breasted Suit with Coordinated Green Tie",
+      "category": "Men’s Suits",
+      "description": "Olive Green Single-Breasted Suit with Coordinated Green Tie. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Olive Green Single-Breasted Suit",
+      "related_categories": [],
+      "source_batch": "studio-b3a2d940e3af2571",
+      "reference_number": 1,
+      "owner_clearance_number": 1,
+      "image": "/assets/images/v1-review-01-olive-green-single-breasted-suit-with-coordinated-green-tie-white-studio.webp",
+      "alt": "Olive Green Single-Breasted Suit with Coordinated Green Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "c22dda81b776e56fadff80c286367d9bd857b34c8d3e2453d69280ee2c4fc0bd",
+      "git_blob_sha": "e895419d93943629f6ee3beba88b0c8725e98def",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-01-olive-green-single-breasted-suit-with-coordinated-green-tie-black-studio.webp",
+          "alt": "Olive Green Single-Breasted Suit with Coordinated Green Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "34d258da2224b2cb32424f05e6bf786e39052afc9bdebe45b8b0cb69f5ea2c54",
+          "git_blob_sha": "2ef22ada9e38ecb7216a6a08afb509c131192901",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Midnight Blue Gold-Button Double-Breasted Suit with Blue Tie",
+      "category": "Men’s Suits",
+      "description": "Midnight Blue Gold-Button Double-Breasted Suit with Blue Tie. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Midnight Blue Gold-Button Double-Breasted Suit",
+      "related_categories": [],
+      "source_batch": "studio-b3a2d940e3af2571",
+      "reference_number": 2,
+      "owner_clearance_number": 2,
+      "image": "/assets/images/v1-review-02-midnight-blue-gold-button-double-breasted-suit-with-blue-tie-white-studio.webp",
+      "alt": "Midnight Blue Gold-Button Double-Breasted Suit with Blue Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "5270cb01d793f551db0fa880a6537336942ef0d7b4add0ba47efecab9283e41d",
+      "git_blob_sha": "5fe7990d04fd6fdcedd9ce8cb6219da7f5664f75",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-02-midnight-blue-gold-button-double-breasted-suit-with-blue-tie-black-studio.webp",
+          "alt": "Midnight Blue Gold-Button Double-Breasted Suit with Blue Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "3fd5d6ea5dd034d13ec4e93dc7381f6ab93c055ddcf6caf41555b26d1381fc5a",
+          "git_blob_sha": "5dc67a1917bbe17e9e2931ca86bd94de2e077270",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Taupe Double-Breasted Suit with Black Tie",
+      "category": "Men’s Suits",
+      "description": "Taupe Double-Breasted Suit with Black Tie. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Taupe Double-Breasted Suit",
+      "related_categories": [],
+      "source_batch": "studio-b3a2d940e3af2571",
+      "reference_number": 3,
+      "owner_clearance_number": 3,
+      "image": "/assets/images/v1-review-03-taupe-double-breasted-suit-with-black-tie-white-studio.webp",
+      "alt": "Taupe Double-Breasted Suit with Black Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "c089ea9c12435c1f0e61b8575ccabe494d2822f76605d0f7c4dd3db4174d0465",
+      "git_blob_sha": "bc023f93f0e8a0258244e9083daf205b31cc5b9f",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-03-taupe-double-breasted-suit-with-black-tie-black-studio.webp",
+          "alt": "Taupe Double-Breasted Suit with Black Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "88965a92ae8cedc678d35b81e53429ab90a234b8a55d111a8e427a4d1974d519",
+          "git_blob_sha": "2df0179308808a6988ba23edc13308ff616928a3",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Navy Gold-Button Double-Breasted Dinner Jacket",
+      "category": "Men’s Jackets",
+      "description": "Navy Gold-Button Double-Breasted Dinner Jacket. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Navy Gold-Button Double-Breasted Dinner Jacket",
+      "related_categories": [],
+      "source_batch": "studio-b3a2d940e3af2571",
+      "reference_number": 5,
+      "owner_clearance_number": 4,
+      "image": "/assets/images/v1-review-04-navy-gold-button-double-breasted-dinner-jacket-white-studio.webp",
+      "alt": "Navy Gold-Button Double-Breasted Dinner Jacket, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "08048cd48bee89b6c6156033bb6420df39e3f4dc6969ad69cd3488c88d5a0fe4",
+      "git_blob_sha": "23d92791c66d1eb5a0e9915a32066e94f7ad4668",
+      "variant": "white studio background.",
+      "alternate_images": []
+    },
+    {
+      "name": "Royal Blue Gold-Button Formal Suit with Yellow Tie",
+      "category": "Men’s Suits",
+      "description": "Royal Blue Gold-Button Formal Suit with Yellow Tie. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Royal Blue Gold-Button Formal Suit",
+      "related_categories": [],
+      "source_batch": "studio-b3a2d940e3af2571",
+      "reference_number": 6,
+      "owner_clearance_number": 5,
+      "image": "/assets/images/v1-review-05-royal-blue-gold-button-formal-suit-with-yellow-tie-white-studio.webp",
+      "alt": "Royal Blue Gold-Button Formal Suit with Yellow Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "750a5ccf46ec356c2766b3a56f94e5930ba3b4705fdc270e79b3eba5889ee055",
+      "git_blob_sha": "7e8965af0d9122122dd40450983493d757951e14",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-05-royal-blue-gold-button-formal-suit-with-yellow-tie-black-studio.webp",
+          "alt": "Royal Blue Gold-Button Formal Suit with Yellow Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "76bd2f0fe472bea70227ec2d0548896b25578711d212750e236e3a5fb57c1c69",
+          "git_blob_sha": "0bf62aceb095da6755aff0c416ab6bd803b5fbb8",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Crimson Gold-Button Ceremony Suit",
+      "category": "Men’s Suits",
+      "description": "Crimson Gold-Button Ceremony Suit. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Gold-Button Ceremony Suits — Crimson, White and Black",
+      "related_categories": [],
+      "source_batch": "studio-b3a2d940e3af2571",
+      "reference_number": 7,
+      "owner_clearance_number": 6,
+      "image": "/assets/images/v1-review-06-crimson-gold-button-ceremony-suit-white-studio.webp",
+      "alt": "Crimson Gold-Button Ceremony Suit, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "2990057b25fbcd90ab53d6cafdebc2be6fc44841c8a94740730bd08830842187",
+      "git_blob_sha": "02e268f9389dd21fd1a16bbb6fe30d17a0f77c4a",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-06-crimson-gold-button-ceremony-suit-black-studio.webp",
+          "alt": "Crimson Gold-Button Ceremony Suit, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "8ace74f33e50d3a28a7a6768c7251829bbd8b0ab0501d69dee8aa831e62431f6",
+          "git_blob_sha": "f7c3c852a19c865ddaa5031ad529ece0103053f3",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "White Gold-Button Ceremony Suit",
+      "category": "Men’s Suits",
+      "description": "White Gold-Button Ceremony Suit. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Gold-Button Ceremony Suits — Crimson, White and Black",
+      "related_categories": [],
+      "source_batch": "studio-b3a2d940e3af2571",
+      "reference_number": 8,
+      "owner_clearance_number": 7,
+      "image": "/assets/images/v1-review-07-white-gold-button-ceremony-suit-white-studio.webp",
+      "alt": "White Gold-Button Ceremony Suit, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "98ab5e49ae55b0f4b6c176eee5382204cd0c0ca82d7b8ad094f49f5a567fc50a",
+      "git_blob_sha": "08ca0d8371beb43127aeb78fac9d5f1437f6b907",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-07-white-gold-button-ceremony-suit-black-studio.webp",
+          "alt": "White Gold-Button Ceremony Suit, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "3f13c4577db9e453a2f52f71999ffc1a689509ba01658f1fd503589bc4c6bdce",
+          "git_blob_sha": "e365072749356cecfb9e8246bae48d0e3c5ab005",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Black Gold-Button Ceremony Suit",
+      "category": "Men’s Suits",
+      "description": "Black Gold-Button Ceremony Suit. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Gold-Button Ceremony Suits — Crimson, White and Black",
+      "related_categories": [],
+      "source_batch": "studio-b3a2d940e3af2571",
+      "reference_number": 9,
+      "owner_clearance_number": 8,
+      "image": "/assets/images/v1-review-08-black-gold-button-ceremony-suit-white-studio.webp",
+      "alt": "Black Gold-Button Ceremony Suit, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "6d6545c4dfac01e4b0151e268f07d87e510e83e1ef82c9d72af6e3101151c035",
+      "git_blob_sha": "f190d280519f439929fcc139e9d0e87f331cb24b",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-08-black-gold-button-ceremony-suit-black-studio.webp",
+          "alt": "Black Gold-Button Ceremony Suit, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "9d1f36b80c9abaf03ce26957f1954ff6c52ab09ef59934e7539fb1f227a7751f",
+          "git_blob_sha": "4bf159a5c7bcf1dcd067347154449c780571808f",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Bright Blue Double-Breasted Mannequin Suit with Patterned Tie",
+      "category": "Men’s Suits",
+      "description": "Bright Blue Double-Breasted Mannequin Suit with Patterned Tie. Reference styling for custom tailoring; not a claim of manufacture or endorsement. Original mannequin garment tag is shown as part of the reference.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Bright Blue Double-Breasted Mannequin Suit",
+      "related_categories": [],
+      "source_batch": "studio-136ea6bbee8c1c55",
+      "reference_number": 2,
+      "owner_clearance_number": 9,
+      "image": "/assets/images/v1-review-09-bright-blue-double-breasted-mannequin-suit-with-patterned-tie-white-studio.webp",
+      "alt": "Bright Blue Double-Breasted Mannequin Suit with Patterned Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "1020905124aafbb9679d2476b27fe0227b3a7bc13cdda5a3c3509ad0c32a1eb3",
+      "git_blob_sha": "17aef762ce2c3f04cde82f65fa0cce3af325f851",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-09-bright-blue-double-breasted-mannequin-suit-with-patterned-tie-black-studio.webp",
+          "alt": "Bright Blue Double-Breasted Mannequin Suit with Patterned Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "b16e9f1fa762e71de89e23d8e1dd292ca5353ae6eb005f39db08c3872f147cf0",
+          "git_blob_sha": "ac03205a09581ba881ab1417c1efd0eb8b577b64",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Royal Blue Double-Breasted Mannequin Suit with Striped Tie",
+      "category": "Men’s Suits",
+      "description": "Royal Blue Double-Breasted Mannequin Suit with Striped Tie. Reference styling for custom tailoring; not a claim of manufacture or endorsement. Original mannequin garment tag is shown as part of the reference.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Royal Blue Double-Breasted Mannequin Suit",
+      "related_categories": [],
+      "source_batch": "studio-136ea6bbee8c1c55",
+      "reference_number": 5,
+      "owner_clearance_number": 10,
+      "image": "/assets/images/v1-review-10-royal-blue-double-breasted-mannequin-suit-with-striped-tie-white-studio.webp",
+      "alt": "Royal Blue Double-Breasted Mannequin Suit with Striped Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "16e879ee746378bec1db3d331045d5f58696e00530e5d958e7d2a62048305bfc",
+      "git_blob_sha": "971cd3236ac5c7ad9edcced56cda84591445cf30",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-10-royal-blue-double-breasted-mannequin-suit-with-striped-tie-black-studio.webp",
+          "alt": "Royal Blue Double-Breasted Mannequin Suit with Striped Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "eab8a402f69cb9021599de9aac0186df93331fd42ef193e755574fb43ce156af",
+          "git_blob_sha": "2b99c43ce31a907da74759f095b869bd7b8def09",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Navy Double-Breasted Mannequin Suit with Orange Tie",
+      "category": "Men’s Suits",
+      "description": "Navy Double-Breasted Mannequin Suit with Orange Tie. Reference styling for custom tailoring; not a claim of manufacture or endorsement. Original mannequin garment tag is shown as part of the reference.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Navy Double-Breasted Mannequin Suit",
+      "related_categories": [],
+      "source_batch": "studio-136ea6bbee8c1c55",
+      "reference_number": 7,
+      "owner_clearance_number": 11,
+      "image": "/assets/images/v1-review-11-navy-double-breasted-mannequin-suit-with-orange-tie-white-studio.webp",
+      "alt": "Navy Double-Breasted Mannequin Suit with Orange Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "c2320af83863a025b5aedee39c9cdbfab5a242b8334ee242a0dc291d4cd5173e",
+      "git_blob_sha": "aa19b41892eb278fa8b056b6b200dae2c58e47c4",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-11-navy-double-breasted-mannequin-suit-with-orange-tie-black-studio.webp",
+          "alt": "Navy Double-Breasted Mannequin Suit with Orange Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "06fa9c0baa0c0bcb814e69f52ae11b987b395886432a684ed6dffab106e56301",
+          "git_blob_sha": "768a59b8243876b9656b6f3207a51ea3ecc2d6c9",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Dark Charcoal Single-Breasted Suit with Black Shirt and Tie",
+      "category": "Men’s Suits",
+      "description": "Dark Charcoal Single-Breasted Suit with Black Shirt and Tie. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Dark Charcoal Single-Breasted Suit",
+      "related_categories": [],
+      "source_batch": "studio-136ea6bbee8c1c55",
+      "reference_number": 8,
+      "owner_clearance_number": 12,
+      "image": "/assets/images/v1-review-12-dark-charcoal-single-breasted-suit-with-black-shirt-and-tie-white-studio.webp",
+      "alt": "Dark Charcoal Single-Breasted Suit with Black Shirt and Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "ceb4850c1a8bc841afd470e66468d59b337e582c3402f81b445b6f0e497f2f23",
+      "git_blob_sha": "0e7e7cc96af2f5f33a395c5dfe5a92d88122b273",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-12-dark-charcoal-single-breasted-suit-with-black-shirt-and-tie-black-studio.webp",
+          "alt": "Dark Charcoal Single-Breasted Suit with Black Shirt and Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "6e2945abacb4f2c47c5fbe4e793c0fc185d94f93d6981bf2dd7210c52d00456a",
+          "git_blob_sha": "7a270953ae7e19335a256fcb72e2f23fd753ed67",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Slate Blue Single-Breasted Suit with Open-Collar White Shirt",
+      "category": "Men’s Suits",
+      "description": "Slate Blue Single-Breasted Suit with Open-Collar White Shirt. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Slate Blue Single-Breasted Suit",
+      "related_categories": [],
+      "source_batch": "studio-136ea6bbee8c1c55",
+      "reference_number": 9,
+      "owner_clearance_number": 13,
+      "image": "/assets/images/v1-review-13-slate-blue-single-breasted-suit-with-open-collar-white-shirt-white-studio.webp",
+      "alt": "Slate Blue Single-Breasted Suit with Open-Collar White Shirt, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "6139e3a8348633fc45fff633845f59f038d23c31e3660e0e0a86eabedd2f9ea6",
+      "git_blob_sha": "f5e1aa9f074a7822fa4e53de76eaf1f957fdd2e7",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-13-slate-blue-single-breasted-suit-with-open-collar-white-shirt-black-studio.webp",
+          "alt": "Slate Blue Single-Breasted Suit with Open-Collar White Shirt, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "fa278ed029874df80cb4f377b7e85ea1d18235b2b017e3ca3e0acbc1b41d524f",
+          "git_blob_sha": "b178d4581ee5fc38339602996570c8c46b034004",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Silver Grey Single-Breasted Suit with Dark Shirt",
+      "category": "Men’s Suits",
+      "description": "Silver Grey Single-Breasted Suit with Dark Shirt. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Silver Grey Single-Breasted Suit",
+      "related_categories": [],
+      "source_batch": "studio-136ea6bbee8c1c55",
+      "reference_number": 10,
+      "owner_clearance_number": 14,
+      "image": "/assets/images/v1-review-14-silver-grey-single-breasted-suit-with-dark-shirt-white-studio.webp",
+      "alt": "Silver Grey Single-Breasted Suit with Dark Shirt, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "1d2a47af46ce4370c1934fa5f640256bb0de6b773af6c8d44bf13e6e951fc084",
+      "git_blob_sha": "9c0866712430c6a4546d4e86ffa595f99681a58f",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-14-silver-grey-single-breasted-suit-with-dark-shirt-black-studio.webp",
+          "alt": "Silver Grey Single-Breasted Suit with Dark Shirt, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "76eca38b38a24c242ada6d7a091dcd4f083907bbcbc3c3a4b902c2638584792c",
+          "git_blob_sha": "0946f48c49431735362bf81937c9b082ec6adfb2",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Black Tuxedo and Beaded Bridal Gown — Portrait 1",
+      "category": "Wedding & Ceremony",
+      "description": "Black Tuxedo and Beaded Bridal Gown — Portrait 1. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Black Tuxedo Wedding and Reception Inspiration",
+      "related_categories": [],
+      "source_batch": "studio-701d124b39bdf7eb",
+      "reference_number": 1,
+      "owner_clearance_number": 15,
+      "image": "/assets/images/v1-review-15-black-tuxedo-and-beaded-bridal-gown-portrait-1-white-studio.webp",
+      "alt": "Black Tuxedo and Beaded Bridal Gown — Portrait 1, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "bf59e8a3ed33e06dc57086e2e4dde3726a6aa85c8da3372c38727d47007753d6",
+      "git_blob_sha": "7f0cd60b0abecb533517355dff9f5fdcfdc8c3ba",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-15-black-tuxedo-and-beaded-bridal-gown-portrait-1-black-studio.webp",
+          "alt": "Black Tuxedo and Beaded Bridal Gown — Portrait 1, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "313f901ebba55793791dba0dcf66e64938e5dc729ce38750e33c092d50103e53",
+          "git_blob_sha": "914eedf7bc709b63ed088e46a8a6a8795bb87f57",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Black Tuxedo and Beaded Bridal Gown — Portrait 2",
+      "category": "Wedding & Ceremony",
+      "description": "Black Tuxedo and Beaded Bridal Gown — Portrait 2. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Black Tuxedo Wedding and Reception Inspiration",
+      "related_categories": [],
+      "source_batch": "studio-701d124b39bdf7eb",
+      "reference_number": 2,
+      "owner_clearance_number": 16,
+      "image": "/assets/images/v1-review-16-black-tuxedo-and-beaded-bridal-gown-portrait-2-white-studio.webp",
+      "alt": "Black Tuxedo and Beaded Bridal Gown — Portrait 2, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "cc6f49bd09f6f37b5f4c50261e22c7e012f731efb008f5aa9cd3e9b4da8115b0",
+      "git_blob_sha": "7cab32b671f44461db787d83702bda6b01ed3a35",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-16-black-tuxedo-and-beaded-bridal-gown-portrait-2-black-studio.webp",
+          "alt": "Black Tuxedo and Beaded Bridal Gown — Portrait 2, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "f2253cf367ac9c05820366d953a8af9617065bd7d5b63afd3902d15b2f2229f4",
+          "git_blob_sha": "c2a3da238d806d9dc7426b612b8c4420d681439e",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Black Tuxedo and Beaded Bridal Gown — Portrait 3",
+      "category": "Wedding & Ceremony",
+      "description": "Black Tuxedo and Beaded Bridal Gown — Portrait 3. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Black Tuxedo Wedding and Reception Inspiration",
+      "related_categories": [],
+      "source_batch": "studio-701d124b39bdf7eb",
+      "reference_number": 3,
+      "owner_clearance_number": 17,
+      "image": "/assets/images/v1-review-17-black-tuxedo-and-beaded-bridal-gown-portrait-3-white-studio.webp",
+      "alt": "Black Tuxedo and Beaded Bridal Gown — Portrait 3, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "9aa4f7a78216fcac459231efdbd9158b047aa804a5d00a0b5725b26f6675c15e",
+      "git_blob_sha": "7a467330e98740d56190f6b3b53cfbe7049ce7b7",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-17-black-tuxedo-and-beaded-bridal-gown-portrait-3-black-studio.webp",
+          "alt": "Black Tuxedo and Beaded Bridal Gown — Portrait 3, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "a89ae6ffd9651d93cf16a55eec6f7a1d3e3532171570d9fd66695118f5260385",
+          "git_blob_sha": "4176f8e8305905f5ae63eaad86063aa3e537f48d",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Black Tuxedo and White Ball Gown — Dancing Portrait",
+      "category": "Wedding & Ceremony",
+      "description": "Black Tuxedo and White Ball Gown — Dancing Portrait. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Black Tuxedo Wedding and Reception Inspiration",
+      "related_categories": [],
+      "source_batch": "studio-701d124b39bdf7eb",
+      "reference_number": 4,
+      "owner_clearance_number": 18,
+      "image": "/assets/images/v1-review-18-black-tuxedo-and-white-ball-gown-dancing-portrait-white-studio.webp",
+      "alt": "Black Tuxedo and White Ball Gown — Dancing Portrait, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "f777c67fe7d098c5d6e57832fcc1257b3f5e2b23a6ed5cb37cbf582f6d8013cb",
+      "git_blob_sha": "a9ef87977cf0a8a377106ee16fcd786b78cf8574",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-18-black-tuxedo-and-white-ball-gown-dancing-portrait-black-studio.webp",
+          "alt": "Black Tuxedo and White Ball Gown — Dancing Portrait, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "4e7fbae30fe471fea37f43bc3dd634a2e31ac98f3ef65dc06a1eae0c6e1c4cf2",
+          "git_blob_sha": "8ad62adf756c0cdd952ea372a92f5e2b93be8f7d",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Coordinated Black Tuxedos with White and Yellow Ceremony Dresses",
+      "category": "Wedding & Ceremony",
+      "description": "Coordinated Black Tuxedos with White and Yellow Ceremony Dresses. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Black Tuxedo Wedding and Reception Inspiration",
+      "related_categories": [
+        "Uniforms & Group Orders"
+      ],
+      "source_batch": "studio-701d124b39bdf7eb",
+      "reference_number": 5,
+      "owner_clearance_number": 19,
+      "image": "/assets/images/v1-review-19-coordinated-black-tuxedos-with-white-and-yellow-ceremony-dresses-white-studio.webp",
+      "alt": "Coordinated Black Tuxedos with White and Yellow Ceremony Dresses, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "bba2f9320b2792dc6fd05f76e6908dc46c1d638afc4caa723c46dafbe43db73e",
+      "git_blob_sha": "143faf016fb9d561827bd51d3a8719c84f38e758",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-19-coordinated-black-tuxedos-with-white-and-yellow-ceremony-dresses-black-studio.webp",
+          "alt": "Coordinated Black Tuxedos with White and Yellow Ceremony Dresses, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "3c3aae23b2d77120e3d2c5288320a3c14bcb4d59c8fcd62b1b69f27796b20089",
+          "git_blob_sha": "3bc39f5d589ccc9507c4e60420eed31eaba782ac",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Black Tuxedo and White Ball Gown — Full-Length Portrait",
+      "category": "Wedding & Ceremony",
+      "description": "Black Tuxedo and White Ball Gown — Full-Length Portrait. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Black Tuxedo Wedding and Reception Inspiration",
+      "related_categories": [],
+      "source_batch": "studio-701d124b39bdf7eb",
+      "reference_number": 6,
+      "owner_clearance_number": 20,
+      "image": "/assets/images/v1-review-20-black-tuxedo-and-white-ball-gown-full-length-portrait-white-studio.webp",
+      "alt": "Black Tuxedo and White Ball Gown — Full-Length Portrait, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "65be0ecbdeaa51a931329108a5948532f4e0bf8b9a0841657e8c9d6bbe67b676",
+      "git_blob_sha": "f0199fbae995a70fe0ba1c3b22151d5e3d767131",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-20-black-tuxedo-and-white-ball-gown-full-length-portrait-black-studio.webp",
+          "alt": "Black Tuxedo and White Ball Gown — Full-Length Portrait, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "b97e93eeaf51d1307645a0ae47bd6c7cfa0118e435e8e4c0f5d5840813222ac4",
+          "git_blob_sha": "0c54b19e1516a23126923c067fec4fa752617cfe",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Black Tuxedo and White Ball Gown — Looking Toward Each Other",
+      "category": "Wedding & Ceremony",
+      "description": "Black Tuxedo and White Ball Gown — Looking Toward Each Other. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Black Tuxedo Wedding and Reception Inspiration",
+      "related_categories": [],
+      "source_batch": "studio-701d124b39bdf7eb",
+      "reference_number": 7,
+      "owner_clearance_number": 21,
+      "image": "/assets/images/v1-review-21-black-tuxedo-and-white-ball-gown-looking-toward-each-other-white-studio.webp",
+      "alt": "Black Tuxedo and White Ball Gown — Looking Toward Each Other, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "07f18282faa2aae0eb90d3cb631c47681a22be9d7a138c4e3c092fcf9738b483",
+      "git_blob_sha": "7ce948ee92c1a3240db3e57567f9d5b70d1bb71c",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-21-black-tuxedo-and-white-ball-gown-looking-toward-each-other-black-studio.webp",
+          "alt": "Black Tuxedo and White Ball Gown — Looking Toward Each Other, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "1ad9f3e71dedb516d6df925b0cd91c3ffe8452d04ce4a9aad495807bb1988e12",
+          "git_blob_sha": "39f1851648aee71edad7f108c13ebfe9b961d9a3",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Black Tuxedo and White Ball Gown — Hand-in-Hand Portrait",
+      "category": "Wedding & Ceremony",
+      "description": "Black Tuxedo and White Ball Gown — Hand-in-Hand Portrait. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Black Tuxedo Wedding and Reception Inspiration",
+      "related_categories": [],
+      "source_batch": "studio-701d124b39bdf7eb",
+      "reference_number": 8,
+      "owner_clearance_number": 22,
+      "image": "/assets/images/v1-review-22-black-tuxedo-and-white-ball-gown-hand-in-hand-portrait-white-studio.webp",
+      "alt": "Black Tuxedo and White Ball Gown — Hand-in-Hand Portrait, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "63ba919e5493320f1089dc6201aba3c195ad642665eb7b38444ee80a0aa6ebfa",
+      "git_blob_sha": "130dd69d53733976044241f5e67088275ddee967",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-22-black-tuxedo-and-white-ball-gown-hand-in-hand-portrait-black-studio.webp",
+          "alt": "Black Tuxedo and White Ball Gown — Hand-in-Hand Portrait, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "207d021a3afc6c73092a4cf242d53c09f6ca0aaeb4c37f07e784ee455f629971",
+          "git_blob_sha": "92def970905f8bba50cd9626e1e6d5a71a79fc8a",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Black Tuxedo — Full-Length Ceremony Portrait",
+      "category": "Wedding & Ceremony",
+      "description": "Black Tuxedo — Full-Length Ceremony Portrait. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Black Tuxedo Wedding and Reception Inspiration",
+      "related_categories": [],
+      "source_batch": "studio-701d124b39bdf7eb",
+      "reference_number": 9,
+      "owner_clearance_number": 23,
+      "image": "/assets/images/v1-review-23-black-tuxedo-full-length-ceremony-portrait-white-studio.webp",
+      "alt": "Black Tuxedo — Full-Length Ceremony Portrait, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "d7286f9d57b4a10c91f578c8ef2930aae6a9d01a57bf23979ae6a4e2bd41bce0",
+      "git_blob_sha": "f35835c01c1a8c4de7a6372d25299fe3b2517d27",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-23-black-tuxedo-full-length-ceremony-portrait-black-studio.webp",
+          "alt": "Black Tuxedo — Full-Length Ceremony Portrait, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "faba00c457cc164d0fd65152be50904adaf49cd4c30826f72bcf000af7fad909",
+          "git_blob_sha": "1dcd6f1dd26d642597f828e05aa4a5a70d6cf17f",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Black Tuxedos with White and Red Ceremony Dresses",
+      "category": "Wedding & Ceremony",
+      "description": "Black Tuxedos with White and Red Ceremony Dresses. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Black Tuxedo Wedding and Reception Inspiration",
+      "related_categories": [
+        "Uniforms & Group Orders"
+      ],
+      "source_batch": "studio-701d124b39bdf7eb",
+      "reference_number": 10,
+      "owner_clearance_number": 24,
+      "image": "/assets/images/v1-review-24-black-tuxedos-with-white-and-red-ceremony-dresses-white-studio.webp",
+      "alt": "Black Tuxedos with White and Red Ceremony Dresses, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "fb7e17ea76d9c10637ac8dd0283f21f6818791b4183f157f70d6af5b5c48f1a7",
+      "git_blob_sha": "1bdd3d29ab8d875e571db5cba3231acf1ebddf35",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-24-black-tuxedos-with-white-and-red-ceremony-dresses-black-studio.webp",
+          "alt": "Black Tuxedos with White and Red Ceremony Dresses, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "c6452703182aa4f7dc60611bb011837749cab79ce40588c36f456a590ecd5b85",
+          "git_blob_sha": "c119b41f9db6408f05490f94536b3482cee509c6",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Navy Double-Breasted Gold-Button Suit with Burgundy Tie",
+      "category": "Men’s Suits",
+      "description": "Navy Double-Breasted Gold-Button Suit with Burgundy Tie. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Navy Double-Breasted Gold-Button Suit",
+      "related_categories": [],
+      "source_batch": "solid-8aa80fb41938c02a",
+      "reference_number": 2,
+      "owner_clearance_number": 25,
+      "image": "/assets/images/v1-review-25-navy-double-breasted-gold-button-suit-with-burgundy-tie-white-studio.webp",
+      "alt": "Navy Double-Breasted Gold-Button Suit with Burgundy Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "04adab6128c1d9177b688ab1f1725b9fb458ccb5a8b22b1b0feedb90b83fd2c6",
+      "git_blob_sha": "138fea0168b7edffeba3747faec2fdd2c743ee9c",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-25-navy-double-breasted-gold-button-suit-with-burgundy-tie-black-studio.webp",
+          "alt": "Navy Double-Breasted Gold-Button Suit with Burgundy Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "f605749885e78f26a008e6e98bd705a9f5287a293cb3e0da82a4d3b823a16a1f",
+          "git_blob_sha": "c2062e53bf17a7e9304c33f47025b4dec9a821f3",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Grey-Taupe Double-Breasted Suit with Black Tie",
+      "category": "Men’s Suits",
+      "description": "Grey-Taupe Double-Breasted Suit with Black Tie. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Grey-Taupe Double-Breasted Suit",
+      "related_categories": [],
+      "source_batch": "solid-8aa80fb41938c02a",
+      "reference_number": 3,
+      "owner_clearance_number": 26,
+      "image": "/assets/images/v1-review-26-grey-taupe-double-breasted-suit-with-black-tie-white-studio.webp",
+      "alt": "Grey-Taupe Double-Breasted Suit with Black Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "1b69aaf756de0e43208f5ddec2c6f9f22cdb4a352c32a3b1bf282a565b1d4ae7",
+      "git_blob_sha": "cdcb928fb478a15066f7e11539619b4dd058bd6c",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-26-grey-taupe-double-breasted-suit-with-black-tie-black-studio.webp",
+          "alt": "Grey-Taupe Double-Breasted Suit with Black Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "066cb2d6f3125dc83c27edd5cf214553a9b9d76615f50fbbea21062b1880a5b2",
+          "git_blob_sha": "4ecf431fb2ff682b7b4da4705595c913ea02686a",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Periwinkle Double-Breasted Suit with Striped Tie",
+      "category": "Men’s Suits",
+      "description": "Periwinkle Double-Breasted Suit with Striped Tie. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Periwinkle and Ice Blue Double-Breasted Suit Variations",
+      "related_categories": [],
+      "source_batch": "solid-8aa80fb41938c02a",
+      "reference_number": 4,
+      "owner_clearance_number": 27,
+      "image": "/assets/images/v1-review-27-periwinkle-double-breasted-suit-with-striped-tie-white-studio.webp",
+      "alt": "Periwinkle Double-Breasted Suit with Striped Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "25dc6e8022e2aa70e33fff2336bdb027c302cd1f91702f2fe147079d24aa3773",
+      "git_blob_sha": "8229573d5af91e261ce81ff2e875a88689d4a37c",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-27-periwinkle-double-breasted-suit-with-striped-tie-black-studio.webp",
+          "alt": "Periwinkle Double-Breasted Suit with Striped Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "bfed9622b9958741d7fe7a6d18dc2372e11a7434ea040a2597a1cd7c562a1aa2",
+          "git_blob_sha": "21fb07bce9080db2b6c3d14ccace78dcbeb614f6",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Ice Blue Double-Breasted Suit with Dark Tie",
+      "category": "Men’s Suits",
+      "description": "Ice Blue Double-Breasted Suit with Dark Tie. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Periwinkle and Ice Blue Double-Breasted Suit Variations",
+      "related_categories": [],
+      "source_batch": "solid-8aa80fb41938c02a",
+      "reference_number": 5,
+      "owner_clearance_number": 28,
+      "image": "/assets/images/v1-review-28-ice-blue-double-breasted-suit-with-dark-tie-white-studio.webp",
+      "alt": "Ice Blue Double-Breasted Suit with Dark Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "4d6ac505b80f2e76648eef441804add330d52f0b3fbcf50de735160957641de4",
+      "git_blob_sha": "0f2bbe313be66213be5f82c8e8ca36f1d015b3a8",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-28-ice-blue-double-breasted-suit-with-dark-tie-black-studio.webp",
+          "alt": "Ice Blue Double-Breasted Suit with Dark Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "f4a2c61926cb427211d49a80f87996b151fa835453e429324054c08013af2c7e",
+          "git_blob_sha": "f9d03485f9fae9d93100f2d4dab3f145d735655f",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Sand Double-Breasted Suit with Blue Tie",
+      "category": "Men’s Suits",
+      "description": "Sand Double-Breasted Suit with Blue Tie. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Sand Double-Breasted Suit",
+      "related_categories": [],
+      "source_batch": "solid-9174d3798c54ccf2",
+      "reference_number": 2,
+      "owner_clearance_number": 29,
+      "image": "/assets/images/v1-review-29-sand-double-breasted-suit-with-blue-tie-white-studio.webp",
+      "alt": "Sand Double-Breasted Suit with Blue Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "d453ea7e128e434546e339446465a8a02be8621d30e080ea89c1c1d6dcad91da",
+      "git_blob_sha": "02b79c6918f289169cd6976dbec53aa883bd4872",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-29-sand-double-breasted-suit-with-blue-tie-black-studio.webp",
+          "alt": "Sand Double-Breasted Suit with Blue Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "e5597a4bfc31a4e86a2d01f9e96927360ac2a9481fb7708879e235e2768ddfa9",
+          "git_blob_sha": "f366d000b5c4de54f47b700b854e8f39ea725b1c",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Terracotta Double-Breasted Jacket and White Dress — Couple",
+      "category": "Wedding & Ceremony",
+      "description": "Terracotta Double-Breasted Jacket and White Dress — Couple. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Terracotta Double-Breasted Ceremony Outfit",
+      "related_categories": [],
+      "source_batch": "solid-9174d3798c54ccf2",
+      "reference_number": 8,
+      "owner_clearance_number": 32,
+      "image": "/assets/images/v1-review-32-terracotta-double-breasted-jacket-and-white-dress-couple-white-studio.webp",
+      "alt": "Terracotta Double-Breasted Jacket and White Dress — Couple, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "f48f22ad5eb4c315a040c60642ea15c4fbc002e23490678a234fdbb175d87310",
+      "git_blob_sha": "ad897fd5cbaf61ff9e0fd78fcafa2d6cee9cc504",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-32-terracotta-double-breasted-jacket-and-white-dress-couple-black-studio.webp",
+          "alt": "Terracotta Double-Breasted Jacket and White Dress — Couple, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "f48621e29bd1d255e39aadc2ecb3857c814664935ca1154bdef3d1579fe5ef9a",
+          "git_blob_sha": "ca21a3a575dda91e9eecae98525d1b77aa40f2f0",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Deep Blue Single-Breasted Suit with Patterned Tie",
+      "category": "Men’s Suits",
+      "description": "Deep Blue Single-Breasted Suit with Patterned Tie. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Deep Blue Single-Breasted Suit",
+      "related_categories": [],
+      "source_batch": "solid-9174d3798c54ccf2",
+      "reference_number": 9,
+      "owner_clearance_number": 33,
+      "image": "/assets/images/v1-review-33-deep-blue-single-breasted-suit-with-patterned-tie-white-studio.webp",
+      "alt": "Deep Blue Single-Breasted Suit with Patterned Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "a4306312b24cc0430020d25c827ba6a33cc2e5733f1d5763c5d8de625827dca0",
+      "git_blob_sha": "2ce1153a65d07cc5b37c3c6c07d0eefcc2990a42",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-33-deep-blue-single-breasted-suit-with-patterned-tie-black-studio.webp",
+          "alt": "Deep Blue Single-Breasted Suit with Patterned Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "a0b3b1ea5c0670ee2c6ba32805d8a1047eae8eac992272888a3f4f7dd96e902a",
+          "git_blob_sha": "5704af82ce6e46d08c652ac87f2328651145f358",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Three-Person Ceremony Group — Red, Sky Blue and Blush Jackets",
+      "category": "Wedding & Ceremony",
+      "description": "Three-Person Ceremony Group — Red, Sky Blue and Blush Jackets. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Three-Person Coordinated Ceremony Outfits",
+      "related_categories": [
+        "Uniforms & Group Orders"
+      ],
+      "source_batch": "solid-9174d3798c54ccf2",
+      "reference_number": 10,
+      "owner_clearance_number": 34,
+      "image": "/assets/images/v1-review-34-three-person-ceremony-group-red-sky-blue-and-blush-jackets-white-studio.webp",
+      "alt": "Three-Person Ceremony Group — Red, Sky Blue and Blush Jackets, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "d9501338a0939d0c40730abeb548dfa4f8fe91adae7011aafa8e514a7b101e99",
+      "git_blob_sha": "af9b52f7ade161c2e82ae511c43e1af813585457",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-34-three-person-ceremony-group-red-sky-blue-and-blush-jackets-black-studio.webp",
+          "alt": "Three-Person Ceremony Group — Red, Sky Blue and Blush Jackets, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "e0b523a0ceb96f442b96020691d6cad3d4974d51d23c517ab0b7fb0714dc6630",
+          "git_blob_sha": "087acd7b1a96cfc18191eec81d653eb983c594c4",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "White Dinner Jacket and White Bridal Gown — Couple",
+      "category": "Wedding & Ceremony",
+      "description": "White Dinner Jacket and White Bridal Gown — Couple. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "White Dinner Jacket Wedding Inspiration",
+      "related_categories": [],
+      "source_batch": "solid-d340165685f248b7",
+      "reference_number": 1,
+      "owner_clearance_number": 35,
+      "image": "/assets/images/v1-review-35-white-dinner-jacket-and-white-bridal-gown-couple-white-studio.webp",
+      "alt": "White Dinner Jacket and White Bridal Gown — Couple, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "3bc5c49e1adf8f7484242fcbfb760ab51c31512e53cc870cef5db51307089b51",
+      "git_blob_sha": "874c9c608e176014dbc251d5ac094eb48e4c3c99",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-35-white-dinner-jacket-and-white-bridal-gown-couple-black-studio.webp",
+          "alt": "White Dinner Jacket and White Bridal Gown — Couple, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "9479630f74f730da67c4541be3674c0969585a8c64a3773047e5fc0ae7c1297d",
+          "git_blob_sha": "9c915783108b75128cedb70274d5c19a28e948f8",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Chocolate Brown Jacket with Cream Trousers and Yellow Dress — Walking",
+      "category": "Wedding & Ceremony",
+      "description": "Chocolate Brown Jacket with Cream Trousers and Yellow Dress — Walking. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Brown Jacket and Yellow Ceremony Dress Inspiration",
+      "related_categories": [],
+      "source_batch": "solid-d340165685f248b7",
+      "reference_number": 2,
+      "owner_clearance_number": 36,
+      "image": "/assets/images/v1-review-36-chocolate-brown-jacket-with-cream-trousers-and-yellow-dress-walking-white-studio.webp",
+      "alt": "Chocolate Brown Jacket with Cream Trousers and Yellow Dress — Walking, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "e72be9a1e361ab311b9addf8191e6b4a12ab6db696801f097681883002087143",
+      "git_blob_sha": "769f94710890accd98e50b45d4e91345dc34a533",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-36-chocolate-brown-jacket-with-cream-trousers-and-yellow-dress-walking-black-studio.webp",
+          "alt": "Chocolate Brown Jacket with Cream Trousers and Yellow Dress — Walking, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "4cf1194a880727981bd8da442d999b41d5b3d8f7d5ede05e08bdc24d9c2378ce",
+          "git_blob_sha": "9830ef3096513dde4307994f8d370cb0567c0d37",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Chocolate Brown Jacket with Cream Trousers and Yellow Dress — Portrait",
+      "category": "Wedding & Ceremony",
+      "description": "Chocolate Brown Jacket with Cream Trousers and Yellow Dress — Portrait. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Brown Jacket and Yellow Ceremony Dress Inspiration",
+      "related_categories": [],
+      "source_batch": "solid-d340165685f248b7",
+      "reference_number": 3,
+      "owner_clearance_number": 37,
+      "image": "/assets/images/v1-review-37-chocolate-brown-jacket-with-cream-trousers-and-yellow-dress-portrait-white-studio.webp",
+      "alt": "Chocolate Brown Jacket with Cream Trousers and Yellow Dress — Portrait, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "3c2b7bac5b81d3a71cf1a22048ac2a098d8b7482cb580aa163318aac38f5d6c2",
+      "git_blob_sha": "25b48c717546e678a9e21809fd47bda68ec0b280",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-37-chocolate-brown-jacket-with-cream-trousers-and-yellow-dress-portrait-black-studio.webp",
+          "alt": "Chocolate Brown Jacket with Cream Trousers and Yellow Dress — Portrait, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "cb76d687b62b7bb755455ba3fb56e9d9fca06e0a2c83879c5ba9163aaa4fbe47",
+          "git_blob_sha": "a325f7bb79b15b972e8c60bfdaea06f2da4cd59e",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Matching Ice Blue Tuxedo Jackets with Black Trousers",
+      "category": "Uniforms & Group Orders",
+      "description": "Matching Ice Blue Tuxedo Jackets with Black Trousers. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Ice Blue Coordinated Ceremony Jackets",
+      "related_categories": [
+        "Wedding & Ceremony"
+      ],
+      "source_batch": "solid-d340165685f248b7",
+      "reference_number": 4,
+      "owner_clearance_number": 38,
+      "image": "/assets/images/v1-review-38-matching-ice-blue-tuxedo-jackets-with-black-trousers-white-studio.webp",
+      "alt": "Matching Ice Blue Tuxedo Jackets with Black Trousers, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "24b34fb385d667a96ee184e5eda35a8fc83c4235ffdfab4fd1ad098504ca7472",
+      "git_blob_sha": "0672021b252a3c45c7e9a3339394144a92021e8c",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-38-matching-ice-blue-tuxedo-jackets-with-black-trousers-black-studio.webp",
+          "alt": "Matching Ice Blue Tuxedo Jackets with Black Trousers, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "692574b574f626875488ef7d0ba4a1389ae375c2115db1c4396c15c985515675",
+          "git_blob_sha": "87e975ca29fc054ffbe3edb06d5d96051b748167",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Ice Blue Tuxedo Jacket and Turquoise Embroidered Dress",
+      "category": "Wedding & Ceremony",
+      "description": "Ice Blue Tuxedo Jacket and Turquoise Embroidered Dress. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Ice Blue Coordinated Ceremony Jackets",
+      "related_categories": [],
+      "source_batch": "solid-d340165685f248b7",
+      "reference_number": 5,
+      "owner_clearance_number": 39,
+      "image": "/assets/images/v1-review-39-ice-blue-tuxedo-jacket-and-turquoise-embroidered-dress-white-studio.webp",
+      "alt": "Ice Blue Tuxedo Jacket and Turquoise Embroidered Dress, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "4145cad83faf314e773d7390701a808979ab5edadc0e6bd1cd88dce27e431e01",
+      "git_blob_sha": "53c1270b7fb250c240d74a9ef4516bc3929a78e1",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-review-39-ice-blue-tuxedo-jacket-and-turquoise-embroidered-dress-black-studio.webp",
+          "alt": "Ice Blue Tuxedo Jacket and Turquoise Embroidered Dress, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "ca7ac6a9994f133f64322d318bcfdf951c033c35dc6d8b9f4d4e77ce45f2ef2b",
+          "git_blob_sha": "55fba96b0dbdbe445b5aacd185ee9142613af47e",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Five Office Suit Styling Combinations",
+      "category": "Men’s Suits",
+      "description": "Five Office Suit Styling Combinations. Reference styling for custom tailoring; not a claim of manufacture or endorsement.",
+      "provenance": "Owner-cleared design inspiration, Gemini background edit; not verified Mr Sewing completed work.",
+      "family": "Five Office Suit Styling Combinations",
+      "related_categories": [],
+      "source_batch": "solid-d340165685f248b7",
+      "reference_number": 6,
+      "owner_clearance_number": 40,
+      "image": "/assets/images/v1-review-40-five-office-suit-styling-combinations-white-studio.webp",
+      "alt": "Five Office Suit Styling Combinations, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "f07ce05ff8402bf174c20f43b656513ff534f9075871c9a433d989666e30c7d3",
+      "git_blob_sha": "40109fd7e00546772ba7fa7ee6605a8d09417868",
+      "variant": "white studio background.",
+      "alternate_images": []
     }
-  ]
+  ],
+  "owner_clearance": "Emmanuel approved all 40 numbered references for use on Dec 27, 20:38 Kigali. Genuine-work status not confirmed; use design inspiration only. V20 and public deployment unchanged."
 }
