@@ -1,0 +1,535 @@
+{
+  "version": "V1 — Post-Launch Update",
+  "stage": "Asset preparation only. DO NOT use in V20. Fetch only after verified V20 public launch.",
+  "base_reference_commit": "def93a353c4a5d6b8778f9cd8e375d023a274831",
+  "total_received": 120,
+  "ready_count": 37,
+  "held_count": 79,
+  "excluded_count": 4,
+  "designs": [
+    {
+      "name": "Navy Satin Peak-Lapel Dinner Jacket",
+      "category": "Men’s Jackets",
+      "description": "Navy Satin Peak-Lapel Dinner Jacket. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Navy Satin Peak-Lapel Dinner Jacket",
+      "related_categories": [],
+      "source_batch": "studio-b3a2d940e3af2571",
+      "reference_number": 4,
+      "image": "/assets/images/v1-navy-satin-peak-lapel-dinner-jacket-white-studio.webp",
+      "alt": "Navy Satin Peak-Lapel Dinner Jacket, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "2ec70c09ed9019bd42d2482d94ee99df0ee15c0099e6402f3c63d9ce4135b7c7",
+      "git_blob_sha": "b6583c97c9b67e96f9556a11728c1ec059ecde8e",
+      "variant": "white studio background.",
+      "alternate_images": []
+    },
+    {
+      "name": "Black Gold-Button Double-Breasted Suit with Red Tie",
+      "category": "Men’s Suits",
+      "description": "Black Gold-Button Double-Breasted Suit with Red Tie. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Black Gold-Button Double-Breasted Suit with Red Tie",
+      "related_categories": [],
+      "source_batch": "studio-b3a2d940e3af2571",
+      "reference_number": 10,
+      "image": "/assets/images/v1-black-gold-button-double-breasted-suit-with-red-tie-white-studio.webp",
+      "alt": "Black Gold-Button Double-Breasted Suit with Red Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "b3e89b0a23bdd14ff801e196a62cc096c39b4639a79bf56339700ff336cb408b",
+      "git_blob_sha": "733cdd25e31bbf32e8ba1b7f3dfba29561bcae8b",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-black-gold-button-double-breasted-suit-with-red-tie-black-studio.webp",
+          "alt": "Black Gold-Button Double-Breasted Suit with Red Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "1c071659927f2aee4ac5de8725e13db6f34bbf1feb96970a74fccdf55713366e",
+          "git_blob_sha": "560b701ddde13b8ea0624a9bb423aa74ec54ce49",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Camel Double-Breasted Suit",
+      "category": "Men’s Suits",
+      "description": "Camel Double-Breasted Suit. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Camel Double-Breasted Suit",
+      "related_categories": [],
+      "source_batch": "studio-136ea6bbee8c1c55",
+      "reference_number": 1,
+      "image": "/assets/images/v1-camel-double-breasted-suit-white-studio.webp",
+      "alt": "Camel Double-Breasted Suit, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "4e6f26ae5e6d1102d81fc08025273f01234f606ea02a8145122c180ac3a568e2",
+      "git_blob_sha": "9c60d03769cd3fb0b17b2ca260fed8b0946d2888",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-camel-double-breasted-suit-black-studio.webp",
+          "alt": "Camel Double-Breasted Suit, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "ede4f305eaf645b033b7a00cffddba6a4248ac3dead0f46001c2517e55239fe9",
+          "git_blob_sha": "659595446fab25809ac3620dfe4b819ff348d579",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Pale Blue Single-Breasted Suit",
+      "category": "Men’s Suits",
+      "description": "Pale Blue Single-Breasted Suit. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Pale Blue Single-Breasted Suit",
+      "related_categories": [],
+      "source_batch": "studio-136ea6bbee8c1c55",
+      "reference_number": 3,
+      "image": "/assets/images/v1-pale-blue-single-breasted-suit-white-studio.webp",
+      "alt": "Pale Blue Single-Breasted Suit, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "c5becb5dca2fcc24fba8e736a3059b45ddb9b8483003721e3f6451e0710393bd",
+      "git_blob_sha": "8c28d2ba7932afc74ef29f3a342351882e8bd51f",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-pale-blue-single-breasted-suit-black-studio.webp",
+          "alt": "Pale Blue Single-Breasted Suit, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "7667b5ffb2eec09756e55c6353b94de01c6f19fbb7506654611b4141922c4f13",
+          "git_blob_sha": "7a23462fc6d3eba669f3995109211f4e1bf716b2",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Royal Blue Single-Breasted Jacket with Striped Tie",
+      "category": "Men’s Jackets",
+      "description": "Royal Blue Single-Breasted Jacket with Striped Tie. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Royal Blue Single-Breasted Jacket with Striped Tie",
+      "related_categories": [],
+      "source_batch": "studio-136ea6bbee8c1c55",
+      "reference_number": 4,
+      "image": "/assets/images/v1-royal-blue-single-breasted-jacket-with-striped-tie-white-studio.webp",
+      "alt": "Royal Blue Single-Breasted Jacket with Striped Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "59a89e28e4c5db6edf9ba36fb076a04ad8447f581deccf66440322ed3c46e47f",
+      "git_blob_sha": "83be77aff386cee622eeb3fc7d73cd0076c7020b",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-royal-blue-single-breasted-jacket-with-striped-tie-black-studio.webp",
+          "alt": "Royal Blue Single-Breasted Jacket with Striped Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "f17e67ce66079ade0834dc59ed292debccaaba9d28bbe0a191e9dd53b5feeb90",
+          "git_blob_sha": "f084d0eb6e611769792d47f0e6d74382406bc9fb",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Grey Single-Breasted Suit with Brown Tie",
+      "category": "Men’s Suits",
+      "description": "Grey Single-Breasted Suit with Brown Tie. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Grey Single-Breasted Suit with Brown Tie",
+      "related_categories": [],
+      "source_batch": "studio-136ea6bbee8c1c55",
+      "reference_number": 6,
+      "image": "/assets/images/v1-grey-single-breasted-suit-with-brown-tie-white-studio.webp",
+      "alt": "Grey Single-Breasted Suit with Brown Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "a8937fbd26a09a1ad58be30077e729058685980c6c0d5239b8fcab1b33097b45",
+      "git_blob_sha": "57247e4d80424c6e6dc87c15e78e111a079460a5",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-grey-single-breasted-suit-with-brown-tie-black-studio.webp",
+          "alt": "Grey Single-Breasted Suit with Brown Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "4ca440e8a9ad9d9b41acd7e8ccff95d4d8f8cfc3ca7cc3f523f0dc35167d34de",
+          "git_blob_sha": "775a85d5744f51c895ace689fee8c1e2535798a5",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Dark Navy Tailored Formal Suit",
+      "category": "Men’s Suits",
+      "description": "Dark Navy Tailored Formal Suit. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Dark Navy Tailored Formal Suit",
+      "related_categories": [],
+      "source_batch": "solid-8aa80fb41938c02a",
+      "reference_number": 1,
+      "image": "/assets/images/v1-dark-navy-tailored-formal-suit-white-studio.webp",
+      "alt": "Dark Navy Tailored Formal Suit, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "133be11fce5a9e6e22bee1581ff2d71b2dc7488b51f5941869193eae6eaca07f",
+      "git_blob_sha": "bd12865efd70c091f9546df0eb714d7fb26205de",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-dark-navy-tailored-formal-suit-black-studio.webp",
+          "alt": "Dark Navy Tailored Formal Suit, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "398a5c57d112eea513fbf99eb7cb33726aecebbb43f466dfd18a38b511ddc971",
+          "git_blob_sha": "beee8a063415a532d025e798077d6cc08a378bfb",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Periwinkle Double-Breasted Suit",
+      "category": "Men’s Suits",
+      "description": "Periwinkle Double-Breasted Suit. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Periwinkle Double-Breasted Suit",
+      "related_categories": [],
+      "source_batch": "solid-8aa80fb41938c02a",
+      "reference_number": 6,
+      "image": "/assets/images/v1-periwinkle-double-breasted-suit-white-studio.webp",
+      "alt": "Periwinkle Double-Breasted Suit, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "fd37322f4ca93f94f06ae28db07a042005f4af39f4f9ec3f4494577b9c1e452f",
+      "git_blob_sha": "54c1ffe4f026af9223dcbfac492fdb41b2e937b5",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-periwinkle-double-breasted-suit-black-studio.webp",
+          "alt": "Periwinkle Double-Breasted Suit, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "fb8a548b7590b5d93ca1aefb5b5ab7a424632e1a98515f878a1b92dbd6d0c642",
+          "git_blob_sha": "2c3f6684adfb9a664022502b8e60f8b963e9f03e",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Sky Blue Six-Button Double-Breasted Jacket",
+      "category": "Men’s Jackets",
+      "description": "Sky Blue Six-Button Double-Breasted Jacket. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Sky Blue Six-Button Double-Breasted Jacket",
+      "related_categories": [],
+      "source_batch": "solid-8aa80fb41938c02a",
+      "reference_number": 7,
+      "image": "/assets/images/v1-sky-blue-six-button-double-breasted-jacket-white-studio.webp",
+      "alt": "Sky Blue Six-Button Double-Breasted Jacket, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "2a0a56805655d9a9713e972514bf0f22c2ac4344ded3fa88c92c073cd5db3542",
+      "git_blob_sha": "173d12aba3e5f16fae9b5e95a9ea4b0f44743e30",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-sky-blue-six-button-double-breasted-jacket-black-studio.webp",
+          "alt": "Sky Blue Six-Button Double-Breasted Jacket, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "e9d841a25ef38a4c1138b7196d8feb40a4d61fc094cf415d6d53089f12bc8c92",
+          "git_blob_sha": "7b6a08cd2955dc808c08d68b5ea495bbc27ce80c",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Pale Blue Four-Button Double-Breasted Suit",
+      "category": "Men’s Suits",
+      "description": "Pale Blue Four-Button Double-Breasted Suit. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Pale Blue Four-Button Double-Breasted Suit",
+      "related_categories": [],
+      "source_batch": "solid-8aa80fb41938c02a",
+      "reference_number": 8,
+      "image": "/assets/images/v1-pale-blue-four-button-double-breasted-suit-white-studio.webp",
+      "alt": "Pale Blue Four-Button Double-Breasted Suit, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "7560f180dc80e02a4d07b8ab093ef2d2fab916e3f40d829ce5405640a3b5f547",
+      "git_blob_sha": "98506234ad175501025e13da0da02ea6d4a96ae6",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-pale-blue-four-button-double-breasted-suit-black-studio.webp",
+          "alt": "Pale Blue Four-Button Double-Breasted Suit, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "653c0567e2b75a3e4aa432b4885538f08d7b4514700feb6a9d690c9505741914",
+          "git_blob_sha": "c3761adcc54945e0fcbc90ce7eb3ca214ec7d8af",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Tan Six-Button Double-Breasted Suit",
+      "category": "Men’s Suits",
+      "description": "Tan Six-Button Double-Breasted Suit. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Tan Six-Button Double-Breasted Suit",
+      "related_categories": [],
+      "source_batch": "solid-8aa80fb41938c02a",
+      "reference_number": 9,
+      "image": "/assets/images/v1-tan-six-button-double-breasted-suit-white-studio.webp",
+      "alt": "Tan Six-Button Double-Breasted Suit, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "ce010e5f0faf73799cc11fa4a8d6a88efaae6f8f62b1d1cd21d9bd0ec3334cd9",
+      "git_blob_sha": "20e4327a18d176c47fefd206bebb13c25b6f48ec",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-tan-six-button-double-breasted-suit-black-studio.webp",
+          "alt": "Tan Six-Button Double-Breasted Suit, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "759e38ef470c800c5d3b663f4df1f1257bfc47d0767fe43643c938171af5d3da",
+          "git_blob_sha": "605425a9a888339e109cf8e940185362c1e30f8e",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Olive Double-Breasted Suit",
+      "category": "Men’s Suits",
+      "description": "Olive Double-Breasted Suit. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Olive Double-Breasted Suit",
+      "related_categories": [],
+      "source_batch": "solid-8aa80fb41938c02a",
+      "reference_number": 10,
+      "image": "/assets/images/v1-olive-double-breasted-suit-white-studio.webp",
+      "alt": "Olive Double-Breasted Suit, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "df7a8948c4fc918e5af0b168596441ed8483106160ee7da2cda112c3f8b3043a",
+      "git_blob_sha": "6dbccdc2ed64aba822917b537500afa8d82d3e2a",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-olive-double-breasted-suit-black-studio.webp",
+          "alt": "Olive Double-Breasted Suit, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "3b20380d2e2f61858da23ab57bea5ba4d123f840c7ee2dff9a8bcd9d0b95d8ea",
+          "git_blob_sha": "d96b52260fae4b24081196bd09e8b870bc7a1a15",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Beige Single-Breasted Suit with Burgundy Tie",
+      "category": "Men’s Suits",
+      "description": "Beige Single-Breasted Suit with Burgundy Tie. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Beige Single-Breasted Suit with Burgundy Tie",
+      "related_categories": [],
+      "source_batch": "solid-9174d3798c54ccf2",
+      "reference_number": 1,
+      "image": "/assets/images/v1-beige-single-breasted-suit-with-burgundy-tie-white-studio.webp",
+      "alt": "Beige Single-Breasted Suit with Burgundy Tie, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "17220940a248cfa625ee330bcea9a8dc61d4170b41b14452737582228bab78c2",
+      "git_blob_sha": "1b98f0f484dc2533362814de7062721a0e8256d9",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-beige-single-breasted-suit-with-burgundy-tie-black-studio.webp",
+          "alt": "Beige Single-Breasted Suit with Burgundy Tie, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "b156a5eeb91e7f6128e434c468528f98d0895f43a5f6681e620de2bb4cf0aec4",
+          "git_blob_sha": "4dc68c6e6a6175312c2027c289f274517f6a81e8",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Beige Six-Button Double-Breasted Suit",
+      "category": "Men’s Suits",
+      "description": "Beige Six-Button Double-Breasted Suit. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Six-Button Double-Breasted Suit — Beige and Ivory Color Variants",
+      "related_categories": [],
+      "source_batch": "solid-9174d3798c54ccf2",
+      "reference_number": 3,
+      "image": "/assets/images/v1-beige-six-button-double-breasted-suit-white-studio.webp",
+      "alt": "Beige Six-Button Double-Breasted Suit, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "09235c0fa8d4a383722eeae7629d1957fb9c5547be0c0b18c8f0e12af781034d",
+      "git_blob_sha": "874fea0e8bc3c8af04407977616227e3cfbbac90",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-beige-six-button-double-breasted-suit-black-studio.webp",
+          "alt": "Beige Six-Button Double-Breasted Suit, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "be09c60b2fb01fc35a2d3e6ce18b925a3542924d37b32d67c0ce361e968f5102",
+          "git_blob_sha": "8cbc8c5a586fb0fbcf4341626f7699e86e3d2514",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Ivory Six-Button Double-Breasted Suit",
+      "category": "Men’s Suits",
+      "description": "Ivory Six-Button Double-Breasted Suit. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Six-Button Double-Breasted Suit — Beige and Ivory Color Variants",
+      "related_categories": [],
+      "source_batch": "solid-9174d3798c54ccf2",
+      "reference_number": 4,
+      "image": "/assets/images/v1-ivory-six-button-double-breasted-suit-white-studio.webp",
+      "alt": "Ivory Six-Button Double-Breasted Suit, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "da74cf05ba23c8e529614ec464e09dc6a8dd973f51d5b69c6fc1280d550b00b7",
+      "git_blob_sha": "38d6387ce6ea6ad0cbd1735d67541a3886a9b643",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-ivory-six-button-double-breasted-suit-black-studio.webp",
+          "alt": "Ivory Six-Button Double-Breasted Suit, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "c1dab3bc8d1b0e5833db250abf026fdfc421d32ebc8c3970f9caefd54e7c2b51",
+          "git_blob_sha": "f6636be711b456f01c5d3fc5b7de9fcb4ff07189",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Olive Single-Breasted Open-Collar Suit",
+      "category": "Men’s Suits",
+      "description": "Olive Single-Breasted Open-Collar Suit. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Olive Single-Breasted Open-Collar Suit",
+      "related_categories": [],
+      "source_batch": "solid-9174d3798c54ccf2",
+      "reference_number": 5,
+      "image": "/assets/images/v1-olive-single-breasted-open-collar-suit-white-studio.webp",
+      "alt": "Olive Single-Breasted Open-Collar Suit, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "95e86163fd283ef335f76a4d15fcd0310b957d9bdf967e143d6bd18b67eee97b",
+      "git_blob_sha": "70f8b93072a01b97667a5ced6e21200352b5dbf0",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-olive-single-breasted-open-collar-suit-black-studio.webp",
+          "alt": "Olive Single-Breasted Open-Collar Suit, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "73176d7198b645ba5ba968466745d14daaa3cd8b66d5920b1fc3d7b4e6aaee8e",
+          "git_blob_sha": "0725cd32d29b60907398bf5a6827f42e03542b21",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Navy Ceremony Jacket with Burgundy Shirt and White Trousers",
+      "category": "Men’s Outfits",
+      "description": "Navy Ceremony Jacket with Burgundy Shirt and White Trousers. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Navy Ceremony Jacket with Burgundy Shirt and White Trousers",
+      "related_categories": [],
+      "source_batch": "solid-d340165685f248b7",
+      "reference_number": 7,
+      "image": "/assets/images/v1-navy-ceremony-jacket-with-burgundy-shirt-and-white-trousers-white-studio.webp",
+      "alt": "Navy Ceremony Jacket with Burgundy Shirt and White Trousers, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "efe50975a9b49fbfc21d0d46b67d7ba06bca4baad4c53b5ab6a05bef98516153",
+      "git_blob_sha": "15dbbe6de480f4b904c5a19065e6929ad14e96a6",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-navy-ceremony-jacket-with-burgundy-shirt-and-white-trousers-black-studio.webp",
+          "alt": "Navy Ceremony Jacket with Burgundy Shirt and White Trousers, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "02c015ac4d7f445b88798a529de29e47a47cca7130b09dd9912a63ac15d8dd14",
+          "git_blob_sha": "83afa2fee169d3f1f8cf74e240d43de0421bff44",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Three Coordinated Tuxedo Designs — Navy, Black and White",
+      "category": "Men’s Suits",
+      "description": "Three Coordinated Tuxedo Designs — Navy, Black and White. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Three Coordinated Tuxedo Designs — Navy, Black and White",
+      "related_categories": [
+        "Wedding & Ceremony"
+      ],
+      "source_batch": "solid-d340165685f248b7",
+      "reference_number": 8,
+      "image": "/assets/images/v1-three-coordinated-tuxedo-designs-navy-black-and-white-white-studio.webp",
+      "alt": "Three Coordinated Tuxedo Designs — Navy, Black and White, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "601d662b3ea966f4b1a4bc2f960f07dae3b8e53af90cf58c79b24d09659a418f",
+      "git_blob_sha": "2f2501cc7cdbce3c01b68eed4f7aa2fb530d5598",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-three-coordinated-tuxedo-designs-navy-black-and-white-black-studio.webp",
+          "alt": "Three Coordinated Tuxedo Designs — Navy, Black and White, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "039b0e25c1160d3f7b3a58cec6a913dfefb9a3296301019bea58fa4abb7d043e",
+          "git_blob_sha": "07ac6b37125a1b9690b485560a0e2ad6a184f74b",
+          "variant": "black studio background."
+        }
+      ]
+    },
+    {
+      "name": "Red Peplum Top and Matching Skirt",
+      "category": "Women’s Outfits",
+      "description": "Red Peplum Top and Matching Skirt. Custom-tailoring design reference; accessories shown are styling only.",
+      "provenance": "Design Inspiration — owner-supplied reference with Gemini background edits, not a verified completed garment.",
+      "family": "Red Peplum Top and Matching Skirt",
+      "related_categories": [],
+      "source_batch": "solid-d340165685f248b7",
+      "reference_number": 10,
+      "image": "/assets/images/v1-red-peplum-top-and-matching-skirt-white-studio.webp",
+      "alt": "Red Peplum Top and Matching Skirt, white studio background.",
+      "width": 1752,
+      "height": 2336,
+      "sha256": "eec915993a1b6948104d6497d51b1bb30bd734974f2c686b3473acdb7f57fa75",
+      "git_blob_sha": "289489778d6b65564ddfb51201d1415d6d59b175",
+      "variant": "white studio background.",
+      "alternate_images": [
+        {
+          "image": "/assets/images/v1-red-peplum-top-and-matching-skirt-black-studio.webp",
+          "alt": "Red Peplum Top and Matching Skirt, black studio background.",
+          "width": 1752,
+          "height": 2336,
+          "sha256": "5cbc6ea7b20d63e16d068479142aebd4b9796ed2e9adf16fc7e48c46ee470dfd",
+          "git_blob_sha": "f3b2759d2271a918e8b9e65836ae392c781a18b6",
+          "variant": "black studio background."
+        }
+      ]
+    }
+  ]
+}
