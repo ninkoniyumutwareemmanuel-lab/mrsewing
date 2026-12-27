@@ -1,6 +1,30 @@
 {
-  "status": "Owner-cleared design reference assets for private review: 99 design families, 260 photos; latest intake 2026-12-27 15:06 CAT. Original 1752×2336 WebP retained for newly downloaded Gemini references. Not production.",
+  "status": "Owner-cleared design reference assets for private review: 100 design families, 262 photos; latest intake 2026-12-27 15:12 CAT. Original 1752×2336 WebP retained for newly downloaded Gemini references. Not production.",
   "designs": [
+    {
+      "name": "Coordinated Navy Traditional Group Outfits",
+      "image": "/assets/images/navy-coordinated-tunic-group-outfits-white-studio.webp",
+      "description": "A coordinated group of four men wearing navy long-sleeved traditional tunics with contrasting vertical decorative trim and matching slim trousers. Illustrated as a coordinated group-order design, not an actual Mr Sewing customer project. Accessories are styling only.",
+      "alt": "Four models wearing coordinated navy trimmed tunics and matching trousers, white studio background.",
+      "category": "Uniforms & Group Orders",
+      "subtype": "Coordinated traditional group outfits",
+      "related_categories": [
+        "Complete Outfits",
+        "Wedding & Ceremony"
+      ],
+      "provenance": "Owner expressly cleared this group image for website use as Design Inspiration on December 27, 2026. Gemini background-only edits; not completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-coordinated-tunic-group-outfits-black-studio.webp",
+          "alt": "Four models wearing matching navy trimmed tunics and trousers, black studio background.",
+          "variant": "group view — black studio background",
+          "width": 1752,
+          "height": 2336
+        }
+      ]
+    },
     {
       "name": "Silver Grey Double-Breasted Suit",
       "image": "/assets/images/silver-grey-double-breasted-orange-tie-front-white-studio.webp",
