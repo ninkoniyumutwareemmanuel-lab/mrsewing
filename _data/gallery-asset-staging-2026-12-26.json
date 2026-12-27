@@ -1,5 +1,5 @@
 {
-  "status": "Owner-cleared design reference assets for private review: 99 design families, 256 photos; latest intake 2026-12-27 15:02 CAT. Original 1752×2336 WebP retained for newly downloaded Gemini references. Not production.",
+  "status": "Owner-cleared design reference assets for private review: 99 design families, 260 photos; latest intake 2026-12-27 15:06 CAT. Original 1752×2336 WebP retained for newly downloaded Gemini references. Not production.",
   "designs": [
     {
       "name": "Silver Grey Double-Breasted Suit",
@@ -358,9 +358,23 @@
           "image": "/assets/images/camel-brown-double-breasted-two-piece-suit-black-studio.webp",
           "alt": "Camel-brown double-breasted suit with dark buttons and white shirt against a black studio background.",
           "variant": "black background — same design and similar view"
+        },
+        {
+          "image": "/assets/images/camel-brown-double-breasted-suit-tie-styling-white-studio.webp",
+          "alt": "Caramel-brown double-breasted suit with tonal tie and white pocket square, white studio background.",
+          "variant": "warm brown tie styling — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/camel-brown-double-breasted-suit-tie-styling-black-studio.webp",
+          "alt": "Caramel-brown double-breasted suit with tonal tie and white pocket square, black studio background.",
+          "variant": "warm brown tie styling — black background",
+          "width": 1752,
+          "height": 2336
         }
       ],
-      "description": "A camel-brown double-breasted jacket with six dark buttons, broad lapels and flap pockets paired with matching trousers, styled with a white open-collar shirt.",
+      "description": "A camel-brown double-breasted jacket with six dark buttons, broad lapels and flap pockets paired with matching trousers, styled with a white open-collar shirt. A warm caramel-brown closed-jacket styling variant has coordinated tie and white pocket square; matching trousers only partially visible.",
       "alt": "Camel-brown double-breasted suit with dark buttons and white shirt against a white studio background.",
       "category": "Men's Suits",
       "subtype": "Double-breasted suits",
@@ -981,9 +995,23 @@
           "variant": "burgundy colour — white background",
           "width": 1440,
           "height": 1080
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-dark-olive-white-studio.webp",
+          "alt": "Dark olive-green double-breasted suit with patterned tie and pocket square, white studio background.",
+          "variant": "dark olive suit front — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-dark-olive-black-studio.webp",
+          "alt": "Dark olive-green double-breasted suit with patterned tie and pocket square, black studio background.",
+          "variant": "dark olive suit front — black background",
+          "width": 1752,
+          "height": 2336
         }
       ],
-      "description": "A matched formal double-breasted suit with peak lapels, dark buttons and flap pockets. Red, pink and burgundy colour references share the same cut. Matching trousers are displayed alongside the jacket; shoes, chain and accessories are styling only.",
+      "description": "A matched formal double-breasted suit with peak lapels, dark buttons and flap pockets. Red, pink and burgundy colour references share the same cut. Matching trousers are displayed alongside the jacket; shoes, chain and accessories are styling only. Deep olive-green cropped studio styling is also shown with matching trousers partly visible and a patterned tie.",
       "alt": "Red double-breasted suit with matching trousers beside mannequin, patterned tie and lapel jewelry, black studio background.",
       "category": "Men's Suits",
       "subtype": "Double-breasted suits",
