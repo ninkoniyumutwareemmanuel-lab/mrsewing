@@ -71,6 +71,20 @@ def newest_first(items,evidence=None):
             # A timestamp with no stable identifier cannot meet the new contract.
             if isinstance(ident, str) and ident.strip():
                 return (0, -publication.timestamp(), ident)
+        # Explicit approved intake is chronology evidence, never claimed public publication.
+        if record.get('intake_at') and record.get('intake_evidence') and record.get('mediaDateBasis')=='verified-upload':
+            try:
+                intake=datetime.fromisoformat(record['intake_at'].replace('Z','+00:00'))
+                if intake.utcoffset() is not None:return (0,-intake.timestamp(),item.get('id')or item.get('slug')or'')
+            except (ValueError,TypeError):pass
         ordinal=verified_day(record)
-        return (1,-ordinal,'') if ordinal is not None else (2,0,'')
+        if ordinal is not None:
+            number=ordinal*86400
+            if record.get('intake_at') and record.get('intake_evidence'):
+                try:
+                    intake=datetime.fromisoformat(record['intake_at'].replace('Z','+00:00')).astimezone(timezone.utc)
+                    number=intake.toordinal()*86400+intake.hour*3600+intake.minute*60+intake.second
+                except (ValueError,TypeError):pass
+            return (1,-number,'')
+        return (2,0,'')
     return sorted(items,key=key)

@@ -4,27 +4,15 @@ from html import escape
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def facts():
- data=json.loads((ROOT/'_data/customer-policy-facts.json').read_text())
- prices=json.loads((ROOT/'_data/suit-package-prices.json').read_text())['prices'];lines=[]
- for gender,label in [('men','Men’s ordinary suits'),('women','Women’s ordinary suits')]:
-  rows=sorted([p for p in prices.values() if p['category']==gender and p.get('publicationApproved')],key=lambda p:p['tier'])
-  lines.append(label+': '+ '; '.join('Tier '+str(p['tier'])+' / Quality '+str(p['tier'])+' — Two-Piece Starting Price '+format(p['twoPieceRwf'],',')+' RWF, Three-Piece Starting Price '+format(p['threePieceRwf'],',')+' RWF' for p in rows)+'.')
- tux=json.loads((ROOT/'_data/tuxedo-package-prices.json').read_text())
- lines.append('Men’s tuxedos, separate schedule: '+'; '.join('Tier '+str(p['tier'])+' / Quality '+str(p['tier'])+' — Two-Piece Starting Price '+format(p['twoPieceRwf'],',')+' RWF, Three-Piece Starting Price '+format(p['threePieceRwf'],',')+' RWF' for p in tux['tiers'])+'.')
- data['priceLines']=lines
- from suit_pricing import starting_text,minimum,all_benefits,cleaning_benefits,gift_benefits
- data['services']['custom-tailoring']['approvedOrdinaryStartingSuitPricesRwf']={'menTwoPiece':minimum('men','twoPieceRwf'),'menThreePiece':minimum('men','threePieceRwf'),'womenTwoPiece':minimum('women','twoPieceRwf'),'womenThreePiece':minimum('women','threePieceRwf')}
- data['texts'].update({'policyMensStarting':starting_text('men'),'policyWomensStarting':starting_text('women'),'policyAllSuitBenefits':all_benefits(),'policyCleaningBenefits':cleaning_benefits(),'policyGiftBenefits':gift_benefits()})
- from programme_policies import wording
- data['texts'].update(wording(data))
- data['texts']['policySuitPrices']=' '.join(lines)+' These are complete garment starting prices, not fabric-only prices. Your selected fabric, design, inclusions and service requirements are reviewed before the final quotation is confirmed.'
- return data
+ from commercial_policy import apply_facts
+ return apply_facts(json.loads((ROOT/'_data/customer-policy-facts.json').read_text()))
+
 def sections(service):
  f=facts();f['texts']=__import__('public_content').public_texts(f['texts']);rows=[]
  if service in ['custom-tailoring','alterations','garment-care']:rows.append(('timing','Service Turnaround',f['texts'][f['services'][service]['timingTextKey']]))
  if service in ['custom-tailoring','alterations','garment-care']:rows.append(('charges','Express, after-hours and overnight',f['texts']['policyCharges']))
  if service=='custom-tailoring':
-  rows.append(('prices','Suit quotations and quality options',f['texts']['policySuitPrices']))
+  rows.append(('prices','Standard qualities and starting quotations',f['texts']['policySuitPrices']))
   rows.append(('children','Children’s tailoring',f['texts']['policyChildren']+' '+f['texts']['policyParentChild']))
   rows.extend([('payments','Payments before production and release',' '.join(f['texts'][k] for k in ['policyDomesticPayment','policyInternationalPayment','policyPaymentVerification'])),('fabric','Customer-supplied fabric and design references',f['texts']['policyOwnFabric'])])
  if service in ['custom-tailoring','alterations']:rows.append(('corrections','Fitting and workmanship concerns','Report concerns promptly, preferably through official WhatsApp. The reporting guidance is within 72 hours after receipt or collection without limiting applicable customer rights. Mr Sewing assesses its own errors, corrects feasible errors without an additional tailoring charge and may provide a company-funded remake if proper correction is impossible. Customer-supplied measurement errors require an assessment; a replacement may need a separate quotation.'))

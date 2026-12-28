@@ -1,133 +1,71 @@
-/* Existing page markup + current source templates in isolated Chromium.
- * All requests are intercepted; no build, real enquiries or external transport.
+/* Shared controls in existing pages and maintained templates, isolated Chromium.
+ * Every request is locally fulfilled or denied; no enquiries, contacts or ads.
+ * The owner's exact three-item contract supersedes the old docking assertions.
  */
 'use strict';
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-function dependency(names) {
-  for (const name of names.filter(Boolean)) {try {return require(name);} catch (error) {if (error.code !== 'MODULE_NOT_FOUND') throw error;}}
-  throw Error('An established Chromium QA dependency is unavailable.');
-}
-const {chromium} = dependency([process.env.PLAYWRIGHT_MODULE, 'playwright', 'playwright-core', '/workspace/tools/phase1/node_modules/playwright-core']);
-const ROOT = path.resolve(__dirname, '..');
-const OUT = path.resolve(process.env.REVIEW_ARTIFACTS || '/workspace/mrsewing-rebuild-records/phase-two-corrections-2026-12-04/resume-2026-12-10/mobile-controls');
-const ORIGIN = 'https://mobile-controls-qa.mrsewing-staging.pages.dev';
-const ROUTE = '/clothing/womens-shirts-blouses/';
-const report = {layer:'Existing generated markup with source template overrides; Chromium; every request intercepted',actualHostedOrigin:'NOT TESTED',physicalDevices:'NOT TESTED',cases:[],screenshots:[],pageErrors:[],externalRequests:[],nonGetRequests:[]};
-const sources = {'/assets/quotation-bootstrap.js':'_templates/quotation-bootstrap.js','/assets/universal-quotation.js':'_templates/universal-quotation.js','/assets/universal-quotation.css':'_templates/universal-quotation.css','/assets/universal-quotation-engine.mjs':'scripts/edge/universal-quotation-engine.mjs','/assets/service-experience.js':'_templates/service-experience.js'};
-let browser, context, page, requests = [];
-const launcher = () => page.locator('.mr-quotation-launcher');
-const bar = () => page.locator('.mr-service-contact-bar[data-service-contact-bar]');
-const quotation = () => page.locator('#mrUniversalQuotation');
-const intersects = (a,b) => a.x < b.x+b.width && a.x+a.width > b.x && a.y < b.y+b.height && a.y+a.height > b.y;
-async function screenshot(name) {const file=path.join(OUT,name+'.png');await page.screenshot({path:file});report.screenshots.push(file);}
-async function check(name,work) {const result=await work();report.cases.push({name,status:'PASS',...result});console.log('PASS '+name);}
-async function setup(baseline=false) {
-  requests=[];
-  context=await browser.newContext({viewport:{width:390,height:900},reducedMotion:'reduce',timezoneId:'Africa/Kigali',serviceWorkers:'block'});
-  await context.route('**/*',async route=>{
-    const request=route.request(), url=new URL(request.url());
-    requests.push(url.pathname);
-    if(url.origin!==ORIGIN) {report.externalRequests.push(url.origin+url.pathname);return route.abort('blockedbyclient');}
-    if(request.method()!=='GET') {report.nonGetRequests.push(url.pathname);return route.abort('blockedbyclient');}
-    if(url.pathname==='/no-contact-fixture/')return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="en"><head><title>No contact bar fixture</title><link rel="stylesheet" href="/assets/quotation-shell.css"></head><body data-universal-quotation><main><h1>No contact bar fixture</h1></main><script type="module" src="/assets/quotation-bootstrap.js"></script></body></html>'});
-    if(baseline && ['/assets/quotation-bootstrap.js','/assets/quotation-shell.css'].includes(url.pathname))return route.fulfill({path:path.join(process.env.MOBILE_CONTROLS_BASELINE_DIR,path.basename(url.pathname))});
-    if(!baseline && url.pathname==='/assets/quotation-shell.css')return route.fulfill({contentType:'text/css',body:fs.readFileSync(path.join(ROOT,'_templates/quotation-shell.css'),'utf8')+'\n'+fs.readFileSync(path.join(ROOT,'_templates/quotation-integration.css'),'utf8')});
-    if(!baseline && sources[url.pathname])return route.fulfill({path:path.join(ROOT,sources[url.pathname])});
-    let file=path.resolve(ROOT,decodeURIComponent(url.pathname).slice(1));
-    if(!file.startsWith(ROOT+path.sep))return route.abort('blockedbyclient');
-    if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
-    if(fs.existsSync(file)&&fs.statSync(file).isFile()) {
-      if(!baseline && url.pathname==='/services/custom-tailoring/')return route.fulfill({contentType:'text/html',body:fs.readFileSync(file,'utf8').replace('</head>','<style>'+fs.readFileSync(path.join(ROOT,'_templates/custom-tailoring-landing.css'),'utf8')+'</style></head>')});
-      return route.fulfill({path:file});
-    }
-    return route.fulfill({status:404,body:'Unavailable isolated asset'});
-  });
-  page=await context.newPage();page.on('pageerror',error=>report.pageErrors.push(error.message));
-  await page.goto(ORIGIN+ROUTE);await launcher().waitFor();
-}
-async function dockingGeometry(width) {
-  await page.setViewportSize({width,height:900});
-  await page.waitForFunction(()=>document.querySelector('.mr-service-contact-bar')?.hasAttribute('data-quotation-docked'));
-  assert.equal(await launcher().count(),1);
-  assert.equal(await bar().locator('a[data-service-contact]').count(),3);
-  assert.equal(await bar().locator('button.mr-quotation-launcher').count(),1);
-  const bounds=await bar().boundingBox(), button=await launcher().boundingBox();
-  assert(button.x>=bounds.x && button.x+button.width<=bounds.x+bounds.width+1);
-  assert(button.y>=bounds.y && button.y+button.height<=bounds.y+bounds.height+1);
-  assert(bounds.height<=await page.evaluate(()=>parseFloat(getComputedStyle(document.body).paddingBottom)),'Contact bar must fit the reserved bottom clearance: '+JSON.stringify(bounds));
-  for(const target of await bar().locator('a,button').all()) {const box=await target.boundingBox();assert(box.width>=44 && box.height>=44,JSON.stringify(box));}
-  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  return {width,bar:bounds,launcher:button};
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+function dependency(names){for(const n of names.filter(Boolean)){try{return require(n);}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;}}throw Error('Established Chromium dependency unavailable');}
+const {chromium}=dependency([process.env.PLAYWRIGHT_MODULE,'playwright','playwright-core','/workspace/tools/phase1/node_modules/playwright-core']);
+const ROOT=path.resolve(__dirname,'..'),OUT=path.resolve(process.env.REVIEW_ARTIFACTS||'/workspace/mrsewing-rebuild-records/homepage-phase1-8fc27-2026-12-20/shared-controls-2026-12-21/mobile-controls-source-test');
+const ORIGIN='https://mobile-controls-qa.mrsewing-staging.pages.dev',LABELS=['Call','WhatsApp','Request a Quote'];
+const overrides={'/assets/quotation-bootstrap.js':'_templates/quotation-bootstrap.js','/assets/universal-quotation.js':'_templates/universal-quotation.js','/assets/universal-quotation.css':'_templates/universal-quotation.css','/assets/universal-quotation-engine.mjs':'scripts/edge/universal-quotation-engine.mjs','/assets/service-experience.js':'_templates/service-experience.js','/assets/service-information-edge-tab.css':'_templates/service-information-edge-tab.css','/assets/service-information-edge-tab.js':'_templates/service-information-edge-tab.js'};
+const report={layer:'Existing generated markup with source template overrides; every request intercepted',hosted:'NOT TESTED',physicalDevices:'NOT TESTED',cases:[],screenshots:[],pageErrors:[],externalRequests:[],nonGetRequests:[],realContacts:0,realEnquiries:0,advertisingEvents:0};
+let browser,context,page,requests=[];
+const bar=()=>page.locator('.mr-service-contact-bar[data-service-contact-bar]:not([data-service-panel-contact])'),launcher=()=>page.locator('[data-quotation-context] > .mr-quotation-launcher'),quotation=()=>page.locator('#mrUniversalQuotation'),tab=()=>page.locator('.mr-service-tools [data-service-information-open]');
+const intersects=(a,b)=>a&&b&&a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y;
+async function shot(name){const file=path.join(OUT,name+'.png');await page.screenshot({path:file});report.screenshots.push(file);}
+async function check(name,fn){const evidence=await fn();report.cases.push({name,status:'PASS',evidence});console.log('PASS '+name);}
+async function exactBar(width,height=800){
+ await page.setViewportSize({width,height});await page.waitForTimeout(100);assert.equal(await bar().count(),1);
+ assert.deepEqual(await bar().locator(':scope > *').allTextContents(),LABELS);assert.equal(await bar().locator(':scope > a[data-service-contact]').count(),3);
+ assert.equal(await bar().locator('button,.mr-quotation-launcher,[data-quotation-context]').count(),0);assert.equal(await bar().getAttribute('data-quotation-docked'),null);
+ assert.equal(await bar().locator('[data-service-contact=call]').getAttribute('href'),'tel:+250787411501');assert.match(await bar().locator('[data-service-contact=whatsapp]').getAttribute('href'),/^\/whatsapp\//);assert(await bar().locator('[data-service-contact=quote]').getAttribute('href'));
+ for(const t of await bar().locator(':scope > a').all()){const b=await t.boundingBox();assert(b.width>=44&&b.height>=44,JSON.stringify(b));}
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow');return{width,height,labels:LABELS,children:3,docked:false};
 }
 (async()=>{
-  fs.mkdirSync(OUT,{recursive:true});
-  const executablePath=process.env.CHROMIUM_BINARY||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined);
-  browser=await chromium.launch({...(executablePath?{executablePath}:{}),args:['--no-sandbox']});
-  if(process.env.MOBILE_CONTROLS_BASELINE_DIR) {
-    await setup(true);await screenshot('before-womens-shirts-blouses-390');
-    const button=await launcher().boundingBox(), actions=await page.locator('.p2-hero-actions').boundingBox();
-    report.before={launcher:button,heroActions:actions,overlap:intersects(button,actions)};
-    await context.close();
-  }
-  await setup();
-  await check('Information side control occupies the reserved bottom rail and never covers hero text',async()=>{
-    for(const width of [320,390,699,768]) {
-      await page.setViewportSize({width,height:900});
-      const tools=await page.locator('.mr-service-tools').boundingBox(), contacts=await bar().boundingBox();
-      assert(tools.width>=44 && tools.height>=44);
-      assert(tools.y>=900-await page.evaluate(()=>parseFloat(getComputedStyle(document.body).paddingBottom)));
-      assert(contacts.x+contacts.width<=tools.x+1,'Separate information side target must not overlap contact targets');
-      const hero=await page.locator('.p2-hero-actions').boundingBox();assert(!intersects(tools,hero));
-      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    }
-    await page.setViewportSize({width:390,height:900});await screenshot('information-control-bottom-rail-390');
-  });
-  await check('390x900 hero actions clear one docked My Quotation launcher, with original contacts intact',async()=>{
-    const geometry=await dockingGeometry(390), actions=await page.locator('.p2-hero-actions').boundingBox();
-    assert(!intersects(geometry.launcher,actions));
-    assert.equal(await launcher().getAttribute('aria-label'),'My Quotation: 0 saved configurations');
-    assert.equal(await launcher().getAttribute('aria-haspopup'),'dialog');
-    assert.equal(await bar().locator('[data-service-contact=call]').getAttribute('href'),'tel:+250787411501');
-    assert.match(await bar().locator('[data-service-contact=whatsapp]').getAttribute('href'),/^\/whatsapp\//);
-    assert.equal(await bar().locator('[data-service-contact=quote]').getAttribute('data-quotation-open'),'garment');
-    await screenshot('after-womens-shirts-blouses-390');return {...geometry,heroActions:actions};
-  });
-  await check('320, 390 and 699px layouts retain four touch targets and no horizontal overflow',async()=>{const geometry=[];for(const width of [320,390,699])geometry.push(await dockingGeometry(width));return {geometry};});
-  await check('Launcher remains lazy and pre-runtime cross-tab count and keyboard focus survive viewport moves',async()=>{
-    for(const asset of ['universal-quotation.js','universal-quotation.css','universal-quotation-catalogue.json','universal-quotation-engine.mjs'])assert(!requests.includes('/assets/'+asset),asset);
-    await page.evaluate(()=>{window.__quotationBadge=document.querySelector('.mr-quotation-launcher');localStorage.setItem('mrsewing.quotation.v1',JSON.stringify({version:1,items:[{}]}));window.dispatchEvent(new StorageEvent('storage',{key:'mrsewing.quotation.v1'}));});
-    assert.equal(await launcher().getAttribute('aria-label'),'My Quotation: 1 saved configuration');
-    await launcher().focus();
-    for(const width of [700,1440,390]) {await page.setViewportSize({width,height:900});await page.waitForFunction(docked=>window.__quotationBadge.parentElement.matches(docked?'.mr-service-contact-bar':'body'),width<700);assert(await page.evaluate(()=>document.activeElement===window.__quotationBadge));}
-    assert(await page.evaluate(()=>window.__quotationBadge===document.querySelector('.mr-quotation-launcher')));
-    await page.evaluate(()=>{localStorage.removeItem('mrsewing.quotation.v1');window.dispatchEvent(new StorageEvent('storage',{key:'mrsewing.quotation.v1'}));});
-    await page.setViewportSize({width:1440,height:900});await page.waitForFunction(()=>window.__quotationBadge.parentElement===document.body);assert.equal(await launcher().evaluate(button=>getComputedStyle(button).position),'fixed');await screenshot('desktop-launcher-1440');await dockingGeometry(390);
-  });
-  await check('Docked launcher inherits all existing Terms, cookie, input, navigation and modal safeguards',async()=>{
-    const states=['mr-service-input-active','mr-service-consent-visible','mr-service-info-open','mr-terms-context-open','mr-service-other-modal','mr-navigation-open','mr-quotation-open'];
-    for(const state of states) assert(await page.evaluate(state=>{const badge=document.querySelector('.mr-quotation-launcher'), target=document.createElement('button');target.textContent='Test focus target';document.body.append(target);target.focus();document.body.classList.add(state);const hidden=getComputedStyle(badge).visibility==='hidden';badge.focus();const blocked=document.activeElement!==badge;document.body.classList.remove(state);target.remove();return hidden&&blocked;},state),state);
-    assert(await page.evaluate(()=>{document.documentElement.classList.add('home-navigation-open');const hidden=getComputedStyle(document.querySelector('.mr-quotation-launcher')).visibility==='hidden';document.documentElement.classList.remove('home-navigation-open');return hidden;}));
-    await page.getByRole('button',{name:'Cookie preferences',exact:true}).click();await page.locator('.mr-tracking-consent').waitFor();assert(!await launcher().isVisible());await page.getByRole('button',{name:'Reject',exact:true}).click();await launcher().waitFor({state:'visible'});
-    await page.evaluate(()=>{const input=document.createElement('input');input.id='mobile-controls-focus';input.setAttribute('aria-label','Isolated keyboard test');document.querySelector('main').append(input);input.focus();});
-    await page.waitForFunction(()=>document.body.classList.contains('mr-service-input-active'));assert(!await launcher().isVisible());await page.locator('#mobile-controls-focus').evaluate(input=>input.remove());await launcher().waitFor({state:'visible'});
-  });
-  await check('Full runtime reuses badge, updates saved count, opens basket and restores focus across viewport changes',async()=>{
-    await page.locator('.p2-hero-actions [data-quotation-open=garment]').click();await quotation().getByRole('heading',{name:'Configure Your Garment',exact:true}).waitFor();
-    await quotation().getByRole('button',{name:'Add to My Quotation',exact:true}).click();await launcher().waitFor({state:'visible'});
-    assert.equal(await launcher().innerText(),'My Quotation (1)');assert.equal(await launcher().getAttribute('aria-label'),'My Quotation: 1 saved configuration');
-    assert(await page.evaluate(()=>window.__quotationBadge===document.querySelector('.mr-quotation-launcher')));
-    await launcher().click();await quotation().getByRole('heading',{name:'My Quotation',exact:true}).waitFor();assert(!await bar().isVisible());
-    for(const width of [1440,390]) {await page.setViewportSize({width,height:900});await page.waitForFunction(docked=>window.__quotationBadge.parentElement.matches(docked?'.mr-service-contact-bar':'body'),width<700);assert(!await launcher().isVisible());}
-    await quotation().getByRole('button',{name:'Close quotation',exact:true}).click();await launcher().waitFor({state:'visible'});await page.waitForFunction(()=>document.activeElement===window.__quotationBadge);
-    await page.keyboard.press('Tab');await launcher().focus();assert.notEqual(await launcher().evaluate(button=>getComputedStyle(button).outlineStyle),'none');await screenshot('runtime-count-and-focus-390');
-  });
-  await check('Custom Tailoring category links use scoped three, two and one-column grids with all nine destinations',async()=>{
-    await page.goto(ORIGIN+'/services/custom-tailoring/');const nav=page.locator('.p2-category-navigation');assert.equal(await nav.locator('a').count(),9);
-    const columns=[];for(const [width,count] of [[1440,3],[768,2],[390,1]]) {await page.setViewportSize({width,height:900});const observed=await nav.locator('ul').evaluate(list=>({columns:getComputedStyle(list).gridTemplateColumns.split(' ').length,bullets:getComputedStyle(list).listStyleType}));assert.equal(observed.columns,count);assert.equal(observed.bullets,'none');columns.push({width,...observed});}
-    await nav.scrollIntoViewIfNeeded();await page.keyboard.press('Tab');await nav.locator('a').first().focus();assert.notEqual(await nav.locator('a').first().evaluate(link=>getComputedStyle(link).outlineStyle),'none');await screenshot('custom-tailoring-categories-390');return {columns};
-  });
-  await check('Pages without a permanent contact bar retain the floating launcher',async()=>{await page.goto(ORIGIN+'/no-contact-fixture/');await launcher().waitFor();assert.equal(await launcher().evaluate(button=>button.parentElement.tagName),'BODY');assert.equal(await launcher().evaluate(button=>getComputedStyle(button).position),'fixed');});
-  assert.deepEqual(report.pageErrors,[]);assert.deepEqual(report.nonGetRequests,[]);report.status='PASS';
-})().catch(error=>{report.status='FAIL';report.error=error.stack;console.error(error.stack);process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();fs.mkdirSync(OUT,{recursive:true});fs.writeFileSync(path.join(OUT,'results.json'),JSON.stringify(report,null,2)+'\n');});
+ fs.mkdirSync(OUT,{recursive:true});const executablePath=process.env.CHROMIUM_BINARY||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined);
+ browser=await chromium.launch({...(executablePath?{executablePath}:{}),args:['--no-sandbox']});context=await browser.newContext({viewport:{width:360,height:800},reducedMotion:'reduce',timezoneId:'Africa/Kigali',serviceWorkers:'block'});
+ await context.route('**/*',async route=>{
+  const req=route.request(),u=new URL(req.url());requests.push(u.pathname);
+  if(u.origin!==ORIGIN){report.externalRequests.push(u.origin+u.pathname);return route.abort('blockedbyclient');}if(req.method()!=='GET'){report.nonGetRequests.push(u.pathname);return route.abort('blockedbyclient');}
+  // Optional advertising transports are inert; this is not an account receipt test.
+  if(['/assets/meta-event-adapter.js','/assets/enquiry-measurement.js'].includes(u.pathname))return route.fulfill({contentType:'application/javascript',body:'/* Advertising transport disabled in isolated shared-controls QA. */'});
+  if(u.pathname==='/no-contact-fixture/')return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="en"><head><title>No contact fixture</title><link rel="stylesheet" href="/assets/quotation-shell.css"></head><body data-universal-quotation><main><h1>No contact fixture</h1></main><script type="module" src="/assets/quotation-bootstrap.js"></script></body></html>'});
+  if(u.pathname==='/assets/quotation-shell.css')return route.fulfill({contentType:'text/css',body:fs.readFileSync(path.join(ROOT,'_templates/quotation-shell.css'),'utf8')+'\n'+fs.readFileSync(path.join(ROOT,'_templates/quotation-integration.css'),'utf8')});
+  if(overrides[u.pathname])return route.fulfill({path:path.join(ROOT,overrides[u.pathname])});
+  let file=path.resolve(ROOT,decodeURIComponent(u.pathname).slice(1));if(file!==ROOT&&!file.startsWith(ROOT+path.sep))return route.abort('blockedbyclient');if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');if(fs.existsSync(file)&&fs.statSync(file).isFile())return route.fulfill({path:file});return route.fulfill({status:404,body:'Unavailable isolated asset'});
+ });
+ page=await context.newPage();page.setDefaultTimeout(7000);page.on('pageerror',e=>report.pageErrors.push(e.message));await page.goto(ORIGIN+'/clothing/womens-shirts-blouses/');await launcher().waitFor();
+ await check('After JavaScript and resize at360/699/700, fixed contacts remain exactly three',async()=>{const states=[];for(const width of[360,699,700,699,360,1440,844])states.push(await exactBar(width,width===844?390:800));assert.equal(await launcher().count(),1);assert.equal(await launcher().evaluate(e=>getComputedStyle(e).position),'static');assert.equal(await page.locator('body > .mr-quotation-launcher').count(),0);await exactBar(360);await shot('three-contact-actions-360');return states;});
+ await check('Contextual launcher stays lazy, with focus/count preserved across breakpoint resizes',async()=>{
+  for(const asset of['universal-quotation.js','universal-quotation.css','universal-quotation-catalogue.json','universal-quotation-engine.mjs'])assert(!requests.includes('/assets/'+asset),asset);
+  await page.evaluate(()=>{window.__quotationBadge=document.querySelector('[data-quotation-context] > .mr-quotation-launcher');localStorage.setItem('mrsewing.quotation.v1',JSON.stringify({version:1,items:[{}]}));window.dispatchEvent(new StorageEvent('storage',{key:'mrsewing.quotation.v1'}));});assert.equal(await launcher().getAttribute('aria-label'),'My Quotation: 1 saved configuration');await launcher().focus();
+  for(const width of[699,700,360]){await exactBar(width);assert(await page.evaluate(()=>document.activeElement===window.__quotationBadge));assert(await page.evaluate(()=>window.__quotationBadge.parentElement.hasAttribute('data-quotation-context')));}
+  await page.evaluate(()=>{localStorage.removeItem('mrsewing.quotation.v1');window.dispatchEvent(new StorageEvent('storage',{key:'mrsewing.quotation.v1'}));});assert.equal(await launcher().innerText(),'My Quotation (0)');
+ });
+ await check('Shared edge wording remains visible on narrow Home and representative service routes',async()=>{
+  const states=[];for(const[route,width,height]of[['/',280,600],['/',360,800],['/suits/',360,800],['/collections/',699,850],['/uniforms-group-orders/',700,850],['/services/garment-care/',844,390]]){
+   await page.goto(ORIGIN+route);await exactBar(width,height);await tab().waitFor({state:'visible'});const t=await tab().boundingBox(),b=await bar().boundingBox();assert(t.width>=44&&t.height>=44);assert(!intersects(t,b));assert(t.x>=0&&t.y>=0&&t.x+t.width<=width+1&&t.y+t.height<=height+1,JSON.stringify(t));assert.equal((await tab().locator('.service-edge-label').innerText()).trim(),'Service Information & Options');const clipped=await page.locator('main h1,.service-hero-copy p,.service-hero-actions a').evaluateAll(nodes=>nodes.filter(e=>{const b=e.getBoundingClientRect();return b.width&&(b.left<-.5||b.right>innerWidth+.5);}).map(e=>e.textContent.trim()));assert.deepEqual(clipped,[],'Shared rail must not shift mobile hero text offscreen');if(route==='/')assert.equal(await page.locator('.mr-quotation-launcher').count(),0);states.push({route,width,height,tab:t,bar:b});
+  }await page.goto(ORIGIN+'/');await exactBar(280,600);await shot('home-shared-edge-narrow-280');return states;
+ });
+ await check('Panel keyboard, Escape, internal Back, browser Back, focus and scroll restoration',async()=>{
+  await page.goto(ORIGIN+'/suits/');await exactBar(360);const info=page.locator('#mrServiceInformation'),y=await page.evaluate(()=>scrollY);await tab().focus();await page.keyboard.press('Enter');await info.waitFor({state:'visible'});assert.deepEqual(await info.locator('[data-service-panel-contact] > a').allTextContents(),LABELS);assert(!await bar().isVisible());await info.locator('[data-service-topic=payments]').click();await info.locator('[data-service-info-article] h2').first().waitFor();await info.locator('[data-service-info-back]').click();await info.locator('[data-service-info-home]').waitFor({state:'visible'});
+  for(let i=0;i<20;i++){await page.keyboard.press('Tab');assert(await info.evaluate(e=>e.contains(document.activeElement)));}await page.keyboard.press('Escape');await info.waitFor({state:'hidden'});await page.waitForFunction(()=>document.activeElement===document.querySelector('.mr-service-tools [data-service-information-open]'));assert.equal(await page.evaluate(()=>scrollY),y);await page.keyboard.press('Space');await info.waitFor({state:'visible'});await page.goBack();await info.waitFor({state:'hidden'});await page.waitForFunction(()=>document.activeElement===document.querySelector('.mr-service-tools [data-service-information-open]'));await exactBar(360);
+ });
+ await check('Cookie, input, navigation, Terms and modal obstruction still protects fixed controls',async()=>{
+  for(const state of['mr-service-consent-visible','mr-terms-context-open','mr-service-other-modal','mr-service-input-active','mr-quotation-open'])assert(await page.evaluate(state=>{document.body.classList.add(state);const hidden=getComputedStyle(document.querySelector('.mr-service-contact-bar')).visibility==='hidden';document.body.classList.remove(state);return hidden;},state),state);
+  assert(await page.evaluate(()=>{document.documentElement.classList.add('home-navigation-open');const hidden=getComputedStyle(document.querySelector('.mr-service-tools')).visibility==='hidden';document.documentElement.classList.remove('home-navigation-open');return hidden;}));
+  await page.getByRole('button',{name:'Cookie preferences',exact:true}).click();await page.locator('.mr-tracking-consent').waitFor();await page.waitForFunction(()=>document.body.classList.contains('mr-service-consent-visible'));assert(!await tab().isVisible());assert(!await bar().isVisible());await page.getByRole('button',{name:'Reject',exact:true}).click();await tab().waitFor({state:'visible'});
+  await page.evaluate(()=>{const e=document.createElement('input');e.id='mobile-controls-focus';e.setAttribute('aria-label','Isolated keyboard test');document.querySelector('main').append(e);e.focus();});await page.waitForFunction(()=>document.body.classList.contains('mr-service-input-active'));assert(!await tab().isVisible());assert(!await bar().isVisible());await page.locator('#mobile-controls-focus').evaluate(e=>e.remove());await tab().waitFor({state:'visible'});
+ });
+ await check('Actual engine saves variants and recovers contextual quotation after reload at360/699/700',async()=>{
+  await page.goto(ORIGIN+'/mensuits/');await exactBar(360);await page.locator('[data-quotation-design="MS-177"]').first().click();await quotation().getByRole('heading',{name:'Configure Your Garment',exact:true}).waitFor();await quotation().getByLabel('Additional requirements (optional)',{exact:true}).fill('Isolated QA first fabric advice variation; not a customer enquiry.');await quotation().getByRole('button',{name:'Add Another Colour or Fabric',exact:true}).click();await quotation().getByLabel('How would you like to choose fabric?',{exact:true}).selectOption('own');await quotation().getByLabel('Additional requirements (optional)',{exact:true}).fill('Isolated QA second customer fabric variation; no service authorized.');await quotation().getByRole('button',{name:'Add to My Quotation',exact:true}).click();await quotation().waitFor({state:'hidden'});await launcher().waitFor({state:'visible'});assert.equal(await launcher().innerText(),'My Quotation (2)');
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('mrsewing.quotation.v1')));assert.equal(saved.items.length,2);assert.equal(new Set(saved.items.map(i=>i.id)).size,2);assert(saved.items.every(i=>i.designId==='MS-177'));assert.deepEqual(saved.items.map(i=>i.fabric.choice),['advice','own']);
+  for(const width of[360,699,700]){await exactBar(width);await page.reload();await launcher().waitFor({state:'visible'});assert.equal(await launcher().innerText(),'My Quotation (2)');await exactBar(width);assert.equal(await launcher().evaluate(e=>getComputedStyle(e).position),'static');await launcher().click();await quotation().getByRole('heading',{name:'My Quotation',exact:true}).waitFor();await quotation().locator('.mr-q-item').first().waitFor();assert.equal(await quotation().locator('.mr-q-item').count(),2);assert(!await bar().isVisible());for(const next of[700,699,360]){await page.setViewportSize({width:next,height:800});assert.equal(await bar().locator(':scope > *').count(),3);assert.equal(await bar().locator('.mr-quotation-launcher').count(),0);}await quotation().getByRole('button',{name:'Close quotation',exact:true}).click();await launcher().waitFor({state:'visible'});await page.waitForFunction(()=>document.activeElement===document.querySelector('[data-quotation-context] > .mr-quotation-launcher'));await exactBar(width);}
+  await shot('saved-context-three-contacts-700');return{designId:'MS-177',savedItems:2,fabricChoices:saved.items.map(i=>i.fabric.choice),reloadWidths:[360,699,700],liveSubmissions:0};
+ });
+ await check('Custom Tailoring retains nine category destinations and3/2/1-column responsive grid',async()=>{await page.goto(ORIGIN+'/services/custom-tailoring/');const nav=page.locator('.p2-category-navigation');assert.equal(await nav.locator('a').count(),9);const columns=[];for(const[width,count]of[[1440,3],[768,2],[390,1]]){await page.setViewportSize({width,height:900});const observed=await nav.locator('ul').evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns.split(' ').length,bullets:getComputedStyle(e).listStyleType}));assert.equal(observed.columns,count);assert.equal(observed.bullets,'none');columns.push({width,...observed});}await nav.scrollIntoViewIfNeeded();await nav.locator('a').first().focus();assert.notEqual(await nav.locator('a').first().evaluate(e=>getComputedStyle(e).outlineStyle),'none');await shot('custom-tailoring-categories-390');return columns;});
+ await check('Non-catalogue pages without context do not acquire a floating quotation badge',async()=>{await page.goto(ORIGIN+'/no-contact-fixture/');await page.waitForTimeout(150);assert.equal(await page.locator('.mr-quotation-launcher').count(),0);});
+ assert.deepEqual(report.pageErrors,[]);assert.deepEqual(report.nonGetRequests,[]);assert.deepEqual(report.externalRequests,[]);report.status='PASS';
+})().catch(error=>{report.status='FAIL';report.error=error.stack;console.error(error.stack);process.exitCode=1;}).finally(async()=>{if(browser)await browser.close();fs.mkdirSync(OUT,{recursive:true});const text=JSON.stringify(report,null,2)+'\n';fs.writeFileSync(path.join(OUT,'run-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json'),text);fs.writeFileSync(path.join(OUT,'results.json'),text);});

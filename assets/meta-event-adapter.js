@@ -83,7 +83,7 @@
  function observePublicPhotos(){
   if(photoObserver){photoScan?.();return;}
   if(typeof IntersectionObserver!=='function')return;
-  const path=publicPage(),selector=path?'.moving-gallery-card img,.show-card .design-preview img,.p2-design-card img,#open-photo img,#photo-viewer img,#mrUniversalQuotation .mr-q-photo-frame img':'';
+  const path=publicPage(),selector=path?'.moving-gallery-card img,.show-card .design-preview img,.p2-design-card img,#open-photo img,#photo-viewer img,#mrUniversalQuotation .mr-q-photo-frame img,.mr-photo-stage img':'';
   if(!selector)return;
   photoObserver=new IntersectionObserver(entries=>{
    for(const e of entries){

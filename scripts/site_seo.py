@@ -36,13 +36,18 @@ INDEXABLE_ROUTES = {
     *_public_shop_categories,
     '/',
     '/services/custom-tailoring/',
+    '/services/curtains/',
+    '/services/',
+    '/services/express-tailoring/',
+    '/services/wedding-tailoring/',
+    '/services/graduation-tailoring/',
     '/suits/',
     '/services/alterations/',
     '/services/garment-care/',
     '/services/mobile-fitting/',
     '/services/vip/',
     '/our-work/',
-    *['/our-work/'+p['slug']+'/' for p in approved_projects()],
+    *['/our-work/'+p['slug']+'/' for p in approved_projects()if p.get('indexingApproved',True)],
     '/about/',
     '/contact/',
     '/faq/',
@@ -141,6 +146,8 @@ def social_metadata(source,route,override=None):
 
 def finalize(source,path):
     route=route_for(path)
+    from service_review import decorate as service_review
+    source=service_review(source,route)
     source=re.sub(r'<style data-shared-critical="[^"]+">.*?</style>','',source,flags=re.S)
     # Install the bounded local-only health observer before deferred controllers.
     # Repeated finalization must not duplicate it. No customer data is collected.
@@ -223,4 +230,6 @@ def finalize(source,path):
     from universal_experience import decorate as quotation_experience
     source=quotation_experience(source,path)
     source=__import__('image_scheduling').finalize(source,route)
+    source=__import__('shared_review_ui').decorate(source,path)
+    source=__import__('seo_review').decorate(source,path)
     return '\n'.join(line.rstrip() for line in source.splitlines())+'\n'

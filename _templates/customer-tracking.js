@@ -8,7 +8,7 @@
  const topLevel=window.top===window;
  const consentKey='mrsewing:measurement-consent:v2',attrKey='mrsewing:measurement-attribution:v1',pendingKey='mrsewing:measurement-pending:v1';
  const receiptKey='mrsewing:measurement-receipt:v1',deliveredKey='mrsewing:measurement-delivered:v1',receiptRoute='/enquiry-received/';
- const allowedServices=new Set(['custom-tailoring','alterations','garment-care','mobile-fitting','vip','shop']);
+ const allowedServices=new Set(['custom-tailoring','alterations','garment-care','mobile-fitting','vip','shop','curtains']);
  const known=new Set(['page_view','service_view','design_view','photo_open','fabric_information_open','service_information_open','design_selection','fabric_selection','request_started','request_step_completed','request_submission_failed','email_contact_click',...config.conversions.filter(c=>c.enabled).map(c=>c.event)]);
  const metaOnlyEvents=new Set(['photo_open','fabric_information_open','service_information_open']);
  const publicActions={request_started:['configuration_open','appointment_configuration'],design_selection:['quotation_addition'],request_step_completed:['quotation_addition','quotation_review']};

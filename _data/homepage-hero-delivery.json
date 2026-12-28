@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "kind": "illustration",
+  "role": "homepage_hero",
+  "alt": "Tailoring illustration of a tailor marking dark fabric with chalk and a ruler; not a photograph of the Mr Sewing workshop.",
+  "sourceSha256": "5a4b02961a4ef4449b37b038a542d9a00b1bdb96443ffd3dc7861e6f51f2632d",
+  "sourceWidth": 1672,
+  "sourceHeight": 941,
+  "sourceBytes": 130864,
+  "provenance": "Owner-supplied tailor-at-work concept authorized for homepage illustration. Not completed customer work or evidence of the actual workshop.",
+  "originalReferencesStoredPrivately": true,
+  "encoding": "Aspect-preserving LANCZOS resize; WebP quality90/method6; original colour profile retained where present; no crop or retouch.",
+  "variants": [
+    {
+      "src": "assets/homepage-photo-first/tailor-at-work-480.webp",
+      "width": 480,
+      "height": 270,
+      "bytes": 17718,
+      "sha256": "8533bb1ffa8e5267e091713e4752e4bc9570e533a8c0570c10e6d2703392e4d5"
+    },
+    {
+      "src": "assets/homepage-photo-first/tailor-at-work-768.webp",
+      "width": 768,
+      "height": 432,
+      "bytes": 35466,
+      "sha256": "7a11106422730c5d4065441a1900c76faadc13ee4b1511c4bad72868067d3727"
+    },
+    {
+      "src": "assets/homepage-photo-first/tailor-at-work-1024.webp",
+      "width": 1024,
+      "height": 576,
+      "bytes": 55266,
+      "sha256": "8f58d2d3034d79088c3f6a043db4970edeed9ebd9f5f6b106245d4310d6e7e81"
+    },
+    {
+      "src": "assets/homepage-photo-first/tailor-at-work-1440.webp",
+      "width": 1440,
+      "height": 810,
+      "bytes": 90964,
+      "sha256": "24aabdb10d3d7eb42dbbe2d8a470f969623381055ac6109fd7f313ff4a6bc026"
+    },
+    {
+      "src": "assets/homepage-photo-first/tailor-at-work-1600.webp",
+      "width": 1600,
+      "height": 900,
+      "bytes": 110468,
+      "sha256": "86afc98dfdc1655ced422124475eb2f1842da84c9f302f40d0f505037c1608bd"
+    }
+  ]
+}

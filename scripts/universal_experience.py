@@ -35,6 +35,15 @@ def decorate(source, path):
         tag = re.sub(r'\sdata-(?:universal-quotation|quotation-category)(?:="[^"]*")?', '', match[0])
         return tag[:-1] + ' data-universal-quotation' + (' data-quotation-category="' + category + '"' if category else '') + '>'
     source = re.sub(r'<body\b[^>]*>', body_scope, source, count=1)
+    # One in-flow saved-quotation entry inside existing catalogue/design pages.
+    # No badge is appended to the fixed contact rail on any page or viewport.
+    contextual = route.startswith(('/clothing/', '/uniforms-group-orders/', '/collections/', '/mensuits/', '/womensuits/', '/our-work/', '/shop/'))
+    # A later approved visibility projection can remove the data attribute
+    # while retaining its harmless empty container. Do not duplicate that node
+    # on each build; saved-quote/context eligibility is otherwise unchanged.
+    has_context = 'data-quotation-context' in source or bool(re.search(r'<div\b[^>]*class=[\"\'][^\"\']*\bmr-quotation-context\b', source))
+    if contextual and not has_context:
+        source = re.sub(r'</h1>', '</h1><div class="mr-quotation-context" data-quotation-context></div>', source, count=1)
     approved = json.loads((ROOT / '_data/request-reference-allowlist.json').read_text())
     records = json.loads((ROOT / '_data/collection-designs.json').read_text())['designs']
     routes = {'/collections/designs/' + d['slug'] + '/': d['id'] for d in records if d['id'] in approved}

@@ -40,11 +40,12 @@ def catalogue():
 
 
 def public_summary(key):
+    if key in {'pricing','classification'}:return __import__('commercial_policy').fabrics()
     return catalogue()['summaries'][key]
 
 
 def definitions(compact=False):
-    data = catalogue()['summaries']
+    data = {key:public_summary(key)for key in catalogue()['summaries']}
     keys = ('elegra', 'patterned-special') if compact else ('elegra', 'patterned-special', 'classification', 'pricing', 'availability')
     out = '<section class="fabric-classification fabric-classification-intro" aria-label="Fabric classifications">'
     for key in keys:
@@ -95,7 +96,12 @@ def information_fragment():
 
 
 def guide():
-    return '<link rel="stylesheet" href="/assets/fabric-classifications.css?v=20261202">' + information_fragment()
+    intro = definitions(compact=True).replace('<h3>Elegra Fabrics</h3>', '<h3 id="elegra-fabrics">Elegra Fabrics</h3>', 1).replace('<h3>Patterned &amp; Special Fabrics</h3>', '<h3 id="patterned-special-fabrics">Patterned &amp; Special Fabrics</h3>', 1)
+    extra = definitions()
+    import re
+    extra = re.sub(r'<h3>(?:Elegra Fabrics|Patterned &amp; Special Fabrics)</h3><p>.*?</p>', '', extra, flags=re.S)
+    examples = evaluation().replace('id="elegra-fabrics"','id="elegra-examples"').replace('id="patterned-special-fabrics"','id="patterned-special-examples"')
+    return '<link rel="stylesheet" href="/assets/fabric-classifications.css?v=20261202">'+intro+'<details class="fg-technical-guidance"><summary>Technical fabric guidance and pricing</summary>'+extra+examples+'</details>'
 
 
 def assets():

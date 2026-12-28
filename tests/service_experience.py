@@ -51,7 +51,7 @@ class ServiceExperienceTests(unittest.TestCase):
 
     def test_assets_are_information_only_and_lazy(self):
         values = ui.outputs()
-        self.assertEqual(len(values), len(ui.TOPICS) + 2)
+        self.assertEqual(len(values), len(ui.TOPICS) + 4, 'Shared edge CSS/JS are generated alongside the original panel assets')
         for path, source in values.items():
             if path.suffix != '.json':
                 continue

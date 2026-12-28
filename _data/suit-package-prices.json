@@ -8,10 +8,11 @@
       "scope": "complete suit package",
       "twoPieceRwf": 600000,
       "threePieceRwf": 800000,
-      "publicationApproved": true,
+      "publicationApproved": false,
       "source": "Owner Final Custom Tailoring, Pricing, Benefits and Fabric Guide Update,12November2026",
       "sourceDecisionDate": "2026-11-12",
-      "verificationStatus": "APPROVED — latest explicit owner publication instruction"
+      "verificationStatus": "APPROVED — latest explicit owner publication instruction",
+      "historicalPublicationApproved": true
     },
     "men-tier-2": {
       "category": "men",
@@ -20,10 +21,11 @@
       "scope": "complete suit package",
       "twoPieceRwf": 400000,
       "threePieceRwf": 550000,
-      "publicationApproved": true,
+      "publicationApproved": false,
       "source": "Owner Final Custom Tailoring, Pricing, Benefits and Fabric Guide Update,12November2026",
       "sourceDecisionDate": "2026-11-12",
-      "verificationStatus": "APPROVED — latest explicit owner publication instruction"
+      "verificationStatus": "APPROVED — latest explicit owner publication instruction",
+      "historicalPublicationApproved": true
     },
     "men-tier-3": {
       "category": "men",
@@ -32,10 +34,11 @@
       "scope": "complete suit package",
       "twoPieceRwf": 300000,
       "threePieceRwf": 400000,
-      "publicationApproved": true,
+      "publicationApproved": false,
       "source": "Owner Final Custom Tailoring, Pricing, Benefits and Fabric Guide Update,12November2026",
       "sourceDecisionDate": "2026-11-12",
-      "verificationStatus": "APPROVED — latest explicit owner publication instruction"
+      "verificationStatus": "APPROVED — latest explicit owner publication instruction",
+      "historicalPublicationApproved": true
     },
     "men-tier-4": {
       "category": "men",
@@ -44,10 +47,11 @@
       "scope": "complete suit package",
       "twoPieceRwf": 250000,
       "threePieceRwf": 300000,
-      "publicationApproved": true,
+      "publicationApproved": false,
       "source": "Owner Final Custom Tailoring, Pricing, Benefits and Fabric Guide Update,12November2026",
       "sourceDecisionDate": "2026-11-12",
-      "verificationStatus": "APPROVED — latest explicit owner publication instruction"
+      "verificationStatus": "APPROVED — latest explicit owner publication instruction",
+      "historicalPublicationApproved": true
     },
     "women-tier-1": {
       "category": "women",
@@ -56,10 +60,11 @@
       "scope": "complete suit package",
       "twoPieceRwf": 500000,
       "threePieceRwf": 550000,
-      "publicationApproved": true,
+      "publicationApproved": false,
       "source": "R8 owner explicit instruction6November2026 §8; owner cites V4 dated1Nov andHandbookV8 dated2Nov; originals inaccessible",
       "sourceDecisionDate": "2026-11-06",
-      "verificationStatus": "APPROVED — latest explicit owner publication instruction"
+      "verificationStatus": "APPROVED — latest explicit owner publication instruction",
+      "historicalPublicationApproved": true
     },
     "women-tier-2": {
       "category": "women",
@@ -68,10 +73,11 @@
       "scope": "complete suit package",
       "twoPieceRwf": 350000,
       "threePieceRwf": 400000,
-      "publicationApproved": true,
+      "publicationApproved": false,
       "source": "R8 owner explicit instruction6November2026 §8; owner cites V4 dated1Nov andHandbookV8 dated2Nov; originals inaccessible",
       "sourceDecisionDate": "2026-11-06",
-      "verificationStatus": "APPROVED — latest explicit owner publication instruction"
+      "verificationStatus": "APPROVED — latest explicit owner publication instruction",
+      "historicalPublicationApproved": true
     },
     "women-tier-3": {
       "category": "women",
@@ -80,10 +86,11 @@
       "scope": "complete suit package",
       "twoPieceRwf": 220000,
       "threePieceRwf": 270000,
-      "publicationApproved": true,
+      "publicationApproved": false,
       "source": "R8 owner explicit instruction6November2026 §8; owner cites V4 dated1Nov andHandbookV8 dated2Nov; originals inaccessible",
       "sourceDecisionDate": "2026-11-06",
-      "verificationStatus": "APPROVED — latest explicit owner publication instruction"
+      "verificationStatus": "APPROVED — latest explicit owner publication instruction",
+      "historicalPublicationApproved": true
     },
     "women-tier-4": {
       "category": "women",
@@ -92,10 +99,11 @@
       "scope": "complete suit package",
       "twoPieceRwf": 150000,
       "threePieceRwf": 200000,
-      "publicationApproved": true,
+      "publicationApproved": false,
       "source": "R8 owner explicit instruction6November2026 §8; owner cites V4 dated1Nov andHandbookV8 dated2Nov; originals inaccessible",
       "sourceDecisionDate": "2026-11-06",
-      "verificationStatus": "APPROVED — latest explicit owner publication instruction"
+      "verificationStatus": "APPROVED — latest explicit owner publication instruction",
+      "historicalPublicationApproved": true
     }
   },
   "pricingBasis": "audience and quality tier; never an individual fabric ID",
@@ -143,5 +151,6 @@
     "giftQuantitiesForMultiSuitOrders": null,
     "unlimitedBenefits": false,
     "scope": "qualifying ordinary suits; tuxedos retain their separate approved package eligibility"
-  }
+  },
+  "currentPublication": "Retired public tier schedule; historic amounts preserved for accepted commitments. Current Standard quality source: _data/commercial-policy.json. No tier-to-quality mapping."
 }

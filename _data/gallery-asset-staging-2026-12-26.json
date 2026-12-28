@@ -1,0 +1,2719 @@
+{
+  "status": "Owner-cleared design reference assets for private review: 101 design families, 272 photos; latest intake 2026-12-27 15:23 CAT. Original 1752×2336 WebP retained for newly downloaded Gemini references. Not production.",
+  "designs": [
+    {
+      "name": "Burnt Orange Three-Piece Ceremony Suit",
+      "image": "/assets/images/burnt-orange-three-piece-ceremony-suit-front-black-studio.webp",
+      "description": "A bright burnt-orange three-piece formal suit with a tailored jacket, visible matching waistcoat and trousers, coordinated orange tie and pocket square. The reference preserves the original head-cropped full-length view. Accessories are styling only.",
+      "alt": "Burnt-orange three-piece suit with matching waistcoat, trousers and tie in a head-cropped full-length view, black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Three-piece suits",
+      "related_categories": [
+        "Wedding & Ceremony"
+      ],
+      "provenance": "Owner-supplied garment reference background-edited by Gemini; design inspiration only, not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "alternate_images": [
+        {
+          "image": "/assets/images/burnt-orange-three-piece-ceremony-suit-front-white-studio.webp",
+          "alt": "Burnt-orange three-piece suit, head-cropped full-length view, white studio background.",
+          "variant": "front — white studio background",
+          "width": 1752,
+          "height": 2336
+        }
+      ]
+    },
+    {
+      "name": "Coordinated Navy Traditional Group Outfits",
+      "image": "/assets/images/navy-coordinated-tunic-group-outfits-white-studio.webp",
+      "description": "A coordinated group of four men wearing navy long-sleeved traditional tunics with contrasting vertical decorative trim and matching slim trousers. Illustrated as a coordinated group-order design, not an actual Mr Sewing customer project. Accessories are styling only.",
+      "alt": "Four models wearing coordinated navy trimmed tunics and matching trousers, white studio background.",
+      "category": "Uniforms & Group Orders",
+      "subtype": "Coordinated traditional group outfits",
+      "related_categories": [
+        "Complete Outfits",
+        "Wedding & Ceremony"
+      ],
+      "provenance": "Owner expressly cleared this group image for website use as Design Inspiration on December 27, 2026. Gemini background-only edits; not completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-coordinated-tunic-group-outfits-black-studio.webp",
+          "alt": "Four models wearing matching navy trimmed tunics and trousers, black studio background.",
+          "variant": "group view — black studio background",
+          "width": 1752,
+          "height": 2336
+        }
+      ]
+    },
+    {
+      "name": "Silver Grey Double-Breasted Suit",
+      "image": "/assets/images/silver-grey-double-breasted-orange-tie-front-white-studio.webp",
+      "description": "Silver-grey finely textured double-breasted suit with peak lapels, six dark buttons and matching trousers partially visible, styled with an orange striped tie and coordinated pocket square. Accessories shown are styling references only.",
+      "alt": "Silver-grey double-breasted suit with orange striped tie on a headless mannequin, white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Double-breasted two-piece suits",
+      "provenance": "Owner-supplied garment reference prepared by Gemini; design inspiration only, not verified completed Mr Sewing work. Styling accessories shown are not included by default.",
+      "width": 1752,
+      "height": 2336,
+      "alternate_images": [
+        {
+          "image": "/assets/images/silver-grey-double-breasted-orange-tie-front-black-studio.webp",
+          "alt": "Silver-grey double-breasted suit with orange striped tie on a headless mannequin, black studio background.",
+          "variant": "front — black studio background",
+          "width": 1752,
+          "height": 2336
+        }
+      ]
+    },
+    {
+      "name": "Deep Teal Gold-Button Double-Breasted Suit",
+      "image": "/assets/images/deep-teal-gold-button-double-breasted-suit-front-white-studio.webp",
+      "description": "Deep teal double-breasted suit jacket with six gold-tone buttons, peak-style lapels, flap pockets, matching trousers partly visible, white shirt and dark tie. Accessories are styling references only. A forest-green color variation has six gold-tone buttons and coordinated trousers, styled with a copper-toned tie.",
+      "alt": "Deep teal gold-button double-breasted jacket and matching trousers in cropped studio view, white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Double-breasted two-piece suits",
+      "provenance": "Owner-supplied garment reference prepared by Gemini; design inspiration only, not verified completed Mr Sewing work. Styling accessories shown are not included by default.",
+      "width": 1752,
+      "height": 2336,
+      "alternate_images": [
+        {
+          "image": "/assets/images/deep-teal-gold-button-double-breasted-suit-front-black-studio.webp",
+          "alt": "Deep teal gold-button double-breasted jacket and matching trousers in cropped studio view, black studio background.",
+          "variant": "front — black studio background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-suit-forest-green-front-white-studio.webp",
+          "alt": "Forest green gold-button double-breasted suit, white studio background.",
+          "variant": "forest green suit front — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-suit-forest-green-front-black-studio.webp",
+          "alt": "Forest green gold-button double-breasted suit, black studio background.",
+          "variant": "forest green suit front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ]
+    },
+    {
+      "name": "Midnight Navy Gold-Button Double-Breasted Blazer",
+      "image": "/assets/images/midnight-navy-gold-button-double-breasted-blazer.webp",
+      "description": "A deep navy double-breasted blazer with peak lapels, structured shoulders, gold-tone buttons and flap pockets, styled with a white top and blue jeans. Additional styling variants show navy, olive, burgundy and brown double-breasted gold-button jackets with contrasting cream, white or tan trousers. Shirt, turtleneck, tie, pocket square, lapel pins and shoes are styling only; verify materials and garment specifications when ordering.",
+      "alt": "Navy double-breasted blazer with gold buttons, white top and blue jeans on a studio model.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's double-breasted blazer",
+      "provenance": "AI-generated original design illustration based on owner-supplied reference; not completed Mr Sewing work Owner explicitly cleared the eight decorative lapel-pin reference photos on Dec 26, 2026; group as colour/styling variants and preserve stable design ID.",
+      "width": 1080,
+      "height": 1440,
+      "alternate_images": [
+        {
+          "image": "/assets/images/gold-button-double-breasted-olive-white-trousers-white-studio.webp",
+          "alt": "olive gold-button double-breasted blazer with matching tie and white trousers, white studio background.",
+          "variant": "olive colour and contrasting trouser styling — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-olive-white-trousers-black-studio.webp",
+          "alt": "olive gold-button double-breasted blazer with matching tie and white trousers, black studio background.",
+          "variant": "olive colour and contrasting trouser styling — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-burgundy-cream-trousers-white-studio.webp",
+          "alt": "burgundy gold-button double-breasted blazer with matching turtleneck and cream trousers, white studio background.",
+          "variant": "burgundy colour and contrasting trouser styling — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-burgundy-cream-trousers-black-studio.webp",
+          "alt": "burgundy gold-button double-breasted blazer with matching turtleneck and cream trousers, black studio background.",
+          "variant": "burgundy colour and contrasting trouser styling — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-navy-cream-trousers-white-studio.webp",
+          "alt": "navy gold-button double-breasted blazer with open-collar white shirt and cream cuffed trousers, white studio background.",
+          "variant": "navy colour and contrasting trouser styling — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-navy-cream-trousers-black-studio.webp",
+          "alt": "navy gold-button double-breasted blazer with open-collar white shirt and cream cuffed trousers, black studio background.",
+          "variant": "navy colour and contrasting trouser styling — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-brown-tan-trousers-white-studio.webp",
+          "alt": "brown gold-button double-breasted blazer with patterned tie and tan trousers, front opening styled to show lining, white studio background.",
+          "variant": "brown colour and contrasting trouser styling — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/gold-button-double-breasted-brown-tan-trousers-black-studio.webp",
+          "alt": "brown gold-button double-breasted blazer with patterned tie and tan trousers, front opening styled to show lining, black studio background.",
+          "variant": "brown colour and contrasting trouser styling — black background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "related_categories": [
+        "Complete Outfits",
+        "Men's Trousers"
+      ]
+    },
+    {
+      "name": "Navy Gold-Button Single-Breasted Blazer",
+      "image": "/assets/images/navy-gold-button-single-breasted-blazer.webp",
+      "description": "A navy single-breasted blazer with notch lapels and gold-tone buttons, styled open over a white shirt and blue jeans.",
+      "alt": "Navy single-breasted blazer, white shirt and blue jeans on a studio model.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's single-breasted blazer",
+      "provenance": "AI-generated original design illustration based on owner-supplied reference; not completed Mr Sewing work",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Mustard Gold Three-Piece Suit",
+      "image": "/assets/images/mustard-gold-three-piece-suit-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/mustard-gold-three-piece-suit-white-studio.webp",
+          "alt": "Mustard-gold three-piece suit with navy tie and pocket square on a mannequin against a white background.",
+          "variant": "white background — same front view"
+        }
+      ],
+      "description": "A mustard-gold matched three-piece suit with a single-breasted jacket, peak lapels, buttoned waistcoat and matching trousers, styled with a white shirt and navy accessories.",
+      "alt": "Mustard-gold three-piece suit with matching waistcoat and trousers, navy tie and pocket square on a mannequin against a black background.",
+      "category": "Men's Suits",
+      "subtype": "Three-piece suits",
+      "provenance": "Owner-supplied Gemini-generated design reference; not verified completed Mr Sewing work. Both backgrounds show the same garment; accessories are styling only.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Ivory Band-Collar Shirt & Trousers",
+      "image": "/assets/images/ivory-band-collar-shirt-matching-trousers.webp",
+      "description": "A coordinated ivory casual outfit featuring a long-sleeved band-collar button-front shirt with a chest pocket and matching tapered trousers.",
+      "alt": "Ivory band-collar long-sleeved shirt with a chest pocket and matching ivory trousers, shown on a model against a dark studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-approved design reference, permission to use image publicly confirmed December 26, 2026; not completed Mr Sewing work.",
+      "width": 1080,
+      "height": 1440,
+      "alternate_images": [
+        {
+          "image": "/assets/images/ivory-band-collar-shirt-matching-trousers-white-studio.webp",
+          "alt": "Ivory band-collar long-sleeved shirt with chest pocket and matching ivory trousers against a white studio background.",
+          "variant": "white background — same design and similar front view"
+        }
+      ]
+    },
+    {
+      "name": "White Textured Shirt & Straight-Leg Trousers",
+      "image": "/assets/images/white-ribbed-shirt-straight-leg-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-ribbed-shirt-straight-leg-trousers-white-studio.webp",
+          "alt": "White vertically textured long-sleeved shirt and matching straight-leg trousers against a white background.",
+          "variant": "white background — same view"
+        }
+      ],
+      "description": "A white long-sleeved spread-collar shirt with fine vertical texture, button front and rounded hem, paired with matching straight-leg trousers.",
+      "alt": "White vertically textured long-sleeved shirt and matching straight-leg trousers against a black background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner confirmed public permission for unbranded design references on December 26, 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Relaxed Shirt & Wide-Leg Trousers",
+      "image": "/assets/images/white-relaxed-shirt-wide-leg-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-relaxed-shirt-wide-leg-trousers-white-studio.webp",
+          "alt": "White open-collar shirt and relaxed wide-leg white trousers against a white background.",
+          "variant": "white background — same view"
+        }
+      ],
+      "description": "A relaxed white long-sleeved button-front shirt with an open collar, paired with wide-leg white trousers.",
+      "alt": "White open-collar shirt and relaxed wide-leg white trousers against a black background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner confirmed public permission for unbranded design references on December 26, 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Short-Sleeve Shirt & Sky Blue Trousers",
+      "image": "/assets/images/white-short-sleeve-shirt-sky-blue-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-short-sleeve-shirt-sky-blue-trousers-white-studio.webp",
+          "alt": "White short-sleeved shirt and sky-blue straight-leg trousers against a white background.",
+          "variant": "white background — same view"
+        }
+      ],
+      "description": "A white short-sleeved collared shirt with a straight hem and textured appearance, styled with sky-blue straight-leg trousers.",
+      "alt": "White short-sleeved shirt and sky-blue straight-leg trousers against a black background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner confirmed public permission for unbranded design references on December 26, 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Sand Band-Collar Shirt & Cuffed Trousers",
+      "image": "/assets/images/sand-band-collar-shirt-cuffed-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/sand-band-collar-shirt-cuffed-trousers-white-studio.webp",
+          "alt": "Light sand band-collar shirt and matching cuffed trousers against a white background.",
+          "variant": "white background — same view"
+        }
+      ],
+      "description": "A light sand long-sleeved band-collar shirt with an open neckline, paired with matching tapered trousers finished with turn-ups.",
+      "alt": "Light sand band-collar shirt and matching cuffed trousers against a black background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner confirmed public permission for unbranded design references on December 26, 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Chocolate Brown Layered Top & Burnt Orange Trousers",
+      "image": "/assets/images/chocolate-brown-layered-top-burnt-orange-trousers-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/chocolate-brown-layered-top-burnt-orange-trousers-black-studio.webp",
+          "alt": "Chocolate-brown layered-look top with contrast orange edging and burnt-orange trousers against a black background.",
+          "variant": "black background — same view"
+        }
+      ],
+      "description": "A chocolate-brown short-sleeved layered-look top with orange edging and lower-front buttons, styled with burnt-orange straight-leg trousers.",
+      "alt": "Chocolate-brown layered-look top with contrast orange edging and burnt-orange trousers against a white background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner confirmed public permission for unbranded design references on December 26, 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Sage Half-Placket Shirt & Ivory Pleated Trousers",
+      "image": "/assets/images/sage-half-placket-shirt-ivory-pleated-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/sage-half-placket-shirt-ivory-pleated-trousers-white-studio.webp",
+          "alt": "Sage-green half-placket shirt and ivory high-waisted pleated trousers against a white background.",
+          "variant": "white background — same view"
+        }
+      ],
+      "description": "A sage-green long-sleeved button-down collar shirt with a partial front placket and chest pocket, paired with high-waisted ivory pleated trousers with cuffs.",
+      "alt": "Sage-green half-placket shirt and ivory high-waisted pleated trousers against a black background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner confirmed public permission for unbranded design references on December 26, 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Beige Decorative Flap-Pocket Shirt & Matching Trousers",
+      "image": "/assets/images/beige-flap-pocket-shirt-matching-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/beige-flap-pocket-shirt-matching-trousers-white-studio.webp",
+          "alt": "Beige long-sleeved shirt with decorated chest flap pockets and matching trousers against a white background.",
+          "variant": "white background — same view"
+        },
+        {
+          "image": "/assets/images/beige-flap-pocket-shirt-three-quarter-black-studio.webp",
+          "alt": "Three-quarter close view of beige shirt showing decorative chest pockets, cuff and front details against a black background.",
+          "variant": "three-quarter shirt detail — black background"
+        },
+        {
+          "image": "/assets/images/beige-flap-pocket-shirt-three-quarter-white-studio.webp",
+          "alt": "Three-quarter close view of beige shirt showing decorative chest pockets and cuff against a white background.",
+          "variant": "three-quarter shirt detail — white background"
+        }
+      ],
+      "description": "A coordinated beige long-sleeved shirt-and-trouser ensemble with pointed collar, concealed-looking front placket, two buttoned chest flap pockets with decorative vertical detailing and matching tapered trousers.",
+      "alt": "Beige long-sleeved shirt with decorated chest flap pockets and matching trousers against a black background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner confirmed public permission for unbranded design references on December 26, 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Taupe Three-Piece Suit with Double-Breasted Waistcoat",
+      "image": "/assets/images/taupe-three-piece-double-breasted-waistcoat-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/taupe-three-piece-double-breasted-waistcoat-white-studio.webp",
+          "alt": "Taupe three-piece suit with double-breasted waistcoat and matching trousers against a white studio background.",
+          "variant": "white background — same design and similar view"
+        }
+      ],
+      "description": "Light taupe single-breasted jacket with notch lapels, dark buttons and a double-breasted waistcoat paired with matching tapered trousers; styled with a white shirt, patterned tie and lapel jewelry.",
+      "alt": "Taupe three-piece suit with double-breasted waistcoat and matching trousers against a black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Three-piece suits",
+      "related_categories": [
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied Gemini background variant(s), design reference only; not verified completed Mr Sewing work. Styling accessories not included.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Camel Brown Double-Breasted Two-Piece Suit",
+      "image": "/assets/images/camel-brown-double-breasted-two-piece-suit-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/camel-brown-double-breasted-two-piece-suit-black-studio.webp",
+          "alt": "Camel-brown double-breasted suit with dark buttons and white shirt against a black studio background.",
+          "variant": "black background — same design and similar view"
+        },
+        {
+          "image": "/assets/images/camel-brown-double-breasted-suit-tie-styling-white-studio.webp",
+          "alt": "Caramel-brown double-breasted suit with tonal tie and white pocket square, white studio background.",
+          "variant": "warm brown tie styling — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/camel-brown-double-breasted-suit-tie-styling-black-studio.webp",
+          "alt": "Caramel-brown double-breasted suit with tonal tie and white pocket square, black studio background.",
+          "variant": "warm brown tie styling — black background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/camel-brown-double-breasted-suit-deep-brown-front-white-studio.webp",
+          "alt": "Deep brown double-breasted suit with tonal tie, white studio background.",
+          "variant": "deep brown tie styling — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/camel-brown-double-breasted-suit-deep-brown-front-black-studio.webp",
+          "alt": "Deep brown double-breasted suit with tonal tie, black studio background.",
+          "variant": "deep brown tie styling — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "A camel-brown double-breasted jacket with six dark buttons, broad lapels and flap pockets paired with matching trousers, styled with a white open-collar shirt. A warm caramel-brown closed-jacket styling variant has coordinated tie and white pocket square; matching trousers only partially visible. A deeper chocolate-brown shade shows the same formal closed-jacket styling with coordinated tie and pocket square.",
+      "alt": "Camel-brown double-breasted suit with dark buttons and white shirt against a white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Double-breasted suits",
+      "related_categories": [
+        "Two-piece suits"
+      ],
+      "provenance": "Owner-supplied Gemini background variant(s), design reference only; not verified completed Mr Sewing work. Styling accessories not included.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Pleated-Panel Tunic & Trousers with Ochre Accent",
+      "image": "/assets/images/white-pleated-panel-tunic-ochre-trim-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-pleated-panel-tunic-ochre-trim-white-studio.webp",
+          "alt": "White long-sleeved pleated-panel tunic with ochre trim and matching trousers against a white studio background.",
+          "variant": "white background — same design and similar view"
+        }
+      ],
+      "description": "A white long-sleeved round-neck tunic with a pleated front panel, fine ochre vertical trim, a contrasting chest accent, side slit and matching white trousers.",
+      "alt": "White long-sleeved pleated-panel tunic with ochre trim and matching trousers against a black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers",
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied Gemini background variant(s), design reference only; not verified completed Mr Sewing work. Styling accessories not included.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Curved Gold-Trim Band-Collar Tunic & Trousers",
+      "image": "/assets/images/white-curved-gold-trim-band-collar-tunic-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-curved-gold-trim-band-collar-tunic-white-studio.webp",
+          "alt": "White long-sleeved gold-trim band-collar tunic and matching white trousers against a white studio background.",
+          "variant": "white background — same design and similar view"
+        }
+      ],
+      "description": "A long white band-collar tunic with a narrow gold-tone placket accent and curved contrasting side detail, paired with matching slim trousers.",
+      "alt": "White long-sleeved gold-trim band-collar tunic and matching white trousers against a black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers",
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied Gemini background variant(s), design reference only; not verified completed Mr Sewing work. Styling accessories not included.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Geometric Gold-Trim Coordinated Group Outfits",
+      "image": "/assets/images/white-geometric-gold-trim-group-outfits-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-geometric-gold-trim-group-outfits-white-studio.webp",
+          "alt": "Three models in coordinated white short-sleeved tunics with gold geometric trim and matching trousers against a white studio background.",
+          "variant": "white background — same design and similar view"
+        }
+      ],
+      "description": "Three coordinated white short-sleeved tunics with round necklines, vertical gold-tone geometric detailing and matching white trousers; a coordinated group styling reference.",
+      "alt": "Three models in coordinated white short-sleeved tunics with gold geometric trim and matching trousers against a black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's coordinated group outfits",
+      "related_categories": [
+        "Wedding & Ceremony Tailoring",
+        "Uniforms & Group Orders"
+      ],
+      "provenance": "Owner-supplied Gemini background variant(s), design reference only; not verified completed Mr Sewing work. Styling accessories not included.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "White Short-Sleeve Gold-Button Tunic & Trousers",
+      "image": "/assets/images/white-short-sleeve-gold-button-tunic-trousers-black-studio.webp",
+      "description": "A white short-sleeved longline tunic with a round collar, front gold-tone buttons, chest pocket and buttoned lower side detailing, paired with matching tapered trousers.",
+      "alt": "White short-sleeve gold-button tunic with chest pocket and matching trousers against a black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers",
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied Gemini background variant(s), design reference only; not verified completed Mr Sewing work. Styling accessories not included.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Navy Double-Breasted Jackets & White Trousers Group Look",
+      "image": "/assets/images/navy-double-breasted-white-trouser-group-outfits-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-double-breasted-white-trouser-group-outfits-black-studio.webp",
+          "alt": "Group of six models wearing navy double-breasted jackets, white trousers and navy ties against a black studio background.",
+          "variant": "black background — same design and similar view"
+        }
+      ],
+      "description": "A coordinated formal group look with navy double-breasted jackets, white trousers, white shirts, navy ties and matching pocket squares. The contrast between jacket and trousers is the focal point.",
+      "alt": "Group of six models wearing navy double-breasted jackets, white trousers and navy ties against a white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's coordinated formal group outfits",
+      "related_categories": [
+        "Jackets & Separates",
+        "Wedding & Ceremony Tailoring",
+        "Uniforms & Group Orders"
+      ],
+      "provenance": "Owner-supplied Gemini background variant(s), design reference only; not verified completed Mr Sewing work. Styling accessories not included.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "White Textured Shirt & Trousers with Black Scroll Panel",
+      "image": "/assets/images/white-black-scroll-panel-shirt-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-black-scroll-panel-shirt-trousers-white-studio.webp",
+          "alt": "White textured short-sleeved shirt with black scroll panel and matching trousers against a white studio background.",
+          "variant": "white background — closer view of same design"
+        }
+      ],
+      "description": "A white textured short-sleeved button-front shirt with a pointed collar, long black scroll-pattern panel along one side, contrasting chest accent and matching tapered trousers.",
+      "alt": "White textured short-sleeved shirt with black scroll panel and matching trousers against a black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers",
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner expressly cleared the visible decorative emblems and public design-reference use Dec 26, 2026; not completed Mr Sewing work.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Double Gold-Stripe Tunic & Trousers",
+      "image": "/assets/images/white-double-gold-stripe-tunic-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-double-gold-stripe-tunic-trousers-white-studio.webp",
+          "alt": "White longline shirt with two vertical gold-tone stripes and matching white trousers against a white studio background.",
+          "variant": "white background — same design and similar front view"
+        }
+      ],
+      "description": "A white short-sleeved longline button-down collar tunic with two narrow gold-tone vertical stripes, a small decorative chest emblem and matching trousers with contrast side trim.",
+      "alt": "White longline shirt with two vertical gold-tone stripes and matching white trousers against a black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers",
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner expressly cleared the visible decorative emblems and public design-reference use Dec 26, 2026; not completed Mr Sewing work.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Grid-Textured Short-Sleeve Shirt & Trousers",
+      "image": "/assets/images/white-grid-textured-short-sleeve-shirt-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-grid-textured-short-sleeve-shirt-trousers-white-studio.webp",
+          "alt": "White grid-textured short-sleeved shirt with gold-tone collar detail and matching white trousers against a white studio background.",
+          "variant": "white background — same design and similar front view"
+        }
+      ],
+      "description": "A coordinated white grid-textured short-sleeved button-front shirt with open resort collar, gold-tone collar tips and a small decorative chest emblem, paired with matching tapered trousers.",
+      "alt": "White grid-textured short-sleeved shirt with gold-tone collar detail and matching white trousers against a black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers",
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied Gemini background variants; owner expressly cleared the visible decorative emblems and public design-reference use Dec 26, 2026; not completed Mr Sewing work.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Black Academic Gown with Royal Blue and Gold Hood",
+      "image": "/assets/images/black-graduation-gown-blue-gold-hood-front-back.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-graduation-gown-blue-gold-hood-mens-styling.webp",
+          "alt": "Black academic gown, royal blue hood, gold edging and mortarboard styled on a male model.",
+          "variant": "full-length men's styling",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "image": "/assets/images/black-graduation-gown-blue-gold-hood-womens-styling.webp",
+          "alt": "Black academic gown with blue and gold hood and mortarboard styled on a female model.",
+          "variant": "full-length women's styling",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "image": "/assets/images/black-graduation-gown-plain-front.webp",
+          "alt": "Front view of plain black academic gown, hanging sleeves and open front on mannequin.",
+          "variant": "plain gown front, hood and cap removed",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "image": "/assets/images/black-graduation-gown-plain-back.webp",
+          "alt": "Back view of plain black academic gown showing gathered shoulders and draped sleeves.",
+          "variant": "plain gown back, hood and cap removed",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "image": "/assets/images/black-graduation-gown-mortarboard-back.webp",
+          "alt": "Black academic gown and black mortarboard with tassel from the rear, without hood.",
+          "variant": "gown and mortarboard rear view without hood",
+          "width": 960,
+          "height": 1440
+        }
+      ],
+      "description": "A formal black graduation gown with gathered shoulders and flowing sleeves, coordinated with a royal blue academic hood edged in gold and a black mortarboard with tassel. Reference views show front, back, optional components and styling on men and women.",
+      "alt": "Front and back of black graduation gown with royal blue gold-edged hood and black mortarboard on mannequins.",
+      "category": "Uniforms & Group Orders",
+      "subtype": "Graduation gowns and academic regalia",
+      "related_categories": [
+        "Graduation Apparel",
+        "Wedding & Ceremony Tailoring"
+      ],
+      "provenance": "Owner-supplied design reference, not verified completed Mr Sewing work; styling and accessories shown are illustrative, confirm exact order specifications.",
+      "width": 960,
+      "height": 1440
+    },
+    {
+      "name": "Geometric Gold-Trim Band-Collar Shirt",
+      "image": "/assets/images/navy-gold-geometric-trim-band-collar-shirt.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-gold-geometric-trim-band-collar-shirt.webp",
+          "alt": "Black long-sleeved band-collar shirt with geometric gold-tone vertical trim.",
+          "variant": "black color variant",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "image": "/assets/images/white-gold-geometric-trim-band-collar-shirt.webp",
+          "alt": "White long-sleeved band-collar shirt with two gold-tone geometric trim strips and contrasting collar buttons.",
+          "variant": "white color variant with contrasting buttons",
+          "width": 1080,
+          "height": 1440
+        }
+      ],
+      "description": "A long-sleeved band-collar shirt with a seam-defined upper chest, two narrow gold-tone geometric trim strips and a streamlined front. The design is shown in navy, black and white color variants; collar and button details vary.",
+      "alt": "Navy long-sleeved band-collar shirt with gold-tone geometric upper chest trim.",
+      "category": "Men's Shirts",
+      "subtype": "Long-sleeved special-design shirts",
+      "provenance": "Owner-supplied design reference, not verified completed Mr Sewing work; styling and accessories shown are illustrative, confirm exact order specifications.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "White Pinstripe Shirt with Slate Blue Geometric Panel",
+      "image": "/assets/images/white-pinstripe-slate-blue-geometric-panel-shirt.webp",
+      "description": "A white long-sleeved band-collar shirt with fine vertical pinstripes, black buttons, curved hem and a striking slate-blue geometric chest panel with an angled inner edge.",
+      "alt": "White pinstriped long-sleeved band-collar shirt with slate-blue geometric chest panel and black buttons against black.",
+      "category": "Men's Shirts",
+      "subtype": "Long-sleeved special-design shirts",
+      "provenance": "Owner-supplied design reference, not verified completed Mr Sewing work; styling and accessories shown are illustrative, confirm exact order specifications.",
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "name": "Scarlet Gold-Button Double-Breasted Blazer",
+      "image": "/assets/images/scarlet-gold-button-double-breasted-blazer-front-black-studio.webp",
+      "description": "A scarlet double-breasted blazer with peak lapels, gold-tone buttons and flap pockets, styled with black trousers.",
+      "alt": "Scarlet Gold-Button Double-Breasted Blazer, front, black studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's double-breasted blazer",
+      "provenance": "Owner-cleared Gemini-generated design reference, not verified completed Mr Sewing work. Alternate views and colour/background variants belong to one design family; accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "alternate_images": [
+        {
+          "image": "/assets/images/scarlet-gold-button-double-breasted-blazer-front-white-studio.webp",
+          "alt": "Scarlet Gold-Button Double-Breasted Blazer, front, white studio background.",
+          "variant": "front — white background"
+        }
+      ]
+    },
+    {
+      "name": "Chocolate Pinstripe Double-Breasted Blazer",
+      "image": "/assets/images/chocolate-pinstripe-double-breasted-blazer-front-white-studio.webp",
+      "description": "A chocolate-brown pinstripe double-breasted blazer with peak lapels and flap pockets, styled with beige trousers. Additional warm brown, navy, olive, white and black pinstripe variants feature the same six-button, peak-lapel, flap-pocket tailoring family; the black version is shown with matching trousers. The styling accessories are illustrative. Additional deep green, light tan and ivory portrait studio variations preserve the supplied jacket crops. Dark chocolate portrait styling variant also included.",
+      "alt": "Chocolate Pinstripe Double-Breasted Blazer, front, white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's double-breasted blazer",
+      "provenance": "Owner-cleared Gemini-generated design reference, not verified completed Mr Sewing work. Alternate views and colour/background variants belong to one design family; accessories are styling only. Additional approved unbranded design inspiration, received 26 Dec 2026 18:52 CAT; group with existing design, never duplicate gallery cards.",
+      "width": 1080,
+      "height": 1440,
+      "alternate_images": [
+        {
+          "image": "/assets/images/chocolate-pinstripe-double-breasted-blazer-front-black-studio.webp",
+          "alt": "Chocolate Pinstripe Double-Breasted Blazer, front, black studio background.",
+          "variant": "front — black background"
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-warm-brown-black-studio.webp",
+          "alt": "Warm brown pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, black studio background.",
+          "variant": "warm brown colour and black background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-warm-brown-white-studio.webp",
+          "alt": "Warm brown pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, white studio background.",
+          "variant": "warm brown colour and white background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-navy-white-studio.webp",
+          "alt": "Navy pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, white studio background.",
+          "variant": "navy colour and white background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-navy-black-studio.webp",
+          "alt": "Navy pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, black studio background.",
+          "variant": "navy colour and black background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-olive-white-studio.webp",
+          "alt": "Olive pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, white studio background.",
+          "variant": "olive colour and white background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-olive-black-studio.webp",
+          "alt": "Olive pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, black studio background.",
+          "variant": "olive colour and black background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-white-black-studio.webp",
+          "alt": "White pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, black studio background.",
+          "variant": "white colour and black background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-white-white-studio.webp",
+          "alt": "White pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, white studio background.",
+          "variant": "white colour and white background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-black-white-studio.webp",
+          "alt": "Black pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, white studio background.",
+          "variant": "black colour and white background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-black-black-studio.webp",
+          "alt": "Black pinstriped double-breasted peak-lapel jacket with six buttons and flap pockets on a mannequin, black studio background.",
+          "variant": "black colour and black background — front",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-deep-green-new-portrait-white-studio.webp",
+          "alt": "deep green pinstriped double-breasted jacket, portrait mannequin display on white background.",
+          "variant": "deep green new portrait styling — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-deep-green-new-portrait-black-studio.webp",
+          "alt": "deep green pinstriped double-breasted jacket, portrait mannequin display on black background.",
+          "variant": "deep green new portrait styling — black background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-light-tan-new-portrait-white-studio.webp",
+          "alt": "light tan pinstriped double-breasted jacket, portrait mannequin display on white background.",
+          "variant": "light tan new portrait styling — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-light-tan-new-portrait-black-studio.webp",
+          "alt": "light tan pinstriped double-breasted jacket, portrait mannequin display on black background.",
+          "variant": "light tan new portrait styling — black background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-ivory-new-portrait-white-studio.webp",
+          "alt": "ivory pinstriped double-breasted jacket, portrait mannequin display on white background.",
+          "variant": "ivory new portrait styling — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-ivory-new-portrait-black-studio.webp",
+          "alt": "ivory pinstriped double-breasted jacket, portrait mannequin display on black background.",
+          "variant": "ivory new portrait styling — black background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-dark-chocolate-new-portrait-white-studio.webp",
+          "alt": "Dark chocolate pinstripe double-breasted blazer, portrait mannequin presentation on white background.",
+          "variant": "dark chocolate new portrait — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/pinstripe-double-breasted-dark-chocolate-new-portrait-black-studio.webp",
+          "alt": "Dark chocolate pinstripe double-breasted blazer, portrait mannequin presentation on black background.",
+          "variant": "dark chocolate new portrait — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "uploaded_at": "2026-12-27T09:59:00+02:00"
+    },
+    {
+      "name": "Diamond-Lattice Peak-Lapel Tuxedo",
+      "image": "/assets/images/diamond-lattice-peak-lapel-tuxedo-ivory-jacket-front-black-studio.webp",
+      "description": "A formal one-button tuxedo design with diamond-lattice embellished peak lapels, a matching waistcoat and bow-tie styling; shown in ivory and black colour variants.",
+      "alt": "Diamond-Lattice Peak-Lapel Tuxedo, ivory jacket front, black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Wedding and ceremony tuxedos",
+      "provenance": "Owner-cleared Gemini-generated design reference, not verified completed Mr Sewing work. Alternate views and colour/background variants belong to one design family; accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "alternate_images": [
+        {
+          "image": "/assets/images/diamond-lattice-peak-lapel-tuxedo-ivory-jacket-front-white-studio.webp",
+          "alt": "Diamond-Lattice Peak-Lapel Tuxedo, ivory jacket front, white studio background.",
+          "variant": "ivory jacket front — white background"
+        },
+        {
+          "image": "/assets/images/diamond-lattice-peak-lapel-tuxedo-black-three-piece-front-white-studio.webp",
+          "alt": "Diamond-Lattice Peak-Lapel Tuxedo, black three piece front, white studio background.",
+          "variant": "black three piece front — white background"
+        },
+        {
+          "image": "/assets/images/diamond-lattice-peak-lapel-tuxedo-black-three-piece-three-quarter-black-studio.webp",
+          "alt": "Diamond-Lattice Peak-Lapel Tuxedo, black three piece three quarter, black studio background.",
+          "variant": "black three piece three quarter — black background"
+        }
+      ],
+      "related_categories": [
+        "Wedding & Ceremony"
+      ]
+    },
+    {
+      "name": "Asymmetric Buckle-Closure Suit",
+      "image": "/assets/images/asymmetric-buckle-closure-suit-black-suit-front-white-studio.webp",
+      "description": "A shaped suit with asymmetric wrap-front notch lapels, metallic buckle closure at the waist, matching wrist buckles and flap pockets; illustrated in black, light grey and tan. The tan mannequin reference has a white shirt, patterned ascot and ornamental chain; accessories are styling only.",
+      "alt": "Asymmetric Buckle-Closure Suit, black suit front, white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Special-design two-piece suits",
+      "provenance": "Owner-cleared Gemini-generated design reference, not verified completed Mr Sewing work. Alternate views and colour/background variants belong to one design family; accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "alternate_images": [
+        {
+          "image": "/assets/images/asymmetric-buckle-closure-suit-black-suit-front-black-studio.webp",
+          "alt": "Asymmetric Buckle-Closure Suit, black suit front, black studio background.",
+          "variant": "black suit front — black background"
+        },
+        {
+          "image": "/assets/images/asymmetric-buckle-closure-suit-grey-suit-front-black-studio.webp",
+          "alt": "Asymmetric Buckle-Closure Suit, grey suit front, black studio background.",
+          "variant": "grey suit front — black background"
+        },
+        {
+          "image": "/assets/images/asymmetric-buckle-closure-suit-grey-suit-front-white-studio.webp",
+          "alt": "Asymmetric Buckle-Closure Suit, grey suit front, white studio background.",
+          "variant": "grey suit front — white background"
+        },
+        {
+          "image": "/assets/images/asymmetric-buckle-closure-suit-tan-ascot-front-white-studio.webp",
+          "alt": "Tan asymmetric buckle-closure suit with patterned ascot and ornamental chain on a mannequin, white studio background.",
+          "variant": "tan suit front with ascot styling — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/asymmetric-buckle-closure-suit-tan-ascot-front-black-studio.webp",
+          "alt": "Tan asymmetric buckle-closure suit with patterned ascot and ornamental chain on a mannequin, black studio background.",
+          "variant": "tan suit front with ascot styling — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ]
+    },
+    {
+      "name": "Navy & Tan Coordinated Couple Separates",
+      "image": "/assets/images/navy-tan-coordinated-couple-separates-couple-full-length-white-studio.webp",
+      "description": "Two coordinated outfits featuring a navy gold-button blazer with cream trousers and a brown checked double-breasted blazer with tan trousers; accessories are styling only.",
+      "alt": "Navy & Tan Coordinated Couple Separates, couple full length, white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Coordinated formal separates",
+      "provenance": "Owner-cleared Gemini-generated design reference, not verified completed Mr Sewing work. Alternate views and colour/background variants belong to one design family; accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-tan-coordinated-couple-separates-couple-full-length-black-studio.webp",
+          "alt": "Navy & Tan Coordinated Couple Separates, couple full length, black studio background.",
+          "variant": "couple full length — black background"
+        }
+      ],
+      "related_categories": [
+        "Jackets & Separates",
+        "Men's Trousers",
+        "Women's Trousers"
+      ]
+    },
+    {
+      "name": "Ivory Black-Piping Double-Breasted Tuxedo",
+      "image": "/assets/images/ivory-black-piping-double-breasted-tuxedo-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/ivory-black-piping-double-breasted-tuxedo-white-studio.webp",
+          "alt": "Ivory double-breasted tuxedo jacket with black shawl-lapel piping, black bow tie and black trousers on a mannequin, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "An ivory double-breasted dinner jacket with contrasting black piping along the shawl lapel and pockets, four black front buttons and black trousers. Bow tie and shirt are styling references only.",
+      "alt": "Ivory double-breasted tuxedo jacket with black piping and black trousers on a mannequin, black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Tuxedos & Formalwear",
+      "provenance": "Owner-supplied unbranded Gemini-generated design reference received 26 Dec 2026 18:52 CAT; not verified completed Mr Sewing work. Confirm special design, fabric and quote individually; accessories styling only.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "Sand Gold-Button Blazer & Navy Trousers",
+      "image": "/assets/images/sand-gold-button-double-breasted-blazer-navy-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/sand-gold-button-double-breasted-blazer-navy-trousers-white-studio.webp",
+          "alt": "Sand double-breasted blazer with gold buttons, navy trousers and navy tie on a mannequin, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A sand-beige double-breasted blazer with peak lapels, six gold-tone buttons, large rounded patch pockets, styled with navy trousers and a pale shirt. Small lapel jewelry is styling only.",
+      "alt": "Sand double-breasted blazer with gold buttons, navy trousers and navy tie on a mannequin, black studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's double-breasted blazer",
+      "related_categories": [
+        "Complete Outfits",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work; styling accessories shown are illustrative. Design-reference usage cleared by owner on Dec 26, 2026.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "Solid-Colour Double-Breasted Ceremony Suit",
+      "image": "/assets/images/solid-ceremony-double-breasted-suit-red-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-red-white-studio.webp",
+          "alt": "Red double-breasted suit with matching trousers beside mannequin, patterned tie and lapel jewelry, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-pink-black-studio.webp",
+          "alt": "pink double-breasted suit jacket with matching trousers, patterned tie and decorative lapel jewelry, black studio background.",
+          "variant": "pink colour — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-pink-white-studio.webp",
+          "alt": "pink double-breasted suit jacket with matching trousers, patterned tie and decorative lapel jewelry, white studio background.",
+          "variant": "pink colour — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-burgundy-black-studio.webp",
+          "alt": "burgundy double-breasted suit jacket with matching trousers, patterned tie and decorative lapel jewelry, black studio background.",
+          "variant": "burgundy colour — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-burgundy-white-studio.webp",
+          "alt": "burgundy double-breasted suit jacket with matching trousers, patterned tie and decorative lapel jewelry, white studio background.",
+          "variant": "burgundy colour — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-dark-olive-white-studio.webp",
+          "alt": "Dark olive-green double-breasted suit with patterned tie and pocket square, white studio background.",
+          "variant": "dark olive suit front — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-dark-olive-black-studio.webp",
+          "alt": "Dark olive-green double-breasted suit with patterned tie and pocket square, black studio background.",
+          "variant": "dark olive suit front — black background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-midnight-navy-front-white-studio.webp",
+          "alt": "Midnight navy double-breasted suit with warm-toned tie, white studio background.",
+          "variant": "midnight navy cropped studio view — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-midnight-navy-front-black-studio.webp",
+          "alt": "Midnight navy double-breasted suit with warm-toned tie, black studio background.",
+          "variant": "midnight navy cropped studio view — black background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-lavender-front-white-studio.webp",
+          "alt": "Lavender double-breasted suit showing matching trousers, white studio background.",
+          "variant": "lavender suit front — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/solid-ceremony-double-breasted-suit-lavender-front-black-studio.webp",
+          "alt": "Lavender double-breasted suit showing matching trousers, black studio background.",
+          "variant": "lavender suit front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "A matched formal double-breasted suit with peak lapels, dark buttons and flap pockets. Red, pink and burgundy colour references share the same cut. Matching trousers are displayed alongside the jacket; shoes, chain and accessories are styling only. Deep olive-green cropped studio styling is also shown with matching trousers partly visible and a patterned tie. Midnight navy colour reference with a warm-toned tie and pale pocket square is shown shoulder-to-upper thigh; trousers only partially visible. A lavender colour variant features darker buttons, matching trousers and patterned tie.",
+      "alt": "Red double-breasted suit with matching trousers beside mannequin, patterned tie and lapel jewelry, black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Double-breasted suits",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work; styling accessories shown are illustrative. Design-reference usage cleared by owner on Dec 26, 2026.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "Ivory Topstitched Patch-Pocket Blazer",
+      "image": "/assets/images/ivory-topstitched-patch-pocket-blazer-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/ivory-topstitched-patch-pocket-blazer-white-studio.webp",
+          "alt": "Ivory blazer with rounded patch pockets and visible topstitching on mannequin, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/ivory-topstitched-patch-pocket-blazer-lapel-detail-black-studio.webp",
+          "alt": "Close-up of ivory blazer notch lapels, prominent edge topstitching, rounded chest patch pocket and tan-tone front button, black studio background.",
+          "variant": "lapel-detail — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/ivory-topstitched-patch-pocket-blazer-lapel-detail-white-studio.webp",
+          "alt": "Close-up of ivory blazer notch lapels, prominent edge topstitching, rounded chest patch pocket and tan-tone front button, white studio background.",
+          "variant": "lapel-detail — white background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/ivory-topstitched-patch-pocket-blazer-three-quarter-black-studio.webp",
+          "alt": "Three-quarter view of ivory blazer with prominent topstitching, rounded patch pockets, pale shirt and tan tie, black studio background.",
+          "variant": "three-quarter — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/ivory-topstitched-patch-pocket-blazer-three-quarter-white-studio.webp",
+          "alt": "Three-quarter view of ivory blazer with prominent topstitching, rounded patch pockets, pale shirt and tan tie, white studio background.",
+          "variant": "three-quarter — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "An ivory single-breasted blazer with broad lapels, contrast-toned front and cuff buttons, rounded patch pockets and prominent edge stitching. Additional views show the jacket with a pale shirt and tan tie, plus close-ups of the lapels, topstitching and chest pocket.",
+      "alt": "Ivory blazer with rounded patch pockets and visible topstitching on mannequin, black studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's single-breasted blazer",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work; styling accessories shown are illustrative. Design-reference usage cleared by owner on Dec 26, 2026.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "Ivory & Black Sash-Buckle Formal Outfit",
+      "image": "/assets/images/ivory-black-sash-buckle-formal-outfit-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/ivory-black-sash-buckle-formal-outfit-white-studio.webp",
+          "alt": "Ivory formal jacket with black waist sash and buckle, black trousers and a decorative pin on a mannequin, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "An ivory jacket with slim black-edged lapels, an asymmetric black draped waist panel fastened by a gold-tone buckle and black trousers. The turtleneck and floral pin are styling only; special design requires individual assessment.",
+      "alt": "Ivory formal jacket with black waist sash and buckle, black trousers and a decorative pin on a mannequin, black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Special occasion tailored outfits",
+      "related_categories": [
+        "Jackets & Separates",
+        "Men's Suits"
+      ],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work; styling accessories shown are illustrative. Design-reference usage cleared by owner on Dec 26, 2026.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "Sand & Chocolate Contrast Peak-Lapel Tuxedo",
+      "image": "/assets/images/sand-chocolate-contrast-peak-lapel-tuxedo-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/sand-chocolate-contrast-peak-lapel-tuxedo-white-studio.webp",
+          "alt": "Sand jacket with dark brown peak lapels and brown trousers on a mannequin, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A sand-coloured double-breasted formal jacket with broad chocolate-brown contrast peak lapels, four dark buttons, contrast pocket welts and brown trousers. Tie and shirt are styling references only.",
+      "alt": "Sand jacket with dark brown peak lapels and brown trousers on a mannequin, black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Tuxedos & Formalwear",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work; styling accessories shown are illustrative. Design-reference usage cleared by owner on Dec 26, 2026.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "Taupe Textured Blazer & Brown Trousers",
+      "image": "/assets/images/taupe-textured-double-breasted-blazer-brown-trousers-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/taupe-textured-double-breasted-blazer-brown-trousers-white-studio.webp",
+          "alt": "Taupe textured double-breasted blazer with brown trousers on a mannequin, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A taupe textured double-breasted jacket with broad peak lapels, dark buttons and flap pockets, paired with brown trousers. Coordinating dark tie and decorative chain pin are styling only.",
+      "alt": "Taupe textured double-breasted blazer with brown trousers on a mannequin, black studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's double-breasted blazer",
+      "related_categories": [
+        "Complete Outfits"
+      ],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work; styling accessories shown are illustrative. Design-reference usage cleared by owner on Dec 26, 2026.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "Velvet-Look Gold-Button Blazer & Cream Trousers",
+      "image": "/assets/images/velvet-look-double-breasted-blazer-black-cream-trousers-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/velvet-look-double-breasted-blazer-black-cream-trousers-black-studio.webp",
+          "alt": "Black velvet-look double-breasted blazer with gold buttons and cream trousers on a mannequin, black studio background.",
+          "variant": "same design — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/velvet-look-double-breasted-blazer-burgundy-cream-trousers-white-studio.webp",
+          "alt": "Burgundy velvet-look double-breasted blazer with gold-tone buttons and cream trousers, white studio background.",
+          "variant": "burgundy colour — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A plush velvet-look double-breasted blazer with gold-tone buttons and flap pockets, cream trousers and open-collar white shirt. Shown in black and burgundy variants; actual fabric, garment details and quote depend on selection.",
+      "alt": "Black velvet-look double-breasted blazer with gold buttons and cream trousers on a mannequin, white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's double-breasted blazer",
+      "related_categories": [
+        "Complete Outfits"
+      ],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work; styling accessories shown are illustrative. Design-reference usage cleared by owner on Dec 26, 2026.",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "name": "White Diagonal-Embellished Formal Jacket",
+      "image": "/assets/images/white-diagonal-embellished-formal-jacket-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-diagonal-embellished-formal-jacket-white-studio.webp",
+          "alt": "White Diagonal-Embellished Formal Jacket, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A white formal jacket with a diagonal contrasting embellished front panel and coordinating cuffs, styled with a white shirt and black bow tie. Trousers are not pictured.",
+      "alt": "White Diagonal-Embellished Formal Jacket, black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Tuxedos & Formalwear",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Teal Four-Pocket Kaunda Outfit",
+      "image": "/assets/images/teal-four-pocket-kaunda-outfit-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/teal-four-pocket-kaunda-outfit-black-studio.webp",
+          "alt": "Teal Four-Pocket Kaunda Outfit, black studio background.",
+          "variant": "same design — black background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A teal short-sleeved collared jacket-style shirt with four buttoned flap pockets, chest pleat detailing and waist tabs, paired with matching trousers.",
+      "alt": "Teal Four-Pocket Kaunda Outfit, white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Kaunda and safari-style outfits",
+      "related_categories": [
+        "Men's Shirts",
+        "Men's Trousers"
+      ],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Grey Notch-Lapel Jacket & Waistcoat",
+      "image": "/assets/images/grey-waistcoat-suit-styling-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/grey-waistcoat-suit-styling-black-studio.webp",
+          "alt": "Grey Notch-Lapel Jacket & Waistcoat, black studio background.",
+          "variant": "same design — black background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A grey single-breasted notch-lapel jacket paired with a matching buttoned waistcoat, styled with a patterned tie and floral lapel pin. Trousers are not pictured.",
+      "alt": "Grey Notch-Lapel Jacket & Waistcoat, white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Three-piece suit styling",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Black Classic Peak-Lapel Tuxedo",
+      "image": "/assets/images/black-classic-peak-lapel-tuxedo-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-classic-peak-lapel-tuxedo-black-studio.webp",
+          "alt": "Black Classic Peak-Lapel Tuxedo, black studio background.",
+          "variant": "same design — black background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A black single-button dinner jacket with broad peak lapels, a white formal shirt and black bow tie; matching dark trousers are partially visible.",
+      "alt": "Black Classic Peak-Lapel Tuxedo, white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Tuxedos & Formalwear",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Royal Blue Pale-Button Double-Breasted Suit",
+      "image": "/assets/images/royal-blue-pale-button-double-breasted-suit-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/royal-blue-pale-button-double-breasted-suit-black-studio.webp",
+          "alt": "Royal Blue Pale-Button Double-Breasted Suit, black studio background.",
+          "variant": "same design — black background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A royal-blue double-breasted peak-lapel jacket with pale buttons and matching trousers, styled with a patterned tie and decorative lapel pin.",
+      "alt": "Royal Blue Pale-Button Double-Breasted Suit, white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Double-breasted suits",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Navy Classic Two-Button Business Suit",
+      "image": "/assets/images/navy-classic-two-button-business-suit-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-classic-two-button-business-suit-black-studio.webp",
+          "alt": "Navy Classic Two-Button Business Suit, black studio background.",
+          "variant": "same design — black background",
+          "width": 1440,
+          "height": 1080
+        },
+        {
+          "image": "/assets/images/navy-classic-suit-open-collar-front-white-studio.webp",
+          "alt": "Navy single-breasted suit with an open-collar white shirt and matching trousers, white studio background.",
+          "variant": "open-collar navy styling — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/navy-classic-suit-open-collar-front-black-studio.webp",
+          "alt": "Navy single-breasted suit with an open-collar white shirt and matching trousers, black studio background.",
+          "variant": "open-collar navy styling — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "A navy single-breasted two-button jacket with notch lapels, flap pockets and matching straight-leg trousers; styled with a white shirt and striped tie. Additional open-collar styling is shown in vivid navy with matching trousers; accessories are styling only.",
+      "alt": "Navy Classic Two-Button Business Suit, white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Two-piece suits",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Peach Beige Longline Pantsuit",
+      "image": "/assets/images/peach-beige-longline-pantsuit-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/peach-beige-longline-pantsuit-white-studio.webp",
+          "alt": "Peach Beige Longline Pantsuit, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A pale peach-beige tailored single-button longline blazer with broad lapels and flap pockets, paired with tapered matching ankle-length trousers.",
+      "alt": "Peach Beige Longline Pantsuit, black studio background.",
+      "category": "Women's Suits",
+      "subtype": "Two-piece trouser suits",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Grey Three-Piece Women's Pantsuit",
+      "image": "/assets/images/grey-three-piece-womens-pantsuit-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/grey-three-piece-womens-pantsuit-white-studio.webp",
+          "alt": "Grey Three-Piece Women's Pantsuit, white studio background.",
+          "variant": "same design — white background",
+          "width": 1440,
+          "height": 1080
+        }
+      ],
+      "description": "A grey notch-lapel blazer, matching button-front waistcoat and tapered ankle-length trousers, styled with a white top; handbag and shoes are styling only.",
+      "alt": "Grey Three-Piece Women's Pantsuit, black studio background.",
+      "category": "Women's Suits",
+      "subtype": "Three-piece trouser suits",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1440,
+      "height": 1080,
+      "uploaded_at": "2026-12-26T19:14:51+02:00"
+    },
+    {
+      "name": "Navy Two-Button Skirt Suit",
+      "image": "/assets/images/navy-two-button-skirt-suit-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-two-button-skirt-suit-front-black-studio.webp",
+          "alt": "Navy Two-Button Skirt Suit, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1080,
+          "height": 1440
+        }
+      ],
+      "description": "A fitted navy single-breasted two-button jacket with notch lapels, flap pockets and matching straight skirt. The white pocket square is styling only.",
+      "alt": "Navy Two-Button Skirt Suit, front view on white studio background.",
+      "category": "Women's Suits",
+      "subtype": "Skirt suits",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "uploaded_at": "2026-12-26T19:24:27+02:00"
+    },
+    {
+      "name": "White Black-Button Double-Breasted Pantsuit",
+      "image": "/assets/images/white-black-button-double-breasted-pantsuit-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-black-button-double-breasted-pantsuit-front-white-studio.webp",
+          "alt": "White Black-Button Double-Breasted Pantsuit, front view on white studio background.",
+          "variant": "front — white background",
+          "width": 1080,
+          "height": 1440
+        }
+      ],
+      "description": "A white tailored double-breasted blazer with four contrasting black buttons, notch lapels and flap pockets, paired with matching straight-to-flared trousers.",
+      "alt": "White Black-Button Double-Breasted Pantsuit, front view on black studio background.",
+      "category": "Women's Suits",
+      "subtype": "Double-breasted trouser suits",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "uploaded_at": "2026-12-26T19:24:27+02:00"
+    },
+    {
+      "name": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers",
+      "image": "/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-model-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-garment-only-white-studio.webp",
+          "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, garment-only view on white studio background.",
+          "variant": "garment-only — white background",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "image": "/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-garment-only-black-studio.webp",
+          "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, garment-only view on black studio background.",
+          "variant": "garment-only — black background",
+          "width": 1080,
+          "height": 1440
+        },
+        {
+          "image": "/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-model-black-studio.webp",
+          "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, model view on black studio background.",
+          "variant": "model — black background",
+          "width": 1080,
+          "height": 1440
+        }
+      ],
+      "description": "A blue loose, wide-sleeved round-neck tunic with a substantial tonal geometric embroidered-look front panel and coordinated trousers. Model and garment-only references show variations in the geometric motif.",
+      "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, model view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial tunics and trousers",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "uploaded_at": "2026-12-26T19:24:27+02:00"
+    },
+    {
+      "name": "Chocolate Horizontal-Trim Ceremony Tunic & Trousers",
+      "image": "/assets/images/chocolate-horizontal-trim-ceremony-tunic-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/chocolate-horizontal-trim-ceremony-tunic-front-black-studio.webp",
+          "alt": "Chocolate Horizontal-Trim Ceremony Tunic & Trousers, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1080,
+          "height": 1440
+        }
+      ],
+      "description": "A dark chocolate short-sleeve round-neck tunic with contrasting decorative embroidery along the half placket and tonal horizontal patterned bands, paired with matching trousers with coordinated bands.",
+      "alt": "Chocolate Horizontal-Trim Ceremony Tunic & Trousers, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "uploaded_at": "2026-12-26T19:24:27+02:00"
+    },
+    {
+      "name": "Pale Yellow Geometric-Trim Tunic & Trousers",
+      "image": "/assets/images/pale-yellow-geometric-trim-tunic-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/pale-yellow-geometric-trim-tunic-front-white-studio.webp",
+          "alt": "Pale Yellow Geometric-Trim Tunic & Trousers, front view on white studio background.",
+          "variant": "front — white background",
+          "width": 1080,
+          "height": 1440
+        }
+      ],
+      "description": "A pale yellow short-sleeved tunic with a narrow band collar, geometric contrast-trimmed half placket and rounded chest pocket, paired with matching trousers. The cap and jewelry are styling references.",
+      "alt": "Pale Yellow Geometric-Trim Tunic & Trousers, front view on black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "uploaded_at": "2026-12-26T19:24:27+02:00"
+    },
+    {
+      "name": "White Classic Ceremony Tunic & Trousers",
+      "image": "/assets/images/white-classic-ceremony-tunic-trousers-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-classic-ceremony-tunic-trousers-front-white-studio.webp",
+          "alt": "White Classic Ceremony Tunic & Trousers, front view on white studio background.",
+          "variant": "front — white background",
+          "width": 1080,
+          "height": 1440
+        }
+      ],
+      "description": "A white relaxed elbow-length sleeve tunic with round collar, concealed half placket and chest pocket, paired with cropped straight trousers. The cap, beads, cane and shoes are styling references only.",
+      "alt": "White Classic Ceremony Tunic & Trousers, front view on black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-supplied Gemini-generated design reference, not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1080,
+      "height": 1440,
+      "uploaded_at": "2026-12-26T19:24:27+02:00"
+    },
+    {
+      "name": "Navy Geometric-Trim Long Tunic & Trousers",
+      "image": "/assets/images/navy-geometric-trim-long-tunic-trousers-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-geometric-trim-long-tunic-trousers-front-black-studio.webp",
+          "alt": "Navy Geometric-Trim Long Tunic & Trousers, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "A navy long-sleeved round-neck tunic with a long contrasting geometric-embroidered front panel and chest trim, paired with tapered matching trousers. Cap, shoes, jewellery and other accessories shown are styling references only.",
+      "alt": "Navy Geometric-Trim Long Tunic & Trousers, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T08:54:00+02:00"
+    },
+    {
+      "name": "Black Tonal-Embroidered Long Tunic & Trousers",
+      "image": "/assets/images/black-tonal-embroidered-long-tunic-trousers-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-tonal-embroidered-long-tunic-trousers-front-black-studio.webp",
+          "alt": "Black Tonal-Embroidered Long Tunic & Trousers, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "A black long-sleeved round-neck tunic with subtle tonal embroidery down the front and a straight side-vented hem, paired with black tapered trousers. Cap, shoes, jewellery and other accessories shown are styling references only.",
+      "alt": "Black Tonal-Embroidered Long Tunic & Trousers, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T08:54:00+02:00"
+    },
+    {
+      "name": "Pale Yellow Geometric-Embroidered Agbada",
+      "image": "/assets/images/pale-yellow-geometric-embroidered-agbada-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/pale-yellow-geometric-embroidered-agbada-front-white-studio.webp",
+          "alt": "Pale Yellow Geometric-Embroidered Agbada, front view on white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "A pale yellow wide-sleeved ceremonial agbada with contrasting geometric embroidery on the chest panel, coordinated underlying tunic and trousers. Cap, shoes, jewellery and other accessories shown are styling references only.",
+      "alt": "Pale Yellow Geometric-Embroidered Agbada, front view on black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T08:54:00+02:00"
+    },
+    {
+      "name": "Navy and Sky-Blue Embroidered Agbada",
+      "image": "/assets/images/navy-sky-blue-embroidered-agbada-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-sky-blue-embroidered-agbada-front-black-studio.webp",
+          "alt": "Navy and Sky-Blue Embroidered Agbada, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "A navy wide-sleeved ceremonial agbada with light blue embroidered motifs, matching light blue inner sleeves and trousers. Cap, shoes, jewellery and other accessories shown are styling references only.",
+      "alt": "Navy and Sky-Blue Embroidered Agbada, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T08:54:00+02:00"
+    },
+    {
+      "name": "Deep Teal Embroidered Panel Tunic & Trousers",
+      "image": "/assets/images/deep-teal-embroidered-panel-tunic-trousers-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/deep-teal-embroidered-panel-tunic-trousers-front-black-studio.webp",
+          "alt": "Deep Teal Embroidered Panel Tunic & Trousers, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "A deep teal long-sleeved round-neck tunic with two contrasting linear embroidered front panels, paired with matching tapered trousers. Cap, shoes, jewellery and other accessories shown are styling references only.",
+      "alt": "Deep Teal Embroidered Panel Tunic & Trousers, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T08:54:00+02:00"
+    },
+    {
+      "name": "Black Gold Chain-Trim Tunic & Trousers",
+      "image": "/assets/images/black-gold-chain-trim-tunic-trousers-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-gold-chain-trim-tunic-trousers-front-black-studio.webp",
+          "alt": "Black Gold Chain-Trim Tunic & Trousers, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "A black long-sleeved round-neck tunic with gold chain-pattern embroidery along its long half placket and chest pocket trim, paired with matching trousers. Cap, shoes, jewellery and other accessories shown are styling references only.",
+      "alt": "Black Gold Chain-Trim Tunic & Trousers, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T08:54:00+02:00"
+    },
+    {
+      "name": "Black Tonal Embroidered Agbada",
+      "image": "/assets/images/black-tonal-embroidered-agbada-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-tonal-embroidered-agbada-front-black-studio.webp",
+          "alt": "Black Tonal Embroidered Agbada, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Black wide-sleeved ceremonial agbada with intricate tonal chest embroidery, styled with matching trousers. Accessories are styling references only.",
+      "alt": "Black Tonal Embroidered Agbada, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:02:00+02:00"
+    },
+    {
+      "name": "Tan Diamond-Panel Embroidered Agbada",
+      "image": "/assets/images/tan-diamond-panel-embroidered-agbada-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/tan-diamond-panel-embroidered-agbada-front-black-studio.webp",
+          "alt": "Tan Diamond-Panel Embroidered Agbada, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Tan wide-sleeved ceremonial agbada with a geometric diamond-pattern embroidered front panel and matching trousers. Accessories are styling references only.",
+      "alt": "Tan Diamond-Panel Embroidered Agbada, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:02:00+02:00"
+    },
+    {
+      "name": "Raspberry and Burgundy Geometric Embroidered Outfit",
+      "image": "/assets/images/raspberry-burgundy-geometric-outfit-raspberry-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/raspberry-burgundy-geometric-outfit-raspberry-front-black-studio.webp",
+          "alt": "Raspberry and Burgundy Geometric Embroidered Outfit, raspberry variation, front view on black studio background.",
+          "variant": "raspberry — front — black background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/raspberry-burgundy-geometric-outfit-burgundy-front-white-studio.webp",
+          "alt": "Raspberry and Burgundy Geometric Embroidered Outfit, burgundy variation, front view on white studio background.",
+          "variant": "burgundy — front — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/raspberry-burgundy-geometric-outfit-burgundy-front-black-studio.webp",
+          "alt": "Raspberry and Burgundy Geometric Embroidered Outfit, burgundy variation, front view on black studio background.",
+          "variant": "burgundy — front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Wide-sleeved ceremonial shirt with geometric chest embroidery, shown in raspberry and deeper burgundy colour variations. Accessories are styling references only.",
+      "alt": "Raspberry and Burgundy Geometric Embroidered Outfit, raspberry variation, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:02:00+02:00"
+    },
+    {
+      "name": "Purple Medallion Embroidered Agbada",
+      "image": "/assets/images/purple-medallion-embroidered-agbada-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/purple-medallion-embroidered-agbada-front-black-studio.webp",
+          "alt": "Purple Medallion Embroidered Agbada, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Magenta-purple ceremonial agbada with a contrasting dark medallion embroidery detail. Accessories are styling references only.",
+      "alt": "Purple Medallion Embroidered Agbada, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:02:00+02:00"
+    },
+    {
+      "name": "Royal Blue Lattice Embroidered Agbada",
+      "image": "/assets/images/royal-blue-lattice-embroidered-agbada-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/royal-blue-lattice-embroidered-agbada-front-black-studio.webp",
+          "alt": "Royal Blue Lattice Embroidered Agbada, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Royal blue ceremonial agbada with contrasting white lattice neckline embroidery and central medallion. Accessories are styling references only.",
+      "alt": "Royal Blue Lattice Embroidered Agbada, front view on white studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:02:00+02:00"
+    },
+    {
+      "name": "White Peach Geometric Panel Agbada",
+      "image": "/assets/images/white-peach-geometric-panel-agbada-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-peach-geometric-panel-agbada-front-white-studio.webp",
+          "alt": "White Peach Geometric Panel Agbada, front view on white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "White wide-sleeved ceremonial agbada with peach and pale grey geometric front-panel detailing. Accessories are styling references only.",
+      "alt": "White Peach Geometric Panel Agbada, front view on black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:02:00+02:00"
+    },
+    {
+      "name": "White Tonal Placket Agbada",
+      "image": "/assets/images/white-tonal-placket-agbada-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-tonal-placket-agbada-front-white-studio.webp",
+          "alt": "White Tonal Placket Agbada, front view on white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "White wide-sleeved ceremonial agbada with understated tonal front placket detailing. Accessories are styling references only.",
+      "alt": "White Tonal Placket Agbada, front view on black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's ceremonial shirts and trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini-generated design reference downloaded from Solid Background Isolation on Dec 27 2026; not verified completed Mr Sewing work. Accessories are styling only.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:02:00+02:00"
+    },
+    {
+      "name": "Sky Blue Navy Shawl-Lapel Dinner Jacket",
+      "image": "/assets/images/sky-blue-navy-shawl-lapel-dinner-jacket-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/sky-blue-navy-shawl-lapel-dinner-jacket-front-black-studio.webp",
+          "alt": "Sky Blue Navy Shawl-Lapel Dinner Jacket, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/sky-blue-navy-shawl-lapel-dinner-jacket-three-quarter-white-studio.webp",
+          "alt": "Sky Blue Navy Shawl-Lapel Dinner Jacket, three-quarter view on white studio background.",
+          "variant": "three-quarter — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/sky-blue-navy-shawl-lapel-dinner-jacket-three-quarter-black-studio.webp",
+          "alt": "Sky Blue Navy Shawl-Lapel Dinner Jacket, three-quarter view on black studio background.",
+          "variant": "three-quarter — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Sky-blue dinner jacket with deep navy shawl lapel and matching cuff trim, styled on a mannequin with a white shirt and black bow tie. Two distinct angles; trousers are not pictured. Accessories shown are styling references only.",
+      "alt": "Sky Blue Navy Shawl-Lapel Dinner Jacket, front view on white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's formal dinner jackets",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference; original crop and garments preserved in corrected output, visually compared to owner-supplied reference on Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:32:00+02:00"
+    },
+    {
+      "name": "Peach Suit with Royal Blue Accents",
+      "image": "/assets/images/peach-suit-royal-blue-accents-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/peach-suit-royal-blue-accents-front-white-studio.webp",
+          "alt": "Peach Suit with Royal Blue Accents, front view on white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Peach single-breasted suit arranged as a flat lay with folded matching trousers, royal blue shirt and cuff accents, red pocket square. Accessories shown are styling references only.",
+      "alt": "Peach Suit with Royal Blue Accents, front view on black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Two-piece suits",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference; original crop and garments preserved in corrected output, visually compared to owner-supplied reference on Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:32:00+02:00"
+    },
+    {
+      "name": "Light Blue Notch-Lapel Three-Piece Suit",
+      "image": "/assets/images/light-blue-notch-lapel-three-piece-suit-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/light-blue-notch-lapel-three-piece-suit-front-black-studio.webp",
+          "alt": "Light Blue Notch-Lapel Three-Piece Suit, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Light blue notch-lapel jacket and coordinated waistcoat shown on a mannequin, with folded matching trousers and original styling accessories. Accessories shown are styling references only.",
+      "alt": "Light Blue Notch-Lapel Three-Piece Suit, front view on white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Three-piece suits",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference; original crop and garments preserved in corrected output, visually compared to owner-supplied reference on Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:32:00+02:00"
+    },
+    {
+      "name": "White Contrast Asymmetric-Lapel Formal Suit",
+      "image": "/assets/images/white-contrast-asymmetric-lapel-formal-suit-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-contrast-asymmetric-lapel-formal-suit-front-white-studio.webp",
+          "alt": "White Contrast Asymmetric-Lapel Formal Suit, front view on white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "White formal jacket with asymmetrical black lapel, single-button closure and folded white trousers, retaining the original mannequin display and accessories. Accessories shown are styling references only.",
+      "alt": "White Contrast Asymmetric-Lapel Formal Suit, front view on black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Tuxedos & Formalwear",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference; original crop and garments preserved in corrected output, visually compared to owner-supplied reference on Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:32:00+02:00"
+    },
+    {
+      "name": "White Black Shawl-Lapel Tuxedo",
+      "image": "/assets/images/white-black-shawl-lapel-tuxedo-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-black-shawl-lapel-tuxedo-front-white-studio.webp",
+          "alt": "White Black Shawl-Lapel Tuxedo, front view on white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "White dinner jacket with rounded black shawl lapel, black trim and a pale shirt, presented with folded black trousers and original accessories. Accessories shown are styling references only.",
+      "alt": "White Black Shawl-Lapel Tuxedo, front view on black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Tuxedos & Formalwear",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference; original crop and garments preserved in corrected output, visually compared to owner-supplied reference on Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:32:00+02:00"
+    },
+    {
+      "name": "Mustard Double-Breasted Two-Piece Suit",
+      "image": "/assets/images/mustard-double-breasted-two-piece-suit-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/mustard-double-breasted-two-piece-suit-front-white-studio.webp",
+          "alt": "Mustard Double-Breasted Two-Piece Suit, front view on white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Mustard-gold double-breasted jacket with wide peak lapels, dark buttons and folded matching trousers, preserving the original display. Accessories shown are styling references only.",
+      "alt": "Mustard Double-Breasted Two-Piece Suit, front view on black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Double-breasted suits",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference; original crop and garments preserved in corrected output, visually compared to owner-supplied reference on Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:32:00+02:00"
+    },
+    {
+      "name": "Asymmetric Satin-Trim Formal Jacket — Ivory and Olive",
+      "image": "/assets/images/asymmetric-satin-trim-formal-jacket-ivory-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/asymmetric-satin-trim-formal-jacket-ivory-white-studio.webp",
+          "alt": "Asymmetric Satin-Trim Formal Jacket — Ivory and Olive, ivory view on white studio background.",
+          "variant": "ivory — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/asymmetric-satin-trim-formal-jacket-olive-white-studio.webp",
+          "alt": "Asymmetric Satin-Trim Formal Jacket — Ivory and Olive, olive view on white studio background.",
+          "variant": "olive — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/asymmetric-satin-trim-formal-jacket-olive-black-studio.webp",
+          "alt": "Asymmetric Satin-Trim Formal Jacket — Ivory and Olive, olive view on black studio background.",
+          "variant": "olive — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Asymmetric formal jacket shown in ivory and army-green colour variations, with a diagonal satin-look front trim, single-button fastening and white shirt on a mannequin. Trousers are not pictured. Accessories shown are styling references only.",
+      "alt": "Asymmetric Satin-Trim Formal Jacket — Ivory and Olive, ivory view on black studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's formal dinner jackets",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference; original crop and garments preserved in corrected output, visually compared to owner-supplied reference on Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:32:00+02:00"
+    },
+    {
+      "name": "Black Scroll-Trim Velvet Dinner Jacket",
+      "image": "/assets/images/black-scroll-trim-velvet-dinner-jacket-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-scroll-trim-velvet-dinner-jacket-front-black-studio.webp",
+          "alt": "Black Scroll-Trim Velvet Dinner Jacket, on mannequin against black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Black velvet-look dinner jacket with sweeping tonal cord or satin-style scroll detailing, black bow tie and original mannequin presentation. Trousers are not pictured. Accessories shown are styling references only.",
+      "alt": "Black Scroll-Trim Velvet Dinner Jacket, on mannequin against white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's formal dinner jackets",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Fashion Studio Workflow; visually compared to the supplied reference Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:54:00+02:00"
+    },
+    {
+      "name": "Black Tonal Brocade Jacket & Waistcoat",
+      "image": "/assets/images/black-tonal-brocade-jacket-waistcoat-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-tonal-brocade-jacket-waistcoat-front-black-studio.webp",
+          "alt": "Black Tonal Brocade Jacket & Waistcoat, on mannequin against black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Black tonal textured formal jacket with matching waistcoat, dark shirt and bow tie; decorative lapel styling as pictured. Trousers are not pictured. Accessories shown are styling references only.",
+      "alt": "Black Tonal Brocade Jacket & Waistcoat, on mannequin against white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's formal dinner jackets",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Fashion Studio Workflow; visually compared to the supplied reference Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:54:00+02:00"
+    },
+    {
+      "name": "Navy Beaded-Shoulder Dinner Jacket & Waistcoat",
+      "image": "/assets/images/navy-beaded-shoulder-dinner-jacket-waistcoat-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-beaded-shoulder-dinner-jacket-waistcoat-front-black-studio.webp",
+          "alt": "Navy Beaded-Shoulder Dinner Jacket & Waistcoat, on mannequin against black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Navy formal jacket with elaborate dark beaded shoulder and sleeve detailing, contrasting lapels and matching waistcoat. Trousers are not pictured. Accessories shown are styling references only.",
+      "alt": "Navy Beaded-Shoulder Dinner Jacket & Waistcoat, on mannequin against white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's formal dinner jackets",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Fashion Studio Workflow; visually compared to the supplied reference Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:54:00+02:00"
+    },
+    {
+      "name": "Black Velvet-Look Gold-Button Shawl-Collar Jacket",
+      "image": "/assets/images/black-velvet-look-gold-button-shawl-collar-jacket-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-velvet-look-gold-button-shawl-collar-jacket-front-black-studio.webp",
+          "alt": "Black Velvet-Look Gold-Button Shawl-Collar Jacket, on mannequin against black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Black velvet-look double-breasted jacket with wide tonal shawl collar and gold-tone front buttons. Trousers are not pictured. Accessories shown are styling references only.",
+      "alt": "Black Velvet-Look Gold-Button Shawl-Collar Jacket, on mannequin against white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's formal dinner jackets",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Fashion Studio Workflow; visually compared to the supplied reference Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:54:00+02:00"
+    },
+    {
+      "name": "Ivory Black-Edged Shawl Collar Dinner Jacket",
+      "image": "/assets/images/ivory-black-edged-shawl-collar-dinner-jacket-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/ivory-black-edged-shawl-collar-dinner-jacket-front-white-studio.webp",
+          "alt": "Ivory Black-Edged Shawl Collar Dinner Jacket, on mannequin against white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Ivory single-button formal jacket with black piping along the shawl collar and pockets, white pleated-front shirt and black bow tie. Trousers are not pictured. Accessories shown are styling references only.",
+      "alt": "Ivory Black-Edged Shawl Collar Dinner Jacket, on mannequin against black studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's formal dinner jackets",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Fashion Studio Workflow; visually compared to the supplied reference Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:54:00+02:00"
+    },
+    {
+      "name": "White Pleated-Front Formal Dress Shirt",
+      "image": "/assets/images/white-pleated-front-formal-dress-shirt-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-pleated-front-formal-dress-shirt-front-white-studio.webp",
+          "alt": "White Pleated-Front Formal Dress Shirt, on mannequin against white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "White formal dress shirt with pleated front, long sleeves and black bow tie styling, shown on a torso mannequin. Accessories shown are styling references only.",
+      "alt": "White Pleated-Front Formal Dress Shirt, on mannequin against black studio background.",
+      "category": "Men's Shirts",
+      "subtype": "Formal shirts",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Fashion Studio Workflow; visually compared to the supplied reference Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:54:00+02:00"
+    },
+    {
+      "name": "White Jewel-Button Peak-Lapel Dinner Jacket",
+      "image": "/assets/images/white-jewel-button-peak-lapel-dinner-jacket-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-jewel-button-peak-lapel-dinner-jacket-front-white-studio.webp",
+          "alt": "White Jewel-Button Peak-Lapel Dinner Jacket, front view on white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "White peak-lapel dinner jacket with a single decorative gold-tone fastening and blue patterned cravat, preserving the original jacket-only display. Accessories shown are styling references only.",
+      "alt": "White Jewel-Button Peak-Lapel Dinner Jacket, front view on black studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's formal dinner jackets",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Solid Background Isolation; visually compared to source on Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:59:00+02:00"
+    },
+    {
+      "name": "Light Blue Pinstripe Double-Breasted Suit",
+      "image": "/assets/images/light-blue-pinstripe-double-breasted-suit-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/light-blue-pinstripe-double-breasted-suit-front-black-studio.webp",
+          "alt": "Light Blue Pinstripe Double-Breasted Suit, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Light blue fine pinstripe double-breasted jacket with peak lapels and red tie styling, shown with folded matching trousers exactly as in the reference. Accessories shown are styling references only.",
+      "alt": "Light Blue Pinstripe Double-Breasted Suit, front view on white studio background.",
+      "category": "Men's Suits",
+      "subtype": "Double-breasted suits",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Solid Background Isolation; visually compared to source on Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:59:00+02:00"
+    },
+    {
+      "name": "Bronze Beaded Shawl-Lapel Dinner Jacket",
+      "image": "/assets/images/bronze-beaded-shawl-lapel-dinner-jacket-three-quarter-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/bronze-beaded-shawl-lapel-dinner-jacket-three-quarter-black-studio.webp",
+          "alt": "Bronze Beaded Shawl-Lapel Dinner Jacket, three quarter view on black studio background.",
+          "variant": "three-quarter — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Bronze-brown dinner jacket with dark beaded shawl lapels and gold-tone single fastening, shown in the original three-quarter mannequin view. Trousers not pictured. Accessories shown are styling references only.",
+      "alt": "Bronze Beaded Shawl-Lapel Dinner Jacket, three quarter view on white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's formal dinner jackets",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Solid Background Isolation; visually compared to source on Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:59:00+02:00"
+    },
+    {
+      "name": "Black Clerical Cassock with Sash",
+      "image": "/assets/images/black-clerical-cassock-sash-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-clerical-cassock-sash-front-black-studio.webp",
+          "alt": "Black Clerical Cassock with Sash, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/black-clerical-cassock-roman-collar-model-white-studio.webp",
+          "alt": "Full-length black clerical cassock with Roman collar, shown on a model on white studio background.",
+          "variant": "model wearing cassock — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/black-clerical-cassock-roman-collar-model-black-studio.webp",
+          "alt": "Full-length black clerical cassock with Roman collar, shown on a model on black studio background.",
+          "variant": "model wearing cassock — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Full-length black clerical cassock with standing collar, front button row and a waist sash, displayed on a headless mannequin. Accessories shown are styling references only. Additional model reference shows a button-front black cassock with Roman collar worn full length.",
+      "alt": "Black Clerical Cassock with Sash, front view on white studio background.",
+      "category": "Uniforms & Group Orders",
+      "subtype": "Clerical garments",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Solid Background Isolation; visually compared to source on Dec 27 2026; not verified completed Mr Sewing work. Owner explicitly cleared the model's likeness for website use Dec 27 2026.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T10:00:00+02:00"
+    },
+    {
+      "name": "Black Clerical Cassock with Shoulder Cape",
+      "image": "/assets/images/black-clerical-cassock-shoulder-cape-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/black-clerical-cassock-shoulder-cape-front-black-studio.webp",
+          "alt": "Black Clerical Cassock with Shoulder Cape, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Black clerical cassock upper-body view featuring a short shoulder cape and white Roman collar tab on a torso mannequin. Accessories shown are styling references only.",
+      "alt": "Black Clerical Cassock with Shoulder Cape, front view on white studio background.",
+      "category": "Uniforms & Group Orders",
+      "subtype": "Clerical garments",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Solid Background Isolation; visually compared to source on Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:59:00+02:00"
+    },
+    {
+      "name": "Navy Silver-Button Peak-Lapel Formal Jacket",
+      "image": "/assets/images/navy-silver-button-peak-lapel-formal-jacket-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-silver-button-peak-lapel-formal-jacket-front-black-studio.webp",
+          "alt": "Navy Silver-Button Peak-Lapel Formal Jacket, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/navy-silver-button-peak-lapel-formal-jacket-cuff-pocket-detail-white-studio.webp",
+          "alt": "Navy Silver-Button Peak-Lapel Formal Jacket, cuff pocket detail view on white studio background.",
+          "variant": "cuff-pocket-detail — white background",
+          "width": 1752,
+          "height": 2336
+        },
+        {
+          "image": "/assets/images/navy-silver-button-peak-lapel-formal-jacket-cuff-pocket-detail-black-studio.webp",
+          "alt": "Navy Silver-Button Peak-Lapel Formal Jacket, cuff pocket detail view on black studio background.",
+          "variant": "cuff-pocket-detail — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Dark navy peak-lapel formal jacket with silver-tone single front fastening and original cravat styling. Close-up photographs show the cuff buttons and jetted pocket; trousers not pictured. Accessories shown are styling references only.",
+      "alt": "Navy Silver-Button Peak-Lapel Formal Jacket, front view on white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's formal dinner jackets",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Solid Background Isolation; visually compared to source on Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:59:00+02:00"
+    },
+    {
+      "name": "Slate Blue Textured Double-Breasted Jacket",
+      "image": "/assets/images/slate-blue-textured-double-breasted-jacket-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/slate-blue-textured-double-breasted-jacket-front-black-studio.webp",
+          "alt": "Slate Blue Textured Double-Breasted Jacket, front view on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Slate-blue textured double-breasted jacket with peak lapels, patch pockets and four front buttons, on a mannequin. Trousers are not pictured. Accessories shown are styling references only.",
+      "alt": "Slate Blue Textured Double-Breasted Jacket, front view on white studio background.",
+      "category": "Jackets & Separates",
+      "subtype": "Men's double-breasted blazer",
+      "related_categories": [
+        "Men's Suits"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference from Solid Background Isolation; visually compared to source on Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T09:59:00+02:00"
+    },
+    {
+      "name": "Navy Tailored Trouser Waistband Detail",
+      "image": "/assets/images/navy-tailored-trouser-waistband-detail-waist-detail-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-tailored-trouser-waistband-detail-waist-detail-black-studio.webp",
+          "alt": "Navy Tailored Trouser Waistband Detail, waist detail on black studio background.",
+          "variant": "waist-detail — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Close-up of dark navy tailored trouser waistband, belt loops, front fastening and pocket construction. Accessories shown are styling references only.",
+      "alt": "Navy Tailored Trouser Waistband Detail, waist detail on white studio background.",
+      "category": "Men's Trousers",
+      "subtype": "Tailored trouser detail",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated reference from Fashion Studio Workflow, visually compared to source Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T10:05:00+02:00"
+    },
+    {
+      "name": "Navy Slim Tapered Dress Trousers",
+      "image": "/assets/images/navy-slim-tapered-dress-trousers-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-slim-tapered-dress-trousers-front-black-studio.webp",
+          "alt": "Navy Slim Tapered Dress Trousers, front on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Dark navy tailored trousers with a slim tapered leg and front crease, shown with the original cropped upper-body framing. Accessories shown are styling references only.",
+      "alt": "Navy Slim Tapered Dress Trousers, front on white studio background.",
+      "category": "Men's Trousers",
+      "subtype": "Slim tapered trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated reference from Fashion Studio Workflow, visually compared to source Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T10:05:00+02:00"
+    },
+    {
+      "name": "Dark Navy Classic Dress Trousers",
+      "image": "/assets/images/dark-navy-classic-dress-trousers-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/dark-navy-classic-dress-trousers-front-black-studio.webp",
+          "alt": "Dark Navy Classic Dress Trousers, front on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Classic dark navy dress trousers with front crease and a straight-to-tapered leg. Accessories shown are styling references only.",
+      "alt": "Dark Navy Classic Dress Trousers, front on white studio background.",
+      "category": "Men's Trousers",
+      "subtype": "Classic tailored trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated reference from Fashion Studio Workflow, visually compared to source Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T10:05:00+02:00"
+    },
+    {
+      "name": "Slate Grey Tailored Dress Trousers",
+      "image": "/assets/images/slate-grey-tailored-dress-trousers-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/slate-grey-tailored-dress-trousers-front-black-studio.webp",
+          "alt": "Slate Grey Tailored Dress Trousers, front on black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Slate grey tailored trousers with a sharp front crease and tapered legs, shown below the waist. Accessories shown are styling references only.",
+      "alt": "Slate Grey Tailored Dress Trousers, front on white studio background.",
+      "category": "Men's Trousers",
+      "subtype": "Classic tailored trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated reference from Fashion Studio Workflow, visually compared to source Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T10:05:00+02:00"
+    },
+    {
+      "name": "Taupe Pleated Tailored Trousers",
+      "image": "/assets/images/taupe-pleated-tailored-trousers-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/taupe-pleated-tailored-trousers-front-white-studio.webp",
+          "alt": "Taupe Pleated Tailored Trousers, front on white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Taupe tailored trousers with front pleats and a softly tapered leg, shown in the original cropped composition. Accessories shown are styling references only.",
+      "alt": "Taupe Pleated Tailored Trousers, front on black studio background.",
+      "category": "Men's Trousers",
+      "subtype": "Pleated trousers",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated reference from Fashion Studio Workflow, visually compared to source Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T10:05:00+02:00"
+    },
+    {
+      "name": "Peach Double-Breasted Ceremony Suit",
+      "image": "/assets/images/peach-double-breasted-ceremony-suit-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/peach-double-breasted-ceremony-suit-front-white-studio.webp",
+          "alt": "Peach Double-Breasted Ceremony Suit, front on white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Peach double-breasted peak-lapel jacket with tonal buttons, dark shirt and tie styling; matching trousers partly visible in the supplied crop. Accessories shown are styling references only.",
+      "alt": "Peach Double-Breasted Ceremony Suit, front on black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Double-breasted suits",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated reference from Fashion Studio Workflow, visually compared to source Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T10:05:00+02:00"
+    },
+    {
+      "name": "White Two-Flap-Pocket Shirt & Trousers",
+      "image": "/assets/images/white-two-flap-pocket-shirt-trousers-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/white-two-flap-pocket-shirt-trousers-front-white-studio.webp",
+          "alt": "White Two-Flap-Pocket Shirt & Trousers, front view against white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Matching white short-sleeve band-collar shirts and trousers, shown side by side on two mannequins with buttoned chest flap pockets. Accessories shown are styling references only.",
+      "alt": "White Two-Flap-Pocket Shirt & Trousers, front view against black studio background.",
+      "category": "Complete Outfits",
+      "subtype": "Men's shirts and trousers",
+      "related_categories": [
+        "Men's Shirts"
+      ],
+      "provenance": "Owner-authorized Gemini background-isolated design reference, visibly compared to uploaded source Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T10:11:00+02:00"
+    },
+    {
+      "name": "Ivory Geometric-Panel Long Shirt",
+      "image": "/assets/images/ivory-geometric-panel-long-shirt-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/ivory-geometric-panel-long-shirt-front-white-studio.webp",
+          "alt": "Ivory Geometric-Panel Long Shirt, front view against white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Ivory long-sleeved tunic-style shirt with a geometric contrasting chest panel, short button placket and two lower vertical panels. Accessories shown are styling references only.",
+      "alt": "Ivory Geometric-Panel Long Shirt, front view against black studio background.",
+      "category": "Men's Shirts",
+      "subtype": "Long tunic shirts",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference, visibly compared to uploaded source Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T10:11:00+02:00"
+    },
+    {
+      "name": "Golden Yellow Contrast-Neck Tunic Shirt",
+      "image": "/assets/images/golden-yellow-contrast-neck-tunic-shirt-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/golden-yellow-contrast-neck-tunic-shirt-front-black-studio.webp",
+          "alt": "Golden Yellow Contrast-Neck Tunic Shirt, front view against black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Golden yellow long-sleeved shirt with dark round-neck trim, short side vent and dark chest pocket detail. Accessories shown are styling references only.",
+      "alt": "Golden Yellow Contrast-Neck Tunic Shirt, front view against white studio background.",
+      "category": "Men's Shirts",
+      "subtype": "Long tunic shirts",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference, visibly compared to uploaded source Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T10:11:00+02:00"
+    },
+    {
+      "name": "Navy Quilted-Texture Contrast-Cuff Shirt",
+      "image": "/assets/images/navy-quilted-texture-contrast-cuff-shirt-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/navy-quilted-texture-contrast-cuff-shirt-front-black-studio.webp",
+          "alt": "Navy Quilted-Texture Contrast-Cuff Shirt, front view against black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Dark navy long-sleeved top with textured panel stitching, rounded neckline and contrast decorative bands at the cuffs. Accessories shown are styling references only.",
+      "alt": "Navy Quilted-Texture Contrast-Cuff Shirt, front view against white studio background.",
+      "category": "Men's Shirts",
+      "subtype": "Long tunic shirts",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference, visibly compared to uploaded source Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T10:11:00+02:00"
+    },
+    {
+      "name": "Ivory Short-Sleeve V-Trim Shirt",
+      "image": "/assets/images/ivory-short-sleeve-v-trim-shirt-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/ivory-short-sleeve-v-trim-shirt-front-white-studio.webp",
+          "alt": "Ivory Short-Sleeve V-Trim Shirt, front view against white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Ivory short-sleeved button-front band-collar shirt with narrow dark decorative V-shaped chest trim, shown on a mannequin. Accessories shown are styling references only.",
+      "alt": "Ivory Short-Sleeve V-Trim Shirt, front view against black studio background.",
+      "category": "Men's Shirts",
+      "subtype": "Short-sleeve shirts",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference, visibly compared to uploaded source Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T10:11:00+02:00"
+    },
+    {
+      "name": "Bright Yellow Piped Band-Collar Shirt",
+      "image": "/assets/images/bright-yellow-piped-band-collar-shirt-front-white-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/bright-yellow-piped-band-collar-shirt-front-black-studio.webp",
+          "alt": "Bright Yellow Piped Band-Collar Shirt, front view against black studio background.",
+          "variant": "front — black background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Bright yellow long-sleeved band-collar shirt, dark narrow piping and dark button-front trim, preserving cropped torso view. Accessories shown are styling references only.",
+      "alt": "Bright Yellow Piped Band-Collar Shirt, front view against white studio background.",
+      "category": "Men's Shirts",
+      "subtype": "Long-sleeve shirts",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference, visibly compared to uploaded source Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T10:11:00+02:00"
+    },
+    {
+      "name": "Ivory Double-Breasted Suit with Burgundy Styling",
+      "image": "/assets/images/ivory-double-breasted-suit-burgundy-styling-front-black-studio.webp",
+      "alternate_images": [
+        {
+          "image": "/assets/images/ivory-double-breasted-suit-burgundy-styling-front-white-studio.webp",
+          "alt": "Ivory Double-Breasted Suit with Burgundy Styling, front view against white studio background.",
+          "variant": "front — white background",
+          "width": 1752,
+          "height": 2336
+        }
+      ],
+      "description": "Ivory double-breasted jacket with six dark buttons and peak lapels, matching trousers partially visible, styled with burgundy tie and pocket square. Accessories shown are styling references only.",
+      "alt": "Ivory Double-Breasted Suit with Burgundy Styling, front view against black studio background.",
+      "category": "Men's Suits",
+      "subtype": "Double-breasted suits",
+      "related_categories": [],
+      "provenance": "Owner-authorized Gemini background-isolated design reference, visibly compared to uploaded source Dec 27 2026; not verified completed Mr Sewing work.",
+      "width": 1752,
+      "height": 2336,
+      "uploaded_at": "2026-12-27T10:11:00+02:00"
+    }
+  ]
+}

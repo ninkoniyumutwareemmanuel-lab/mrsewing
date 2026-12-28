@@ -1,0 +1,21 @@
+{
+  "route": "/services/curtains/",
+  "name": "Custom Curtains & Installation",
+  "localName": "Amarido",
+  "intro": "Plan curtains for your home or apartment with Mr Sewing Fashion in Kigali, from fabric and style selection to made-to-measure sewing and agreed hanging or installation.",
+  "scope": "Discuss replacement curtains or curtains for newly built or newly occupied homes and apartments. Office requirements can be assessed where applicable.",
+  "steps": [
+    ["Consultation, fabric and style", "Share the rooms, windows, existing curtains and the look you would like. Discuss fabric and style options with the team."],
+    ["On-site measurement", "Arrange measurement at the property by agreement. Tell us your neighborhood and whether rods or tracks are already in place."],
+    ["Made-to-measure sewing", "Agree the fabric, dimensions and sewing requirements before work begins."],
+    ["Hanging or installation", "Discuss hanging or installation at the property and agree the scope, access arrangements, price and feasible date with the team."]
+  ],
+  "faqs": [
+    ["Can I replace existing curtains or start with a new home?", "Yes. Describe your replacement curtains or the requirements of your newly built or newly occupied home or apartment. Office requirements are assessed where applicable."],
+    ["How do I start and what should I prepare?", "Share your neighborhood, room and window counts, window details and whether a rod or track is already present. You can request advice on fabric and style. On-site measurement and installation arrangements are agreed with the team."],
+    ["How much will it cost and when can it be completed?", "The team assesses fabric, dimensions, sewing and hanging or installation requirements before confirming a quotation and feasible date. A preferred date is a request, not a confirmed appointment or completion deadline."],
+    ["Is hanging or installation included?", "Hanging or installation is arranged by agreement. Explain the existing rod or track situation so the team can confirm the required scope and applicable cost in your quotation."]
+  ],
+  "representativeImage": null,
+  "approvalBasis": "Owner-authorized focused Curtains batch from207ea93e; no price, deadline, hardware, blinds or photograph approval inferred."
+}

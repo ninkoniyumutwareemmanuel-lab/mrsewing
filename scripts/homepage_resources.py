@@ -8,6 +8,24 @@ ROOT=Path(__file__).resolve().parents[1]
 def source_set(entry):
     return ', '.join(f'{v["src"]} {v["width"]}w' for v in entry['variants'])
 
+def hero_media():
+    """Render the approved illustration from one Home-only delivery record."""
+    data=json.loads((ROOT/'_data/homepage-hero-delivery.json').read_text())
+    if data.get('schemaVersion')!=1 or data.get('kind')!='illustration':
+        raise ValueError('Homepage hero requires its approved illustration record')
+    variants=data['variants']
+    if (not variants or not isinstance(data.get('alt'),str) or not data['alt'].strip()
+            or any(not isinstance(v.get('src'),str) or not v['src'].startswith('assets/homepage-photo-first/')
+                   or '\\' in v['src'] or '..' in Path(v['src']).parts
+                   or not isinstance(v.get('width'),int) or v['width']<=0
+                   or not isinstance(v.get('height'),int) or v['height']<=0
+                   or not (ROOT/v['src']).is_file() for v in variants)):
+        raise ValueError('Homepage hero delivery asset missing')
+    largest=max(variants,key=lambda v:v['width'])
+    return ('<img class="hero-lcp" src="'+escape(largest['src'],quote=True)+'" alt="'+escape(data['alt'],quote=True)
+            +'" width="'+str(largest['width'])+'" height="'+str(largest['height'])+'" srcset="'+escape(source_set(data),quote=True)
+            +'" sizes="100vw" loading="eager" fetchpriority="high" decoding="async">')
+
 def delivery(markup, key):
     media=json.loads((ROOT/'_data/homepage-media.json').read_text())
     icons=json.loads((ROOT/'_data/homepage-icons.json').read_text())

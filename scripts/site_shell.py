@@ -56,6 +56,20 @@ def links(keys, root=ROOT, current=None):
     return ''.join('<li>' + link(destination(key, root), current) + '</li>' for key in keys)
 
 
+def make_navigation(root=ROOT, current=None):
+    """Existing garment destinations, grouped without adding another hub page."""
+    groups = configuration(root)['makeNavigationGroups']
+    result = []
+    for group in groups:
+        if 'destination' in group:
+            result.append('<li class="nav-make-direct">' + link(destination(group['destination'], root), current) + '</li>')
+        else:
+            result.append('<li data-nav-subgroup="' + escape(group['id'], quote=True) + '"><details name="what-we-make-choices"><summary>'
+                          + escape(group['label']) + ' <span aria-hidden="true">⌄</span></summary><ul>'
+                          + links(group['entries'], root, current) + '</ul></details></li>')
+    return ''.join(result)
+
+
 def hours_summary(root=ROOT):
     hours = read('business-hours.json', root)
     business = read('business.json', root)
@@ -109,13 +123,16 @@ def render(name, current=None, root=ROOT):
         raise ValueError('The logo must belong to the verified website')
     nav = []
     for key in config['primaryNavigation']:
-        if key in ('services', 'guides', 'company'):
+        if key == 'what-we-make':
+            nav.append('<li class="header-make" data-nav-group="what-we-make"><details id="what-we-make" name="primary-navigation-groups"><summary>What We Make <span aria-hidden="true">⌄</span></summary><ul>'
+                       + make_navigation(root, current) + '</ul></details></li>')
+        elif key in ('services', 'guides', 'company'):
             label, css, entries = {
                 'services': ('Services', 'services-dropdown', 'serviceNavigation'),
                 'guides': ('Custom Guides', 'header-guides', 'guideNavigation'),
                 'company': ('About & Contact', 'header-company', 'companyNavigation'),
             }[key]
-            nav.append('<li class="' + css + '" data-nav-group="' + key + '"><details><summary>' + escape(label) + ' <span aria-hidden="true">⌄</span></summary><ul>' + links(config[entries], root, current) + '</ul></details></li>')
+            nav.append('<li class="' + css + '" data-nav-group="' + key + '"><details name="primary-navigation-groups"><summary>' + escape(label) + ' <span aria-hidden="true">⌄</span></summary><ul>' + links(config[entries], root, current) + '</ul></details></li>')
         else:
             nav.append('<li>' + link(destination(key, root), current) + '</li>')
     workshop = contact['mainWorkshop']

@@ -1,4 +1,115 @@
 {
+  "graduation-ceremony-coordinated-couple-2026-12-27": {
+    "name": "Graduation Ceremony — Coordinated Couple",
+    "designRef": "MS-276",
+    "route": "/our-work/graduation-ceremony-coordinated-couple-2026-12-27/",
+    "image": "/assets/images/graduation-ceremony-coordinated-couple-original.jpg",
+    "images": [
+      {
+        "src": "/assets/images/graduation-ceremony-coordinated-couple-original.jpg",
+        "alt": "Graduation Ceremony — Coordinated Couple, original photo.",
+        "width": 864,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/graduation-ceremony-coordinated-couple-original.jpg"
+      },
+      {
+        "src": "/assets/images/graduation-ceremony-coordinated-couple-background-edited-white.webp",
+        "alt": "Graduation Ceremony — Coordinated Couple, background edited white studio version.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/graduation-ceremony-coordinated-couple-background-edited-white.webp"
+      },
+      {
+        "src": "/assets/images/graduation-ceremony-coordinated-couple-background-edited-black.webp",
+        "alt": "Graduation Ceremony — Coordinated Couple, background edited black studio version.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/graduation-ceremony-coordinated-couple-background-edited-black.webp"
+      }
+    ],
+    "category": "men"
+  },
+  "white-ceremony-shirt-dark-trousers-2026-12-27": {
+    "name": "White Ceremony Shirt & Dark Trousers",
+    "designRef": "MS-277",
+    "route": "/our-work/white-ceremony-shirt-dark-trousers-2026-12-27/",
+    "image": "/assets/images/white-ceremony-shirt-dark-trousers-original.jpg",
+    "images": [
+      {
+        "src": "/assets/images/white-ceremony-shirt-dark-trousers-original.jpg",
+        "alt": "White Ceremony Shirt & Dark Trousers, original photo.",
+        "width": 1436,
+        "height": 1796,
+        "url": "https://mrsewingfashion.com/assets/images/white-ceremony-shirt-dark-trousers-original.jpg"
+      },
+      {
+        "src": "/assets/images/white-ceremony-shirt-dark-trousers-background-edited-white.webp",
+        "alt": "White Ceremony Shirt & Dark Trousers, background edited white studio version.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-ceremony-shirt-dark-trousers-background-edited-white.webp"
+      },
+      {
+        "src": "/assets/images/white-ceremony-shirt-dark-trousers-background-edited-black.webp",
+        "alt": "White Ceremony Shirt & Dark Trousers, background edited black studio version.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-ceremony-shirt-dark-trousers-background-edited-black.webp"
+      }
+    ],
+    "category": "men"
+  },
+  "royal-blue-crimson-family-ceremony-2026-12-27": {
+    "name": "Royal Blue & Crimson Coordinated Family Ceremony Outfits",
+    "designRef": "MS-275",
+    "route": "/our-work/royal-blue-crimson-family-ceremony-2026-12-27/",
+    "image": "/assets/images/royal-blue-and-crimson-family-ceremony-family-cover.jpg",
+    "images": [
+      {
+        "src": "/assets/images/royal-blue-and-crimson-family-ceremony-family-cover.jpg",
+        "alt": "Four coordinated family ceremony outfits: crimson dresses and blue suits with red accents.",
+        "width": 853,
+        "height": 1280,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-and-crimson-family-ceremony-family-cover.jpg"
+      },
+      {
+        "src": "/assets/images/royal-blue-and-crimson-family-ceremony-woman-crimson-dress.jpg",
+        "alt": "Crimson floor-length ceremony dress with embellished bodice, patterned sleeves and folded shoulder detail.",
+        "width": 853,
+        "height": 1280,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-and-crimson-family-ceremony-woman-crimson-dress.jpg"
+      },
+      {
+        "src": "/assets/images/royal-blue-and-crimson-family-ceremony-man-blue-suit.jpg",
+        "alt": "Navy-blue two-piece suit styled with a white shirt, red tie and pocket square.",
+        "width": 853,
+        "height": 1280,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-and-crimson-family-ceremony-man-blue-suit.jpg"
+      },
+      {
+        "src": "/assets/images/royal-blue-and-crimson-family-ceremony-children-pair.jpg",
+        "alt": "Two coordinated children's ceremony outfits, blue suit with red tie and crimson dress with matching jacket.",
+        "width": 830,
+        "height": 1244,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-and-crimson-family-ceremony-children-pair.jpg"
+      },
+      {
+        "src": "/assets/images/royal-blue-and-crimson-family-ceremony-boy-blue-suit.jpg",
+        "alt": "Royal blue suit, white shirt, red tie and red pocket square on child.",
+        "width": 853,
+        "height": 1280,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-and-crimson-family-ceremony-boy-blue-suit.jpg"
+      },
+      {
+        "src": "/assets/images/royal-blue-and-crimson-family-ceremony-girl-red-dress.jpg",
+        "alt": "Crimson formal dress with matching cropped jacket, waist bow and silver-tone belt on child.",
+        "width": 853,
+        "height": 1280,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-and-crimson-family-ceremony-girl-red-dress.jpg"
+      }
+    ],
+    "category": "men"
+  },
   "legacy-navy-graduation-suit": {
     "name": "Legacy Navy Graduation Suit",
     "designRef": "MS-177",
@@ -39,7 +150,17 @@
         "width": 1122,
         "height": 1402,
         "url": "https://mrsewingfashion.com/assets/images/legacy-graduation-05-angled-portrait.webp"
-      },
+      }
+    ],
+    "category": "men",
+    "suitCategory": "men-double-breasted"
+  },
+  "legacy-navy-jacket-tan-trousers": {
+    "name": "Navy Jacket & Tan Trousers",
+    "designRef": "MS-177",
+    "route": "/our-work/legacy-navy-jacket-tan-trousers/",
+    "image": "/assets/images/midnight-navy-01-cap-portrait.webp",
+    "images": [
       {
         "src": "/assets/images/midnight-navy-01-cap-portrait.webp",
         "alt": "Graduation cap portrait showing a navy double-breasted blazer styled with cream trousers",

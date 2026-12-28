@@ -29,7 +29,7 @@
       "href": "/suits/"
     },
     "showroom": {
-      "label": "Outfits",
+      "label": "Gallery",
       "href": "/collections/"
     },
     "our-work": {
@@ -100,13 +100,72 @@
     "fabrics": {
       "label": "Fabric Guide",
       "href": "/guides/fabrics/"
+    },
+    "mens-suits": {
+      "label": "Men’s Suits",
+      "href": "/mensuits/"
+    },
+    "womens-suits": {
+      "label": "Women’s Suits",
+      "href": "/womensuits/"
+    },
+    "wedding-suits": {
+      "label": "Wedding & Groom Suits",
+      "href": "/services/wedding-tailoring/"
+    },
+    "mens-shirts": {
+      "label": "Men’s Shirts",
+      "href": "/clothing/mens-shirts/"
+    },
+    "womens-shirts-blouses": {
+      "label": "Women’s Shirts & Blouses",
+      "href": "/clothing/womens-shirts-blouses/"
+    },
+    "mens-trousers": {
+      "label": "Men’s Trousers",
+      "href": "/clothing/mens-trousers/"
+    },
+    "womens-trousers": {
+      "label": "Women’s Trousers",
+      "href": "/clothing/womens-trousers/"
+    },
+    "complete-outfits": {
+      "label": "Complete Outfits",
+      "href": "/clothing/complete-outfits/"
+    },
+    "jackets-separates": {
+      "label": "Jackets & Separates",
+      "href": "/clothing/jackets-separates/"
+    },
+    "uniforms-group-orders": {
+      "label": "Uniforms & Group Orders",
+      "href": "/uniforms-group-orders/"
+    },
+    "all-designs": {
+      "label": "Gallery",
+      "href": "/collections/"
+    },
+    "suit-information": {
+      "label": "Suit tailoring information",
+      "href": "/suits/"
+    },
+    "curtains": {
+      "label": "Custom Curtains & Installation",
+      "href": "/services/curtains/"
+    },
+    "express": {
+      "label": "Express Tailoring",
+      "href": "/services/express-tailoring/"
+    },
+    "graduation": {
+      "label": "Graduation Tailoring",
+      "href": "/services/graduation-tailoring/"
     }
   },
   "primaryNavigation": [
     "home",
     "services",
-    "suits",
-    "showroom",
+    "what-we-make",
     "our-work",
     "shop",
     "guides",
@@ -117,7 +176,12 @@
     "custom-tailoring",
     "alterations",
     "garment-care",
-    "mobile-fitting"
+    "mobile-fitting",
+    "curtains",
+    "express",
+    "vip",
+    "wedding-suits",
+    "graduation"
   ],
   "footerServices": [
     "custom-tailoring",
@@ -154,12 +218,52 @@
     "measurements",
     "fabrics",
     "loyalty",
-    "referral"
+    "referral",
+    "service-information"
   ],
   "companyNavigation": [
     "about",
     "contact",
     "privacy",
     "refund"
+  ],
+  "makeNavigationGroups": [
+    {
+      "id": "suits",
+      "label": "Suits",
+      "entries": [
+        "mens-suits",
+        "womens-suits",
+        "wedding-suits",
+        "suit-information"
+      ]
+    },
+    {
+      "id": "shirts-trousers",
+      "label": "Shirts & Trousers",
+      "entries": [
+        "mens-shirts",
+        "womens-shirts-blouses",
+        "mens-trousers",
+        "womens-trousers"
+      ]
+    },
+    {
+      "id": "outfits-jackets",
+      "label": "Outfits & Jackets",
+      "entries": [
+        "complete-outfits",
+        "jackets-separates",
+        "all-designs"
+      ]
+    },
+    {
+      "id": "uniforms",
+      "destination": "uniforms-group-orders"
+    },
+    {
+      "id": "curtains",
+      "destination": "curtains"
+    }
   ]
 }

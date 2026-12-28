@@ -18,6 +18,7 @@
 @media(max-width:1099px){
  html.home-navigation-open{overflow:hidden;scrollbar-gutter:stable}
  .homepage-header #home-navigation{overscroll-behavior:contain;max-height:calc(100dvh - var(--home-nav-top,110px) - 16px)!important;right:10px!important;width:min(360px,calc(100% - 20px))!important;padding:10px 16px!important}
+ .homepage-header #home-navigation{overflow-y:auto!important;overflow-x:hidden;scroll-padding-block:12px}
  .homepage-header #home-navigation a,.homepage-header #home-navigation summary{min-height:44px;padding-block:10px}
  .homepage-header #home-navigation [data-nav-group] ul{position:static;min-width:0;box-shadow:none;border:0;border-left:1px solid #77632f;border-radius:0;padding:0 0 0 12px!important;margin:0 0 8px}
  .homepage-header #home-navigation [data-nav-group] a{font-size:13px}
@@ -27,9 +28,14 @@
  .homepage-header #home-navigation>ul{align-items:center;gap:12px!important}
  .homepage-header #home-navigation>ul>li>a,.homepage-header #home-navigation>ul>li>details>summary{font-size:12px}
  .homepage-header #home-navigation [data-nav-group] summary{white-space:nowrap}
- .homepage-header #home-navigation [data-nav-group]>details>ul{position:absolute;top:100%;z-index:20;min-width:225px;max-width:min(300px,calc(100vw - 40px));right:0;left:auto;box-shadow:0 15px 30px #0008}
+ .homepage-header #home-navigation [data-nav-group]>details>ul{position:absolute;top:100%;z-index:20;min-width:250px;max-width:min(340px,calc(100vw - 40px));max-height:calc(100dvh - 160px);overflow-y:auto;overscroll-behavior:contain;right:0;left:auto;box-shadow:0 15px 30px #0008}
  .home-nav-backdrop{display:none}
 }
+/* Garment groups stay inside one scrollable dropdown, not fly-out panels. */
+.homepage-header #home-navigation [data-nav-subgroup]>details>summary{font-weight:600}
+.homepage-header #home-navigation [data-nav-subgroup]>details>ul{position:static;border:0;border-left:1px solid #77632f;border-radius:0;box-shadow:none;padding:0 0 0 12px!important;margin:0 0 8px;min-width:0}
+.homepage-header #home-navigation [data-nav-subgroup] a{font-size:13px}
+.homepage-header #home-navigation .nav-make-direct{border-top:1px solid #6d562a;margin-top:6px;padding-top:6px}
 @media(min-width:1100px) and (max-width:1240px){
  .homepage-header .header-logo{width:50px}.homepage-header .brand-name{font-size:11px}.homepage-header .brand-name small{font-size:8px}
  .homepage-header #home-navigation>ul{gap:9px!important}

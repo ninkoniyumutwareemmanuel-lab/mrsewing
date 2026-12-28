@@ -558,5 +558,2590 @@
       }
     ],
     "category": "Women's Three-Piece Suits"
+  },
+  "MS-178": {
+    "name": "Midnight Navy Gold-Button Double-Breasted Blazer",
+    "image": "/assets/images/midnight-navy-gold-button-double-breasted-blazer.webp",
+    "route": "/collections/designs/midnight-navy-gold-button-double-breasted-blazer/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/midnight-navy-gold-button-double-breasted-blazer.webp",
+        "alt": "Navy double-breasted blazer with gold buttons, white top and blue jeans on a studio model.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/midnight-navy-gold-button-double-breasted-blazer.webp"
+      }
+    ]
+  },
+  "MS-179": {
+    "name": "Navy Gold-Button Single-Breasted Blazer",
+    "image": "/assets/images/navy-gold-button-single-breasted-blazer.webp",
+    "route": "/collections/designs/navy-gold-button-single-breasted-blazer/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/navy-gold-button-single-breasted-blazer.webp",
+        "alt": "Navy single-breasted blazer, white shirt and blue jeans on a studio model.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/navy-gold-button-single-breasted-blazer.webp"
+      }
+    ]
+  },
+  "MS-180": {
+    "name": "Mustard Gold Three-Piece Suit",
+    "image": "/assets/images/mustard-gold-three-piece-suit-black-studio.webp",
+    "route": "/collections/designs/mustard-gold-three-piece-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/mustard-gold-three-piece-suit-black-studio.webp",
+        "alt": "Mustard-gold three-piece suit with matching waistcoat and trousers, navy tie and pocket square on a mannequin against a black background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/mustard-gold-three-piece-suit-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/mustard-gold-three-piece-suit-white-studio.webp",
+        "alt": "Mustard-gold three-piece suit with navy tie and pocket square on a mannequin against a white background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/mustard-gold-three-piece-suit-white-studio.webp"
+      }
+    ]
+  },
+  "MS-181": {
+    "name": "Ivory Band-Collar Shirt & Trousers",
+    "image": "/assets/images/ivory-band-collar-shirt-matching-trousers.webp",
+    "route": "/collections/designs/ivory-band-collar-shirt-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/ivory-band-collar-shirt-matching-trousers.webp",
+        "alt": "Ivory band-collar long-sleeved shirt with a chest pocket and matching ivory trousers, shown on a model against a dark studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-band-collar-shirt-matching-trousers.webp"
+      },
+      {
+        "src": "/assets/images/ivory-band-collar-shirt-matching-trousers-white-studio.webp",
+        "alt": "Ivory band-collar long-sleeved shirt with chest pocket and matching ivory trousers against a white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-band-collar-shirt-matching-trousers-white-studio.webp"
+      }
+    ]
+  },
+  "MS-182": {
+    "name": "White Textured Shirt & Straight-Leg Trousers",
+    "image": "/assets/images/white-ribbed-shirt-straight-leg-trousers-black-studio.webp",
+    "route": "/collections/designs/white-textured-shirt-straight-leg-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-ribbed-shirt-straight-leg-trousers-black-studio.webp",
+        "alt": "White vertically textured long-sleeved shirt and matching straight-leg trousers against a black background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-ribbed-shirt-straight-leg-trousers-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-ribbed-shirt-straight-leg-trousers-white-studio.webp",
+        "alt": "White vertically textured long-sleeved shirt and matching straight-leg trousers against a white background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-ribbed-shirt-straight-leg-trousers-white-studio.webp"
+      }
+    ]
+  },
+  "MS-183": {
+    "name": "White Relaxed Shirt & Wide-Leg Trousers",
+    "image": "/assets/images/white-relaxed-shirt-wide-leg-trousers-black-studio.webp",
+    "route": "/collections/designs/white-relaxed-shirt-wide-leg-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-relaxed-shirt-wide-leg-trousers-black-studio.webp",
+        "alt": "White open-collar shirt and relaxed wide-leg white trousers against a black background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-relaxed-shirt-wide-leg-trousers-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-relaxed-shirt-wide-leg-trousers-white-studio.webp",
+        "alt": "White open-collar shirt and relaxed wide-leg white trousers against a white background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-relaxed-shirt-wide-leg-trousers-white-studio.webp"
+      }
+    ]
+  },
+  "MS-184": {
+    "name": "White Short-Sleeve Shirt & Sky Blue Trousers",
+    "image": "/assets/images/white-short-sleeve-shirt-sky-blue-trousers-black-studio.webp",
+    "route": "/collections/designs/white-short-sleeve-shirt-sky-blue-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-short-sleeve-shirt-sky-blue-trousers-black-studio.webp",
+        "alt": "White short-sleeved shirt and sky-blue straight-leg trousers against a black background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-short-sleeve-shirt-sky-blue-trousers-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-short-sleeve-shirt-sky-blue-trousers-white-studio.webp",
+        "alt": "White short-sleeved shirt and sky-blue straight-leg trousers against a white background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-short-sleeve-shirt-sky-blue-trousers-white-studio.webp"
+      }
+    ]
+  },
+  "MS-185": {
+    "name": "Sand Band-Collar Shirt & Cuffed Trousers",
+    "image": "/assets/images/sand-band-collar-shirt-cuffed-trousers-black-studio.webp",
+    "route": "/collections/designs/sand-band-collar-shirt-cuffed-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/sand-band-collar-shirt-cuffed-trousers-black-studio.webp",
+        "alt": "Light sand band-collar shirt and matching cuffed trousers against a black background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/sand-band-collar-shirt-cuffed-trousers-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/sand-band-collar-shirt-cuffed-trousers-white-studio.webp",
+        "alt": "Light sand band-collar shirt and matching cuffed trousers against a white background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/sand-band-collar-shirt-cuffed-trousers-white-studio.webp"
+      }
+    ]
+  },
+  "MS-186": {
+    "name": "Chocolate Brown Layered Top & Burnt Orange Trousers",
+    "image": "/assets/images/chocolate-brown-layered-top-burnt-orange-trousers-white-studio.webp",
+    "route": "/collections/designs/chocolate-brown-layered-top-burnt-orange-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/chocolate-brown-layered-top-burnt-orange-trousers-white-studio.webp",
+        "alt": "Chocolate-brown layered-look top with contrast orange edging and burnt-orange trousers against a white background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/chocolate-brown-layered-top-burnt-orange-trousers-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/chocolate-brown-layered-top-burnt-orange-trousers-black-studio.webp",
+        "alt": "Chocolate-brown layered-look top with contrast orange edging and burnt-orange trousers against a black background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/chocolate-brown-layered-top-burnt-orange-trousers-black-studio.webp"
+      }
+    ]
+  },
+  "MS-187": {
+    "name": "Sage Half-Placket Shirt & Ivory Pleated Trousers",
+    "image": "/assets/images/sage-half-placket-shirt-ivory-pleated-trousers-black-studio.webp",
+    "route": "/collections/designs/sage-half-placket-shirt-ivory-pleated-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/sage-half-placket-shirt-ivory-pleated-trousers-black-studio.webp",
+        "alt": "Sage-green half-placket shirt and ivory high-waisted pleated trousers against a black background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/sage-half-placket-shirt-ivory-pleated-trousers-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/sage-half-placket-shirt-ivory-pleated-trousers-white-studio.webp",
+        "alt": "Sage-green half-placket shirt and ivory high-waisted pleated trousers against a white background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/sage-half-placket-shirt-ivory-pleated-trousers-white-studio.webp"
+      }
+    ]
+  },
+  "MS-188": {
+    "name": "Beige Decorative Flap-Pocket Shirt & Matching Trousers",
+    "image": "/assets/images/beige-flap-pocket-shirt-matching-trousers-black-studio.webp",
+    "route": "/collections/designs/beige-decorative-flap-pocket-shirt-matching-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/beige-flap-pocket-shirt-matching-trousers-black-studio.webp",
+        "alt": "Beige long-sleeved shirt with decorated chest flap pockets and matching trousers against a black background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/beige-flap-pocket-shirt-matching-trousers-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/beige-flap-pocket-shirt-matching-trousers-white-studio.webp",
+        "alt": "Beige long-sleeved shirt with decorated chest flap pockets and matching trousers against a white background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/beige-flap-pocket-shirt-matching-trousers-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/beige-flap-pocket-shirt-three-quarter-black-studio.webp",
+        "alt": "Three-quarter close view of beige shirt showing decorative chest pockets, cuff and front details against a black background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/beige-flap-pocket-shirt-three-quarter-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/beige-flap-pocket-shirt-three-quarter-white-studio.webp",
+        "alt": "Three-quarter close view of beige shirt showing decorative chest pockets and cuff against a white background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/beige-flap-pocket-shirt-three-quarter-white-studio.webp"
+      }
+    ]
+  },
+  "MS-189": {
+    "name": "Taupe Three-Piece Suit with Double-Breasted Waistcoat",
+    "image": "/assets/images/taupe-three-piece-double-breasted-waistcoat-black-studio.webp",
+    "route": "/collections/designs/taupe-three-piece-suit-with-double-breasted-waistcoat/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/taupe-three-piece-double-breasted-waistcoat-black-studio.webp",
+        "alt": "Taupe three-piece suit with double-breasted waistcoat and matching trousers against a black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/taupe-three-piece-double-breasted-waistcoat-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/taupe-three-piece-double-breasted-waistcoat-white-studio.webp",
+        "alt": "Taupe three-piece suit with double-breasted waistcoat and matching trousers against a white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/taupe-three-piece-double-breasted-waistcoat-white-studio.webp"
+      }
+    ]
+  },
+  "MS-190": {
+    "name": "Camel Brown Double-Breasted Two-Piece Suit",
+    "image": "/assets/images/camel-brown-double-breasted-two-piece-suit-white-studio.webp",
+    "route": "/collections/designs/camel-brown-double-breasted-two-piece-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/camel-brown-double-breasted-two-piece-suit-white-studio.webp",
+        "alt": "Camel-brown double-breasted suit with dark buttons and white shirt against a white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/camel-brown-double-breasted-two-piece-suit-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/camel-brown-double-breasted-two-piece-suit-black-studio.webp",
+        "alt": "Camel-brown double-breasted suit with dark buttons and white shirt against a black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/camel-brown-double-breasted-two-piece-suit-black-studio.webp"
+      }
+    ]
+  },
+  "MS-191": {
+    "name": "White Pleated-Panel Tunic & Trousers with Ochre Accent",
+    "image": "/assets/images/white-pleated-panel-tunic-ochre-trim-black-studio.webp",
+    "route": "/collections/designs/white-pleated-panel-tunic-trousers-with-ochre-accent/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-pleated-panel-tunic-ochre-trim-black-studio.webp",
+        "alt": "White long-sleeved pleated-panel tunic with ochre trim and matching trousers against a black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-pleated-panel-tunic-ochre-trim-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-pleated-panel-tunic-ochre-trim-white-studio.webp",
+        "alt": "White long-sleeved pleated-panel tunic with ochre trim and matching trousers against a white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-pleated-panel-tunic-ochre-trim-white-studio.webp"
+      }
+    ]
+  },
+  "MS-192": {
+    "name": "White Curved Gold-Trim Band-Collar Tunic & Trousers",
+    "image": "/assets/images/white-curved-gold-trim-band-collar-tunic-black-studio.webp",
+    "route": "/collections/designs/white-curved-gold-trim-band-collar-tunic-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-curved-gold-trim-band-collar-tunic-black-studio.webp",
+        "alt": "White long-sleeved gold-trim band-collar tunic and matching white trousers against a black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-curved-gold-trim-band-collar-tunic-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-curved-gold-trim-band-collar-tunic-white-studio.webp",
+        "alt": "White long-sleeved gold-trim band-collar tunic and matching white trousers against a white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-curved-gold-trim-band-collar-tunic-white-studio.webp"
+      }
+    ]
+  },
+  "MS-193": {
+    "name": "White Geometric Gold-Trim Coordinated Group Outfits",
+    "image": "/assets/images/white-geometric-gold-trim-group-outfits-black-studio.webp",
+    "route": "/collections/designs/white-geometric-gold-trim-coordinated-group-outfits/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-geometric-gold-trim-group-outfits-black-studio.webp",
+        "alt": "Three models in coordinated white short-sleeved tunics with gold geometric trim and matching trousers against a black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/white-geometric-gold-trim-group-outfits-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-geometric-gold-trim-group-outfits-white-studio.webp",
+        "alt": "Three models in coordinated white short-sleeved tunics with gold geometric trim and matching trousers against a white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/white-geometric-gold-trim-group-outfits-white-studio.webp"
+      }
+    ]
+  },
+  "MS-194": {
+    "name": "White Short-Sleeve Gold-Button Tunic & Trousers",
+    "image": "/assets/images/white-short-sleeve-gold-button-tunic-trousers-black-studio.webp",
+    "route": "/collections/designs/white-short-sleeve-gold-button-tunic-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-short-sleeve-gold-button-tunic-trousers-black-studio.webp",
+        "alt": "White short-sleeve gold-button tunic with chest pocket and matching trousers against a black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-short-sleeve-gold-button-tunic-trousers-black-studio.webp"
+      }
+    ]
+  },
+  "MS-195": {
+    "name": "Navy Double-Breasted Jackets & White Trousers Group Look",
+    "image": "/assets/images/navy-double-breasted-white-trouser-group-outfits-white-studio.webp",
+    "route": "/collections/designs/navy-double-breasted-jackets-white-trousers-group-look/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/navy-double-breasted-white-trouser-group-outfits-white-studio.webp",
+        "alt": "Group of six models wearing navy double-breasted jackets, white trousers and navy ties against a white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/navy-double-breasted-white-trouser-group-outfits-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/navy-double-breasted-white-trouser-group-outfits-black-studio.webp",
+        "alt": "Group of six models wearing navy double-breasted jackets, white trousers and navy ties against a black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/navy-double-breasted-white-trouser-group-outfits-black-studio.webp"
+      }
+    ]
+  },
+  "MS-196": {
+    "name": "White Textured Shirt & Trousers with Black Scroll Panel",
+    "image": "/assets/images/white-black-scroll-panel-shirt-trousers-black-studio.webp",
+    "route": "/collections/designs/white-textured-shirt-trousers-with-black-scroll-panel/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-black-scroll-panel-shirt-trousers-black-studio.webp",
+        "alt": "White textured short-sleeved shirt with black scroll panel and matching trousers against a black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-black-scroll-panel-shirt-trousers-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-black-scroll-panel-shirt-trousers-white-studio.webp",
+        "alt": "White textured short-sleeved shirt with black scroll panel and matching trousers against a white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-black-scroll-panel-shirt-trousers-white-studio.webp"
+      }
+    ]
+  },
+  "MS-197": {
+    "name": "White Double Gold-Stripe Tunic & Trousers",
+    "image": "/assets/images/white-double-gold-stripe-tunic-trousers-black-studio.webp",
+    "route": "/collections/designs/white-double-gold-stripe-tunic-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-double-gold-stripe-tunic-trousers-black-studio.webp",
+        "alt": "White longline shirt with two vertical gold-tone stripes and matching white trousers against a black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-double-gold-stripe-tunic-trousers-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-double-gold-stripe-tunic-trousers-white-studio.webp",
+        "alt": "White longline shirt with two vertical gold-tone stripes and matching white trousers against a white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-double-gold-stripe-tunic-trousers-white-studio.webp"
+      }
+    ]
+  },
+  "MS-198": {
+    "name": "White Grid-Textured Short-Sleeve Shirt & Trousers",
+    "image": "/assets/images/white-grid-textured-short-sleeve-shirt-trousers-black-studio.webp",
+    "route": "/collections/designs/white-grid-textured-short-sleeve-shirt-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-grid-textured-short-sleeve-shirt-trousers-black-studio.webp",
+        "alt": "White grid-textured short-sleeved shirt with gold-tone collar detail and matching white trousers against a black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-grid-textured-short-sleeve-shirt-trousers-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-grid-textured-short-sleeve-shirt-trousers-white-studio.webp",
+        "alt": "White grid-textured short-sleeved shirt with gold-tone collar detail and matching white trousers against a white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-grid-textured-short-sleeve-shirt-trousers-white-studio.webp"
+      }
+    ]
+  },
+  "MS-199": {
+    "name": "Black Academic Gown with Royal Blue and Gold Hood",
+    "image": "/assets/images/black-graduation-gown-blue-gold-hood-front-back.webp",
+    "route": "/collections/designs/black-academic-gown-with-royal-blue-and-gold-hood/",
+    "audience": "unclassified",
+    "images": [
+      {
+        "src": "/assets/images/black-graduation-gown-blue-gold-hood-front-back.webp",
+        "alt": "Front and back of black graduation gown with royal blue gold-edged hood and black mortarboard on mannequins.",
+        "width": 960,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/black-graduation-gown-blue-gold-hood-front-back.webp"
+      },
+      {
+        "src": "/assets/images/black-graduation-gown-blue-gold-hood-mens-styling.webp",
+        "alt": "Black academic gown, royal blue hood, gold edging and mortarboard styled on a male model.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/black-graduation-gown-blue-gold-hood-mens-styling.webp"
+      },
+      {
+        "src": "/assets/images/black-graduation-gown-blue-gold-hood-womens-styling.webp",
+        "alt": "Black academic gown with blue and gold hood and mortarboard styled on a female model.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/black-graduation-gown-blue-gold-hood-womens-styling.webp"
+      },
+      {
+        "src": "/assets/images/black-graduation-gown-plain-front.webp",
+        "alt": "Front view of plain black academic gown, hanging sleeves and open front on mannequin.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/black-graduation-gown-plain-front.webp"
+      },
+      {
+        "src": "/assets/images/black-graduation-gown-plain-back.webp",
+        "alt": "Back view of plain black academic gown showing gathered shoulders and draped sleeves.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/black-graduation-gown-plain-back.webp"
+      },
+      {
+        "src": "/assets/images/black-graduation-gown-mortarboard-back.webp",
+        "alt": "Black academic gown and black mortarboard with tassel from the rear, without hood.",
+        "width": 960,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/black-graduation-gown-mortarboard-back.webp"
+      }
+    ]
+  },
+  "MS-200": {
+    "name": "Geometric Gold-Trim Band-Collar Shirt",
+    "image": "/assets/images/navy-gold-geometric-trim-band-collar-shirt.webp",
+    "route": "/collections/designs/geometric-gold-trim-band-collar-shirt/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/navy-gold-geometric-trim-band-collar-shirt.webp",
+        "alt": "Navy long-sleeved band-collar shirt with gold-tone geometric upper chest trim.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/navy-gold-geometric-trim-band-collar-shirt.webp"
+      },
+      {
+        "src": "/assets/images/black-gold-geometric-trim-band-collar-shirt.webp",
+        "alt": "Black long-sleeved band-collar shirt with geometric gold-tone vertical trim.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/black-gold-geometric-trim-band-collar-shirt.webp"
+      },
+      {
+        "src": "/assets/images/white-gold-geometric-trim-band-collar-shirt.webp",
+        "alt": "White long-sleeved band-collar shirt with two gold-tone geometric trim strips and contrasting collar buttons.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-gold-geometric-trim-band-collar-shirt.webp"
+      }
+    ]
+  },
+  "MS-201": {
+    "name": "White Pinstripe Shirt with Slate Blue Geometric Panel",
+    "image": "/assets/images/white-pinstripe-slate-blue-geometric-panel-shirt.webp",
+    "route": "/collections/designs/white-pinstripe-shirt-with-slate-blue-geometric-panel/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-pinstripe-slate-blue-geometric-panel-shirt.webp",
+        "alt": "White pinstriped long-sleeved band-collar shirt with slate-blue geometric chest panel and black buttons against black.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-pinstripe-slate-blue-geometric-panel-shirt.webp"
+      }
+    ]
+  },
+  "MS-202": {
+    "name": "Scarlet Gold-Button Double-Breasted Blazer",
+    "image": "/assets/images/scarlet-gold-button-double-breasted-blazer-front-black-studio.webp",
+    "route": "/collections/designs/scarlet-gold-button-double-breasted-blazer/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/scarlet-gold-button-double-breasted-blazer-front-black-studio.webp",
+        "alt": "Scarlet Gold-Button Double-Breasted Blazer, front, black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/scarlet-gold-button-double-breasted-blazer-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/scarlet-gold-button-double-breasted-blazer-front-white-studio.webp",
+        "alt": "Scarlet Gold-Button Double-Breasted Blazer, front, white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/scarlet-gold-button-double-breasted-blazer-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-203": {
+    "name": "Chocolate Pinstripe Double-Breasted Blazer",
+    "image": "/assets/images/chocolate-pinstripe-double-breasted-blazer-front-white-studio.webp",
+    "route": "/collections/designs/chocolate-pinstripe-double-breasted-blazer/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/chocolate-pinstripe-double-breasted-blazer-front-white-studio.webp",
+        "alt": "Chocolate Pinstripe Double-Breasted Blazer, front, white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/chocolate-pinstripe-double-breasted-blazer-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/chocolate-pinstripe-double-breasted-blazer-front-black-studio.webp",
+        "alt": "Chocolate Pinstripe Double-Breasted Blazer, front, black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/chocolate-pinstripe-double-breasted-blazer-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-204": {
+    "name": "Diamond-Lattice Peak-Lapel Tuxedo",
+    "image": "/assets/images/diamond-lattice-peak-lapel-tuxedo-ivory-jacket-front-black-studio.webp",
+    "route": "/collections/designs/diamond-lattice-peak-lapel-tuxedo/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/diamond-lattice-peak-lapel-tuxedo-ivory-jacket-front-black-studio.webp",
+        "alt": "Diamond-Lattice Peak-Lapel Tuxedo, ivory jacket front, black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/diamond-lattice-peak-lapel-tuxedo-ivory-jacket-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/diamond-lattice-peak-lapel-tuxedo-ivory-jacket-front-white-studio.webp",
+        "alt": "Diamond-Lattice Peak-Lapel Tuxedo, ivory jacket front, white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/diamond-lattice-peak-lapel-tuxedo-ivory-jacket-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/diamond-lattice-peak-lapel-tuxedo-black-three-piece-front-white-studio.webp",
+        "alt": "Diamond-Lattice Peak-Lapel Tuxedo, black three piece front, white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/diamond-lattice-peak-lapel-tuxedo-black-three-piece-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/diamond-lattice-peak-lapel-tuxedo-black-three-piece-three-quarter-black-studio.webp",
+        "alt": "Diamond-Lattice Peak-Lapel Tuxedo, black three piece three quarter, black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/diamond-lattice-peak-lapel-tuxedo-black-three-piece-three-quarter-black-studio.webp"
+      }
+    ]
+  },
+  "MS-205": {
+    "name": "Asymmetric Buckle-Closure Suit",
+    "image": "/assets/images/asymmetric-buckle-closure-suit-black-suit-front-white-studio.webp",
+    "route": "/collections/designs/asymmetric-buckle-closure-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/asymmetric-buckle-closure-suit-black-suit-front-white-studio.webp",
+        "alt": "Asymmetric Buckle-Closure Suit, black suit front, white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/asymmetric-buckle-closure-suit-black-suit-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/asymmetric-buckle-closure-suit-black-suit-front-black-studio.webp",
+        "alt": "Asymmetric Buckle-Closure Suit, black suit front, black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/asymmetric-buckle-closure-suit-black-suit-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/asymmetric-buckle-closure-suit-grey-suit-front-black-studio.webp",
+        "alt": "Asymmetric Buckle-Closure Suit, grey suit front, black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/asymmetric-buckle-closure-suit-grey-suit-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/asymmetric-buckle-closure-suit-grey-suit-front-white-studio.webp",
+        "alt": "Asymmetric Buckle-Closure Suit, grey suit front, white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/asymmetric-buckle-closure-suit-grey-suit-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-206": {
+    "name": "Navy & Tan Coordinated Couple Separates",
+    "image": "/assets/images/navy-tan-coordinated-couple-separates-couple-full-length-white-studio.webp",
+    "route": "/collections/designs/navy-tan-coordinated-couple-separates/",
+    "audience": "unclassified",
+    "images": [
+      {
+        "src": "/assets/images/navy-tan-coordinated-couple-separates-couple-full-length-white-studio.webp",
+        "alt": "Navy & Tan Coordinated Couple Separates, couple full length, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/navy-tan-coordinated-couple-separates-couple-full-length-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/navy-tan-coordinated-couple-separates-couple-full-length-black-studio.webp",
+        "alt": "Navy & Tan Coordinated Couple Separates, couple full length, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/navy-tan-coordinated-couple-separates-couple-full-length-black-studio.webp"
+      }
+    ]
+  },
+  "MS-207": {
+    "name": "Ivory Black-Piping Double-Breasted Tuxedo",
+    "image": "/assets/images/ivory-black-piping-double-breasted-tuxedo-black-studio.webp",
+    "route": "/collections/designs/ivory-black-piping-double-breasted-tuxedo/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/ivory-black-piping-double-breasted-tuxedo-black-studio.webp",
+        "alt": "Ivory double-breasted tuxedo jacket with black piping and black trousers on a mannequin, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-black-piping-double-breasted-tuxedo-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/ivory-black-piping-double-breasted-tuxedo-white-studio.webp",
+        "alt": "Ivory double-breasted tuxedo jacket with black shawl-lapel piping, black bow tie and black trousers on a mannequin, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-black-piping-double-breasted-tuxedo-white-studio.webp"
+      }
+    ]
+  },
+  "MS-208": {
+    "name": "Sand Gold-Button Blazer & Navy Trousers",
+    "image": "/assets/images/sand-gold-button-double-breasted-blazer-navy-trousers-black-studio.webp",
+    "route": "/collections/designs/sand-gold-button-blazer-navy-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/sand-gold-button-double-breasted-blazer-navy-trousers-black-studio.webp",
+        "alt": "Sand double-breasted blazer with gold buttons, navy trousers and navy tie on a mannequin, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/sand-gold-button-double-breasted-blazer-navy-trousers-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/sand-gold-button-double-breasted-blazer-navy-trousers-white-studio.webp",
+        "alt": "Sand double-breasted blazer with gold buttons, navy trousers and navy tie on a mannequin, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/sand-gold-button-double-breasted-blazer-navy-trousers-white-studio.webp"
+      }
+    ]
+  },
+  "MS-209": {
+    "name": "Solid-Colour Double-Breasted Ceremony Suit",
+    "image": "/assets/images/solid-ceremony-double-breasted-suit-red-black-studio.webp",
+    "route": "/collections/designs/solid-colour-double-breasted-ceremony-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/solid-ceremony-double-breasted-suit-red-black-studio.webp",
+        "alt": "Red double-breasted suit with matching trousers beside mannequin, patterned tie and lapel jewelry, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/solid-ceremony-double-breasted-suit-red-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/solid-ceremony-double-breasted-suit-red-white-studio.webp",
+        "alt": "Red double-breasted suit with matching trousers beside mannequin, patterned tie and lapel jewelry, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/solid-ceremony-double-breasted-suit-red-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/solid-ceremony-double-breasted-suit-pink-black-studio.webp",
+        "alt": "pink double-breasted suit jacket with matching trousers, patterned tie and decorative lapel jewelry, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/solid-ceremony-double-breasted-suit-pink-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/solid-ceremony-double-breasted-suit-pink-white-studio.webp",
+        "alt": "pink double-breasted suit jacket with matching trousers, patterned tie and decorative lapel jewelry, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/solid-ceremony-double-breasted-suit-pink-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/solid-ceremony-double-breasted-suit-burgundy-black-studio.webp",
+        "alt": "burgundy double-breasted suit jacket with matching trousers, patterned tie and decorative lapel jewelry, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/solid-ceremony-double-breasted-suit-burgundy-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/solid-ceremony-double-breasted-suit-burgundy-white-studio.webp",
+        "alt": "burgundy double-breasted suit jacket with matching trousers, patterned tie and decorative lapel jewelry, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/solid-ceremony-double-breasted-suit-burgundy-white-studio.webp"
+      }
+    ]
+  },
+  "MS-210": {
+    "name": "Ivory Topstitched Patch-Pocket Blazer",
+    "image": "/assets/images/ivory-topstitched-patch-pocket-blazer-black-studio.webp",
+    "route": "/collections/designs/ivory-topstitched-patch-pocket-blazer/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/ivory-topstitched-patch-pocket-blazer-black-studio.webp",
+        "alt": "Ivory blazer with rounded patch pockets and visible topstitching on mannequin, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-topstitched-patch-pocket-blazer-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/ivory-topstitched-patch-pocket-blazer-white-studio.webp",
+        "alt": "Ivory blazer with rounded patch pockets and visible topstitching on mannequin, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-topstitched-patch-pocket-blazer-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/ivory-topstitched-patch-pocket-blazer-lapel-detail-black-studio.webp",
+        "alt": "Close-up of ivory blazer notch lapels, prominent edge topstitching, rounded chest patch pocket and tan-tone front button, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-topstitched-patch-pocket-blazer-lapel-detail-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/ivory-topstitched-patch-pocket-blazer-lapel-detail-white-studio.webp",
+        "alt": "Close-up of ivory blazer notch lapels, prominent edge topstitching, rounded chest patch pocket and tan-tone front button, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-topstitched-patch-pocket-blazer-lapel-detail-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/ivory-topstitched-patch-pocket-blazer-three-quarter-black-studio.webp",
+        "alt": "Three-quarter view of ivory blazer with prominent topstitching, rounded patch pockets, pale shirt and tan tie, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-topstitched-patch-pocket-blazer-three-quarter-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/ivory-topstitched-patch-pocket-blazer-three-quarter-white-studio.webp",
+        "alt": "Three-quarter view of ivory blazer with prominent topstitching, rounded patch pockets, pale shirt and tan tie, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-topstitched-patch-pocket-blazer-three-quarter-white-studio.webp"
+      }
+    ]
+  },
+  "MS-211": {
+    "name": "Ivory & Black Sash-Buckle Formal Outfit",
+    "image": "/assets/images/ivory-black-sash-buckle-formal-outfit-black-studio.webp",
+    "route": "/collections/designs/ivory-black-sash-buckle-formal-outfit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/ivory-black-sash-buckle-formal-outfit-black-studio.webp",
+        "alt": "Ivory formal jacket with black waist sash and buckle, black trousers and a decorative pin on a mannequin, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-black-sash-buckle-formal-outfit-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/ivory-black-sash-buckle-formal-outfit-white-studio.webp",
+        "alt": "Ivory formal jacket with black waist sash and buckle, black trousers and a decorative pin on a mannequin, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-black-sash-buckle-formal-outfit-white-studio.webp"
+      }
+    ]
+  },
+  "MS-212": {
+    "name": "Sand & Chocolate Contrast Peak-Lapel Tuxedo",
+    "image": "/assets/images/sand-chocolate-contrast-peak-lapel-tuxedo-black-studio.webp",
+    "route": "/collections/designs/sand-chocolate-contrast-peak-lapel-tuxedo/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/sand-chocolate-contrast-peak-lapel-tuxedo-black-studio.webp",
+        "alt": "Sand jacket with dark brown peak lapels and brown trousers on a mannequin, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/sand-chocolate-contrast-peak-lapel-tuxedo-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/sand-chocolate-contrast-peak-lapel-tuxedo-white-studio.webp",
+        "alt": "Sand jacket with dark brown peak lapels and brown trousers on a mannequin, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/sand-chocolate-contrast-peak-lapel-tuxedo-white-studio.webp"
+      }
+    ]
+  },
+  "MS-213": {
+    "name": "Taupe Textured Blazer & Brown Trousers",
+    "image": "/assets/images/taupe-textured-double-breasted-blazer-brown-trousers-black-studio.webp",
+    "route": "/collections/designs/taupe-textured-blazer-brown-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/taupe-textured-double-breasted-blazer-brown-trousers-black-studio.webp",
+        "alt": "Taupe textured double-breasted blazer with brown trousers on a mannequin, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/taupe-textured-double-breasted-blazer-brown-trousers-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/taupe-textured-double-breasted-blazer-brown-trousers-white-studio.webp",
+        "alt": "Taupe textured double-breasted blazer with brown trousers on a mannequin, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/taupe-textured-double-breasted-blazer-brown-trousers-white-studio.webp"
+      }
+    ]
+  },
+  "MS-214": {
+    "name": "Velvet-Look Gold-Button Blazer & Cream Trousers",
+    "image": "/assets/images/velvet-look-double-breasted-blazer-black-cream-trousers-white-studio.webp",
+    "route": "/collections/designs/velvet-look-gold-button-blazer-cream-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/velvet-look-double-breasted-blazer-black-cream-trousers-white-studio.webp",
+        "alt": "Black velvet-look double-breasted blazer with gold buttons and cream trousers on a mannequin, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/velvet-look-double-breasted-blazer-black-cream-trousers-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/velvet-look-double-breasted-blazer-black-cream-trousers-black-studio.webp",
+        "alt": "Black velvet-look double-breasted blazer with gold buttons and cream trousers on a mannequin, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/velvet-look-double-breasted-blazer-black-cream-trousers-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/velvet-look-double-breasted-blazer-burgundy-cream-trousers-white-studio.webp",
+        "alt": "Burgundy velvet-look double-breasted blazer with gold-tone buttons and cream trousers, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/velvet-look-double-breasted-blazer-burgundy-cream-trousers-white-studio.webp"
+      }
+    ]
+  },
+  "MS-215": {
+    "name": "White Diagonal-Embellished Formal Jacket",
+    "image": "/assets/images/white-diagonal-embellished-formal-jacket-black-studio.webp",
+    "route": "/collections/designs/white-diagonal-embellished-formal-jacket/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-diagonal-embellished-formal-jacket-black-studio.webp",
+        "alt": "White Diagonal-Embellished Formal Jacket, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/white-diagonal-embellished-formal-jacket-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-diagonal-embellished-formal-jacket-white-studio.webp",
+        "alt": "White Diagonal-Embellished Formal Jacket, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/white-diagonal-embellished-formal-jacket-white-studio.webp"
+      }
+    ]
+  },
+  "MS-216": {
+    "name": "Teal Four-Pocket Kaunda Outfit",
+    "image": "/assets/images/teal-four-pocket-kaunda-outfit-white-studio.webp",
+    "route": "/collections/designs/teal-four-pocket-kaunda-outfit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/teal-four-pocket-kaunda-outfit-white-studio.webp",
+        "alt": "Teal Four-Pocket Kaunda Outfit, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/teal-four-pocket-kaunda-outfit-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/teal-four-pocket-kaunda-outfit-black-studio.webp",
+        "alt": "Teal Four-Pocket Kaunda Outfit, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/teal-four-pocket-kaunda-outfit-black-studio.webp"
+      }
+    ]
+  },
+  "MS-217": {
+    "name": "Grey Notch-Lapel Jacket & Waistcoat",
+    "image": "/assets/images/grey-waistcoat-suit-styling-white-studio.webp",
+    "route": "/collections/designs/grey-notch-lapel-jacket-waistcoat/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/grey-waistcoat-suit-styling-white-studio.webp",
+        "alt": "Grey Notch-Lapel Jacket & Waistcoat, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/grey-waistcoat-suit-styling-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/grey-waistcoat-suit-styling-black-studio.webp",
+        "alt": "Grey Notch-Lapel Jacket & Waistcoat, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/grey-waistcoat-suit-styling-black-studio.webp"
+      }
+    ]
+  },
+  "MS-218": {
+    "name": "Black Classic Peak-Lapel Tuxedo",
+    "image": "/assets/images/black-classic-peak-lapel-tuxedo-white-studio.webp",
+    "route": "/collections/designs/black-classic-peak-lapel-tuxedo/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/black-classic-peak-lapel-tuxedo-white-studio.webp",
+        "alt": "Black Classic Peak-Lapel Tuxedo, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/black-classic-peak-lapel-tuxedo-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/black-classic-peak-lapel-tuxedo-black-studio.webp",
+        "alt": "Black Classic Peak-Lapel Tuxedo, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/black-classic-peak-lapel-tuxedo-black-studio.webp"
+      }
+    ]
+  },
+  "MS-219": {
+    "name": "Royal Blue Pale-Button Double-Breasted Suit",
+    "image": "/assets/images/royal-blue-pale-button-double-breasted-suit-white-studio.webp",
+    "route": "/collections/designs/royal-blue-pale-button-double-breasted-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/royal-blue-pale-button-double-breasted-suit-white-studio.webp",
+        "alt": "Royal Blue Pale-Button Double-Breasted Suit, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-pale-button-double-breasted-suit-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/royal-blue-pale-button-double-breasted-suit-black-studio.webp",
+        "alt": "Royal Blue Pale-Button Double-Breasted Suit, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-pale-button-double-breasted-suit-black-studio.webp"
+      }
+    ]
+  },
+  "MS-220": {
+    "name": "Navy Classic Two-Button Business Suit",
+    "image": "/assets/images/navy-classic-two-button-business-suit-white-studio.webp",
+    "route": "/collections/designs/navy-classic-two-button-business-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/navy-classic-two-button-business-suit-white-studio.webp",
+        "alt": "Navy Classic Two-Button Business Suit, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/navy-classic-two-button-business-suit-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/navy-classic-two-button-business-suit-black-studio.webp",
+        "alt": "Navy Classic Two-Button Business Suit, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/navy-classic-two-button-business-suit-black-studio.webp"
+      }
+    ]
+  },
+  "MS-221": {
+    "name": "Peach Beige Longline Pantsuit",
+    "image": "/assets/images/peach-beige-longline-pantsuit-black-studio.webp",
+    "route": "/collections/designs/peach-beige-longline-pantsuit/",
+    "audience": "women",
+    "images": [
+      {
+        "src": "/assets/images/peach-beige-longline-pantsuit-black-studio.webp",
+        "alt": "Peach Beige Longline Pantsuit, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/peach-beige-longline-pantsuit-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/peach-beige-longline-pantsuit-white-studio.webp",
+        "alt": "Peach Beige Longline Pantsuit, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/peach-beige-longline-pantsuit-white-studio.webp"
+      }
+    ]
+  },
+  "MS-222": {
+    "name": "Grey Three-Piece Women's Pantsuit",
+    "image": "/assets/images/grey-three-piece-womens-pantsuit-black-studio.webp",
+    "route": "/collections/designs/grey-three-piece-women-s-pantsuit/",
+    "audience": "women",
+    "images": [
+      {
+        "src": "/assets/images/grey-three-piece-womens-pantsuit-black-studio.webp",
+        "alt": "Grey Three-Piece Women's Pantsuit, black studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/grey-three-piece-womens-pantsuit-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/grey-three-piece-womens-pantsuit-white-studio.webp",
+        "alt": "Grey Three-Piece Women's Pantsuit, white studio background.",
+        "width": 1440,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/grey-three-piece-womens-pantsuit-white-studio.webp"
+      }
+    ]
+  },
+  "MS-223": {
+    "name": "Navy Two-Button Skirt Suit",
+    "image": "/assets/images/navy-two-button-skirt-suit-front-white-studio.webp",
+    "route": "/collections/designs/navy-two-button-skirt-suit/",
+    "audience": "women",
+    "images": [
+      {
+        "src": "/assets/images/navy-two-button-skirt-suit-front-white-studio.webp",
+        "alt": "Navy Two-Button Skirt Suit, front view on white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/navy-two-button-skirt-suit-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/navy-two-button-skirt-suit-front-black-studio.webp",
+        "alt": "Navy Two-Button Skirt Suit, front view on black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/navy-two-button-skirt-suit-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-224": {
+    "name": "White Black-Button Double-Breasted Pantsuit",
+    "image": "/assets/images/white-black-button-double-breasted-pantsuit-front-black-studio.webp",
+    "route": "/collections/designs/white-black-button-double-breasted-pantsuit/",
+    "audience": "women",
+    "images": [
+      {
+        "src": "/assets/images/white-black-button-double-breasted-pantsuit-front-black-studio.webp",
+        "alt": "White Black-Button Double-Breasted Pantsuit, front view on black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-black-button-double-breasted-pantsuit-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-black-button-double-breasted-pantsuit-front-white-studio.webp",
+        "alt": "White Black-Button Double-Breasted Pantsuit, front view on white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-black-button-double-breasted-pantsuit-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-225": {
+    "name": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers",
+    "image": "/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-model-white-studio.webp",
+    "route": "/collections/designs/blue-tonal-embroidered-wide-sleeve-tunic-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-model-white-studio.webp",
+        "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, model view on white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-model-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-garment-only-white-studio.webp",
+        "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, garment-only view on white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-garment-only-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-garment-only-black-studio.webp",
+        "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, garment-only view on black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-garment-only-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-model-black-studio.webp",
+        "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, model view on black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/blue-tonal-embroidered-wide-sleeve-tunic-model-black-studio.webp"
+      }
+    ]
+  },
+  "MS-226": {
+    "name": "Chocolate Horizontal-Trim Ceremony Tunic & Trousers",
+    "image": "/assets/images/chocolate-horizontal-trim-ceremony-tunic-front-white-studio.webp",
+    "route": "/collections/designs/chocolate-horizontal-trim-ceremony-tunic-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/chocolate-horizontal-trim-ceremony-tunic-front-white-studio.webp",
+        "alt": "Chocolate Horizontal-Trim Ceremony Tunic & Trousers, front view on white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/chocolate-horizontal-trim-ceremony-tunic-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/chocolate-horizontal-trim-ceremony-tunic-front-black-studio.webp",
+        "alt": "Chocolate Horizontal-Trim Ceremony Tunic & Trousers, front view on black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/chocolate-horizontal-trim-ceremony-tunic-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-227": {
+    "name": "Pale Yellow Geometric-Trim Tunic & Trousers",
+    "image": "/assets/images/pale-yellow-geometric-trim-tunic-front-black-studio.webp",
+    "route": "/collections/designs/pale-yellow-geometric-trim-tunic-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/pale-yellow-geometric-trim-tunic-front-black-studio.webp",
+        "alt": "Pale Yellow Geometric-Trim Tunic & Trousers, front view on black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/pale-yellow-geometric-trim-tunic-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/pale-yellow-geometric-trim-tunic-front-white-studio.webp",
+        "alt": "Pale Yellow Geometric-Trim Tunic & Trousers, front view on white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/pale-yellow-geometric-trim-tunic-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-228": {
+    "name": "White Classic Ceremony Tunic & Trousers",
+    "image": "/assets/images/white-classic-ceremony-tunic-trousers-front-black-studio.webp",
+    "route": "/collections/designs/white-classic-ceremony-tunic-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-classic-ceremony-tunic-trousers-front-black-studio.webp",
+        "alt": "White Classic Ceremony Tunic & Trousers, front view on black studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-classic-ceremony-tunic-trousers-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-classic-ceremony-tunic-trousers-front-white-studio.webp",
+        "alt": "White Classic Ceremony Tunic & Trousers, front view on white studio background.",
+        "width": 1080,
+        "height": 1440,
+        "url": "https://mrsewingfashion.com/assets/images/white-classic-ceremony-tunic-trousers-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-229": {
+    "name": "Navy Geometric-Trim Long Tunic & Trousers",
+    "image": "/assets/images/navy-geometric-trim-long-tunic-trousers-front-white-studio.webp",
+    "route": "/collections/designs/navy-geometric-trim-long-tunic-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/navy-geometric-trim-long-tunic-trousers-front-white-studio.webp",
+        "alt": "Navy Geometric-Trim Long Tunic & Trousers, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-geometric-trim-long-tunic-trousers-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/navy-geometric-trim-long-tunic-trousers-front-black-studio.webp",
+        "alt": "Navy Geometric-Trim Long Tunic & Trousers, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-geometric-trim-long-tunic-trousers-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-230": {
+    "name": "Black Tonal-Embroidered Long Tunic & Trousers",
+    "image": "/assets/images/black-tonal-embroidered-long-tunic-trousers-front-white-studio.webp",
+    "route": "/collections/designs/black-tonal-embroidered-long-tunic-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/black-tonal-embroidered-long-tunic-trousers-front-white-studio.webp",
+        "alt": "Black Tonal-Embroidered Long Tunic & Trousers, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-tonal-embroidered-long-tunic-trousers-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/black-tonal-embroidered-long-tunic-trousers-front-black-studio.webp",
+        "alt": "Black Tonal-Embroidered Long Tunic & Trousers, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-tonal-embroidered-long-tunic-trousers-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-231": {
+    "name": "Pale Yellow Geometric-Embroidered Agbada",
+    "image": "/assets/images/pale-yellow-geometric-embroidered-agbada-front-black-studio.webp",
+    "route": "/collections/designs/pale-yellow-geometric-embroidered-agbada/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/pale-yellow-geometric-embroidered-agbada-front-black-studio.webp",
+        "alt": "Pale Yellow Geometric-Embroidered Agbada, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/pale-yellow-geometric-embroidered-agbada-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/pale-yellow-geometric-embroidered-agbada-front-white-studio.webp",
+        "alt": "Pale Yellow Geometric-Embroidered Agbada, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/pale-yellow-geometric-embroidered-agbada-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-232": {
+    "name": "Navy and Sky-Blue Embroidered Agbada",
+    "image": "/assets/images/navy-sky-blue-embroidered-agbada-front-white-studio.webp",
+    "route": "/collections/designs/navy-and-sky-blue-embroidered-agbada/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/navy-sky-blue-embroidered-agbada-front-white-studio.webp",
+        "alt": "Navy and Sky-Blue Embroidered Agbada, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-sky-blue-embroidered-agbada-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/navy-sky-blue-embroidered-agbada-front-black-studio.webp",
+        "alt": "Navy and Sky-Blue Embroidered Agbada, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-sky-blue-embroidered-agbada-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-233": {
+    "name": "Deep Teal Embroidered Panel Tunic & Trousers",
+    "image": "/assets/images/deep-teal-embroidered-panel-tunic-trousers-front-white-studio.webp",
+    "route": "/collections/designs/deep-teal-embroidered-panel-tunic-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/deep-teal-embroidered-panel-tunic-trousers-front-white-studio.webp",
+        "alt": "Deep Teal Embroidered Panel Tunic & Trousers, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/deep-teal-embroidered-panel-tunic-trousers-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/deep-teal-embroidered-panel-tunic-trousers-front-black-studio.webp",
+        "alt": "Deep Teal Embroidered Panel Tunic & Trousers, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/deep-teal-embroidered-panel-tunic-trousers-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-234": {
+    "name": "Black Gold Chain-Trim Tunic & Trousers",
+    "image": "/assets/images/black-gold-chain-trim-tunic-trousers-front-white-studio.webp",
+    "route": "/collections/designs/black-gold-chain-trim-tunic-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/black-gold-chain-trim-tunic-trousers-front-white-studio.webp",
+        "alt": "Black Gold Chain-Trim Tunic & Trousers, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-gold-chain-trim-tunic-trousers-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/black-gold-chain-trim-tunic-trousers-front-black-studio.webp",
+        "alt": "Black Gold Chain-Trim Tunic & Trousers, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-gold-chain-trim-tunic-trousers-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-235": {
+    "name": "Black Tonal Embroidered Agbada",
+    "image": "/assets/images/black-tonal-embroidered-agbada-front-white-studio.webp",
+    "route": "/collections/designs/black-tonal-embroidered-agbada/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/black-tonal-embroidered-agbada-front-white-studio.webp",
+        "alt": "Black Tonal Embroidered Agbada, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-tonal-embroidered-agbada-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/black-tonal-embroidered-agbada-front-black-studio.webp",
+        "alt": "Black Tonal Embroidered Agbada, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-tonal-embroidered-agbada-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-236": {
+    "name": "Tan Diamond-Panel Embroidered Agbada",
+    "image": "/assets/images/tan-diamond-panel-embroidered-agbada-front-white-studio.webp",
+    "route": "/collections/designs/tan-diamond-panel-embroidered-agbada/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/tan-diamond-panel-embroidered-agbada-front-white-studio.webp",
+        "alt": "Tan Diamond-Panel Embroidered Agbada, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/tan-diamond-panel-embroidered-agbada-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/tan-diamond-panel-embroidered-agbada-front-black-studio.webp",
+        "alt": "Tan Diamond-Panel Embroidered Agbada, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/tan-diamond-panel-embroidered-agbada-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-237": {
+    "name": "Raspberry and Burgundy Geometric Embroidered Outfit",
+    "image": "/assets/images/raspberry-burgundy-geometric-outfit-raspberry-front-white-studio.webp",
+    "route": "/collections/designs/raspberry-and-burgundy-geometric-embroidered-outfit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/raspberry-burgundy-geometric-outfit-raspberry-front-white-studio.webp",
+        "alt": "Raspberry and Burgundy Geometric Embroidered Outfit, raspberry variation, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/raspberry-burgundy-geometric-outfit-raspberry-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/raspberry-burgundy-geometric-outfit-raspberry-front-black-studio.webp",
+        "alt": "Raspberry and Burgundy Geometric Embroidered Outfit, raspberry variation, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/raspberry-burgundy-geometric-outfit-raspberry-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/raspberry-burgundy-geometric-outfit-burgundy-front-white-studio.webp",
+        "alt": "Raspberry and Burgundy Geometric Embroidered Outfit, burgundy variation, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/raspberry-burgundy-geometric-outfit-burgundy-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/raspberry-burgundy-geometric-outfit-burgundy-front-black-studio.webp",
+        "alt": "Raspberry and Burgundy Geometric Embroidered Outfit, burgundy variation, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/raspberry-burgundy-geometric-outfit-burgundy-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-238": {
+    "name": "Purple Medallion Embroidered Agbada",
+    "image": "/assets/images/purple-medallion-embroidered-agbada-front-white-studio.webp",
+    "route": "/collections/designs/purple-medallion-embroidered-agbada/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/purple-medallion-embroidered-agbada-front-white-studio.webp",
+        "alt": "Purple Medallion Embroidered Agbada, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/purple-medallion-embroidered-agbada-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/purple-medallion-embroidered-agbada-front-black-studio.webp",
+        "alt": "Purple Medallion Embroidered Agbada, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/purple-medallion-embroidered-agbada-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-239": {
+    "name": "Royal Blue Lattice Embroidered Agbada",
+    "image": "/assets/images/royal-blue-lattice-embroidered-agbada-front-white-studio.webp",
+    "route": "/collections/designs/royal-blue-lattice-embroidered-agbada/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/royal-blue-lattice-embroidered-agbada-front-white-studio.webp",
+        "alt": "Royal Blue Lattice Embroidered Agbada, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-lattice-embroidered-agbada-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/royal-blue-lattice-embroidered-agbada-front-black-studio.webp",
+        "alt": "Royal Blue Lattice Embroidered Agbada, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-lattice-embroidered-agbada-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-240": {
+    "name": "White Peach Geometric Panel Agbada",
+    "image": "/assets/images/white-peach-geometric-panel-agbada-front-black-studio.webp",
+    "route": "/collections/designs/white-peach-geometric-panel-agbada/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-peach-geometric-panel-agbada-front-black-studio.webp",
+        "alt": "White Peach Geometric Panel Agbada, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-peach-geometric-panel-agbada-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-peach-geometric-panel-agbada-front-white-studio.webp",
+        "alt": "White Peach Geometric Panel Agbada, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-peach-geometric-panel-agbada-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-241": {
+    "name": "White Tonal Placket Agbada",
+    "image": "/assets/images/white-tonal-placket-agbada-front-black-studio.webp",
+    "route": "/collections/designs/white-tonal-placket-agbada/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-tonal-placket-agbada-front-black-studio.webp",
+        "alt": "White Tonal Placket Agbada, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-tonal-placket-agbada-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-tonal-placket-agbada-front-white-studio.webp",
+        "alt": "White Tonal Placket Agbada, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-tonal-placket-agbada-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-242": {
+    "name": "Sky Blue Navy Shawl-Lapel Dinner Jacket",
+    "image": "/assets/images/sky-blue-navy-shawl-lapel-dinner-jacket-front-white-studio.webp",
+    "route": "/collections/designs/sky-blue-navy-shawl-lapel-dinner-jacket/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/sky-blue-navy-shawl-lapel-dinner-jacket-front-white-studio.webp",
+        "alt": "Sky Blue Navy Shawl-Lapel Dinner Jacket, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/sky-blue-navy-shawl-lapel-dinner-jacket-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/sky-blue-navy-shawl-lapel-dinner-jacket-front-black-studio.webp",
+        "alt": "Sky Blue Navy Shawl-Lapel Dinner Jacket, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/sky-blue-navy-shawl-lapel-dinner-jacket-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/sky-blue-navy-shawl-lapel-dinner-jacket-three-quarter-white-studio.webp",
+        "alt": "Sky Blue Navy Shawl-Lapel Dinner Jacket, three-quarter view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/sky-blue-navy-shawl-lapel-dinner-jacket-three-quarter-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/sky-blue-navy-shawl-lapel-dinner-jacket-three-quarter-black-studio.webp",
+        "alt": "Sky Blue Navy Shawl-Lapel Dinner Jacket, three-quarter view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/sky-blue-navy-shawl-lapel-dinner-jacket-three-quarter-black-studio.webp"
+      }
+    ]
+  },
+  "MS-243": {
+    "name": "Peach Suit with Royal Blue Accents",
+    "image": "/assets/images/peach-suit-royal-blue-accents-front-black-studio.webp",
+    "route": "/collections/designs/peach-suit-with-royal-blue-accents/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/peach-suit-royal-blue-accents-front-black-studio.webp",
+        "alt": "Peach Suit with Royal Blue Accents, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/peach-suit-royal-blue-accents-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/peach-suit-royal-blue-accents-front-white-studio.webp",
+        "alt": "Peach Suit with Royal Blue Accents, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/peach-suit-royal-blue-accents-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-244": {
+    "name": "Light Blue Notch-Lapel Three-Piece Suit",
+    "image": "/assets/images/light-blue-notch-lapel-three-piece-suit-front-white-studio.webp",
+    "route": "/collections/designs/light-blue-notch-lapel-three-piece-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/light-blue-notch-lapel-three-piece-suit-front-white-studio.webp",
+        "alt": "Light Blue Notch-Lapel Three-Piece Suit, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/light-blue-notch-lapel-three-piece-suit-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/light-blue-notch-lapel-three-piece-suit-front-black-studio.webp",
+        "alt": "Light Blue Notch-Lapel Three-Piece Suit, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/light-blue-notch-lapel-three-piece-suit-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-245": {
+    "name": "White Contrast Asymmetric-Lapel Formal Suit",
+    "image": "/assets/images/white-contrast-asymmetric-lapel-formal-suit-front-black-studio.webp",
+    "route": "/collections/designs/white-contrast-asymmetric-lapel-formal-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-contrast-asymmetric-lapel-formal-suit-front-black-studio.webp",
+        "alt": "White Contrast Asymmetric-Lapel Formal Suit, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-contrast-asymmetric-lapel-formal-suit-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-contrast-asymmetric-lapel-formal-suit-front-white-studio.webp",
+        "alt": "White Contrast Asymmetric-Lapel Formal Suit, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-contrast-asymmetric-lapel-formal-suit-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-246": {
+    "name": "White Black Shawl-Lapel Tuxedo",
+    "image": "/assets/images/white-black-shawl-lapel-tuxedo-front-black-studio.webp",
+    "route": "/collections/designs/white-black-shawl-lapel-tuxedo/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-black-shawl-lapel-tuxedo-front-black-studio.webp",
+        "alt": "White Black Shawl-Lapel Tuxedo, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-black-shawl-lapel-tuxedo-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-black-shawl-lapel-tuxedo-front-white-studio.webp",
+        "alt": "White Black Shawl-Lapel Tuxedo, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-black-shawl-lapel-tuxedo-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-247": {
+    "name": "Mustard Double-Breasted Two-Piece Suit",
+    "image": "/assets/images/mustard-double-breasted-two-piece-suit-front-black-studio.webp",
+    "route": "/collections/designs/mustard-double-breasted-two-piece-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/mustard-double-breasted-two-piece-suit-front-black-studio.webp",
+        "alt": "Mustard Double-Breasted Two-Piece Suit, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/mustard-double-breasted-two-piece-suit-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/mustard-double-breasted-two-piece-suit-front-white-studio.webp",
+        "alt": "Mustard Double-Breasted Two-Piece Suit, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/mustard-double-breasted-two-piece-suit-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-248": {
+    "name": "Asymmetric Satin-Trim Formal Jacket — Ivory and Olive",
+    "image": "/assets/images/asymmetric-satin-trim-formal-jacket-ivory-black-studio.webp",
+    "route": "/collections/designs/asymmetric-satin-trim-formal-jacket-ivory-and-olive/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/asymmetric-satin-trim-formal-jacket-ivory-black-studio.webp",
+        "alt": "Asymmetric Satin-Trim Formal Jacket — Ivory and Olive, ivory view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/asymmetric-satin-trim-formal-jacket-ivory-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/asymmetric-satin-trim-formal-jacket-ivory-white-studio.webp",
+        "alt": "Asymmetric Satin-Trim Formal Jacket — Ivory and Olive, ivory view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/asymmetric-satin-trim-formal-jacket-ivory-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/asymmetric-satin-trim-formal-jacket-olive-white-studio.webp",
+        "alt": "Asymmetric Satin-Trim Formal Jacket — Ivory and Olive, olive view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/asymmetric-satin-trim-formal-jacket-olive-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/asymmetric-satin-trim-formal-jacket-olive-black-studio.webp",
+        "alt": "Asymmetric Satin-Trim Formal Jacket — Ivory and Olive, olive view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/asymmetric-satin-trim-formal-jacket-olive-black-studio.webp"
+      }
+    ]
+  },
+  "MS-275": {
+    "name": "Royal Blue & Crimson Coordinated Family Ceremony Outfits",
+    "image": "/assets/images/royal-blue-and-crimson-family-ceremony-family-cover.jpg",
+    "route": "/our-work/royal-blue-crimson-family-ceremony-2026-12-27/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/royal-blue-and-crimson-family-ceremony-family-cover.jpg",
+        "alt": "Four coordinated family ceremony outfits: crimson dresses and blue suits with red accents.",
+        "width": 853,
+        "height": 1280,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-and-crimson-family-ceremony-family-cover.jpg"
+      },
+      {
+        "src": "/assets/images/royal-blue-and-crimson-family-ceremony-woman-crimson-dress.jpg",
+        "alt": "Crimson floor-length ceremony dress with embellished bodice, patterned sleeves and folded shoulder detail.",
+        "width": 853,
+        "height": 1280,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-and-crimson-family-ceremony-woman-crimson-dress.jpg"
+      },
+      {
+        "src": "/assets/images/royal-blue-and-crimson-family-ceremony-man-blue-suit.jpg",
+        "alt": "Navy-blue two-piece suit styled with a white shirt, red tie and pocket square.",
+        "width": 853,
+        "height": 1280,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-and-crimson-family-ceremony-man-blue-suit.jpg"
+      },
+      {
+        "src": "/assets/images/royal-blue-and-crimson-family-ceremony-children-pair.jpg",
+        "alt": "Two coordinated children's ceremony outfits, blue suit with red tie and crimson dress with matching jacket.",
+        "width": 830,
+        "height": 1244,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-and-crimson-family-ceremony-children-pair.jpg"
+      },
+      {
+        "src": "/assets/images/royal-blue-and-crimson-family-ceremony-boy-blue-suit.jpg",
+        "alt": "Royal blue suit, white shirt, red tie and red pocket square on child.",
+        "width": 853,
+        "height": 1280,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-and-crimson-family-ceremony-boy-blue-suit.jpg"
+      },
+      {
+        "src": "/assets/images/royal-blue-and-crimson-family-ceremony-girl-red-dress.jpg",
+        "alt": "Crimson formal dress with matching cropped jacket, waist bow and silver-tone belt on child.",
+        "width": 853,
+        "height": 1280,
+        "url": "https://mrsewingfashion.com/assets/images/royal-blue-and-crimson-family-ceremony-girl-red-dress.jpg"
+      }
+    ]
+  },
+  "MS-276": {
+    "name": "Graduation Ceremony — Coordinated Couple",
+    "image": "/assets/images/graduation-ceremony-coordinated-couple-original.jpg",
+    "route": "/our-work/graduation-ceremony-coordinated-couple-2026-12-27/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/graduation-ceremony-coordinated-couple-original.jpg",
+        "alt": "Graduation Ceremony — Coordinated Couple, original photo.",
+        "width": 864,
+        "height": 1080,
+        "url": "https://mrsewingfashion.com/assets/images/graduation-ceremony-coordinated-couple-original.jpg"
+      },
+      {
+        "src": "/assets/images/graduation-ceremony-coordinated-couple-background-edited-white.webp",
+        "alt": "Graduation Ceremony — Coordinated Couple, background edited white studio version.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/graduation-ceremony-coordinated-couple-background-edited-white.webp"
+      },
+      {
+        "src": "/assets/images/graduation-ceremony-coordinated-couple-background-edited-black.webp",
+        "alt": "Graduation Ceremony — Coordinated Couple, background edited black studio version.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/graduation-ceremony-coordinated-couple-background-edited-black.webp"
+      }
+    ]
+  },
+  "MS-277": {
+    "name": "White Ceremony Shirt & Dark Trousers",
+    "image": "/assets/images/white-ceremony-shirt-dark-trousers-original.jpg",
+    "route": "/our-work/white-ceremony-shirt-dark-trousers-2026-12-27/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-ceremony-shirt-dark-trousers-original.jpg",
+        "alt": "White Ceremony Shirt & Dark Trousers, original photo.",
+        "width": 1436,
+        "height": 1796,
+        "url": "https://mrsewingfashion.com/assets/images/white-ceremony-shirt-dark-trousers-original.jpg"
+      },
+      {
+        "src": "/assets/images/white-ceremony-shirt-dark-trousers-background-edited-white.webp",
+        "alt": "White Ceremony Shirt & Dark Trousers, background edited white studio version.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-ceremony-shirt-dark-trousers-background-edited-white.webp"
+      },
+      {
+        "src": "/assets/images/white-ceremony-shirt-dark-trousers-background-edited-black.webp",
+        "alt": "White Ceremony Shirt & Dark Trousers, background edited black studio version.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-ceremony-shirt-dark-trousers-background-edited-black.webp"
+      }
+    ]
+  },
+  "MS-249": {
+    "name": "Black Scroll-Trim Velvet Dinner Jacket",
+    "image": "/assets/images/black-scroll-trim-velvet-dinner-jacket-front-white-studio.webp",
+    "route": "/collections/designs/black-scroll-trim-velvet-dinner-jacket/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/black-scroll-trim-velvet-dinner-jacket-front-white-studio.webp",
+        "alt": "Black Scroll-Trim Velvet Dinner Jacket, on mannequin against white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-scroll-trim-velvet-dinner-jacket-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/black-scroll-trim-velvet-dinner-jacket-front-black-studio.webp",
+        "alt": "Black Scroll-Trim Velvet Dinner Jacket, on mannequin against black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-scroll-trim-velvet-dinner-jacket-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-250": {
+    "name": "Black Tonal Brocade Jacket & Waistcoat",
+    "image": "/assets/images/black-tonal-brocade-jacket-waistcoat-front-white-studio.webp",
+    "route": "/collections/designs/black-tonal-brocade-jacket-waistcoat/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/black-tonal-brocade-jacket-waistcoat-front-white-studio.webp",
+        "alt": "Black Tonal Brocade Jacket & Waistcoat, on mannequin against white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-tonal-brocade-jacket-waistcoat-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/black-tonal-brocade-jacket-waistcoat-front-black-studio.webp",
+        "alt": "Black Tonal Brocade Jacket & Waistcoat, on mannequin against black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-tonal-brocade-jacket-waistcoat-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-251": {
+    "name": "Navy Beaded-Shoulder Dinner Jacket & Waistcoat",
+    "image": "/assets/images/navy-beaded-shoulder-dinner-jacket-waistcoat-front-white-studio.webp",
+    "route": "/collections/designs/navy-beaded-shoulder-dinner-jacket-waistcoat/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/navy-beaded-shoulder-dinner-jacket-waistcoat-front-white-studio.webp",
+        "alt": "Navy Beaded-Shoulder Dinner Jacket & Waistcoat, on mannequin against white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-beaded-shoulder-dinner-jacket-waistcoat-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/navy-beaded-shoulder-dinner-jacket-waistcoat-front-black-studio.webp",
+        "alt": "Navy Beaded-Shoulder Dinner Jacket & Waistcoat, on mannequin against black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-beaded-shoulder-dinner-jacket-waistcoat-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-252": {
+    "name": "Black Velvet-Look Gold-Button Shawl-Collar Jacket",
+    "image": "/assets/images/black-velvet-look-gold-button-shawl-collar-jacket-front-white-studio.webp",
+    "route": "/collections/designs/black-velvet-look-gold-button-shawl-collar-jacket/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/black-velvet-look-gold-button-shawl-collar-jacket-front-white-studio.webp",
+        "alt": "Black Velvet-Look Gold-Button Shawl-Collar Jacket, on mannequin against white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-velvet-look-gold-button-shawl-collar-jacket-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/black-velvet-look-gold-button-shawl-collar-jacket-front-black-studio.webp",
+        "alt": "Black Velvet-Look Gold-Button Shawl-Collar Jacket, on mannequin against black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-velvet-look-gold-button-shawl-collar-jacket-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-253": {
+    "name": "Ivory Black-Edged Shawl Collar Dinner Jacket",
+    "image": "/assets/images/ivory-black-edged-shawl-collar-dinner-jacket-front-black-studio.webp",
+    "route": "/collections/designs/ivory-black-edged-shawl-collar-dinner-jacket/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/ivory-black-edged-shawl-collar-dinner-jacket-front-black-studio.webp",
+        "alt": "Ivory Black-Edged Shawl Collar Dinner Jacket, on mannequin against black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-black-edged-shawl-collar-dinner-jacket-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/ivory-black-edged-shawl-collar-dinner-jacket-front-white-studio.webp",
+        "alt": "Ivory Black-Edged Shawl Collar Dinner Jacket, on mannequin against white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-black-edged-shawl-collar-dinner-jacket-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-254": {
+    "name": "White Pleated-Front Formal Dress Shirt",
+    "image": "/assets/images/white-pleated-front-formal-dress-shirt-front-black-studio.webp",
+    "route": "/collections/designs/white-pleated-front-formal-dress-shirt/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-pleated-front-formal-dress-shirt-front-black-studio.webp",
+        "alt": "White Pleated-Front Formal Dress Shirt, on mannequin against black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-pleated-front-formal-dress-shirt-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-pleated-front-formal-dress-shirt-front-white-studio.webp",
+        "alt": "White Pleated-Front Formal Dress Shirt, on mannequin against white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-pleated-front-formal-dress-shirt-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-255": {
+    "name": "White Jewel-Button Peak-Lapel Dinner Jacket",
+    "image": "/assets/images/white-jewel-button-peak-lapel-dinner-jacket-front-black-studio.webp",
+    "route": "/collections/designs/white-jewel-button-peak-lapel-dinner-jacket/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-jewel-button-peak-lapel-dinner-jacket-front-black-studio.webp",
+        "alt": "White Jewel-Button Peak-Lapel Dinner Jacket, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-jewel-button-peak-lapel-dinner-jacket-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-jewel-button-peak-lapel-dinner-jacket-front-white-studio.webp",
+        "alt": "White Jewel-Button Peak-Lapel Dinner Jacket, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-jewel-button-peak-lapel-dinner-jacket-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-256": {
+    "name": "Light Blue Pinstripe Double-Breasted Suit",
+    "image": "/assets/images/light-blue-pinstripe-double-breasted-suit-front-white-studio.webp",
+    "route": "/collections/designs/light-blue-pinstripe-double-breasted-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/light-blue-pinstripe-double-breasted-suit-front-white-studio.webp",
+        "alt": "Light Blue Pinstripe Double-Breasted Suit, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/light-blue-pinstripe-double-breasted-suit-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/light-blue-pinstripe-double-breasted-suit-front-black-studio.webp",
+        "alt": "Light Blue Pinstripe Double-Breasted Suit, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/light-blue-pinstripe-double-breasted-suit-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-257": {
+    "name": "Bronze Beaded Shawl-Lapel Dinner Jacket",
+    "image": "/assets/images/bronze-beaded-shawl-lapel-dinner-jacket-three-quarter-white-studio.webp",
+    "route": "/collections/designs/bronze-beaded-shawl-lapel-dinner-jacket/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/bronze-beaded-shawl-lapel-dinner-jacket-three-quarter-white-studio.webp",
+        "alt": "Bronze Beaded Shawl-Lapel Dinner Jacket, three quarter view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/bronze-beaded-shawl-lapel-dinner-jacket-three-quarter-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/bronze-beaded-shawl-lapel-dinner-jacket-three-quarter-black-studio.webp",
+        "alt": "Bronze Beaded Shawl-Lapel Dinner Jacket, three quarter view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/bronze-beaded-shawl-lapel-dinner-jacket-three-quarter-black-studio.webp"
+      }
+    ]
+  },
+  "MS-258": {
+    "name": "Black Clerical Cassock with Sash",
+    "image": "/assets/images/black-clerical-cassock-sash-front-white-studio.webp",
+    "route": "/collections/designs/black-clerical-cassock-with-sash/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/black-clerical-cassock-sash-front-white-studio.webp",
+        "alt": "Black Clerical Cassock with Sash, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-clerical-cassock-sash-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/black-clerical-cassock-sash-front-black-studio.webp",
+        "alt": "Black Clerical Cassock with Sash, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-clerical-cassock-sash-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/black-clerical-cassock-roman-collar-model-white-studio.webp",
+        "alt": "Full-length black clerical cassock with Roman collar, shown on a model on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-clerical-cassock-roman-collar-model-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/black-clerical-cassock-roman-collar-model-black-studio.webp",
+        "alt": "Full-length black clerical cassock with Roman collar, shown on a model on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-clerical-cassock-roman-collar-model-black-studio.webp"
+      }
+    ]
+  },
+  "MS-259": {
+    "name": "Black Clerical Cassock with Shoulder Cape",
+    "image": "/assets/images/black-clerical-cassock-shoulder-cape-front-white-studio.webp",
+    "route": "/collections/designs/black-clerical-cassock-with-shoulder-cape/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/black-clerical-cassock-shoulder-cape-front-white-studio.webp",
+        "alt": "Black Clerical Cassock with Shoulder Cape, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-clerical-cassock-shoulder-cape-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/black-clerical-cassock-shoulder-cape-front-black-studio.webp",
+        "alt": "Black Clerical Cassock with Shoulder Cape, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/black-clerical-cassock-shoulder-cape-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-260": {
+    "name": "Navy Silver-Button Peak-Lapel Formal Jacket",
+    "image": "/assets/images/navy-silver-button-peak-lapel-formal-jacket-front-white-studio.webp",
+    "route": "/collections/designs/navy-silver-button-peak-lapel-formal-jacket/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/navy-silver-button-peak-lapel-formal-jacket-front-white-studio.webp",
+        "alt": "Navy Silver-Button Peak-Lapel Formal Jacket, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-silver-button-peak-lapel-formal-jacket-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/navy-silver-button-peak-lapel-formal-jacket-front-black-studio.webp",
+        "alt": "Navy Silver-Button Peak-Lapel Formal Jacket, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-silver-button-peak-lapel-formal-jacket-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/navy-silver-button-peak-lapel-formal-jacket-cuff-pocket-detail-white-studio.webp",
+        "alt": "Navy Silver-Button Peak-Lapel Formal Jacket, cuff pocket detail view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-silver-button-peak-lapel-formal-jacket-cuff-pocket-detail-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/navy-silver-button-peak-lapel-formal-jacket-cuff-pocket-detail-black-studio.webp",
+        "alt": "Navy Silver-Button Peak-Lapel Formal Jacket, cuff pocket detail view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-silver-button-peak-lapel-formal-jacket-cuff-pocket-detail-black-studio.webp"
+      }
+    ]
+  },
+  "MS-261": {
+    "name": "Slate Blue Textured Double-Breasted Jacket",
+    "image": "/assets/images/slate-blue-textured-double-breasted-jacket-front-white-studio.webp",
+    "route": "/collections/designs/slate-blue-textured-double-breasted-jacket/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/slate-blue-textured-double-breasted-jacket-front-white-studio.webp",
+        "alt": "Slate Blue Textured Double-Breasted Jacket, front view on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/slate-blue-textured-double-breasted-jacket-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/slate-blue-textured-double-breasted-jacket-front-black-studio.webp",
+        "alt": "Slate Blue Textured Double-Breasted Jacket, front view on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/slate-blue-textured-double-breasted-jacket-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-262": {
+    "name": "Navy Tailored Trouser Waistband Detail",
+    "image": "/assets/images/navy-tailored-trouser-waistband-detail-waist-detail-white-studio.webp",
+    "route": "/collections/designs/navy-tailored-trouser-waistband-detail/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/navy-tailored-trouser-waistband-detail-waist-detail-white-studio.webp",
+        "alt": "Navy Tailored Trouser Waistband Detail, waist detail on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-tailored-trouser-waistband-detail-waist-detail-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/navy-tailored-trouser-waistband-detail-waist-detail-black-studio.webp",
+        "alt": "Navy Tailored Trouser Waistband Detail, waist detail on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-tailored-trouser-waistband-detail-waist-detail-black-studio.webp"
+      }
+    ]
+  },
+  "MS-263": {
+    "name": "Navy Slim Tapered Dress Trousers",
+    "image": "/assets/images/navy-slim-tapered-dress-trousers-front-white-studio.webp",
+    "route": "/collections/designs/navy-slim-tapered-dress-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/navy-slim-tapered-dress-trousers-front-white-studio.webp",
+        "alt": "Navy Slim Tapered Dress Trousers, front on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-slim-tapered-dress-trousers-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/navy-slim-tapered-dress-trousers-front-black-studio.webp",
+        "alt": "Navy Slim Tapered Dress Trousers, front on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-slim-tapered-dress-trousers-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-264": {
+    "name": "Dark Navy Classic Dress Trousers",
+    "image": "/assets/images/dark-navy-classic-dress-trousers-front-white-studio.webp",
+    "route": "/collections/designs/dark-navy-classic-dress-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/dark-navy-classic-dress-trousers-front-white-studio.webp",
+        "alt": "Dark Navy Classic Dress Trousers, front on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/dark-navy-classic-dress-trousers-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/dark-navy-classic-dress-trousers-front-black-studio.webp",
+        "alt": "Dark Navy Classic Dress Trousers, front on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/dark-navy-classic-dress-trousers-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-265": {
+    "name": "Slate Grey Tailored Dress Trousers",
+    "image": "/assets/images/slate-grey-tailored-dress-trousers-front-white-studio.webp",
+    "route": "/collections/designs/slate-grey-tailored-dress-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/slate-grey-tailored-dress-trousers-front-white-studio.webp",
+        "alt": "Slate Grey Tailored Dress Trousers, front on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/slate-grey-tailored-dress-trousers-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/slate-grey-tailored-dress-trousers-front-black-studio.webp",
+        "alt": "Slate Grey Tailored Dress Trousers, front on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/slate-grey-tailored-dress-trousers-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-266": {
+    "name": "Taupe Pleated Tailored Trousers",
+    "image": "/assets/images/taupe-pleated-tailored-trousers-front-black-studio.webp",
+    "route": "/collections/designs/taupe-pleated-tailored-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/taupe-pleated-tailored-trousers-front-black-studio.webp",
+        "alt": "Taupe Pleated Tailored Trousers, front on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/taupe-pleated-tailored-trousers-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/taupe-pleated-tailored-trousers-front-white-studio.webp",
+        "alt": "Taupe Pleated Tailored Trousers, front on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/taupe-pleated-tailored-trousers-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-267": {
+    "name": "Peach Double-Breasted Ceremony Suit",
+    "image": "/assets/images/peach-double-breasted-ceremony-suit-front-black-studio.webp",
+    "route": "/collections/designs/peach-double-breasted-ceremony-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/peach-double-breasted-ceremony-suit-front-black-studio.webp",
+        "alt": "Peach Double-Breasted Ceremony Suit, front on black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/peach-double-breasted-ceremony-suit-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/peach-double-breasted-ceremony-suit-front-white-studio.webp",
+        "alt": "Peach Double-Breasted Ceremony Suit, front on white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/peach-double-breasted-ceremony-suit-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-268": {
+    "name": "White Two-Flap-Pocket Shirt & Trousers",
+    "image": "/assets/images/white-two-flap-pocket-shirt-trousers-front-black-studio.webp",
+    "route": "/collections/designs/white-two-flap-pocket-shirt-trousers/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/white-two-flap-pocket-shirt-trousers-front-black-studio.webp",
+        "alt": "White Two-Flap-Pocket Shirt & Trousers, front view against black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-two-flap-pocket-shirt-trousers-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/white-two-flap-pocket-shirt-trousers-front-white-studio.webp",
+        "alt": "White Two-Flap-Pocket Shirt & Trousers, front view against white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/white-two-flap-pocket-shirt-trousers-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-269": {
+    "name": "Ivory Geometric-Panel Long Shirt",
+    "image": "/assets/images/ivory-geometric-panel-long-shirt-front-black-studio.webp",
+    "route": "/collections/designs/ivory-geometric-panel-long-shirt/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/ivory-geometric-panel-long-shirt-front-black-studio.webp",
+        "alt": "Ivory Geometric-Panel Long Shirt, front view against black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-geometric-panel-long-shirt-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/ivory-geometric-panel-long-shirt-front-white-studio.webp",
+        "alt": "Ivory Geometric-Panel Long Shirt, front view against white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-geometric-panel-long-shirt-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-270": {
+    "name": "Golden Yellow Contrast-Neck Tunic Shirt",
+    "image": "/assets/images/golden-yellow-contrast-neck-tunic-shirt-front-white-studio.webp",
+    "route": "/collections/designs/golden-yellow-contrast-neck-tunic-shirt/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/golden-yellow-contrast-neck-tunic-shirt-front-white-studio.webp",
+        "alt": "Golden Yellow Contrast-Neck Tunic Shirt, front view against white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/golden-yellow-contrast-neck-tunic-shirt-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/golden-yellow-contrast-neck-tunic-shirt-front-black-studio.webp",
+        "alt": "Golden Yellow Contrast-Neck Tunic Shirt, front view against black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/golden-yellow-contrast-neck-tunic-shirt-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-271": {
+    "name": "Navy Quilted-Texture Contrast-Cuff Shirt",
+    "image": "/assets/images/navy-quilted-texture-contrast-cuff-shirt-front-white-studio.webp",
+    "route": "/collections/designs/navy-quilted-texture-contrast-cuff-shirt/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/navy-quilted-texture-contrast-cuff-shirt-front-white-studio.webp",
+        "alt": "Navy Quilted-Texture Contrast-Cuff Shirt, front view against white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-quilted-texture-contrast-cuff-shirt-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/navy-quilted-texture-contrast-cuff-shirt-front-black-studio.webp",
+        "alt": "Navy Quilted-Texture Contrast-Cuff Shirt, front view against black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-quilted-texture-contrast-cuff-shirt-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-272": {
+    "name": "Ivory Short-Sleeve V-Trim Shirt",
+    "image": "/assets/images/ivory-short-sleeve-v-trim-shirt-front-black-studio.webp",
+    "route": "/collections/designs/ivory-short-sleeve-v-trim-shirt/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/ivory-short-sleeve-v-trim-shirt-front-black-studio.webp",
+        "alt": "Ivory Short-Sleeve V-Trim Shirt, front view against black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-short-sleeve-v-trim-shirt-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/ivory-short-sleeve-v-trim-shirt-front-white-studio.webp",
+        "alt": "Ivory Short-Sleeve V-Trim Shirt, front view against white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-short-sleeve-v-trim-shirt-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-273": {
+    "name": "Bright Yellow Piped Band-Collar Shirt",
+    "image": "/assets/images/bright-yellow-piped-band-collar-shirt-front-white-studio.webp",
+    "route": "/collections/designs/bright-yellow-piped-band-collar-shirt/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/bright-yellow-piped-band-collar-shirt-front-white-studio.webp",
+        "alt": "Bright Yellow Piped Band-Collar Shirt, front view against white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/bright-yellow-piped-band-collar-shirt-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/bright-yellow-piped-band-collar-shirt-front-black-studio.webp",
+        "alt": "Bright Yellow Piped Band-Collar Shirt, front view against black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/bright-yellow-piped-band-collar-shirt-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-274": {
+    "name": "Ivory Double-Breasted Suit with Burgundy Styling",
+    "image": "/assets/images/ivory-double-breasted-suit-burgundy-styling-front-black-studio.webp",
+    "route": "/collections/designs/ivory-double-breasted-suit-with-burgundy-styling/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/ivory-double-breasted-suit-burgundy-styling-front-black-studio.webp",
+        "alt": "Ivory Double-Breasted Suit with Burgundy Styling, front view against black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-double-breasted-suit-burgundy-styling-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/ivory-double-breasted-suit-burgundy-styling-front-white-studio.webp",
+        "alt": "Ivory Double-Breasted Suit with Burgundy Styling, front view against white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/ivory-double-breasted-suit-burgundy-styling-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-278": {
+    "name": "Burnt Orange Three-Piece Ceremony Suit",
+    "image": "/assets/images/burnt-orange-three-piece-ceremony-suit-front-black-studio.webp",
+    "route": "/collections/designs/burnt-orange-three-piece-ceremony-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/burnt-orange-three-piece-ceremony-suit-front-black-studio.webp",
+        "alt": "Burnt-orange three-piece suit with matching waistcoat, trousers and tie in a head-cropped full-length view, black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/burnt-orange-three-piece-ceremony-suit-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/burnt-orange-three-piece-ceremony-suit-front-white-studio.webp",
+        "alt": "Burnt-orange three-piece suit, head-cropped full-length view, white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/burnt-orange-three-piece-ceremony-suit-front-white-studio.webp"
+      }
+    ]
+  },
+  "MS-279": {
+    "name": "Coordinated Navy Traditional Group Outfits",
+    "image": "/assets/images/navy-coordinated-tunic-group-outfits-white-studio.webp",
+    "route": "/collections/designs/coordinated-navy-traditional-group-outfits/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/navy-coordinated-tunic-group-outfits-white-studio.webp",
+        "alt": "Four models wearing coordinated navy trimmed tunics and matching trousers, white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-coordinated-tunic-group-outfits-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/navy-coordinated-tunic-group-outfits-black-studio.webp",
+        "alt": "Four models wearing matching navy trimmed tunics and trousers, black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/navy-coordinated-tunic-group-outfits-black-studio.webp"
+      }
+    ]
+  },
+  "MS-280": {
+    "name": "Silver Grey Double-Breasted Suit",
+    "image": "/assets/images/silver-grey-double-breasted-orange-tie-front-white-studio.webp",
+    "route": "/collections/designs/silver-grey-double-breasted-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/silver-grey-double-breasted-orange-tie-front-white-studio.webp",
+        "alt": "Silver-grey double-breasted suit with orange striped tie on a headless mannequin, white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/silver-grey-double-breasted-orange-tie-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/silver-grey-double-breasted-orange-tie-front-black-studio.webp",
+        "alt": "Silver-grey double-breasted suit with orange striped tie on a headless mannequin, black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/silver-grey-double-breasted-orange-tie-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-281": {
+    "name": "Deep Teal Gold-Button Double-Breasted Suit",
+    "image": "/assets/images/deep-teal-gold-button-double-breasted-suit-front-white-studio.webp",
+    "route": "/collections/designs/deep-teal-gold-button-double-breasted-suit/",
+    "audience": "men",
+    "images": [
+      {
+        "src": "/assets/images/deep-teal-gold-button-double-breasted-suit-front-white-studio.webp",
+        "alt": "Deep teal gold-button double-breasted jacket and matching trousers in cropped studio view, white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/deep-teal-gold-button-double-breasted-suit-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/deep-teal-gold-button-double-breasted-suit-front-black-studio.webp",
+        "alt": "Deep teal gold-button double-breasted jacket and matching trousers in cropped studio view, black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/deep-teal-gold-button-double-breasted-suit-front-black-studio.webp"
+      },
+      {
+        "src": "/assets/images/gold-button-double-breasted-suit-forest-green-front-white-studio.webp",
+        "alt": "Forest green gold-button double-breasted suit, white studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/gold-button-double-breasted-suit-forest-green-front-white-studio.webp"
+      },
+      {
+        "src": "/assets/images/gold-button-double-breasted-suit-forest-green-front-black-studio.webp",
+        "alt": "Forest green gold-button double-breasted suit, black studio background.",
+        "width": 1752,
+        "height": 2336,
+        "url": "https://mrsewingfashion.com/assets/images/gold-button-double-breasted-suit-forest-green-front-black-studio.webp"
+      }
+    ]
+  },
+  "MS-282": {
+    "name": "Navy Double-Breasted Blazer",
+    "image": "/assets/images/stock-illustrations/womens-navy-double-breasted-blazer-stock.webp",
+    "route": "/collections/designs/navy-double-breasted-blazer-stock-inspiration/",
+    "audience": "women",
+    "images": [
+      {
+        "src": "/assets/images/stock-illustrations/womens-navy-double-breasted-blazer-stock.webp",
+        "alt": "Navy blazer with metallic buttons styled with a white shirt. Stock illustration, not completed Mr Sewing work.",
+        "width": 1200,
+        "height": 1800,
+        "url": "https://mrsewingfashion.com/assets/images/stock-illustrations/womens-navy-double-breasted-blazer-stock.webp"
+      }
+    ]
+  },
+  "MS-283": {
+    "name": "White Button-Up Shirt",
+    "image": "/assets/images/stock-illustrations/womens-white-button-up-shirt-stock.webp",
+    "route": "/collections/designs/white-button-up-shirt-stock-inspiration/",
+    "audience": "women",
+    "images": [
+      {
+        "src": "/assets/images/stock-illustrations/womens-white-button-up-shirt-stock.webp",
+        "alt": "Close-up illustration of a classic white button-front shirt with a collar. Stock illustration, not completed Mr Sewing work.",
+        "width": 1440,
+        "height": 1654,
+        "url": "https://mrsewingfashion.com/assets/images/stock-illustrations/womens-white-button-up-shirt-stock.webp"
+      }
+    ]
+  },
+  "MS-284": {
+    "name": "Tan Casual Blazer",
+    "image": "/assets/images/stock-illustrations/womens-tan-blazer-stock.webp",
+    "route": "/collections/designs/tan-casual-blazer-stock-inspiration/",
+    "audience": "women",
+    "images": [
+      {
+        "src": "/assets/images/stock-illustrations/womens-tan-blazer-stock.webp",
+        "alt": "Tan long blazer with relaxed styling, shown seated. Stock illustration, not completed Mr Sewing work.",
+        "width": 1293,
+        "height": 1800,
+        "url": "https://mrsewingfashion.com/assets/images/stock-illustrations/womens-tan-blazer-stock.webp"
+      }
+    ]
   }
 }

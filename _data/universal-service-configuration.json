@@ -242,24 +242,6 @@
       5,
       6
     ],
-    "rates": {
-      "kigali": [
-        100000,
-        110000,
-        120000,
-        130000,
-        140000,
-        150000
-      ],
-      "outside": [
-        150000,
-        160000,
-        170000,
-        180000,
-        190000,
-        200000
-      ]
-    },
     "activities": [
       {
         "id": "measurements",
@@ -296,24 +278,14 @@
     "orderLinkedEligibility": "staff-verification-required",
     "linkedRatesActivated": false,
     "cancellationRulesActivated": false,
-    "description": "One complete professional appointment package, priced by region and reserved duration. All seven activities are included; workload and availability require confirmation. Travel time is separate from reserved service duration."
+    "description": "One complete professional appointment package, priced by region and reserved duration. All seven activities are included; workload and availability require confirmation. Travel time is separate from reserved service duration.",
+    "ratesSource": "_data/commercial-policy.json:onsiteBaseFees"
   },
   "rules": {
     "stagingOnly": true,
     "ordinaryGarmentLimit": 5,
-    "quantityDiscounts": [
-      {
-        "minimum": 2,
-        "maximum": 3,
-        "percent": 5
-      },
-      {
-        "minimum": 4,
-        "maximum": 5,
-        "percent": 10
-      }
-    ],
-    "discountAuthority": "Owner Phase Two section17; approved protected-staging experiment only",
+    "quantityDiscounts": [],
+    "discountAuthority": "_data/commercial-policy.json; eligibility confirmed by team, no uncertain automatic calculation",
     "discountStacking": "commercial-review-required",
     "prices": [],
     "taxTreatment": "confirmation-required",

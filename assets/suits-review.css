@@ -1,0 +1,36 @@
+/* I01 only. Existing copy, photograph and commercial sources are unchanged. */
+.suits-review-page .suit-browse-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0 4px}
+.suits-review-page .suit-browse-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:24px;border:1px solid #78613a;border-radius:6px;background:#191714;text-decoration:none}
+.suits-review-page .suit-browse-card h3{font-size:25px;margin:0 0 10px}
+.suits-review-page .suit-browse-card p{font-size:14px;line-height:1.7;margin:0 0 18px;flex:1}
+.suits-review-page .suit-browse-card>span{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:14px;color:#f0d48f}
+.suits-review-page .suit-browse-card:hover{border-color:#d8b466;background:#211c14}
+.suits-review-page .service-editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.suits-review-page .suit-browse-card:focus-visible{outline:3px solid #f0d48f;outline-offset:4px}
+/* All approved offer messages remain present and readable without motion. */
+.suits-review-page .announcement-bar{min-height:38px;gap:10px}
+.suits-review-page .announcement-message{font-size:12px;line-height:1.45;min-height:38px}
+.suits-review-page .announcement-label{font-size:10px;padding:6px 8px}
+@media(prefers-reduced-motion:reduce){
+ .suits-review-page .announcement-group{display:flex!important;flex-wrap:wrap;gap:0 24px}
+ .suits-review-page .announcement-message{padding:5px 0;min-height:0}
+}
+@media(max-width:1099px){
+}
+@media(max-width:850px){
+ .suits-review-page .service-hero{width:100%;margin:18px 0 26px;min-height:0;border-radius:6px}
+ .suits-review-page .service-hero-copy{padding:24px 20px}
+ .suits-review-page .service-breadcrumb{margin-bottom:18px;font-size:12px}
+ .suits-review-page .service-hero .home-eyebrow{font-size:11px;margin-bottom:12px}
+ .suits-review-page .service-hero h1{font-size:clamp(30px,5.5vw,42px);line-height:1.15}
+ .suits-review-page .service-hero-copy>p:not(.home-eyebrow):not(.service-breadcrumb){font-size:15px;line-height:1.65;margin:18px 0}
+ .suits-review-page .service-hero-actions .home-button{min-width:0;min-height:48px;flex:1 1 100%;padding:12px 14px}
+ .suits-review-page .service-features{gap:8px 16px;margin-top:20px;font-size:11px}
+ .suits-review-page .service-information{padding:28px 0;scroll-margin-top:calc(var(--offer-header-height,140px) + 16px)}
+ .suits-review-page .service-information>h2{font-size:29px}
+ .suits-review-page .suit-browse-grid{grid-template-columns:1fr;gap:14px;margin-top:20px}
+ .suits-review-page .service-editorial-grid{grid-template-columns:1fr}
+ .suits-review-page .suit-browse-card{padding:20px}
+ .suits-review-page .suit-browse-card h3{font-size:23px}
+}
+@media(max-width:540px){.suits-review-page .announcement-bar{padding-inline:12px}.suits-review-page .announcement-message{font-size:11px}}

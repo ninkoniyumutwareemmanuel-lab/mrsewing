@@ -68,7 +68,9 @@ def frame(route,title,description,content,kind='WebPage',service=None):
  if route in {'/services/alterations/','/services/garment-care/','/services/mobile-fitting/'}:
   source=source.replace('</style>',__import__('service_catalogue').styletext()+'\n</style>',1)
  if route==BASE:source=__import__('custom_tailoring_mobile').decorate(source)
- if route=='/suits/':source=__import__('announcement_bar').decorate(source)
+ if route=='/suits/':
+  source=__import__('announcement_bar').decorate(source)
+  source=__import__('suits_review').decorate(source)
  return source
 
 def service_page(ident):
@@ -279,6 +281,7 @@ def outputs():
   content=intro('Continue to Our Approved Designs','This earlier gallery is held while publication permission and reference details are verified. Browse the approved references or completed projects.')+'<nav class="release-related" aria-label="Approved galleries">'+link('/mensuits/','Men’s Suits')+link('/womensuits/','Women’s Suits')+link('/our-work/','Completed Mr Sewing Projects')+'</nav>'
   out[ROOT/(slug+'.html')]=frame(route,'Earlier Design Gallery','Browse approved references and evidenced Mr Sewing project photographs.',content).replace('<main ', '<main data-publication-hold ',1)
  out[ROOT/'suits.html']=frame('/suits/','Suits in Kigali, Rwanda','Plan a custom-made suit in Kigali.',__import__('service_homepages').suits_content(),service={'id':'suits','title':'Suit Tailoring','route':'/suits/'})
+ out.update(__import__('suits_review').outputs())
  out.update(__import__('quotation_commercial').outputs())
  out[ROOT/'why-choose.html']=frame('/why-choose/','Why Choose Mr Sewing','Personal attention, careful planning and clear communication for your garment needs.',intro('Why Choose Mr Sewing','Personal tailoring and garment assistance, planned around your requirements.')+section('Thoughtful details','Discuss your design, fit and finishing preferences with the team. Assessment, measurements and fittings help refine the agreed result.')+section('Clear arrangements','Your quotation identifies the scope, requirements and confirmed arrangements. Enquiries, official order confirmation and the separate production-start notice are distinct steps.')+section('Professional communication','Ask for clarification and confirmed updates. Customer Support operates Monday–Friday 09:00–17:00 Kigali time excluding Rwandan public holidays; the first-response target is within 24 support working hours.')+related())
  out[ROOT/'services/vip/index.html']=service_page('vip');out[ROOT/'services/vip/subscription/index.html']=__import__('route_recovery').alias('/services/vip/','VIP Services');out[ROOT/(BASE+'fabric/').strip('/')/'index.html']=fabric_page()
@@ -314,7 +317,7 @@ def outputs():
  out[ROOT/'why-choose/index.html']=out[ROOT/'why-choose.html']
  out[ROOT/'happy-customers.html']=recovered_alias('/our-work/','Completed Mr Sewing Projects')
  out[ROOT/'happy-customers/index.html']=out[ROOT/'happy-customers.html']
- out[ROOT/'showroom/index.html']=recovered_alias('/collections/','Outfits — Explore Clothing Designs',translate_audience=True)
+ out[ROOT/'showroom/index.html']=recovered_alias('/collections/','Gallery — Explore Clothing Designs',translate_audience=True)
  out.update(__import__('service_experience').outputs())
  out.update(__import__('phase_one_presentation').outputs())
  out.update(__import__('fabric_classifications').assets())
@@ -322,6 +325,7 @@ def outputs():
  out.update(__import__('service_catalogue').assets())
  out.update(__import__('universal_quotation').outputs())
  out.update(__import__('universal_experience').outputs())
+ out.update(__import__('curtains').outputs())
  # Existing legacy-root builders own the suit/Services canonical copies.
  # New category pages have one generator; the existing Mobile builder owns its
  # compatibility aliases and delegates to the same new On-site renderer.

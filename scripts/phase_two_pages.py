@@ -138,15 +138,15 @@ def _starting_price(design):
     return 'Individual quotation required'
 
 
-def _card(design, style_ids):
+def _card(design, style_ids, *, eager=False):
     review = design.get('reviewOnly') is True
     ident = _text(design['id'])
-    view = ('<button type="button" class="p2-design-photo" data-quotation-view="' + ident + '" aria-label="View ' + _text(design['name']) + '">' + _photo(design) + '</button>') if review else ('<a class="p2-design-photo" href="' + _text(design['route']) + '" data-quotation-view="' + ident + '" aria-label="View ' + _text(design['name']) + '">' + _photo(design) + '</a>')
+    view = ('<button type="button" class="p2-design-photo" data-quotation-view="' + ident + '" aria-label="View ' + _text(design['name']) + '">' + _photo(design, eager) + '</button>') if review else ('<a class="p2-design-photo" href="' + _text(design['route']) + '" data-quotation-view="' + ident + '" aria-label="View ' + _text(design['name']) + '">' + _photo(design, eager) + '</a>')
     return ('<article class="p2-design-card' + (' p2-review-card' if review else '') + '" data-design-id="' + ident + '"' + (' data-review-fixture="true"' if review else '') + ' data-styles="' + _text(' '.join(style_ids)) + '">'
-            + view + '<div class="p2-design-caption"><span class="p1-photo-kind">' + _text(design['workmanshipLabel']) + '</span><h3>' + _text(design['name']) + '</h3><p>' + _text(design['description']) + '</p><p class="p2-design-condition">' + _text(design['availability']) + '</p><p class="p2-design-price">' + ('Review sample · no commercial price' if review else _text(_starting_price(design))) + '</p>'
-            + ('' if review else '<p class="p2-made-to-order">Made to order · specification and fabric subject to confirmation</p>')
-            + '<button type="button" class="home-button home-button-gold" data-quotation-design="' + ident + '">Request This Design</button>'
-            + ('<p class="p2-review-control">Preview the configurator only. This illustration cannot be added to a real quotation or submitted.</p>' if review else '<a class="p2-design-fallback" href="' + _text(design['route']) + '">Design details</a>') + '</div></article>')
+            + view + '<div class="p2-design-caption"><span class="p1-photo-kind">' + _text(design['workmanshipLabel']) + '</span><h3>' + _text(design['name']) + '</h3>' + __import__('customer_consistency').card_description(__import__('build_collections').photo_description(design)) + '<p class="p2-design-price">' + ('Review sample · no commercial price' if review else _text(_starting_price(design))) + '</p>'
+
+            + ('' if design.get('galleryReference') else '<button type="button" class="home-button home-button-gold" data-quotation-design="' + ident + '">Request This Design</button>')
+            + ('<p class="p2-review-control">Preview the configurator only. This illustration cannot be added to a real quotation or submitted.</p>' if review else ('<a class="p2-design-fallback" href="' + _text(design['route']) + '">View design</a>' if design.get('galleryReference') else '')) + '</div></article>')
 
 
 def _review_block(content):
@@ -189,52 +189,47 @@ def render_category(category, model=None):
     model = model or catalogue()
     if isinstance(category, str):
         category = next(c for c in model['categories'] if c['id'] == category)
+    display=set(category.get('displayDesignIds',category['designIds']));category={**category,'styles':[{**s,'designIds':[i for i in s.get('designIds',[])if i in display]}for s in category['styles']if s['id']=='all'or any(i in display for i in s.get('designIds',[]))]}
     ident, route = category['id'], category['route']
     title, guidance = PREPARATION[ident]
-    ids = set(category['designIds'])
+    ids = set(category.get('displayDesignIds',category['designIds'])) - set(category.get('sharedReferenceIds',[]))
     designs = [d for d in model['designs'] if d['id'] in ids]
     fixture_ids = set(category.get('reviewFixtureIds', []))
     fixtures = [d for d in model.get('reviewFixtures', {}).get('designs', []) if d['id'] in fixture_ids]
-    hero_design = (fixtures[0] if ident == 'uniforms-group-orders' and fixtures else designs[0] if designs else fixtures[0] if fixtures else None)
-    hero_visual = '<figure class="p2-category-visual">' + _photo(hero_design, True) + '<figcaption>' + _text(hero_design['workmanshipLabel']) + '</figcaption></figure>' if hero_design else ''
-    if hero_design and hero_design.get('reviewOnly'):
-        hero_visual = _review_block(hero_visual)
-    cover = (breadcrumb([('Home', '/'), ('Custom Tailoring', '/services/custom-tailoring/'), (category['name'], None)])
-             + '<section class="p2-category-hero p2-visual-hero"><div><p class="home-eyebrow">Custom Tailoring · Kigali, Rwanda</p><h1>' + _text(category['name']) + '</h1><p>' + _text(category['description']) + '</p><p class="p2-hero-guidance">' + _text(guidance) + '</p>'
-             + (_review_block('<p class="p2-review-notice">Protected staging illustration review. Original drawings show the proposed browsing experience; actual garment photographs and capability approval are still required.</p>') if hero_design and hero_design.get('reviewOnly') else '')
-             + '<div class="p2-hero-actions">' + _button('Request a Quotation') + '<a class="home-button home-button-outline" href="#designs">Explore Designs</a></div></div>' + hero_visual + '</section>')
-    gallery = _filters(category)
-    if fixtures:
-        gallery += _review_block('<aside class="p2-review-notice" data-review-fixture-notice><strong>Protected staging · original illustration review</strong><p>These are examples prepared for owner evaluation, not confirmed service capabilities, available designs or fabric stock. The drawings are not photographs or completed Mr Sewing work. View and preview a configuration here; review samples cannot be added to a real quotation or submitted. Approved photographs and style metadata replace the corresponding review examples automatically.</p></aside>'
-                    + '<div class="p2-design-grid p2-review-grid">' + ''.join(_card(d, [s['id'] for s in category['styles'] if d['id'] in s.get('reviewFixtureIds', [])]) for d in fixtures) + '</div>')
-    if designs:
-        if ident == 'uniforms-group-orders':
-            gallery += '<div class="p2-group-shared-heading" data-styles="all"><h3>Shared tailoring references for group assessment</h3><p>These approved tailoring references can be discussed for an individual or a group. They do not establish a uniform design or confirmed uniform-manufacturing capability. Keep each garment’s original identity and confirm the actual organization requirements.</p></div>'
-        gallery += '<div class="p2-design-grid">' + ''.join(_card(d, [s['id'] for s in category['styles'] if d['id'] in s.get('designIds', [])]) for d in designs) + '</div>'
-    gallery_intro = 'View an image to explore its details. Request This Design opens the configurator here; only Add to My Quotation saves an approved catalogue selection. Actual references are made to order, subject to assessment and quotation.'
-    if not designs and not fixtures:
-        gallery += '<div class="p2-own-design"><h3>' + _text(title) + '</h3><p>' + _text(guidance) + '</p>' + _button('Configure Your Garment') + '</div>'
-    if not designs:
-        gallery += '<div class="p2-own-design"><h3>Bring your own design or request advice</h3><p>The team assesses suitability, construction, fabric and the complete garment specification before confirming a quotation.</p>' + _button('Configure Your Garment') + '</div>'
-    elif not fixtures:
-        gallery += '<p class="p2-source-note">Style filters use approved catalogue metadata. Other examples prepared for owner evaluation, not confirmed service capabilities, require individual assessment.</p>'
+    import mensuits_pilot
+    import category_layout
+    cover = mensuits_pilot.cover(category)
+    gallery_intro = 'View an image to explore its details. Request This Design opens the configurator here; only Save selection saves an approved catalogue selection. Actual references are made to order, subject to assessment and quotation.'
+    if ident == 'mens-suits':
+        gallery = mensuits_pilot.gallery(category, designs, _card, _filters, gallery_intro)
+    else:
+        gallery = category_layout.gallery(category, designs, fixtures, _card, _filters, gallery_intro)
+    gallery_intro = ''
     body = cover + service_tools('custom-tailoring') + _section('designs', 'Explore Designs', gallery, gallery_intro)
     from service_information import tailoring_payment_notice
     body += tailoring_payment_notice()
-    if designs:
-        body += _section('garment-preparation', title, '<p>' + _text(guidance) + '</p>' + _button('Use My Own Design or Request Advice', css='home-button home-button-outline'))
+    body += _section('garment-preparation', title, '<p>' + _text(guidance) + '</p>' + _button('Use My Own Design or Request Advice', css='home-button home-button-outline'))
     body += _section('fabric-and-fit', 'Fabric, colour and fit', '<div class="p2-guidance-grid"><article><h3>Choose a fabric direction</h3><p>Explore fabric references, request guidance, or ask for an assessment of your own fabric. Material, appearance, availability and commercial tier are confirmed separately.</p><a href="/guides/fabrics/" data-service-topic="fabric">Explore the Fabric Guide</a></article><article><h3>Plan measurements and fittings</h3><p>You do not need completed measurements to begin your quotation. Discuss measurement and fitting arrangements with the team before the order is agreed.</p><a href="/measurements/" data-service-topic="measurements">Read Measurements &amp; Fittings</a></article></div>')
+    if category['garment'] == 'suit':
+        body += mensuits_pilot.fabric_choices()
     if ident == 'complete-outfits':
         body += _section('outfit-components', 'Specify every piece', '<p>List the jacket, trousers, shirt, blouse, waistcoat or other pieces you require, with a reference and requirements for each. A coordinated outfit is an enquiry about its components; it does not establish a fixed package, included garment or automatic outfit discount. Each piece retains its agreed scope, fabric and fitting requirements.</p>')
     body += _process(category)
-    body += _section('pricing', 'Pricing', '<p>Explore our prices and quotation options.</p><details data-service-pricing><summary>Explore Pricing</summary><p>Request a Quotation for ' + _text(category['name']) + ', the selected design, fabric, quantity and agreed requirements. Unconfirmed prices or charges need individual assessment; any known subtotal is not a final payable quotation.</p><p>Payment, delivery and applicable benefits are confirmed for the relevant service and order. <a href="/payments/" data-service-topic="payments">Payments &amp; Express Service</a> · <a href="/delivery-and-collection/" data-service-topic="delivery">Shipping &amp; Delivery</a>.</p>' + _button('Prepare My Quotation') + '</details>')
+    body += mensuits_pilot.faq() if category['garment'] == 'suit' else mensuits_pilot.faq(('production-start', 'locations', 'online-measurements'))
+    body += _section('pricing', 'Pricing', '<p>Explore our prices and quotation options.</p><details data-service-pricing><summary>Explore Pricing</summary><p>Request a Quotation for ' + _text(category['name']) + ', the selected design, fabric, quantity and agreed requirements. Unconfirmed prices or charges need individual assessment; any known subtotal is not a final payable quotation.</p><p>Payment, delivery and applicable benefits are confirmed for the relevant service and order. <a href="/payments/" data-service-topic="payments">Payments &amp; Express Service</a> · <a href="/delivery-and-collection/" data-service-topic="delivery">Shipping &amp; Delivery</a>.</p>' + _button('Prepare your quotation') + '</details>')
     if ident == 'uniforms-group-orders':
-        body += _section('group-assessment', 'One group enquiry, individual requirements', '<p>Organization and group requirements receive a special assessment, including quantities, designs, sizing, fabric, fittings and the proposed schedule. Keep each garment and configuration in My Quotation so the team can review the complete request.</p><p>More than five newly manufactured garments routes to group assessment. Organization requirements may need this assessment at smaller quantities; ordinary quantity discounts are not automatically applied to a group quotation.</p>')
+        body += _section('group-assessment', 'One group enquiry, individual requirements', '<p>Organization and group requirements receive a special assessment, including quantities, designs, sizing, fabric, fittings and the proposed schedule. Keep each garment and configuration in your quotation so the team can review the complete request.</p><p>More than five newly manufactured garments routes to group assessment. Organization requirements may need this assessment at smaller quantities; ordinary quantity discounts are not automatically applied to a group quotation.</p>')
     body += onsite('custom-tailoring') + _section('clothing-categories', 'Explore More Clothing', category_links(ident))
-    body += service_cards(exclude='custom-tailoring', ident='other-services', title='Other Services') + our_work() + outfit_inspiration()
-    body += '<noscript><p class="p2-noscript">Enable JavaScript to configure garments and use My Quotation. You can still view the individual design pages and contact the team through the permanent contact actions.</p></noscript>'
+    work = (_section('our-work', 'Our Work', '<p>Explore verified completed Mr Sewing garments and their original photographs.</p><p><a class="home-text-link" href="/our-work/">Explore Our Work</a></p>') if ident in {'mens-suits', 'uniforms-group-orders'} else our_work())
+    inspiration = outfit_inspiration()
+    preview_ids = set(re.findall(r'data-design-id="([^"]+)"', inspiration))
+    if ident != 'mens-suits' and preview_ids and preview_ids <= ids:
+        inspiration = _section('outfit-inspiration', 'Outfit Inspiration', '<p>Design references to discuss, not claims of ready-made stock or previous Mr Sewing production.</p><p><a class="home-text-link" href="/collections/">Explore Gallery</a></p>')
+    body += service_cards(exclude='custom-tailoring', ident='other-services', title='Other Services') + work + inspiration
+    body += '<noscript><p class="p2-noscript">Enable JavaScript to configure garments and use your quotation. You can still view the individual design pages and contact the team through the permanent contact actions.</p></noscript>'
     seo = json.loads((ROOT / '_data/public-page-seo.json').read_text())[route]
-    return _frame(route, seo['title'].split(' | ')[0], seo['description'], body, ident)
+    source = _frame(route, seo['title'].split(' | ')[0], seo['description'], body, ident)
+    return mensuits_pilot.decorate(source) if ident == 'mens-suits' else category_layout.decorate(source, category, designs)
 
 
 def render_onsite():
@@ -259,6 +254,7 @@ def render_services():
     from service_experience import service_tools
     body = ('<section class="p2-category-hero"><p class="home-eyebrow">Mr Sewing Fashion · Kigali, Rwanda</p><h1>Our Services</h1><p>Custom clothing, care for garments you already own, and professional appointments at an agreed location. Choose the service that fits your requirements and discuss the scope with our team.</p></section>'
             + service_tools('custom-tailoring') + service_cards()
+            + _section('specialist-tailoring-options', 'Specialist Tailoring & Consultation', '<nav class="release-related" aria-label="Specialist service options">'+''.join(__import__('site_shell').link(__import__('site_shell').destination(k))for k in ['express','vip','wedding-suits','graduation','curtains'])+'</nav>')
             + _section('clothing-categories', 'Explore Clothing Categories', category_links())
             + '<p>For individually assessed specialist requirements, <a href="/services/vip/">explore VIP assistance</a>.</p>')
     return _frame('/services/', 'Tailoring & Garment Services', 'Explore Custom Tailoring, Alterations & Repairs, Garment Care and independent On-site appointments with Mr Sewing Fashion in Kigali, Rwanda.', body)
@@ -271,4 +267,5 @@ def outputs():
     result[ROOT / 'services/mobile-fitting/index.html'] = render_onsite()
     result[ROOT / 'services/index.html'] = render_services()
     result[ROOT / 'assets/phase-two-pages.css'] = (ROOT / '_templates/phase-two-pages.css').read_text() + service_card_styles() + onsite_styles()
+    result.update(__import__('mensuits_pilot').outputs())
     return result

@@ -62,7 +62,7 @@ def configuration():
 
 def _actions(ident, link):
     from customer_interface import action
-    return link('/request/' + ident + '/', action('requestQuote'), 'home-button home-button-gold') + contact_link(ident, 'home-button service-chat-button')
+    return link('/request/' + ident + '/', action('requestQuote'), 'home-button home-button-gold')
 
 
 def _hub(topics):
@@ -150,7 +150,7 @@ def principal_content(service, hero, link):
     timing = '<span id="service-info-timing" class="service-anchor" aria-hidden="true"></span><div class="p1-timing"><article><h3>Standard service estimate</h3><strong>' + escape(timing_record['standardTurnaround']) + '</strong></article><article><h3>Express service estimate</h3><strong>' + escape(timing_record['expressTurnaround']) + '</strong></article></div>'
     timing += _paragraph(public_texts(policy['texts'])[timing_record['timingTextKey']]) + '<p>' + page_link('/payments/', 'Payments & Express Service') + '</p>'
     combined = combined_card(ident)
-    combined += '<details class="p1-inline-faq"><summary>' + escape(record['faqTitle']) + '</summary>' + faq_section(record['faqIds'], record['faqTitle'], 'service-faqs-' + ident) + '</details>'
+    combined += faq_section(record['faqIds'], record['faqTitle'], 'service-faqs-' + ident)
     if ident == 'garment-care':
         combined += '<p class="service-small">For included suit-cleaning eligibility, ' + page_link('/benefits/', 'read Offers, Discounts & Benefits') + '. An included initial standard cleaning is not charged twice.</p>'
 
@@ -172,7 +172,7 @@ def principal_content(service, hero, link):
     body += '<span id="service-quotation" class="service-anchor" aria-hidden="true"></span>' + pricing(ident)
     body += section('combined-arrangements', 'Alterations Alone or Combined Cleaning' if ident == 'alterations' else 'Cleaning Alone or Combined Alterations', combined)
     body += onsite(ident) + service_cards(exclude=ident, ident='other-services', title='Our Other Services') + our_work() + outfit_inspiration()
-    body += '<span id="service-process" class="service-anchor" aria-hidden="true"></span><span id="service-handover" class="service-anchor" aria-hidden="true"></span><span id="service-enquiry" class="service-anchor" aria-hidden="true"></span>'
+    body += '<span id="service-process" class="service-anchor" aria-hidden="true"></span><span id="service-handover" class="service-anchor" aria-hidden="true"></span>'
     from customer_policies import sections as legacy_sections
     for anchor, _title, _text in legacy_sections(ident):
         if 'id="service-info-' + anchor + '"' not in body:

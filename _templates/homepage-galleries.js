@@ -1,22 +1,10 @@
-/* R64: whole-gallery tap/keyboard motion toggle; no visible pause button. */
-(()=>{'use strict';
- const rows=[...document.querySelectorAll('[data-moving-gallery]')];
- if(!rows.length)return;
- document.documentElement.setAttribute('data-galleries-ready','');
- const state=(row,paused)=>{
-   row.setAttribute('data-gallery-paused',String(paused));
-   const control=row.querySelector('[data-gallery-motion-control]');if(control){control.setAttribute('aria-pressed',String(paused));control.textContent=(paused?'Resume':'Pause')+' moving photographs';}
-   row.setAttribute('aria-description','Tap this gallery, or use its motion control, to pause or resume moving photographs. Escape pauses both galleries.');
- };
- rows.forEach(row=>{
-   state(row,false);
-   const toggle=()=>state(row,row.getAttribute('data-gallery-paused')!=='true');
-   row.addEventListener('click',event=>{if(!event.target.closest('[data-gallery-motion-control]'))toggle();});row.querySelector('[data-gallery-motion-control]')?.addEventListener('click',toggle);
-   row.addEventListener('keydown',e=>{
-     if(e.target===row&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle();}
-   });
- });
- document.addEventListener('keydown',e=>{
-   if(e.key==='Escape')rows.forEach(row=>state(row,true));
- });
+/* V18: first photo tap pauses three seconds; second same-photo tap opens the shared viewer. */
+(()=>{'use strict';const rows=[...document.querySelectorAll('[data-moving-gallery]')];if(!rows.length)return;const reduced=matchMedia('(prefers-reduced-motion:reduce)'),states=new Map();document.documentElement.setAttribute('data-galleries-ready','');
+function pause(row,value){const state=states.get(row);if(!value&&state?.manual){const m=state.manual;m.track.style.removeProperty('animation');m.track.style.removeProperty('transform');for(const el of m.clones)el.style.removeProperty('display');row.classList.remove('mr-rail-manual');row.scrollLeft=0;state.manual=null;}row.dataset.galleryPaused=String(reduced.matches||value);const button=row.querySelector('[data-gallery-motion-control]');if(button){button.setAttribute('aria-pressed',String(reduced.matches||value));button.textContent=value?'Resume moving photographs':'Pause moving photographs';}}
+function release(row){const s=states.get(row);clearTimeout(s.timer);if(s.hold||window.MrPhotoBrowser?.isOpen())return;if(performance.now()<s.until){s.timer=setTimeout(()=>release(row),Math.max(0,s.until-performance.now()));return;}s.last='';pause(row,false);}
+function wait(row){const s=states.get(row);s.until=performance.now()+3000;clearTimeout(s.timer);pause(row,true);s.timer=setTimeout(()=>release(row),3000);}
+for(const row of rows){states.set(row,{last:'',until:0,hold:false,timer:null});pause(row,false);row.setAttribute('aria-description','Swipe to browse. First tap pauses for three seconds; tap the same photograph again to open it. Arrow keys browse, Space pauses, Escape pauses motion.');row.addEventListener('pointerdown',()=>wait(row),{passive:true});row.addEventListener('pointerup',()=>wait(row),{passive:true});row.querySelector('[data-gallery-motion-control]')?.addEventListener('click',()=>{const s=states.get(row);s.hold=!s.hold;pause(row,s.hold);if(!s.hold)release(row);});row.addEventListener('keydown',e=>{if(e.target!==row)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();wait(row);const tile=row.querySelector('.moving-gallery-card');row.scrollBy({left:(e.key==='ArrowLeft'?-1:1)*((tile?.getBoundingClientRect().width||180)+12),behavior:'auto'});}else if(e.key===' '||e.key==='Enter'){e.preventDefault();const s=states.get(row);s.hold=!s.hold;pause(row,s.hold);}});}
+window.MrHomeRailBrowse=row=>{const state=states.get(row);if(!state)return;state.hold=true;state.until=0;clearTimeout(state.timer);pause(row,true);if(state.manual)return;const track=row.querySelector('.moving-gallery-track'),group=track?.querySelector('.moving-gallery-group:not([aria-hidden="true"])');if(!track||!group)return;const width=group.scrollWidth,offset=row.scrollLeft+row.getBoundingClientRect().left-track.getBoundingClientRect().left;const clones=[...track.querySelectorAll('.moving-gallery-group[aria-hidden="true"]')];track.style.setProperty('animation','none','important');track.style.setProperty('transform','none','important');clones.forEach(el=>el.style.setProperty('display','none','important'));row.classList.add('mr-rail-manual');row.scrollLeft=Math.min(Math.max(0,offset%Math.max(1,width)),Math.max(0,width-row.clientWidth));state.manual={track,clones};};
+window.MrHomeRailPhotoIntent=img=>{const row=img.closest('[data-moving-gallery]');if(!row||reduced.matches)return true;const s=states.get(row),src=img.closest('[data-photo-source]')?.dataset.photoSource||img.currentSrc||img.src;if(s.last===src&&performance.now()<=s.until){clearTimeout(s.timer);pause(row,true);return true;}s.last=src;wait(row);return false;};
+addEventListener('mrsewing:photo-close',()=>{for(const row of rows){wait(row);}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!window.MrPhotoBrowser?.isOpen())for(const row of rows){states.get(row).hold=true;pause(row,true);}});reduced.addEventListener('change',()=>rows.forEach(row=>pause(row,states.get(row).hold)));
 })();

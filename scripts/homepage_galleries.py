@@ -10,10 +10,15 @@ def collection_items(gender):
   if category['gender']!=gender:continue
   for ident in category['designIds']:eligible.setdefault(ident,category['title'])
  # Shared publication order precedes the full-family photo projection.
- for design in audience_designs(gender,designs,homepage=True):
-  for photo_index,photo in enumerate(design['images']):
+ legacy=audience_designs(gender,designs,homepage=True)
+ from universal_quotation import catalogue
+ allowed={d['id']for d in catalogue()['designs']if d.get('galleryReference')and ('mens-suits'if gender=='men'else'womens-suits')in d['categoryIds']}
+ from build_collections import ordered_designs
+ combined={d['id']:d for d in legacy+[d for d in designs if d['id']in allowed]}
+ for design in ordered_designs(list(combined.values())):
+  for photo_index,photo in enumerate(design['images'][:1]):
    if photo['src'] in seen:continue
-   seen.add(photo['src']);items.append({'id':design['id'],'photo':photo,'photoIndex':photo_index,'caption':labels.get(design['id'],{}).get('label') or design['name'],'category':eligible[design['id']],'kind':'design'})
+   seen.add(photo['src']);items.append({'id':design['id'],'photo':photo,'photoIndex':photo_index,'caption':labels.get(design['id'],{}).get('label') or design['name'],'category':eligible.get(design['id'],'Men’s Suits'if gender=='men'else'Women’s Suits'),'kind':'design'})
  return items
 
 def project_items():
@@ -21,6 +26,27 @@ def project_items():
  from media_sorting import newest_first
  eligible=newest_first(projects())
  return [{'id':p['slug'],'photo':photo,'photoIndex':photo_index,'caption':p['title'],'category':'Completed Mr Sewing project','kind':'project'} for p in eligible for photo_index,photo in enumerate(p['images'])]
+
+def completed_work_rail():
+ """One manually browsed Home preview of the approved project photo families.
+
+ Source order and the cover stay with project_items; a photograph never
+ becomes another project or a billable design. Nothing is added to a quote.
+ """
+ from build_journey import project_picture
+ from homepage_content import content
+ items=project_items()
+ if not items:return ''
+ copy=content()['recentWork']
+ cards=[]
+ for item in items:
+  photo=project_picture(item['photo'],sizes='(min-width: 1000px) 280px, (min-width: 761px) 30vw, 42vw')
+  cards.append('<li class="home-work-tile" data-project="'+escape(item['id'],quote=True)+'" data-public-photo-index="'+str(item['photoIndex'])+'" data-photo-source="'+escape(item['photo']['src'],quote=True)+'"><a href="/our-work/'+escape(item['id'],quote=True)+'/" aria-label="'+escape(item['caption']+': '+item['photo']['alt'],quote=True)+'"><figure>'+photo+'</figure></a></li>')
+ return ('<section id="made-by-mr-sewing" class="home-section home-completed-work" aria-labelledby="home-work-title"><div class="home-shell">'
+         +'<div class="home-work-intro"><h2 id="home-work-title">'+escape(copy['title'])+'</h2><a class="home-all-projects" href="/our-work/">'+escape(copy['action'])+' <span aria-hidden="true">→</span></a></div>'
+         +'<div class="home-work-controls" data-home-work-controls hidden><button type="button" data-work-direction="-1" aria-label="Previous completed-work photographs" aria-controls="home-work-photos"><span aria-hidden="true">←</span></button><button type="button" data-work-direction="1" aria-label="Next completed-work photographs" aria-controls="home-work-photos"><span aria-hidden="true">→</span></button></div>'
+         +'<ul id="home-work-photos" class="home-work-rail" tabindex="0" aria-label="Completed Mr Sewing projects" aria-describedby="home-work-instructions">'+''.join(cards)+'</ul>'
+         +'<p id="home-work-instructions" class="home-work-instructions home-visually-hidden">Swipe or use the arrow keys to explore completed-work photographs.</p></div></section>')
 
 def gallery(items,name):
  from build_collections import picture
@@ -44,8 +70,7 @@ def suit_section():
   enquiry=''
   if gender=='women':
    from clothing_categories import reference_enquiry_prompt
-   from service_landings import whatsapp_url
-   enquiry='<p class="reference-enquiry-prompt">'+escape(reference_enquiry_prompt())+' <a class="home-text-link" href="'+escape(whatsapp_url('suits'),quote=True)+'">Contact Us on WhatsApp</a></p>'
+   enquiry='<p class="reference-enquiry-prompt">'+escape(reference_enquiry_prompt())+'</p>'
   result+='<section class="collection-preview" aria-labelledby="'+gender+'-gallery-heading"><h3 id="'+gender+'-gallery-heading">'+escape(title)+'</h3><p>'+text+'</p>'+gallery(collection_items(gender),title)+enquiry+'<div class="section-action"><a class="home-button home-button-gold" href="/collections/?gender='+gender+'">View All '+escape(title)+'</a></div></section>'
  return result+'</div></section>'
 def moments_gallery():

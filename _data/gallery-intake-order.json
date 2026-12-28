@@ -1,0 +1,1103 @@
+{
+  "basis": "First committed addition of authoritative primary original. Late alternates do not promote a family. Equal timestamps use stableID only; no intra-upload chronology invented.",
+  "designIds": [
+    "MS-278",
+    "MS-279",
+    "MS-281",
+    "MS-280",
+    "MS-284",
+    "MS-283",
+    "MS-282",
+    "MS-274",
+    "MS-273",
+    "MS-272",
+    "MS-271",
+    "MS-270",
+    "MS-269",
+    "MS-268",
+    "MS-277",
+    "MS-276",
+    "MS-267",
+    "MS-266",
+    "MS-265",
+    "MS-264",
+    "MS-263",
+    "MS-262",
+    "MS-275",
+    "MS-261",
+    "MS-260",
+    "MS-259",
+    "MS-258",
+    "MS-257",
+    "MS-256",
+    "MS-255",
+    "MS-254",
+    "MS-253",
+    "MS-252",
+    "MS-251",
+    "MS-250",
+    "MS-249",
+    "MS-248",
+    "MS-247",
+    "MS-246",
+    "MS-245",
+    "MS-244",
+    "MS-243",
+    "MS-242",
+    "MS-241",
+    "MS-240",
+    "MS-239",
+    "MS-238",
+    "MS-237",
+    "MS-236",
+    "MS-235",
+    "MS-234",
+    "MS-233",
+    "MS-232",
+    "MS-231",
+    "MS-230",
+    "MS-229",
+    "MS-228",
+    "MS-227",
+    "MS-226",
+    "MS-225",
+    "MS-224",
+    "MS-223",
+    "MS-222",
+    "MS-221",
+    "MS-220",
+    "MS-219",
+    "MS-218",
+    "MS-217",
+    "MS-216",
+    "MS-215",
+    "MS-214",
+    "MS-213",
+    "MS-212",
+    "MS-211",
+    "MS-210",
+    "MS-209",
+    "MS-208",
+    "MS-207",
+    "MS-206",
+    "MS-205",
+    "MS-204",
+    "MS-203",
+    "MS-202",
+    "MS-201",
+    "MS-200",
+    "MS-199",
+    "MS-198",
+    "MS-197",
+    "MS-196",
+    "MS-195",
+    "MS-194",
+    "MS-193",
+    "MS-192",
+    "MS-191",
+    "MS-190",
+    "MS-189",
+    "MS-188",
+    "MS-187",
+    "MS-186",
+    "MS-185",
+    "MS-184",
+    "MS-183",
+    "MS-182",
+    "MS-181",
+    "MS-180",
+    "MS-179",
+    "MS-178",
+    "MS-177",
+    "MS-176",
+    "MS-175",
+    "MS-174",
+    "MS-151",
+    "MS-150",
+    "MS-149",
+    "MS-148",
+    "MS-147",
+    "MS-146",
+    "MS-145",
+    "MS-144",
+    "MS-143",
+    "MS-142",
+    "MS-141",
+    "MS-140",
+    "MS-139",
+    "MS-036",
+    "MS-035",
+    "MS-034",
+    "MS-033",
+    "MS-032",
+    "MS-031",
+    "MS-030",
+    "MS-029",
+    "MS-117",
+    "MS-096",
+    "MS-005",
+    "MS-083",
+    "MS-069"
+  ],
+  "records": [
+    {
+      "id": "MS-278",
+      "primaryPath": "assets/images/burnt-orange-three-piece-ceremony-suit-front-black-studio.webp",
+      "firstIntake": "2026-12-27T15:23:17+02:00",
+      "evidenceCommit": "def93a353c4a5d6b8778f9cd8e375d023a274831",
+      "sourceRef": "def93a353c4a5d6b8778f9cd8e375d023a274831"
+    },
+    {
+      "id": "MS-279",
+      "primaryPath": "assets/images/navy-coordinated-tunic-group-outfits-white-studio.webp",
+      "firstIntake": "2026-12-27T15:12:13+02:00",
+      "evidenceCommit": "73a4703300646cc14f7c1425bbc5941fda7cef7e",
+      "sourceRef": "def93a353c4a5d6b8778f9cd8e375d023a274831"
+    },
+    {
+      "id": "MS-281",
+      "primaryPath": "assets/images/deep-teal-gold-button-double-breasted-suit-front-white-studio.webp",
+      "firstIntake": "2026-12-27T15:01:12+02:00",
+      "evidenceCommit": "fe8d8787bc82dd8ec9aa75ca4f2da0b1f5bd17bf",
+      "sourceRef": "def93a353c4a5d6b8778f9cd8e375d023a274831"
+    },
+    {
+      "id": "MS-280",
+      "primaryPath": "assets/images/silver-grey-double-breasted-orange-tie-front-white-studio.webp",
+      "firstIntake": "2026-12-27T15:01:12+02:00",
+      "evidenceCommit": "fe8d8787bc82dd8ec9aa75ca4f2da0b1f5bd17bf",
+      "sourceRef": "def93a353c4a5d6b8778f9cd8e375d023a274831"
+    },
+    {
+      "id": "MS-284",
+      "primaryPath": "assets/images/stock-illustrations/womens-tan-blazer-stock.webp",
+      "firstIntake": "2026-12-27T14:44:49+02:00",
+      "evidenceCommit": "63c541ea004d8ca946897a64baa8c4c6ac958e4c",
+      "sourceRef": "63c541ea004d8ca946897a64baa8c4c6ac958e4c"
+    },
+    {
+      "id": "MS-283",
+      "primaryPath": "assets/images/stock-illustrations/womens-white-button-up-shirt-stock.webp",
+      "firstIntake": "2026-12-27T14:44:49+02:00",
+      "evidenceCommit": "63c541ea004d8ca946897a64baa8c4c6ac958e4c",
+      "sourceRef": "63c541ea004d8ca946897a64baa8c4c6ac958e4c"
+    },
+    {
+      "id": "MS-282",
+      "primaryPath": "assets/images/stock-illustrations/womens-navy-double-breasted-blazer-stock.webp",
+      "firstIntake": "2026-12-27T14:44:49+02:00",
+      "evidenceCommit": "63c541ea004d8ca946897a64baa8c4c6ac958e4c",
+      "sourceRef": "63c541ea004d8ca946897a64baa8c4c6ac958e4c"
+    },
+    {
+      "id": "MS-274",
+      "primaryPath": "assets/images/ivory-double-breasted-suit-burgundy-styling-front-black-studio.webp",
+      "firstIntake": "2026-12-27T10:11:39+02:00",
+      "evidenceCommit": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-273",
+      "primaryPath": "assets/images/bright-yellow-piped-band-collar-shirt-front-white-studio.webp",
+      "firstIntake": "2026-12-27T10:11:39+02:00",
+      "evidenceCommit": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-272",
+      "primaryPath": "assets/images/ivory-short-sleeve-v-trim-shirt-front-black-studio.webp",
+      "firstIntake": "2026-12-27T10:11:39+02:00",
+      "evidenceCommit": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-271",
+      "primaryPath": "assets/images/navy-quilted-texture-contrast-cuff-shirt-front-white-studio.webp",
+      "firstIntake": "2026-12-27T10:11:39+02:00",
+      "evidenceCommit": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-270",
+      "primaryPath": "assets/images/golden-yellow-contrast-neck-tunic-shirt-front-white-studio.webp",
+      "firstIntake": "2026-12-27T10:11:39+02:00",
+      "evidenceCommit": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-269",
+      "primaryPath": "assets/images/ivory-geometric-panel-long-shirt-front-black-studio.webp",
+      "firstIntake": "2026-12-27T10:11:39+02:00",
+      "evidenceCommit": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-268",
+      "primaryPath": "assets/images/white-two-flap-pocket-shirt-trousers-front-black-studio.webp",
+      "firstIntake": "2026-12-27T10:11:39+02:00",
+      "evidenceCommit": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-277",
+      "primaryPath": "assets/images/white-ceremony-shirt-dark-trousers-original.jpg",
+      "firstIntake": "2026-12-27T10:09:00+02:00",
+      "evidenceCommit": "977cdc30dff8c9f7328a1a02d9b591a5c5df2deb",
+      "sourceRef": "977cdc30dff8c9f7328a1a02d9b591a5c5df2deb"
+    },
+    {
+      "id": "MS-276",
+      "primaryPath": "assets/images/graduation-ceremony-coordinated-couple-original.jpg",
+      "firstIntake": "2026-12-27T10:09:00+02:00",
+      "evidenceCommit": "977cdc30dff8c9f7328a1a02d9b591a5c5df2deb",
+      "sourceRef": "977cdc30dff8c9f7328a1a02d9b591a5c5df2deb"
+    },
+    {
+      "id": "MS-267",
+      "primaryPath": "assets/images/peach-double-breasted-ceremony-suit-front-black-studio.webp",
+      "firstIntake": "2026-12-27T10:05:20+02:00",
+      "evidenceCommit": "b56c830f711972dc643d78d4465df4e34c6c246b",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-266",
+      "primaryPath": "assets/images/taupe-pleated-tailored-trousers-front-black-studio.webp",
+      "firstIntake": "2026-12-27T10:05:20+02:00",
+      "evidenceCommit": "b56c830f711972dc643d78d4465df4e34c6c246b",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-265",
+      "primaryPath": "assets/images/slate-grey-tailored-dress-trousers-front-white-studio.webp",
+      "firstIntake": "2026-12-27T10:05:20+02:00",
+      "evidenceCommit": "b56c830f711972dc643d78d4465df4e34c6c246b",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-264",
+      "primaryPath": "assets/images/dark-navy-classic-dress-trousers-front-white-studio.webp",
+      "firstIntake": "2026-12-27T10:05:20+02:00",
+      "evidenceCommit": "b56c830f711972dc643d78d4465df4e34c6c246b",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-263",
+      "primaryPath": "assets/images/navy-slim-tapered-dress-trousers-front-white-studio.webp",
+      "firstIntake": "2026-12-27T10:05:20+02:00",
+      "evidenceCommit": "b56c830f711972dc643d78d4465df4e34c6c246b",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-262",
+      "primaryPath": "assets/images/navy-tailored-trouser-waistband-detail-waist-detail-white-studio.webp",
+      "firstIntake": "2026-12-27T10:05:20+02:00",
+      "evidenceCommit": "b56c830f711972dc643d78d4465df4e34c6c246b",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-275",
+      "primaryPath": "assets/images/royal-blue-and-crimson-family-ceremony-family-cover.jpg",
+      "firstIntake": "2026-12-27T10:02:00+02:00",
+      "evidenceCommit": "977cdc30dff8c9f7328a1a02d9b591a5c5df2deb",
+      "sourceRef": "977cdc30dff8c9f7328a1a02d9b591a5c5df2deb"
+    },
+    {
+      "id": "MS-261",
+      "primaryPath": "assets/images/slate-blue-textured-double-breasted-jacket-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:59:24+02:00",
+      "evidenceCommit": "a9fd08af08821c639e806d62f618dc0e41e2ab58",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-260",
+      "primaryPath": "assets/images/navy-silver-button-peak-lapel-formal-jacket-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:59:24+02:00",
+      "evidenceCommit": "a9fd08af08821c639e806d62f618dc0e41e2ab58",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-259",
+      "primaryPath": "assets/images/black-clerical-cassock-shoulder-cape-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:59:24+02:00",
+      "evidenceCommit": "a9fd08af08821c639e806d62f618dc0e41e2ab58",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-258",
+      "primaryPath": "assets/images/black-clerical-cassock-sash-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:59:24+02:00",
+      "evidenceCommit": "a9fd08af08821c639e806d62f618dc0e41e2ab58",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-257",
+      "primaryPath": "assets/images/bronze-beaded-shawl-lapel-dinner-jacket-three-quarter-white-studio.webp",
+      "firstIntake": "2026-12-27T09:59:24+02:00",
+      "evidenceCommit": "a9fd08af08821c639e806d62f618dc0e41e2ab58",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-256",
+      "primaryPath": "assets/images/light-blue-pinstripe-double-breasted-suit-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:59:24+02:00",
+      "evidenceCommit": "a9fd08af08821c639e806d62f618dc0e41e2ab58",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-255",
+      "primaryPath": "assets/images/white-jewel-button-peak-lapel-dinner-jacket-front-black-studio.webp",
+      "firstIntake": "2026-12-27T09:59:24+02:00",
+      "evidenceCommit": "a9fd08af08821c639e806d62f618dc0e41e2ab58",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-254",
+      "primaryPath": "assets/images/white-pleated-front-formal-dress-shirt-front-black-studio.webp",
+      "firstIntake": "2026-12-27T09:55:06+02:00",
+      "evidenceCommit": "fada69abef2d307a83f4c0ebe2461d53f3a7953d",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-253",
+      "primaryPath": "assets/images/ivory-black-edged-shawl-collar-dinner-jacket-front-black-studio.webp",
+      "firstIntake": "2026-12-27T09:55:06+02:00",
+      "evidenceCommit": "fada69abef2d307a83f4c0ebe2461d53f3a7953d",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-252",
+      "primaryPath": "assets/images/black-velvet-look-gold-button-shawl-collar-jacket-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:55:06+02:00",
+      "evidenceCommit": "fada69abef2d307a83f4c0ebe2461d53f3a7953d",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-251",
+      "primaryPath": "assets/images/navy-beaded-shoulder-dinner-jacket-waistcoat-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:55:06+02:00",
+      "evidenceCommit": "fada69abef2d307a83f4c0ebe2461d53f3a7953d",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-250",
+      "primaryPath": "assets/images/black-tonal-brocade-jacket-waistcoat-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:55:06+02:00",
+      "evidenceCommit": "fada69abef2d307a83f4c0ebe2461d53f3a7953d",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-249",
+      "primaryPath": "assets/images/black-scroll-trim-velvet-dinner-jacket-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:55:06+02:00",
+      "evidenceCommit": "fada69abef2d307a83f4c0ebe2461d53f3a7953d",
+      "sourceRef": "c69c6a0af73fb6b5532b4d77a8f63f160742ffa1"
+    },
+    {
+      "id": "MS-248",
+      "primaryPath": "assets/images/asymmetric-satin-trim-formal-jacket-ivory-black-studio.webp",
+      "firstIntake": "2026-12-27T09:32:17+02:00",
+      "evidenceCommit": "cf729bb259c70e9678d4f21d921a76c45e7746d2",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-247",
+      "primaryPath": "assets/images/mustard-double-breasted-two-piece-suit-front-black-studio.webp",
+      "firstIntake": "2026-12-27T09:32:17+02:00",
+      "evidenceCommit": "cf729bb259c70e9678d4f21d921a76c45e7746d2",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-246",
+      "primaryPath": "assets/images/white-black-shawl-lapel-tuxedo-front-black-studio.webp",
+      "firstIntake": "2026-12-27T09:32:17+02:00",
+      "evidenceCommit": "cf729bb259c70e9678d4f21d921a76c45e7746d2",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-245",
+      "primaryPath": "assets/images/white-contrast-asymmetric-lapel-formal-suit-front-black-studio.webp",
+      "firstIntake": "2026-12-27T09:32:17+02:00",
+      "evidenceCommit": "cf729bb259c70e9678d4f21d921a76c45e7746d2",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-244",
+      "primaryPath": "assets/images/light-blue-notch-lapel-three-piece-suit-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:32:17+02:00",
+      "evidenceCommit": "cf729bb259c70e9678d4f21d921a76c45e7746d2",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-243",
+      "primaryPath": "assets/images/peach-suit-royal-blue-accents-front-black-studio.webp",
+      "firstIntake": "2026-12-27T09:32:17+02:00",
+      "evidenceCommit": "cf729bb259c70e9678d4f21d921a76c45e7746d2",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-242",
+      "primaryPath": "assets/images/sky-blue-navy-shawl-lapel-dinner-jacket-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:32:17+02:00",
+      "evidenceCommit": "cf729bb259c70e9678d4f21d921a76c45e7746d2",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-241",
+      "primaryPath": "assets/images/white-tonal-placket-agbada-front-black-studio.webp",
+      "firstIntake": "2026-12-27T09:02:12+02:00",
+      "evidenceCommit": "ce930ec147dce9ada6881f310b3fc1284464c6bb",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-240",
+      "primaryPath": "assets/images/white-peach-geometric-panel-agbada-front-black-studio.webp",
+      "firstIntake": "2026-12-27T09:02:12+02:00",
+      "evidenceCommit": "ce930ec147dce9ada6881f310b3fc1284464c6bb",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-239",
+      "primaryPath": "assets/images/royal-blue-lattice-embroidered-agbada-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:02:12+02:00",
+      "evidenceCommit": "ce930ec147dce9ada6881f310b3fc1284464c6bb",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-238",
+      "primaryPath": "assets/images/purple-medallion-embroidered-agbada-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:02:12+02:00",
+      "evidenceCommit": "ce930ec147dce9ada6881f310b3fc1284464c6bb",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-237",
+      "primaryPath": "assets/images/raspberry-burgundy-geometric-outfit-raspberry-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:02:12+02:00",
+      "evidenceCommit": "ce930ec147dce9ada6881f310b3fc1284464c6bb",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-236",
+      "primaryPath": "assets/images/tan-diamond-panel-embroidered-agbada-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:02:12+02:00",
+      "evidenceCommit": "ce930ec147dce9ada6881f310b3fc1284464c6bb",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-235",
+      "primaryPath": "assets/images/black-tonal-embroidered-agbada-front-white-studio.webp",
+      "firstIntake": "2026-12-27T09:02:12+02:00",
+      "evidenceCommit": "ce930ec147dce9ada6881f310b3fc1284464c6bb",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-234",
+      "primaryPath": "assets/images/black-gold-chain-trim-tunic-trousers-front-white-studio.webp",
+      "firstIntake": "2026-12-27T08:55:52+02:00",
+      "evidenceCommit": "76192a52fb672322ea13078f1431a4d7cb4e99be",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-233",
+      "primaryPath": "assets/images/deep-teal-embroidered-panel-tunic-trousers-front-white-studio.webp",
+      "firstIntake": "2026-12-27T08:55:52+02:00",
+      "evidenceCommit": "76192a52fb672322ea13078f1431a4d7cb4e99be",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-232",
+      "primaryPath": "assets/images/navy-sky-blue-embroidered-agbada-front-white-studio.webp",
+      "firstIntake": "2026-12-27T08:55:52+02:00",
+      "evidenceCommit": "76192a52fb672322ea13078f1431a4d7cb4e99be",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-231",
+      "primaryPath": "assets/images/pale-yellow-geometric-embroidered-agbada-front-black-studio.webp",
+      "firstIntake": "2026-12-27T08:55:52+02:00",
+      "evidenceCommit": "76192a52fb672322ea13078f1431a4d7cb4e99be",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-230",
+      "primaryPath": "assets/images/black-tonal-embroidered-long-tunic-trousers-front-white-studio.webp",
+      "firstIntake": "2026-12-27T08:55:52+02:00",
+      "evidenceCommit": "76192a52fb672322ea13078f1431a4d7cb4e99be",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-229",
+      "primaryPath": "assets/images/navy-geometric-trim-long-tunic-trousers-front-white-studio.webp",
+      "firstIntake": "2026-12-27T08:55:52+02:00",
+      "evidenceCommit": "76192a52fb672322ea13078f1431a4d7cb4e99be",
+      "sourceRef": "cf729bb259c70e9678d4f21d921a76c45e7746d2"
+    },
+    {
+      "id": "MS-228",
+      "primaryPath": "assets/images/white-classic-ceremony-tunic-trousers-front-black-studio.webp",
+      "firstIntake": "2026-12-26T19:26:24+02:00",
+      "evidenceCommit": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-227",
+      "primaryPath": "assets/images/pale-yellow-geometric-trim-tunic-front-black-studio.webp",
+      "firstIntake": "2026-12-26T19:26:24+02:00",
+      "evidenceCommit": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-226",
+      "primaryPath": "assets/images/chocolate-horizontal-trim-ceremony-tunic-front-white-studio.webp",
+      "firstIntake": "2026-12-26T19:26:24+02:00",
+      "evidenceCommit": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-225",
+      "primaryPath": "assets/images/blue-tonal-embroidered-wide-sleeve-tunic-model-white-studio.webp",
+      "firstIntake": "2026-12-26T19:26:24+02:00",
+      "evidenceCommit": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-224",
+      "primaryPath": "assets/images/white-black-button-double-breasted-pantsuit-front-black-studio.webp",
+      "firstIntake": "2026-12-26T19:26:24+02:00",
+      "evidenceCommit": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-223",
+      "primaryPath": "assets/images/navy-two-button-skirt-suit-front-white-studio.webp",
+      "firstIntake": "2026-12-26T19:26:24+02:00",
+      "evidenceCommit": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-222",
+      "primaryPath": "assets/images/grey-three-piece-womens-pantsuit-black-studio.webp",
+      "firstIntake": "2026-12-26T19:18:51+02:00",
+      "evidenceCommit": "0f590be329b598b95ee0ffd18d02319cbe74b0b4",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-221",
+      "primaryPath": "assets/images/peach-beige-longline-pantsuit-black-studio.webp",
+      "firstIntake": "2026-12-26T19:18:51+02:00",
+      "evidenceCommit": "0f590be329b598b95ee0ffd18d02319cbe74b0b4",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-220",
+      "primaryPath": "assets/images/navy-classic-two-button-business-suit-white-studio.webp",
+      "firstIntake": "2026-12-26T19:18:51+02:00",
+      "evidenceCommit": "0f590be329b598b95ee0ffd18d02319cbe74b0b4",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-219",
+      "primaryPath": "assets/images/royal-blue-pale-button-double-breasted-suit-white-studio.webp",
+      "firstIntake": "2026-12-26T19:18:51+02:00",
+      "evidenceCommit": "0f590be329b598b95ee0ffd18d02319cbe74b0b4",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-218",
+      "primaryPath": "assets/images/black-classic-peak-lapel-tuxedo-white-studio.webp",
+      "firstIntake": "2026-12-26T19:18:51+02:00",
+      "evidenceCommit": "0f590be329b598b95ee0ffd18d02319cbe74b0b4",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-217",
+      "primaryPath": "assets/images/grey-waistcoat-suit-styling-white-studio.webp",
+      "firstIntake": "2026-12-26T19:18:51+02:00",
+      "evidenceCommit": "0f590be329b598b95ee0ffd18d02319cbe74b0b4",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-216",
+      "primaryPath": "assets/images/teal-four-pocket-kaunda-outfit-white-studio.webp",
+      "firstIntake": "2026-12-26T19:18:51+02:00",
+      "evidenceCommit": "0f590be329b598b95ee0ffd18d02319cbe74b0b4",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-215",
+      "primaryPath": "assets/images/white-diagonal-embellished-formal-jacket-black-studio.webp",
+      "firstIntake": "2026-12-26T19:18:51+02:00",
+      "evidenceCommit": "0f590be329b598b95ee0ffd18d02319cbe74b0b4",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-214",
+      "primaryPath": "assets/images/velvet-look-double-breasted-blazer-black-cream-trousers-white-studio.webp",
+      "firstIntake": "2026-12-26T19:05:32+02:00",
+      "evidenceCommit": "c559f699173904edfe1d18ffb71d3ed629a8866a",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-213",
+      "primaryPath": "assets/images/taupe-textured-double-breasted-blazer-brown-trousers-black-studio.webp",
+      "firstIntake": "2026-12-26T19:05:32+02:00",
+      "evidenceCommit": "c559f699173904edfe1d18ffb71d3ed629a8866a",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-212",
+      "primaryPath": "assets/images/sand-chocolate-contrast-peak-lapel-tuxedo-black-studio.webp",
+      "firstIntake": "2026-12-26T19:05:32+02:00",
+      "evidenceCommit": "c559f699173904edfe1d18ffb71d3ed629a8866a",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-211",
+      "primaryPath": "assets/images/ivory-black-sash-buckle-formal-outfit-black-studio.webp",
+      "firstIntake": "2026-12-26T19:05:32+02:00",
+      "evidenceCommit": "c559f699173904edfe1d18ffb71d3ed629a8866a",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-210",
+      "primaryPath": "assets/images/ivory-topstitched-patch-pocket-blazer-black-studio.webp",
+      "firstIntake": "2026-12-26T19:05:32+02:00",
+      "evidenceCommit": "c559f699173904edfe1d18ffb71d3ed629a8866a",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-209",
+      "primaryPath": "assets/images/solid-ceremony-double-breasted-suit-red-black-studio.webp",
+      "firstIntake": "2026-12-26T19:05:32+02:00",
+      "evidenceCommit": "c559f699173904edfe1d18ffb71d3ed629a8866a",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-208",
+      "primaryPath": "assets/images/sand-gold-button-double-breasted-blazer-navy-trousers-black-studio.webp",
+      "firstIntake": "2026-12-26T19:05:32+02:00",
+      "evidenceCommit": "c559f699173904edfe1d18ffb71d3ed629a8866a",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-207",
+      "primaryPath": "assets/images/ivory-black-piping-double-breasted-tuxedo-black-studio.webp",
+      "firstIntake": "2026-12-26T18:56:48+02:00",
+      "evidenceCommit": "fd2369c09f358775136e46cf184ec2119e324d9f",
+      "sourceRef": "0b14fdc0817a0e81da9cea3b24f5770dcab1211a"
+    },
+    {
+      "id": "MS-206",
+      "primaryPath": "assets/images/navy-tan-coordinated-couple-separates-couple-full-length-white-studio.webp",
+      "firstIntake": "2026-12-26T16:08:15+02:00",
+      "evidenceCommit": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-205",
+      "primaryPath": "assets/images/asymmetric-buckle-closure-suit-black-suit-front-white-studio.webp",
+      "firstIntake": "2026-12-26T16:08:15+02:00",
+      "evidenceCommit": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-204",
+      "primaryPath": "assets/images/diamond-lattice-peak-lapel-tuxedo-ivory-jacket-front-black-studio.webp",
+      "firstIntake": "2026-12-26T16:08:15+02:00",
+      "evidenceCommit": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-203",
+      "primaryPath": "assets/images/chocolate-pinstripe-double-breasted-blazer-front-white-studio.webp",
+      "firstIntake": "2026-12-26T16:08:15+02:00",
+      "evidenceCommit": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-202",
+      "primaryPath": "assets/images/scarlet-gold-button-double-breasted-blazer-front-black-studio.webp",
+      "firstIntake": "2026-12-26T16:08:15+02:00",
+      "evidenceCommit": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-201",
+      "primaryPath": "assets/images/white-pinstripe-slate-blue-geometric-panel-shirt.webp",
+      "firstIntake": "2026-12-26T15:52:38+02:00",
+      "evidenceCommit": "5c0716de49c73773b3020d2708ba0fb789a9a57f",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-200",
+      "primaryPath": "assets/images/navy-gold-geometric-trim-band-collar-shirt.webp",
+      "firstIntake": "2026-12-26T15:52:38+02:00",
+      "evidenceCommit": "5c0716de49c73773b3020d2708ba0fb789a9a57f",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-199",
+      "primaryPath": "assets/images/black-graduation-gown-blue-gold-hood-front-back.webp",
+      "firstIntake": "2026-12-26T15:52:38+02:00",
+      "evidenceCommit": "5c0716de49c73773b3020d2708ba0fb789a9a57f",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-198",
+      "primaryPath": "assets/images/white-grid-textured-short-sleeve-shirt-trousers-black-studio.webp",
+      "firstIntake": "2026-12-26T15:48:30+02:00",
+      "evidenceCommit": "d257d98a53b194550abfe78b32d7677173bffce6",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-197",
+      "primaryPath": "assets/images/white-double-gold-stripe-tunic-trousers-black-studio.webp",
+      "firstIntake": "2026-12-26T15:48:30+02:00",
+      "evidenceCommit": "d257d98a53b194550abfe78b32d7677173bffce6",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-196",
+      "primaryPath": "assets/images/white-black-scroll-panel-shirt-trousers-black-studio.webp",
+      "firstIntake": "2026-12-26T15:48:30+02:00",
+      "evidenceCommit": "d257d98a53b194550abfe78b32d7677173bffce6",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-195",
+      "primaryPath": "assets/images/navy-double-breasted-white-trouser-group-outfits-white-studio.webp",
+      "firstIntake": "2026-12-26T15:46:57+02:00",
+      "evidenceCommit": "417b6fd340aecf39a365442a0f3752914c2c9a44",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-194",
+      "primaryPath": "assets/images/white-short-sleeve-gold-button-tunic-trousers-black-studio.webp",
+      "firstIntake": "2026-12-26T15:46:57+02:00",
+      "evidenceCommit": "417b6fd340aecf39a365442a0f3752914c2c9a44",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-193",
+      "primaryPath": "assets/images/white-geometric-gold-trim-group-outfits-black-studio.webp",
+      "firstIntake": "2026-12-26T15:46:57+02:00",
+      "evidenceCommit": "417b6fd340aecf39a365442a0f3752914c2c9a44",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-192",
+      "primaryPath": "assets/images/white-curved-gold-trim-band-collar-tunic-black-studio.webp",
+      "firstIntake": "2026-12-26T15:46:57+02:00",
+      "evidenceCommit": "417b6fd340aecf39a365442a0f3752914c2c9a44",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-191",
+      "primaryPath": "assets/images/white-pleated-panel-tunic-ochre-trim-black-studio.webp",
+      "firstIntake": "2026-12-26T15:46:57+02:00",
+      "evidenceCommit": "417b6fd340aecf39a365442a0f3752914c2c9a44",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-190",
+      "primaryPath": "assets/images/camel-brown-double-breasted-two-piece-suit-white-studio.webp",
+      "firstIntake": "2026-12-26T15:46:57+02:00",
+      "evidenceCommit": "417b6fd340aecf39a365442a0f3752914c2c9a44",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-189",
+      "primaryPath": "assets/images/taupe-three-piece-double-breasted-waistcoat-black-studio.webp",
+      "firstIntake": "2026-12-26T15:46:57+02:00",
+      "evidenceCommit": "417b6fd340aecf39a365442a0f3752914c2c9a44",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-188",
+      "primaryPath": "assets/images/beige-flap-pocket-shirt-matching-trousers-black-studio.webp",
+      "firstIntake": "2026-12-26T15:31:51+02:00",
+      "evidenceCommit": "752e26543f5b19820af6f0d891a9e9311c18a901",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-187",
+      "primaryPath": "assets/images/sage-half-placket-shirt-ivory-pleated-trousers-black-studio.webp",
+      "firstIntake": "2026-12-26T15:31:51+02:00",
+      "evidenceCommit": "752e26543f5b19820af6f0d891a9e9311c18a901",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-186",
+      "primaryPath": "assets/images/chocolate-brown-layered-top-burnt-orange-trousers-white-studio.webp",
+      "firstIntake": "2026-12-26T15:31:51+02:00",
+      "evidenceCommit": "752e26543f5b19820af6f0d891a9e9311c18a901",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-185",
+      "primaryPath": "assets/images/sand-band-collar-shirt-cuffed-trousers-black-studio.webp",
+      "firstIntake": "2026-12-26T15:31:51+02:00",
+      "evidenceCommit": "752e26543f5b19820af6f0d891a9e9311c18a901",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-184",
+      "primaryPath": "assets/images/white-short-sleeve-shirt-sky-blue-trousers-black-studio.webp",
+      "firstIntake": "2026-12-26T15:31:51+02:00",
+      "evidenceCommit": "752e26543f5b19820af6f0d891a9e9311c18a901",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-183",
+      "primaryPath": "assets/images/white-relaxed-shirt-wide-leg-trousers-black-studio.webp",
+      "firstIntake": "2026-12-26T15:31:51+02:00",
+      "evidenceCommit": "752e26543f5b19820af6f0d891a9e9311c18a901",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-182",
+      "primaryPath": "assets/images/white-ribbed-shirt-straight-leg-trousers-black-studio.webp",
+      "firstIntake": "2026-12-26T15:31:51+02:00",
+      "evidenceCommit": "752e26543f5b19820af6f0d891a9e9311c18a901",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-181",
+      "primaryPath": "assets/images/ivory-band-collar-shirt-matching-trousers.webp",
+      "firstIntake": "2026-12-26T15:09:43+02:00",
+      "evidenceCommit": "de44fc1cc89c23090a3eab58e757743eb1c32e12",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-180",
+      "primaryPath": "assets/images/mustard-gold-three-piece-suit-black-studio.webp",
+      "firstIntake": "2026-12-26T14:53:56+02:00",
+      "evidenceCommit": "7b60cd0684963e0f467ff5f5a24b71be24bad18b",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-179",
+      "primaryPath": "assets/images/navy-gold-button-single-breasted-blazer.webp",
+      "firstIntake": "2026-12-26T14:17:42+02:00",
+      "evidenceCommit": "befcc23f6531c5c6504115c656928dfc34254474",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-178",
+      "primaryPath": "assets/images/midnight-navy-gold-button-double-breasted-blazer.webp",
+      "firstIntake": "2026-12-26T14:17:42+02:00",
+      "evidenceCommit": "befcc23f6531c5c6504115c656928dfc34254474",
+      "sourceRef": "11069e2c7165277db3d38c6ddc0ef91aba1a3b15"
+    },
+    {
+      "id": "MS-177",
+      "primaryPath": "assets/images/legacy-graduation-03-full-suit.webp",
+      "firstIntake": "2026-12-17T20:59:45+02:00",
+      "evidenceCommit": "a9c3e598566825556a115ceab36ef50300c4dadf",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-176",
+      "primaryPath": "Lavender Elegance Suit.webp",
+      "firstIntake": "2026-12-01T16:21:42+02:00",
+      "evidenceCommit": "d0117202f27ec5fa219b05ff5a32cae6fbc968c8",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-175",
+      "primaryPath": "The Classic Brown Executive Suit.webp",
+      "firstIntake": "2026-12-01T16:21:42+02:00",
+      "evidenceCommit": "d0117202f27ec5fa219b05ff5a32cae6fbc968c8",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-174",
+      "primaryPath": "The Elegant White Power Suit.webp",
+      "firstIntake": "2026-12-01T16:21:42+02:00",
+      "evidenceCommit": "d0117202f27ec5fa219b05ff5a32cae6fbc968c8",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-151",
+      "primaryPath": "Royal Blue Executive Women's Three-Piece Pantsuit – Signature Collection.webp",
+      "firstIntake": "2026-11-07T09:59:10+02:00",
+      "evidenceCommit": "7daf8466ae72b7bdfd6933599500718ea818643a",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-150",
+      "primaryPath": "rose-pink three piecsuit.webp",
+      "firstIntake": "2026-11-07T09:59:10+02:00",
+      "evidenceCommit": "7daf8466ae72b7bdfd6933599500718ea818643a",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-149",
+      "primaryPath": "The blue suit two piece.webp",
+      "firstIntake": "2026-11-07T09:59:10+02:00",
+      "evidenceCommit": "7daf8466ae72b7bdfd6933599500718ea818643a",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-148",
+      "primaryPath": "Ivory Elegance Shawl-Lapel Tuxedo – Black Tie Edition.webp",
+      "firstIntake": "2026-11-07T09:59:10+02:00",
+      "evidenceCommit": "7daf8466ae72b7bdfd6933599500718ea818643a",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-147",
+      "primaryPath": "Midnight Black Double-Breasted Suit – Gold Edition.webp",
+      "firstIntake": "2026-11-07T09:59:10+02:00",
+      "evidenceCommit": "7daf8466ae72b7bdfd6933599500718ea818643a",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-146",
+      "primaryPath": "Camel Grace Women's Three-Piece Suit.webp",
+      "firstIntake": "2026-11-05T17:19:21+02:00",
+      "evidenceCommit": "70dfdd773e2523229cc9a51fcf0475b5b8478335",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-145",
+      "primaryPath": "Burgundy Royale Women's Skirt Suit.webp",
+      "firstIntake": "2026-11-05T17:19:21+02:00",
+      "evidenceCommit": "70dfdd773e2523229cc9a51fcf0475b5b8478335",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-144",
+      "primaryPath": "Midnight Elegance Women's Double-Breasted Suit.webp",
+      "firstIntake": "2026-11-05T17:19:21+02:00",
+      "evidenceCommit": "70dfdd773e2523229cc9a51fcf0475b5b8478335",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-143",
+      "primaryPath": "Burgundy Grace Women's Single-Breasted Suit.webp",
+      "firstIntake": "2026-11-05T17:19:21+02:00",
+      "evidenceCommit": "70dfdd773e2523229cc9a51fcf0475b5b8478335",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-142",
+      "primaryPath": "Royal Ivory Shawl-Lapel Tuxedo.webp",
+      "firstIntake": "2026-11-05T17:19:21+02:00",
+      "evidenceCommit": "70dfdd773e2523229cc9a51fcf0475b5b8478335",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-141",
+      "primaryPath": "Royal Ivory Three-Piece Suit.webp",
+      "firstIntake": "2026-11-05T17:19:21+02:00",
+      "evidenceCommit": "70dfdd773e2523229cc9a51fcf0475b5b8478335",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-140",
+      "primaryPath": "Skyline Double-Breasted Suit.webp",
+      "firstIntake": "2026-11-05T17:19:21+02:00",
+      "evidenceCommit": "70dfdd773e2523229cc9a51fcf0475b5b8478335",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-139",
+      "primaryPath": "Ivory Elegance — Single-Breasted Suit.webp",
+      "firstIntake": "2026-11-05T17:19:21+02:00",
+      "evidenceCommit": "70dfdd773e2523229cc9a51fcf0475b5b8478335",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-036",
+      "primaryPath": "m-kaundasuits8.jpeg",
+      "firstIntake": "2026-10-25T08:18:32+02:00",
+      "evidenceCommit": "692786aa9adbeca8b3ab1647baad231d6fd00114",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-035",
+      "primaryPath": "m-kaundasuits7.jpeg",
+      "firstIntake": "2026-10-25T08:18:32+02:00",
+      "evidenceCommit": "692786aa9adbeca8b3ab1647baad231d6fd00114",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-034",
+      "primaryPath": "m-kaundasuits6.jpeg",
+      "firstIntake": "2026-10-25T08:18:32+02:00",
+      "evidenceCommit": "692786aa9adbeca8b3ab1647baad231d6fd00114",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-033",
+      "primaryPath": "m-kaundasuits5.jpeg",
+      "firstIntake": "2026-10-25T08:18:32+02:00",
+      "evidenceCommit": "692786aa9adbeca8b3ab1647baad231d6fd00114",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-032",
+      "primaryPath": "m-kaundasuits4.jpeg",
+      "firstIntake": "2026-10-25T08:18:32+02:00",
+      "evidenceCommit": "692786aa9adbeca8b3ab1647baad231d6fd00114",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-031",
+      "primaryPath": "m-kaundasuits3.jpeg",
+      "firstIntake": "2026-10-25T08:18:32+02:00",
+      "evidenceCommit": "692786aa9adbeca8b3ab1647baad231d6fd00114",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-030",
+      "primaryPath": "m-kaundasuits2.jpeg",
+      "firstIntake": "2026-10-25T08:18:32+02:00",
+      "evidenceCommit": "692786aa9adbeca8b3ab1647baad231d6fd00114",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-029",
+      "primaryPath": "m-kaundasuits1.jpeg",
+      "firstIntake": "2026-10-25T08:18:32+02:00",
+      "evidenceCommit": "692786aa9adbeca8b3ab1647baad231d6fd00114",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-117",
+      "primaryPath": "r7.jpeg",
+      "firstIntake": "2026-10-19T09:25:26+02:00",
+      "evidenceCommit": "f9053868ab4cc4ee3ca4537cbbb93cfca0156fa5",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-096",
+      "primaryPath": "r4.jpeg",
+      "firstIntake": "2026-10-19T09:22:30+02:00",
+      "evidenceCommit": "0c9b9a86ac9ffbad47708875f3f80d982abd1738",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-005",
+      "primaryPath": "h1.jpeg",
+      "firstIntake": "2026-10-18T15:15:21+02:00",
+      "evidenceCommit": "9dbf3587876ca8365460eb6db21dbda167913656",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-083",
+      "primaryPath": "r3.jpeg",
+      "firstIntake": "2026-10-18T14:24:23+02:00",
+      "evidenceCommit": "e6ac931a12becd7c57e172c3a880e4eaa7b35380",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    },
+    {
+      "id": "MS-069",
+      "primaryPath": "r2.jpeg",
+      "firstIntake": "2026-10-18T14:04:28+02:00",
+      "evidenceCommit": "93463dc2606cfbf94a9e1da2ce628b4b7987ff70",
+      "sourceRef": "ff897dfd4862323b588f281e0dff90271e839efc"
+    }
+  ]
+}

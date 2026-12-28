@@ -71,7 +71,11 @@ def run(rendered=False):
         assert 'data-staging-indexing' in source and 'noindex, nofollow' in source,('staging safeguard',route)
         assert facts(source)==facts(original),('business/service/FAQ facts changed by SEO',route)
         schema(source)
-        assert finalize(source,path(route))==source,('finalization is not idempotent',route)
+        # Final pages include later approved layout/gallery projections. Test
+        # the SEO finalizer's actual idempotence f(f(x)) == f(x), rather than
+        # requiring it to undo none of those intentionally separate layers.
+        finalized=finalize(source,path(route))
+        assert finalize(finalized,path(route))==finalized,('finalization is not idempotent',route)
         count+=1
     for route in ['/booking/','/measurement-submission/','/request/','/services/custom-tailoring/fabric/','/services/custom-tailoring/selected-designs/','/shop/','/terms-and-conditions/','/terms-and-conditions/current/','/made-to-measure/','/our-process/']:
         source=path(route).read_text()

@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Main homepage visual structure with current authorities; no generated writes."""
+"""Preserve the live homepage while applying the owner-approved Home-only update.
+
+The 20 December homepage brief supersedes the exact eleven-section/H1
+presentation hold. Existing content, visual sheets and customer safeguards stay.
+No generation, submissions or external transports occur in these tests.
+"""
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -52,11 +57,20 @@ class MainHomepageRestorationTests(unittest.TestCase):
         cls.source = render()
         cls.output = finalize(cls.source, ROOT / 'index.html')
 
-    def test_original_main_section_sequence_is_restored(self):
-        self.assertEqual(Document(self.source).sections, Document(original('index.html')).sections)
-        self.assertEqual(len(Document(self.source).sections), 11)
+    def test_original_sections_survive_the_authorized_homepage_addition(self):
+        previous = Document(original('index.html')).sections
+        current = Document(self.source).sections
+        # Preserve every original substantive section in its existing order;
+        # the sole added proof gallery belongs immediately after the hero.
+        self.assertEqual(len(previous), 11)
+        self.assertEqual(len(current), 12)
+        self.assertEqual([ident for ident in current if ident in previous], previous)
+        self.assertNotIn(current[1], previous)
+        self.assertIn('Made by Mr Sewing', render_sections()['made_by_mr_sewing'])
         self.assertEqual(len(re.findall(r'<h1\b', self.output)), 1)
-        self.assertIn('Professional Tailoring <em>&amp; Custom-Made Clothing</em>', self.source)
+        self.assertIn('Your tailor', self.source)
+        self.assertIn('in Kigali', self.source)
+        self.assertIn('Custom suits and clothing, made to suit your design, style and measurements.', self.source)
         self.assertIn('Professional Tailoring &amp; Personal Service', self.source)
         self.assertNotIn('Tailored to Your Style', self.source)
         self.assertNotIn('p1-home-content', self.source)
@@ -79,7 +93,9 @@ class MainHomepageRestorationTests(unittest.TestCase):
         cards = [attrs for tag, attrs in doc.elements if tag == 'a' and attrs.get('data-service-card')]
         self.assertEqual([card['data-service-card'] for card in cards], ['custom-tailoring', 'alterations', 'garment-care', 'mobile-fitting'])
         self.assertTrue(all('tailoring-primary-card' in card['class'] for card in cards))
-        self.assertLess(source.index('tailoring-photo-duo'), source.index('<h2 id="services-title">'))
+        self.assertLess(source.index('<h2 id="services-title">'), source.index('tailoring-primary-grid'))
+        self.assertLess(source.index('tailoring-primary-grid'), source.index('tailoring-photo-duo'))
+        self.assertIn('href="/services/wedding-tailoring/"', source)
         self.assertLess(source.index('tailoring-primary-grid'), source.index('tailoring-feature-photo'))
         self.assertNotIn('p1-services-grid', source)
 
@@ -100,7 +116,9 @@ class MainHomepageRestorationTests(unittest.TestCase):
         self.assertEqual(actual, [(item['id'], item['route']) for item in configuration()['categories']])
         self.assertEqual(len(actual), 9)
         self.assertNotIn('<img', source)
-        self.assertIn('data-quotation-open="basket"', source)
+        # Saved selections are reached in the catalogue/design journey; Home
+        # no longer repeats a separate basket invitation beside these links.
+        self.assertNotIn('data-quotation-open="basket"', source)
 
     def test_support_and_current_legal_tracking_metadata_boundaries_survive(self):
         support = Section((ROOT / '_templates/homepage-sections.html').read_text(), 'section', ('id', 'customer-support'))

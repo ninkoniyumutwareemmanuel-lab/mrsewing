@@ -5,6 +5,7 @@ if (scope) startQuotationShell(scope);
 
 function startQuotationShell(scope) {
   'use strict';
+  if(scope.dataset.quotationShellMounted==='true')return;scope.dataset.quotationShellMounted='true';
   const storageKey = 'mrsewing.quotation.v1';
   const restoreCount = () => {
     try {
@@ -13,26 +14,17 @@ function startQuotationShell(scope) {
     } catch { return 0; }
   };
   const badge = document.createElement('button');
+  // Saved choices belong to the catalogue/design context, never the contact
+  // rail. A detached badge still supplies the existing shared UI/state contract
+  // on informational pages. Resizing never reparents it into fixed controls.
+  const context = document.querySelector('[data-quotation-context]');
+  const showLauncher = context && scope.dataset.quotationLauncher !== 'hidden';
   badge.type = 'button'; badge.className = 'mr-quotation-launcher';
-  badge.textContent = 'My Quotation (' + restoreCount() + ')';
+  badge.textContent = 'Quotation (' + restoreCount() + ')';
   badge.setAttribute('aria-haspopup', 'dialog');
-  badge.setAttribute('aria-label', 'My Quotation: ' + restoreCount() + ' saved configuration' + (restoreCount() === 1 ? '' : 's')); document.body.append(badge);
-  // Keep one launcher and its runtime handlers; on phones it shares the
-  // existing contact bar instead of covering the page's quotation actions.
-  const contactBar = document.querySelector('.mr-service-contact-bar[data-service-contact-bar]');
-  if (contactBar) {
-    const phone = matchMedia('(max-width: 699px)');
-    const placeBadge = () => {
-      const parent = phone.matches ? contactBar : document.body;
-      if (badge.parentNode === parent) return;
-      const focused = document.activeElement === badge;
-      contactBar.toggleAttribute('data-quotation-docked', phone.matches);
-      parent.append(badge);
-      if (focused) badge.focus({ preventScroll: true });
-    };
-    placeBadge();
-    phone.addEventListener('change', placeBadge);
-  }
+  badge.setAttribute('aria-label', 'Quotation: ' + restoreCount() + ' saved configuration' + (restoreCount() === 1 ? '' : 's'));
+  // V20: saved recovery is reached through Request a Quote, never a standalone counter.
+  badge.hidden = true;
   const announcement = document.createElement('div'); announcement.className = 'mr-q-announcement';
   announcement.setAttribute('role', 'status'); announcement.setAttribute('aria-live', 'polite');
   document.body.append(announcement);
@@ -79,6 +71,8 @@ function startQuotationShell(scope) {
   badge.addEventListener('click', () => request('basket', null, badge));
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const quote = event.target.closest?.('[data-service-contact="quote"]');
+    if (quote && restoreCount() > 0 && scope.dataset.quotationLauncher !== 'hidden' && !location.pathname.startsWith('/services/curtains/')) { event.preventDefault(); event.stopImmediatePropagation(); request('basket', null, quote); return; }
     const target = event.target.closest?.('[data-quotation-view], [data-quotation-design], [data-quotation-open], [data-quotation-filter], [data-quotation-style-prev], [data-quotation-style-next]');
     if (!target || !scope.contains(target) && !target.closest('[data-universal-quotation]')) return;
     event.preventDefault(); event.stopImmediatePropagation();
@@ -108,6 +102,6 @@ function startQuotationShell(scope) {
     tabs[next].focus(); tabs[next].scrollIntoView({ block: 'nearest', inline: 'nearest' }); tabs[next].click();
   });
   window.addEventListener('storage', event => {
-    if (event.key === storageKey && !application) { const count = restoreCount(); badge.textContent = 'My Quotation (' + count + ')'; badge.setAttribute('aria-label', 'My Quotation: ' + count + ' saved configuration' + (count === 1 ? '' : 's')); }
+    if (event.key === storageKey && !application) { const count = restoreCount(); badge.textContent = 'Quotation (' + count + ')'; badge.setAttribute('aria-label', 'Quotation: ' + count + ' saved configuration' + (count === 1 ? '' : 's')); }
   });
 }

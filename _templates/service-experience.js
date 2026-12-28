@@ -27,6 +27,52 @@
   let opener, position, token = null, waitingHistory = false, request = null, current = null, sequence = 0;
   let consentParent = null, consentNext = null, movedConsent = null;
   let scheduled = false;
+  let afterHistoryClose = null;
+  let full = false, restoringSize = false;
+  const sizeButton = dialog.querySelector('[data-service-info-size]');
+  function size(expanded) {
+    const reading = body.scrollTop, focused = document.activeElement;
+    full = expanded;
+    dialog.classList.toggle('mr-service-info-full', full);
+    if (sizeButton) {
+      sizeButton.textContent = full ? 'Restore half' : 'Expand';
+      sizeButton.setAttribute('aria-label', full ? 'Restore half-screen information panel' : 'Expand information panel to full screen');
+      sizeButton.setAttribute('aria-expanded', String(full));
+    }
+    sheetHandle?.setAttribute('aria-expanded',String(full));
+    const resizeOption=dialog.querySelector('[data-sheet-resize]');if(resizeOption)resizeOption.textContent=full?'Restore compact view':'Full screen';
+    back.hidden = !full && !current;
+    back.setAttribute('aria-label', full ? 'Restore half-screen information panel' : config.directTopic ? 'Back to the service page' : 'Back to information topics');
+    requestAnimationFrame(() => {
+      body.scrollTop = reading;
+      if (focused?.isConnected && dialog.contains(focused)) focused.focus({preventScroll: true});
+    });
+  }
+  function resizePanel() {
+    if (waitingHistory || restoringSize) return;
+    if (full) {
+      if (token && history.state?.mrServiceInformationFull === token) { restoringSize = true; history.back(); }
+      else size(false);
+    } else {
+      try { history.pushState({...history.state, mrServiceInformationFull: token}, '', location.href); }
+      catch { return; }
+      size(true);
+    }
+  }
+  sizeButton?.addEventListener('click', resizePanel);
+  // A mobile sheet handle changes only presentation; the existing history/topic controller stays authoritative.
+  const sheetHandle=document.createElement('button');sheetHandle.type='button';sheetHandle.className='mr-sheet-handle';sheetHandle.setAttribute('aria-label','Resize ordering guide. Drag up for full screen, down to compact or close.');sheetHandle.setAttribute('aria-expanded','false');sheetHandle.innerHTML='<span aria-hidden="true"></span>';dialog.prepend(sheetHandle);
+  back.innerHTML='<span aria-hidden="true">←</span>';
+  let sheetDrag=null,suppressHandleClick=false;
+  sheetHandle.addEventListener('pointerdown',event=>{sheetDrag={id:event.pointerId,x:event.clientX,y:event.clientY};suppressHandleClick=false;sheetHandle.setPointerCapture(event.pointerId);dialog.classList.add('mr-sheet-dragging');});
+  sheetHandle.addEventListener('pointermove',event=>{if(!sheetDrag||sheetDrag.id!==event.pointerId)return;const dy=event.clientY-sheetDrag.y;if(Math.abs(dy)>8)suppressHandleClick=true;dialog.style.setProperty('--sheet-offset',Math.max(0,dy)+'px');event.preventDefault();},{passive:false});
+  const resetSheetDrag=()=>{sheetDrag=null;dialog.classList.remove('mr-sheet-dragging');dialog.style.removeProperty('--sheet-offset');};
+  sheetHandle.addEventListener('pointerup',event=>{if(!sheetDrag)return;const dy=event.clientY-sheetDrag.y,dx=event.clientX-sheetDrag.x;resetSheetDrag();if(Math.abs(dy)<44||Math.abs(dx)>Math.abs(dy))return;suppressHandleClick=true;if(dy<0){if(!full)resizePanel();}else if(full)resizePanel();else close();});
+  sheetHandle.addEventListener('pointercancel',resetSheetDrag);
+  sheetHandle.addEventListener('click',()=>{if(suppressHandleClick){suppressHandleClick=false;return;}resizePanel();});
+  sheetHandle.addEventListener('keydown',event=>{if(event.key==='ArrowUp'){event.preventDefault();if(!full)resizePanel();}else if(event.key==='ArrowDown'){event.preventDefault();if(full)resizePanel();else close();}});
+  dialog.addEventListener('click',event=>{if(event.target!==dialog)return;const b=dialog.getBoundingClientRect();if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)close();});
+
 
   function returnConsent() {
     if (movedConsent?.isConnected && movedConsent.parentNode === dialog) {
@@ -88,22 +134,25 @@
   function showHome(focus = true) {
     stopRequest(); current = null; stack.length = 0;
     body.removeAttribute('aria-busy'); status.hidden = true; status.textContent = '';
-    title.textContent = 'Service Information & Options';
+    title.textContent = config.heading || 'Service Information & Options';
     home.hidden = false; view.hidden = true; back.hidden = true;
     body.scrollTop = 0;
+    back.hidden = !full;
     if (focus) home.querySelector('a')?.focus({preventScroll: true});
   }
-  function open(trigger) {
+  function open(trigger, explicitTopic = false) {
+    if (waitingHistory) return false;
     if (dialog.open) return true;
     opener = trigger || document.activeElement;
     position = {x: scrollX, y: scrollY};
     token = window.crypto?.randomUUID?.() || 'service-info-' + Date.now();
     try { history.pushState({...history.state, mrServiceInformation: token}, '', location.href); }
     catch { token = null; }
-    showHome(false); document.body.classList.add('mr-service-info-open');
+    size(false); showHome(false); document.body.classList.add('mr-service-info-open');
     dialog.showModal(); document.querySelector('[data-service-information-open]')?.setAttribute('aria-expanded', 'true');
     informationViewed();
-    syncObstructions(); closeButton.focus({preventScroll: true});
+    syncObstructions(); (matchMedia('(max-width:699px), (max-width:900px) and (max-height:500px) and (pointer:coarse)').matches?sheetHandle:closeButton).focus({preventScroll: true});
+    if (config.directTopic && !explicitTopic) topic(config.topics[0].id, '', false);
     return true;
   }
   function finish() {
@@ -122,8 +171,9 @@
   function close(fromHistory = false) {
     if (!dialog.open) return;
     const ownEntry = token && history.state?.mrServiceInformation === token;
+    const entries = full && history.state?.mrServiceInformationFull === token ? 2 : 1;
     finish();
-    if (!fromHistory && ownEntry) { waitingHistory = true; history.back(); }
+    if (!fromHistory && ownEntry) { waitingHistory = true; history.go(-entries); }
     else token = null;
   }
   function currentFragment(payload, id) {
@@ -153,17 +203,25 @@
   }
   async function topic(id, anchor = '', remember = true) {
     if (!topics.has(id)) return false;
-    if (!dialog.open) open();
+    if (!dialog.open && !open(null, true)) return false;
     if (remember && current) stack.push({id: current, scroll: body.scrollTop});
     stopRequest(); const ticket = sequence;
     current = id; home.hidden = true; view.hidden = false; back.hidden = false;
+    back.setAttribute('aria-label', full ? 'Restore half-screen information panel' : config.directTopic ? 'Back to the service page' : 'Back to information topics');
     title.textContent = topics.get(id).label; article.replaceChildren();
     status.hidden = false; status.textContent = 'Loading information…'; body.scrollTop = 0;
+    const fallback = document.createElement('a');
+    fallback.href = topics.get(id).route; fallback.dataset.serviceInfoFallback = '';
+    fallback.textContent = 'Open the full guide';
+    status.append(document.createTextNode(' '), fallback);
     body.setAttribute('aria-busy', 'true');
+    let deadline;
     try {
       let payload = cache.get(id);
       if (!payload) {
         request = new AbortController();
+        const controller = request;
+        deadline = setTimeout(() => controller.abort(), 12000);
         const response = await fetch(topics.get(id).asset, {credentials: 'same-origin', signal: request.signal, headers: {Accept: 'application/json'}});
         if (!response.ok) throw Error('Unavailable');
         payload = await response.json(); currentFragment(payload, id); cache.set(id, payload);
@@ -177,21 +235,23 @@
         if (node && article.contains(node)) body.scrollTop = node.offsetTop - body.offsetTop - 16;
       }
     } catch (error) {
-      if (error.name === 'AbortError' || ticket !== sequence || !dialog.open) return true;
+      if (ticket !== sequence || !dialog.open) return true;
       body.removeAttribute('aria-busy'); status.textContent = 'This information could not load. Your page and selections are preserved. ';
       const retry = document.createElement('button'); retry.type = 'button'; retry.textContent = 'Try Again';
-      retry.addEventListener('click', () => topic(id, anchor, false)); status.append(retry);
+      retry.addEventListener('click', () => topic(id, anchor, false)); status.append(retry, document.createTextNode(' '), fallback);
       body.focus({preventScroll: true});
-    }
+    } finally { clearTimeout(deadline); }
     return true;
   }
   back.addEventListener('click', async () => {
+    if (full) return resizePanel();
+    if (config.directTopic && !stack.length) return close();
     const previous = stack.pop();
     if (!previous) return showHome();
     await topic(previous.id, '', false); body.scrollTop = previous.scroll;
   });
   closeButton.addEventListener('click', () => close());
-  dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
+  dialog.addEventListener('cancel', event => { event.preventDefault(); if (full) resizePanel(); else close(); });
   dialog.addEventListener('close', () => {
     document.body.classList.remove('mr-service-info-open'); returnConsent(); scheduleSync();
   });
@@ -200,7 +260,24 @@
     const trigger = event.target.closest?.('[data-service-information-open]');
     if (trigger) { event.preventDefault(); open(trigger); return; }
     const link = event.target.closest?.('a[href]');
-    if (!link || link.hasAttribute('download')) return;
+    if (!link || link.hasAttribute('download') || link.hasAttribute('data-service-info-fallback')) return;
+    if (link.matches('[data-service-contact="quote"]')) {
+      let url; try { url = new URL(link.href, location.href); } catch { return; }
+      const target = url.origin === location.origin && url.pathname === location.pathname && url.hash
+        ? document.getElementById(url.hash.slice(1)) : null;
+      if (target) {
+        event.preventDefault();
+        const navigate = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+          target.style.scrollMarginTop = ((document.getElementById('site-header')?.getBoundingClientRect().height || 100) + 16) + 'px';
+          target.scrollIntoView({block: 'start'});
+          if (!target.hasAttribute('tabindex')) { target.tabIndex = -1; target.addEventListener('blur', () => target.removeAttribute('tabindex'), {once: true}); }
+          target.focus({preventScroll: true});
+        }));
+        if (dialog.open) close();
+        if (waitingHistory) afterHistoryClose = navigate; else navigate();
+        return;
+      }
+    }
     let id = link.dataset.serviceTopic, anchor = '';
     if (!id && dialog.open && dialog.contains(link)) {
       let url; try { url = new URL(link.href, location.href); } catch { return; }
@@ -217,11 +294,13 @@
     event.preventDefault(); if (!dialog.open) open(link); topic(id, anchor);
   });
   window.addEventListener('popstate', () => {
-    if (waitingHistory) { waitingHistory = false; token = null; return; }
+    restoringSize = false;
+    if (waitingHistory) { waitingHistory = false; token = null; const next = afterHistoryClose; afterHistoryClose = null; next?.(); return; }
     if (dialog.open && history.state?.mrServiceInformation !== token) close(true);
+    else if (dialog.open) size(history.state?.mrServiceInformationFull === token);
   });
   window.MrServiceInformation = Object.freeze({open: id => {
-    open(); if (id && topics.has(id)) topic(id); return true;
+    if (!open(null, !!id)) return false; if (id && topics.has(id)) topic(id); return true;
   }, close: () => close(), isOpen: () => dialog.open});
   syncObstructions();
 })();

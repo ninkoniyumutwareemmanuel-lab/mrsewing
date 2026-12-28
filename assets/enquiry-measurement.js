@@ -5,7 +5,7 @@
  if(window.MrEnquiryMeasurement)return;
  const forms=new WeakMap(),clicks=new WeakSet();
  const kinds=new Set(['quotation','consultation']);
- const services=new Set(['custom-tailoring','alterations','garment-care','mobile-fitting','vip']);
+ const services=new Set(['custom-tailoring','alterations','garment-care','mobile-fitting','vip','curtains']);
  const id=()=>{try{return crypto.randomUUID();}catch{return null;}};
  function emit(name,detail){
   try{
@@ -19,11 +19,12 @@
  }
  function providerAccepted(form,kind,service,options={}){
   const universal=form?.matches?.('form[data-universal-quotation-form]')===true;
-  if(!form||(form.id!=='customerRequestForm'&&!universal)||!kinds.has(kind)||!services.has(service))return false;
+  const curtain=form?.id==='curtainEnquiryForm'&&service==='curtains'&&kind==='quotation';
+  if(!form||(form.id!=='customerRequestForm'&&!universal&&!curtain)||!kinds.has(kind)||!services.has(service))return false;
   if(forms.has(form))return false;
   const eventId=id();if(!eventId)return false;
   forms.set(form,eventId);
-  return emit('mrsewing:enquiry-accepted',{eventId,kind,service,outcome:'provider_accepted',...(window.top!==window?{embedded:true}:{}),...(universal&&options.inline===true?{inline:true}:{})});
+  return emit('mrsewing:enquiry-accepted',{eventId,kind,service,outcome:'provider_accepted',...(window.top!==window?{embedded:true}:{}),...((universal||curtain)&&options.inline===true?{inline:true}:{})});
  }
  function whatsappClick(event,onGoogleComplete){
   if(event&&typeof event==='object'){

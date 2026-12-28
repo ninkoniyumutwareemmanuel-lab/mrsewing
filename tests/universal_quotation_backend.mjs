@@ -86,15 +86,20 @@ const smallGroup=body([{...clone(garment),options:{groupOrder:true}}]);smallGrou
 
 // Test-only in-memory price fixture proves that suffixes and the production API
 // never activate the staging experiment. No fixture amount is written to source.
+// Current commercial approval holds automatic discounts; explicit synthetic
+// bands retain the positive host-isolation checks without reviving that offer.
+assert.deepEqual(catalogue.rules.quantityDiscounts, []);
+const originalDiscountBands=catalogue.rules.quantityDiscounts;
 const originalPrices=catalogue.rules.prices,fixtureFabric=catalogue.fabrics.find(row=>!row.suitableCategories.length||row.suitableCategories.includes(garment.categoryId)),originalEligibility=fixtureFabric.quantityDiscountEligible,originalMetadata=fixtureFabric.verifiedCommercialMetadata,originalDesignEligibility=design.quantityDiscountEligible;
 try{
+ catalogue.rules.quantityDiscounts=[{minimum:2,maximum:3,percent:5},{minimum:4,maximum:5,percent:10}];
  design.quantityDiscountEligible=true;fixtureFabric.quantityDiscountEligible=true;fixtureFabric.verifiedCommercialMetadata={approvalStatus:'approved',approvalReference:'synthetic-private-fixture-only',regularPlain:true,appearance:'plain-solid'};catalogue.rules.prices=[{kind:'garment',designId:design.id,fabricId:fixtureFabric.id,priority:'standard',patternId:'plain',unitPrice:100000,approvalStatus:'approved',approvalReference:'synthetic-private-fixture-only',quantityDiscountEligible:true}];
  const fixture=body([{...clone(garment),quantity:4,fabric:{choice:'select',id:fixtureFabric.id,patternId:'plain'}}]);
  assert.equal(prepareUniversalQuotation(fixture,{host:'127.0.0.1'}).quotation.discount,40000);
  assert.equal(prepareUniversalQuotation(fixture,{host:'some.mrsewing-staging.pages.dev'}).quotation.discount,0);
  assert.equal(prepareUniversalQuotation(fixture,{host:'review.mrsewing-staging.pages.dev',developmentContext:{stagingExperiment:true,protectedPreviewHostname:'review.mrsewing-staging.pages.dev'}}).quotation.discount,40000);
  for(const host of ['main.mrsewing-staging.pages.dev','mrsewing-staging.pages.dev','mrsewingfashion.com'])assert.equal(prepareUniversalQuotation(fixture,{host,developmentContext:{stagingExperiment:true,protectedPreviewHostname:host}}).quotation.discount,0);
-}finally{catalogue.rules.prices=originalPrices;if(originalEligibility===undefined)delete fixtureFabric.quantityDiscountEligible;else fixtureFabric.quantityDiscountEligible=originalEligibility;if(originalMetadata===undefined)delete fixtureFabric.verifiedCommercialMetadata;else fixtureFabric.verifiedCommercialMetadata=originalMetadata;if(originalDesignEligibility===undefined)delete design.quantityDiscountEligible;else design.quantityDiscountEligible=originalDesignEligibility;}
+}finally{catalogue.rules.quantityDiscounts=originalDiscountBands;catalogue.rules.prices=originalPrices;if(originalEligibility===undefined)delete fixtureFabric.quantityDiscountEligible;else fixtureFabric.quantityDiscountEligible=originalEligibility;if(originalMetadata===undefined)delete fixtureFabric.verifiedCommercialMetadata;else fixtureFabric.verifiedCommercialMetadata=originalMetadata;if(originalDesignEligibility===undefined)delete design.quantityDiscountEligible;else design.quantityDiscountEligible=originalDesignEligibility;}
 
 // Reordered keys, trimming and defaults share a normalized request fingerprint.
 const retry=body([garment]),beforeRetry=calls,first=await pass(retry);

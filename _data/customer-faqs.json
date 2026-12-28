@@ -663,7 +663,7 @@
     },
     "tailoring-next": {
       "question": "Where can I find payment and package information?",
-      "answer": "See <a href=\"/faq/prices-packages-payments/#suit-balance\">Prices, Suit Packages &amp; Payments</a> for the advance, balance before suit cleaning and delivery, standard contents and suit quotations by Tier / Quality. Agree the quotation and arrangements directly before proceeding.",
+      "answer": "See <a href=\"/faq/prices-packages-payments/#suit-balance\">Prices, Suit Packages &amp; Payments</a> for the advance, balance before suit cleaning and delivery, standard contents and suit quotations by Standard quality. Agree the quotation and arrangements directly before proceeding.",
       "keywords": []
     },
     "wedding-options": {
@@ -799,14 +799,14 @@
     },
     "express-request": {
       "question": "What is Express Tailoring?",
-      "answer": "{{policyExpressTailoring}} {{policyTailoringTime}}",
+      "answer": "{{policyExpressTailoring}} {{policyProductionStart}}",
       "keywords": [
         "urgent",
         "days",
         "rush",
         "Express"
       ],
-      "approvalSource": "Owner Final Custom Tailoring Completion & Production Release,13November2026",
+      "approvalSource": "Owner28December2026 custom tailoring Express2–5days; operational wording, effective Terms update pending",
       "approvalDate": "2026-11-13",
       "source": "/terms-and-conditions/current/#6"
     },
@@ -817,7 +817,7 @@
     },
     "express-delivery": {
       "question": "Does an Express estimate automatically guarantee handover?",
-      "answer": "No. Express custom tailoring is estimated at 2–3 days subject to feasibility and capacity. Confirm the actual completion, fitting, cleaning and delivery arrangements in the accepted quotation; a requested date is not automatically accepted.",
+      "answer": "{{policyTailoringTime}}",
       "keywords": [
         "delivery",
         "cleaning"
@@ -941,8 +941,8 @@
       "keywords": []
     },
     "cotton-prices": {
-      "question": "What are the starting prices for suits?",
-      "answer": "{{policySuitPrices}} See the <a href=\"/guides/fabrics/\">Fabric Guide</a> for fabric collections, materials, patterns and colours.",
+      "question": "What are the Standard starting prices for custom-made garments?",
+      "answer": "{{policyAllGarmentPrices}} {{policyTierExplanation}} <a href=\"/services/custom-tailoring/?pricing=1#service-pricing\">Explore the full price guide</a>.",
       "keywords": [
         "prices",
         "tiers",
@@ -976,7 +976,7 @@
       "keywords": []
     },
     "higher-collections": {
-      "question": "What gifts are included in Tier 1 and Tier 2?",
+      "question": "How are Standard qualities and package inclusions confirmed?",
       "answer": "{{policyGiftBenefits}}",
       "keywords": [],
       "source": "/benefits/#6",
@@ -1050,7 +1050,7 @@
     },
     "tailoring-timing": {
       "question": "How long does a custom suit take?",
-      "answer": "{{policyTailoringTime}}",
+      "answer": "{{policyTailoringTime}} {{policyProductionStart}}",
       "keywords": [
         "weeks",
         "standard",
@@ -1058,7 +1058,8 @@
       ],
       "approvalSource": "Owner Complete Customer Information & Policy Correction,7November2026",
       "approvalDate": "2026-11-07",
-      "source": "/suits/#suit-production"
+      "source": "/suits/#suit-production",
+      "timingApprovalSource": "Owner28December2026: Standard1–3weeks; Express2–5days; production-start notice retained"
     },
     "delivery-arrangements": {
       "question": "How do delivery and collection work?",
@@ -1166,7 +1167,8 @@
       ],
       "approvalSource": "Owner Complete Customer Information & Policy Correction,7November2026",
       "approvalDate": "2026-11-07",
-      "source": "/services/alterations/#service-info-timing"
+      "source": "/services/alterations/#service-info-timing",
+      "timingApprovalSource": "Latest owner continuation directive: Standard one week; Express24–48hours subject to feasibility. Existing price/fee rules unchanged."
     },
     "after-hours": {
       "question": "What is the after-hours fee?",
@@ -1316,7 +1318,7 @@
     },
     "express-cost": {
       "question": "How much is the Express fee?",
-      "answer": "Express adds 35% of the eligible quoted base service. For a 100,000 RWF eligible base, the surcharge is 35,000 RWF and the total is 135,000 RWF. Feasibility and capacity must be confirmed; it is not one flat Express fee.",
+      "answer": "{{policyCharges}}",
       "source": "/terms-and-conditions/current/#6",
       "approvalSource": "Owner collected staging adjustments,11November2026",
       "approvalDate": "2026-11-11",
@@ -1338,33 +1340,26 @@
       ]
     },
     "alterations-cost": {
-      "question": "How much do clothing alterations and repairs cost?",
-      "answer": "The price is quoted after assessing the garment, requested adjustment or repair, condition and complexity. Standard work is estimated at 12–15 working hours. Express requests require acceptance and add 35% of the eligible quoted base; eligible Kigali collection and return is separately quoted for the total round trip.",
+      "question": "How much do alterations and repairs cost?",
+      "answer": "{{policyAlterationStarting}} {{policyCombinedCleaning}} {{policyAlterationTime}}",
       "source": "/services/alterations/#service-info-payment",
       "approvalSource": "Owner collected staging adjustments,11November2026",
       "approvalDate": "2026-11-11",
-      "keywords": [
-        "how much",
-        "standard price",
-        "repair cost"
-      ]
+      "keywords": [],
+      "timingApprovalSource": "Latest owner continuation directive: Standard one week; Express24–48hours subject to feasibility. Existing price/fee rules unchanged."
     },
     "washing-suit-cost": {
-      "question": "How much does washing or cleaning my suit cost?",
-      "answer": "The garment-care price is quoted after the garment, care label, condition and requested treatment are assessed. Standard care takes approximately three days. Express care takes 2–12 hours subject to confirmation, with the eligible 35% Express surcharge. Eligible Kigali collection and return is separately quoted for the total round trip, charged once when the same order combines alterations and cleaning.",
+      "question": "How much does garment care cost?",
+      "answer": "Standalone cleaning requires individual assessment. {{policyCombinedCleaning}} {{policyCareTime}}",
       "source": "/services/garment-care/#service-info-payment",
       "approvalSource": "Owner collected staging adjustments,11November2026",
       "approvalDate": "2026-11-11",
-      "keywords": [
-        "how much",
-        "washing",
-        "wash my suit",
-        "cleaning price"
-      ]
+      "keywords": [],
+      "timingApprovalSource": "Latest owner continuation directive: Standard one week; Express24–48hours subject to feasibility. Existing price/fee rules unchanged."
     },
     "standard-service-cost": {
       "question": "How much is Standard service?",
-      "answer": "For ordinary suits, use the approved Tier / Quality and two-piece or three-piece schedule. {{policyMensStarting}} Alterations and garment care are priced for the actual assessed work. Standard priority does not itself add an Express surcharge; mobile services have their own scope-based fees.",
+      "answer": "For ordinary suits, use the approved Standard quality and two-piece or three-piece schedule. {{policyMensStarting}} Alterations and garment care are priced for the actual assessed work. Standard priority does not itself add an Express surcharge; mobile services have their own scope-based fees.",
       "source": "/terms-and-conditions/current/#starting-prices",
       "approvalSource": "Owner collected staging adjustments,11November2026",
       "approvalDate": "2026-11-11",
@@ -1386,28 +1381,20 @@
       ]
     },
     "children-cost": {
-      "question": "How much does children’s tailoring cost?",
-      "answer": "Children’s ordinary suit starting prices follow the corresponding Tier / Quality schedule. {{policyParentChild}} Special designs and the final quotation depend on the confirmed requirements.",
+      "question": "How is children’s tailoring priced?",
+      "answer": "{{policyChildren}} {{policyParentChild}}",
       "source": "/terms-and-conditions/current/#childrens-tailoring",
       "approvalSource": "Owner final pricing/benefits/Fabric Guide instruction,12November2026",
       "approvalDate": "2026-11-12",
-      "keywords": [
-        "how much",
-        "child",
-        "children"
-      ]
+      "keywords": []
     },
     "parent-child-offer": {
-      "question": "How does the children’s 50% discount work?",
+      "question": "How are family tailoring quotations assessed?",
       "answer": "{{policyParentChild}}",
       "source": "/terms-and-conditions/current/#childrens-tailoring",
       "approvalSource": "Owner final pricing/benefits/Fabric Guide instruction,12November2026",
       "approvalDate": "2026-11-12",
-      "keywords": [
-        "child",
-        "50%",
-        "parent"
-      ]
+      "keywords": []
     },
     "mobile-visit-cost": {
       "question": "Where can I check On-site measurement and consultation fees?",
@@ -1484,15 +1471,10 @@
       "approvalDate": "2026-11-11"
     },
     "suit-tier-differences": {
-      "question": "What is the difference between Tier 1, Tier 2, Tier 3 and Tier 4?",
-      "answer": "{{policyTierExplanation}} {{policyAllSuitBenefits}} Tiers 1 and 2 also have the approved follow-up cleaning and collection gifts; Tiers 3 and 4 do not.",
+      "question": "What is the difference between Standard qualities and premium fabrics?",
+      "answer": "{{policyTierExplanation}} {{policyAllSuitBenefits}}",
       "source": "/benefits/#6",
-      "keywords": [
-        "quality",
-        "tier",
-        "benefits",
-        "fabric"
-      ],
+      "keywords": [],
       "approvalSource": "Owner final pricing/benefits/Fabric Guide instruction,12November2026",
       "approvalDate": "2026-11-12"
     },
@@ -1510,26 +1492,18 @@
       "approvalDate": "2026-11-12"
     },
     "suit-cleaning-window": {
-      "question": "When can I use my additional cleaning benefits?",
-      "answer": "The two follow-up standard cleaning sessions for qualifying Tier 1 and Tier 2 suits must be used within three months after you receive the garment. Arrange the follow-up with our team; any collection and delivery transport is customer-paid. These are two follow-up sessions, not unlimited cleaning.",
+      "question": "What cleaning benefits are included?",
+      "answer": "{{policyCleaningBenefits}}",
       "source": "/benefits/#6",
-      "keywords": [
-        "three months",
-        "follow up",
-        "cleaning"
-      ],
+      "keywords": [],
       "approvalSource": "Owner final pricing/benefits/Fabric Guide instruction,12November2026",
       "approvalDate": "2026-11-12"
     },
     "suit-followup-shirt": {
       "question": "Does complimentary cleaning include a shirt?",
-      "answer": "For qualifying Tier 1 and Tier 2 follow-up standard cleaning, the approved coverage is the suit and one shirt. This does not create additional sessions or unlimited garment cleaning; the two follow-ups are within the approved three-month period after garment receipt.",
+      "answer": "{{policyTierExplanation}} {{policyAllSuitBenefits}}",
       "source": "/benefits/#6",
-      "keywords": [
-        "shirt",
-        "cleaning",
-        "suit"
-      ],
+      "keywords": [],
       "approvalSource": "Owner final pricing/benefits/Fabric Guide instruction,12November2026",
       "approvalDate": "2026-11-12"
     },
@@ -1549,7 +1523,7 @@
     },
     "fabric-tier-pricing": {
       "question": "Do all fabric types have different prices?",
-      "answer": "Ordinary suit starting prices are categorised by Tier / Quality and two-piece or three-piece garments. Each fabric has an assigned tier, and several fabrics may share a tier. The Fabric Guide explains references rather than listing a separate suit price for every fabric. Your final quotation still accounts for special design and order requirements.",
+      "answer": "{{policyTierExplanation}} {{policySuitPrices}}",
       "source": "/guides/fabrics/#main-content",
       "keywords": [
         "fabric",
@@ -1566,7 +1540,6 @@
       "source": "/benefits/#4",
       "keywords": [
         "bulk",
-        "3%",
         "second",
         "additional suits",
         "highest priced"
@@ -1840,7 +1813,7 @@
     },
     "outfits-reference-work": {
       "question": "Does an outfit reference mean Mr Sewing has already made or stocked it?",
-      "answer": "No. <a href=\"/collections/\">Outfits</a> contains approved design references for discussing a custom-made garment. Reference photographs are not proof of ready-made stock, confirmed fabric or exact reproduction. <a href=\"/our-work/\">Our Work</a> is reserved for verified completed Mr Sewing garments.",
+      "answer": "No. <a href=\"/collections/\">Gallery</a> contains approved design references for discussing a custom-made garment. Reference photographs are not proof of ready-made stock, confirmed fabric or exact reproduction. <a href=\"/our-work/\">Our Work</a> is reserved for verified completed Mr Sewing garments.",
       "keywords": [],
       "source": "/services/custom-tailoring/special-order/",
       "approvalSource": "Owner Phase One, 2 December 2026; linked shared policy/classification source; no new price or commercial condition",

@@ -14,7 +14,7 @@ import re
 from urllib.parse import urlencode, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-SERVICES = ('custom-tailoring', 'suits', 'alterations', 'garment-care', 'mobile-fitting', 'vip')
+SERVICES = ('custom-tailoring', 'suits', 'alterations', 'garment-care', 'mobile-fitting', 'vip', 'curtains', 'express', 'wedding-tailoring', 'graduation-tailoring')
 PRIMARY = ('custom-tailoring', 'alterations', 'garment-care', 'mobile-fitting')
 TOPICS = (
     ('payments', 'Payments & Express Service', '/payments/'),
@@ -45,12 +45,19 @@ def _label(service):
     return {
         'custom-tailoring': 'Custom Tailoring', 'suits': 'Suits',
         'alterations': 'Alterations & Repairs', 'garment-care': 'Garment Care',
-        'mobile-fitting': 'On-site Service', 'vip': 'VIP Services',
+        'mobile-fitting': 'On-site Service', 'vip': 'VIP Services', 'curtains': 'Custom Curtains & Installation', 'express': 'Express Service',
+        'wedding-tailoring': 'Wedding & Civil Wedding Tailoring', 'graduation-tailoring': 'Graduation Tailoring',
     }[_service(service)]
 
 
 def quote_route(service):
     _service(service)
+    if service == 'curtains':
+        return '#curtain-enquiry'
+    if service == 'express':
+        return '/services/express-tailoring/#express-service-choice'
+    if service in {'wedding-tailoring','graduation-tailoring'}:
+        return '/services/custom-tailoring/special-order/'
     return ('/services/custom-tailoring/special-order/' if service == 'custom-tailoring'
             else '/request/custom-tailoring/?suit=1' if service == 'suits'
             else '/request/' + service + '/')
@@ -79,9 +86,9 @@ def contact_actions(service, css='mr-service-contact-bar', inner=False):
         message = json.loads((ROOT / '_data/service-contact-actions.json').read_text())['messages'][service]
     chat = '/whatsapp/?' + urlencode({'text': message})
     rows = [
-        ('call', 'Call Us', 'tel:' + number),
+        ('call', 'Call', 'tel:' + number),
         ('whatsapp', 'WhatsApp', chat),
-        ('quote', 'Request Quote', quote_route(service)),
+        ('quote', 'Request a Quote', quote_route(service)),
     ]
     return ('<nav class="' + escape(css, quote=True) + '" data-service-contact-bar'
             + (' data-service-panel-contact' if inner else '')
@@ -93,9 +100,13 @@ def contact_actions(service, css='mr-service-contact-bar', inner=False):
 
 def topic_model(service):
     _service(service)
+    if service == 'curtains':
+        return [{'id': 'curtains', 'label': 'Curtain Consultation & Quotation', 'route': '/services/curtains/#curtain-process', 'asset': '/assets/service-information/curtains.json', 'secondary': False}] + [
+            {'id': key, 'label': label, 'route': route, 'asset': '/assets/service-information/' + key + '.json', 'secondary': False}
+            for key, label, route in TOPICS if key in {'privacy', 'refund', 'support'}]
     result = []
     for key, label, route in TOPICS:
-        if key == 'fabric' and service not in {'custom-tailoring', 'suits'}:
+        if key == 'fabric' and service not in {'custom-tailoring', 'suits', 'wedding-tailoring', 'graduation-tailoring'}:
             continue
         # Policy subdocuments are reached inside Policies & Conditions rather
         # than repeated in the first-level topic navigation.
@@ -126,6 +137,7 @@ def service_tools(service, contacts=True):
             + '<dialog id="mrServiceInformation" class="mr-service-information" aria-labelledby="mrServiceInfoTitle">'
             '<header class="mr-service-info-header"><button type="button" data-service-info-back hidden aria-label="Back to information topics">← Back</button>'
             '<div><h2 id="mrServiceInfoTitle">' + heading + '</h2><p>Everything you need to know before ordering.</p></div>'
+            '<button type="button" data-service-info-size aria-expanded="false" aria-label="Expand information panel to full screen">Expand</button>'
             '<button type="button" data-service-info-close aria-label="Close Service Information & Options">×</button></header>'
             '<div class="mr-service-info-scroll" data-service-info-content tabindex="-1">'
             '<div data-service-info-home>' + _topic_links(rows, 'mr-service-topic-menu') + '</div>'
@@ -289,10 +301,12 @@ def outputs():
     for key, label, route in TOPICS:
         result[ROOT / 'assets/service-information' / (key + '.json')] = _json({
             'schemaVersion': 1, 'id': key, 'title': label, 'route': route, 'html': topic_content(key)}) + '\n'
+    result.update(__import__('shared_service_controls').outputs())
     return result
 
 
 def decorate(source, path=None):
+    source = __import__('shared_service_controls').decorate(source, path)
     if not any(marker in source for marker in ('data-service-experience', 'data-onsite-component', 'data-pricing-component')):
         return source
     # Finalization regenerates metadata and shared controllers before this

@@ -2,21 +2,13 @@
   "schemaVersion": 1,
   "designMessage": "Hello Mr Sewing Fashion, I would like to discuss my clothing design and a quotation.",
   "hero": {
-    "title": "Professional Tailoring",
-    "emphasis": "& Custom-Made Clothing",
+    "title": "Your tailor",
+    "emphasis": "in Kigali",
     "description": "Custom suits and clothing, made to suit your design, style and measurements.",
     "actions": [
       {
-        "label": "Send Your Design on WhatsApp",
-        "designContact": true
-      },
-      {
-        "label": "Explore Clothing Designs",
+        "label": "Explore Gallery",
         "href": "/collections/"
-      },
-      {
-        "label": "Tailoring & Clothing Services",
-        "href": "/services/custom-tailoring/"
       }
     ]
   },

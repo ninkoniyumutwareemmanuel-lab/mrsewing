@@ -1,5 +1,5 @@
 {
-  "@type": "ClothingStore",
+  "@type": "LocalBusiness",
   "@id": "https://mrsewingfashion.com/#organization",
   "name": "Mr Sewing Fashion",
   "url": "https://mrsewingfashion.com/",
@@ -12,20 +12,12 @@
     "Kigali",
     "Rwanda"
   ],
-  "address": [
-    {
-      "@type": "PostalAddress",
-      "streetAddress": "MIC Building, Downtown",
-      "addressLocality": "Nyarugenge, Kigali",
-      "addressCountry": "RW"
-    },
-    {
-      "@type": "PostalAddress",
-      "streetAddress": "KN 441 St, Norvège",
-      "addressLocality": "Nyarugenge, Kigali",
-      "addressCountry": "RW"
-    }
-  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "KN 441 St, Norvège / Karama",
+    "addressLocality": "Nyarugenge, Kigali",
+    "addressCountry": "RW"
+  },
   "openingHoursSpecification": [
     {
       "@type": "OpeningHoursSpecification",
@@ -43,7 +35,7 @@
   ],
   "sameAs": [
     "https://www.instagram.com/mr_sewing_fashion",
-    "https://www.facebook.com/share/19tDCGATYj/",
+    "https://www.facebook.com/mrsewingfashion/",
     "https://www.tiktok.com/@mrsewingfashion",
     "https://youtube.com/@mr.sewingfashion"
   ],
@@ -241,5 +233,16 @@
       "closes": "17:00",
       "description": "Umuganda (last Saturday): strictly by advance appointment."
     }
-  ]
+  ],
+  "location": {
+    "@type": "Place",
+    "name": "MIC meeting point — by appointment",
+    "description": "Meeting point by appointment; the primary workshop is KN 441 St, Norvège / Karama.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "MIC Building, Downtown",
+      "addressLocality": "Nyarugenge, Kigali",
+      "addressCountry": "RW"
+    }
+  }
 }

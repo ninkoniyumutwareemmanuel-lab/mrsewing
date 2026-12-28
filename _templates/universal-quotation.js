@@ -70,10 +70,10 @@ function initialiseQuotation(scope, shell) {
     } catch { return []; }
   };
   const recovered = restore();
-  const badge = shell.badge || button('My Quotation (' + recovered.length + ')', () => open('basket'));
+  const badge = shell.badge || button('quotation (' + recovered.length + ')', () => open('basket'));
   badge.className = 'mr-quotation-launcher';
   badge.setAttribute('aria-haspopup', 'dialog');
-  if (!shell.badge) document.body.append(badge);
+  if (!shell.badge) document.querySelector('[data-quotation-context]')?.append(badge);
   const announcement = shell.announcement || node('div', '', 'mr-q-announcement');
   announcement.setAttribute('role', 'status');
   announcement.setAttribute('aria-live', 'polite');
@@ -103,7 +103,7 @@ function initialiseQuotation(scope, shell) {
     try { localStorage.setItem(storageKey, JSON.stringify({ version: 1, items: safe })); } catch {}
     updateCount();
   }
-  function updateCount() { badge.textContent = 'My Quotation (' + items.length + ')'; badge.setAttribute('aria-label', 'My Quotation: ' + items.length + ' saved configuration' + (items.length === 1 ? '' : 's')); }
+  function updateCount() { badge.textContent = 'quotation (' + items.length + ')'; badge.setAttribute('aria-label', 'quotation: ' + items.length + ' saved configuration' + (items.length === 1 ? '' : 's')); }
   function announce(text) {
     announcement.textContent = text;
     clearTimeout(announcementTimer);
@@ -136,8 +136,8 @@ function initialiseQuotation(scope, shell) {
       }
     }, true);
     contactWhatsApp.setAttribute('aria-label', 'WhatsApp quotation assistance'); contactWhatsApp.disabled = !catalogue && !window.MrSewingWhatsApp?.open;
-    const basket = button('My Quotation', () => { if (!busy && catalogue) showBasket(); }, true);
-    contacts.append(contactCall, contactWhatsApp, basket); header.append(contacts);
+    const basket = button('Review quotation', () => { if (!busy && catalogue) showBasket(); }, true);
+    basket.dataset.dialogQuotationLink='';contacts.append(contactCall, contactWhatsApp, basket); header.append(contacts);
     if (catalogue) contactCall.href = 'tel:' + catalogue.contacts.telephone;
     content = node('div', null, 'mr-q-content');
     consentFooter = node('footer', null, 'mr-q-consent-footer'); consentFooter.hidden = true;
@@ -146,7 +146,7 @@ function initialiseQuotation(scope, shell) {
     dialog.addEventListener('click', event => { if (event.target === dialog && !busy) closeDialog(); });
   }
   function setView(name, heading) {
-    currentView = name; title.textContent = heading; content.replaceChildren();
+    currentView = name; title.textContent = heading;const basketLink=dialog.querySelector('[data-dialog-quotation-link]');if(basketLink)basketLink.hidden=['basket','contact','whatsapp','confirmation'].includes(name);content.replaceChildren();
     content.scrollTop = 0;
     requestAnimationFrame(() => { if (dialog.open && currentView === name) title.focus({ preventScroll: true }); });
   }
@@ -181,7 +181,7 @@ function initialiseQuotation(scope, shell) {
       document.body.classList.add('mr-quotation-open'); dialog.showModal();
       syncConsent();
     }
-    setView('loading', 'My Quotation'); content.append(paragraph('Loading quotation options…'));
+    setView('loading', 'Quotation'); content.append(paragraph('Loading quotation options…'));
     try {
       await load();
       if (!dialog.open) return;
@@ -356,6 +356,7 @@ function initialiseQuotation(scope, shell) {
   function priceDetails(parent, item, quote, heading = 'Item estimate') {
     const box = node('section', null, 'mr-q-item-price'); box.append(node('h3', heading));
     box.append(paragraph('Quantity: ' + item.quantity));
+    if (item.kind === 'garment') box.append(paragraph(catalogue.categories.find(c => c.id === item.categoryId)?.garment === 'suit' ? (catalogue.rules.commercialGuidance?.discountNotice || 'Customer discount eligibility requires staff confirmation.') : 'Separate-piece and combination discount eligibility requires staff confirmation; discounts do not stack.'));
     if (quote?.knownSubtotal > 0) {
       box.append(paragraph('Known unit amount: ' + money(quote.knownSubtotal / item.quantity)), paragraph('Known subtotal: ' + money(quote.knownSubtotal)));
     } else box.append(paragraph('Unit price: individual quotation required.'), paragraph('Item subtotal: individual quotation required.'));
@@ -431,11 +432,11 @@ function initialiseQuotation(scope, shell) {
     form.addEventListener('input', updatePrice); form.addEventListener('change', updatePrice);
     form.append(paragraph('Availability, suitability, charges and completion are confirmed after review. No work or payment is authorized by adding an item.'));
     const actions = node('div', null, 'mr-q-actions');
-    save = button(index >= 0 ? 'Save Changes to My Quotation' : 'Add to My Quotation', () => form.requestSubmit());
+    save = button(index >= 0 ? 'Save changes' : 'Save selection', () => form.requestSubmit());
     save.setAttribute('aria-description', 'Save this configuration and return to your previous browsing position.');
     actions.append(save);
     if (kind === 'garment') { variant = button('Add Another Colour or Fabric', () => saveConfiguration(true), true); actions.append(variant); }
-    actions.append(button('My Quotation', showBasket, true)); form.append(actions);
+    form.append(actions);
     function saveConfiguration(another = false) {
       if (!form.reportValidity()) return;
       const value = draft();
@@ -445,8 +446,8 @@ function initialiseQuotation(scope, shell) {
       if (index < 0 && items.length >= 50) { showErrors(error, ['This quotation already contains 50 items. Update existing quantities or contact us for a larger quotation.']); return; }
       if (index >= 0) items[index] = validation.value; else items.push(validation.value);
       persist();
-      if (another) { showConfiguration(kind, validation.value.designId, validation.value.categoryId, { ...validation.value, id: uid(), quantity: 1 }, -1); announce('Configuration saved. Choose the next colour or fabric; each variation stays in My Quotation.'); }
-      else { closeDialog(); announce(index >= 0 ? 'Your quotation item was updated.' : 'Added to My Quotation. Continue browsing or open your quotation.'); }
+      if (another) { showConfiguration(kind, validation.value.designId, validation.value.categoryId, { ...validation.value, id: uid(), quantity: 1 }, -1); announce('Configuration saved. Choose the next colour or fabric; each variation stays in quotation.'); }
+      else { closeDialog(); announce(index >= 0 ? 'Your quotation item was updated.' : 'Added to quotation. Continue browsing or open your quotation.'); }
       if (index < 0 && validation.value.kind === 'garment') {
         supportEvent('design_selection', { service: 'custom-tailoring', publicAction: 'quotation_addition' });
         supportEvent('fabric_selection', { service: 'custom-tailoring', fabricPreference: validation.value.fabric.choice === 'select' ? 'choose' : validation.value.fabric.choice });
@@ -757,7 +758,7 @@ function initialiseQuotation(scope, shell) {
     });
   }
   function showBasket() {
-    setView('basket', 'My Quotation'); editIndex = -1;
+    setView('basket', 'Review quotation'); editIndex = -1;
     if (!items.length) {
       content.append(paragraph('Your quotation is empty. Choose a garment, alteration, care assessment or on-site appointment.'));
       addAnother(content); safeView(); return;
@@ -800,7 +801,7 @@ function initialiseQuotation(scope, shell) {
       if (item.serviceFabric) details.append(paragraph(item.serviceFabric.choice === 'known' ? 'Material reference: ' + ([...catalogue.fabrics, ...(catalogue.educationalFabrics || [])].find(f => f.id === item.serviceFabric.id)?.name || 'Assessment reference') : 'Material: Not Sure — assessment requested' + (item.serviceFabric.description ? '. ' + item.serviceFabric.description : '')));
       priceDetails(details, item, pricing.itemQuotes.find(q => q.id === item.id));
       const actions = node('div', null, 'mr-q-actions');
-      actions.append(button('Edit', () => showConfiguration(item.kind, item.designId, item.categoryId, item, index), true), button('Remove', () => { items.splice(index, 1); persist(); showBasket(); announce('Item removed from My Quotation.'); }, true));
+      actions.append(button('Edit', () => showConfiguration(item.kind, item.designId, item.categoryId, item, index), true), button('Remove', () => { items.splice(index, 1); persist(); showBasket(); announce('Item removed from quotation.'); }, true));
       if (item.kind === 'garment') actions.append(button('Add Another Colour or Fabric', () => {
         showConfiguration(item.kind, item.designId, item.categoryId, { ...item, id: uid(), quantity: 1 }, -1);
       }, true));
@@ -811,8 +812,8 @@ function initialiseQuotation(scope, shell) {
     if (summary.journey === 'group') groupFields(content);
     addAnother(content);
     const actions = node('div', null, 'mr-q-actions');
-    actions.append(button('Request Quote on WhatsApp', showWhatsApp), button('Have a Quote Here', showContact), button('Clear Quotation', () => showPopup('Clear My Quotation?', box => {
-      box.append(paragraph('Remove every quotation item?'), button('Yes, Clear Quotation', () => { items = []; groupDraft = {}; persist(); closePopup(); showBasket(); announce('My Quotation was cleared.'); }));
+    actions.append(button('Request Quote on WhatsApp', showWhatsApp), button('Have a Quote Here', showContact), button('Clear Quotation', () => showPopup('Clear quotation?', box => {
+      box.append(paragraph('Remove every quotation item?'), button('Yes, Clear Quotation', () => { items = []; groupDraft = {}; persist(); closePopup(); showBasket(); announce('quotation was cleared.'); }));
     }), true));
     content.append(actions);
     if (summary.journey !== 'group') safeView();
@@ -871,7 +872,7 @@ function initialiseQuotation(scope, shell) {
     const message = field(form, 'Review and edit your message', 'textarea', draftText(), { required: true, maxLength: 16000 }); message.rows = 14;
     form.append(paragraph('This opens an editable WhatsApp draft. Nothing is sent until you choose Send in WhatsApp. Photographs are not attached automatically.'));
     const agreement = termsControls(form), error = errorsAt(form);
-    form.append(button('Open WhatsApp Draft', () => form.requestSubmit()), button('Back to My Quotation', showBasket, true));
+    form.append(button('Open WhatsApp Draft', () => form.requestSubmit()), button('Review quotation', showBasket, true));
     form.addEventListener('submit', event => {
       event.preventDefault(); if (!form.reportValidity() || !agreement.checked) return;
       const text = message.value.trim();
@@ -919,7 +920,7 @@ function initialiseQuotation(scope, shell) {
       inputs[name] = field(fields, label, type, contactDraft[name] || (name === 'Country' ? 'Rwanda' : ''), { name, required, autocomplete, maxLength });
       inputs[name].addEventListener('input', () => { contactDraft[name] = inputs[name].value; });
     });
-    form.append(paragraph('Dates are preferences subject to feasibility and confirmation. For appointments, complete the preferred date, time and address by editing the appointment in My Quotation.'));
+    form.append(paragraph('Dates are preferences subject to feasibility and confirmation. For appointments, complete the preferred date, time and address by editing the appointment in quotation.'));
     const summary = summaryPanel(form); if (summary.journey === 'group') groupFields(form);
     const review = node('details', null, 'mr-q-review'); review.open = true; review.append(node('summary', 'Review quotation items'));
     items.forEach(item => review.append(node('h3', itemName(item) + ' × ' + item.quantity), paragraph(itemDescription(item)))); form.append(review);
@@ -927,7 +928,7 @@ function initialiseQuotation(scope, shell) {
     const agreement = termsControls(form);
     const submit = button('Submit Quotation Request for Review', () => form.requestSubmit());
     if (uncertainSubmission) { submit.disabled = true; uncertainNotice(form); }
-    const back = button('Back to My Quotation', () => { remember(); showBasket(); }, true);
+    const back = button('Review quotation', () => { remember(); showBasket(); }, true);
     const status = paragraph(''); status.setAttribute('role', 'status');
     form.append(status, submit, back); content.append(form);
     supportEvent('request_step_completed', { service: quotationService(), step: 1, publicAction: 'quotation_review' });
@@ -1018,8 +1019,8 @@ function initialiseQuotation(scope, shell) {
   window.addEventListener('storage', event => {
     if (event.key !== storageKey) return;
     const restored = restore();
-    if (!engine) { badge.textContent = 'My Quotation (' + restored.length + ')'; return; }
-    if (dialog?.open) { foreignRecovery = restored; announce('Your quotation changed in another tab. Your current form is preserved; reopen My Quotation to review those changes.'); return; }
+    if (!engine) { badge.textContent = 'quotation (' + restored.length + ')'; return; }
+    if (dialog?.open) { foreignRecovery = restored; announce('Your quotation changed in another tab. Your current form is preserved; reopen quotation to review those changes.'); return; }
     items = engine.recoverableQuotation(restored, catalogue); updateCount();
   });
   return Object.freeze({ open });

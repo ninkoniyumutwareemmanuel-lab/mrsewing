@@ -90,9 +90,9 @@ def latest_designs(limit=12):
         # y=2501 at the measured mobile viewport). Reveal the complete moving
         # row near the viewport rather than competing with its service hero.
         cards.append('<a class="p1-latest-card" data-design-id="' + design['id'] + '" href="' + escape(design_route(design), quote=True) + '"><figure>' + _picture(design['images'][0]) + '<figcaption><strong>' + escape(design_name(design)) + '</strong><span>' + escape(workmanship_label(design)) + '</span></figcaption></figure></a>')
-    controls = '<div class="p1-gallery-controls"><button type="button" data-phase-gallery-prev aria-label="Previous design photographs">←</button><button type="button" data-phase-gallery-pause aria-pressed="false">Pause movement</button><button type="button" data-phase-gallery-next aria-label="Next design photographs">→</button></div>'
+    controls = '<div class="p1-gallery-controls"><button type="button" data-phase-gallery-pause aria-pressed="false">Pause moving photographs</button></div>'
     gallery = '<div class="p1-gallery" data-phase-gallery role="region" aria-label="Latest approved clothing designs"><p class="p1-gallery-hint">Swipe in either direction or use the arrow controls to browse.</p>' + controls + '<div class="p1-gallery-track" data-phase-gallery-track tabindex="0" aria-label="Design photographs; use the left and right arrow keys">' + ''.join(cards) + '</div></div>'
-    return section('latest-designs', 'Latest Designs', gallery + '<div class="p1-section-action">' + link('/collections/', 'Explore Outfits', 'home-button home-button-outline') + '</div>', 'Newly added eligible references come first. Every design is discussed and quoted individually.')
+    return section('latest-designs', 'Latest Designs', gallery + '<div class="p1-section-action">' + link('/collections/', 'Explore Gallery', 'home-button home-button-outline') + '</div>', 'Newly added eligible references come first. Every design is discussed and quoted individually.')
 
 
 def service_cards(exclude=None, ident='services', title='Our Services', support=''):
@@ -116,7 +116,8 @@ def service_cards(exclude=None, ident='services', title='Our Services', support=
         responsive = attributes(image, '(min-width: 1000px) ' + ('31vw' if exclude else '23vw') + ', (min-width: 600px) 45vw, 34vw')
         photo = '<img src="' + escape(image['src'], quote=True) + '" alt="' + escape(image['alt'], quote=True) + '" width="' + str(image['width']) + '" height="' + str(image['height']) + '"' + responsive + ' loading="lazy" decoding="async">'
         cards.append('<a class="p1-service-card' + (' p1-service-primary' if service == 'custom-tailoring' else '') + '" data-service-card="' + service + '" href="' + service_map()[service]['route'] + '"><figure>' + photo + '<figcaption><h3>' + labels[service] + '</h3><p>' + escape(descriptions[service]) + '</p><span class="p1-card-action">Explore Service <span aria-hidden="true">→</span></span></figcaption></figure></a>')
-    return section(ident, title, '<div class="p1-services-grid p2-four-services' + (' p2-related-services' if exclude else '') + '">' + ''.join(cards) + '</div>' + support, 'Four independent services, tailored to your clothing and appointment requirements.' if not exclude else '')
+    from curtains import related_link
+    return section(ident, title, '<div class="p1-services-grid p2-four-services' + (' p2-related-services' if exclude else '') + '">' + ''.join(cards) + '</div>' + support + related_link(), 'Four independent services, tailored to your clothing and appointment requirements.' if not exclude else '')
 
 
 def our_work():
@@ -139,7 +140,7 @@ def outfit_inspiration():
         return ''
     cards = ''.join('<a class="p1-inspiration-card" data-design-id="' + d['id'] + '" href="' + design_route(d) + '"><figure>' + _picture(d['images'][0]) + '<figcaption><strong>' + escape(design_name(d)) + '</strong><span>Design Inspiration</span></figcaption></figure></a>' for d in designs)
     from clothing_categories import reference_enquiry_prompt
-    return section('outfit-inspiration', 'Outfit Inspiration', '<div class="p1-inspiration-grid">' + cards + '</div><p class="p1-reference-prompt">' + escape(reference_enquiry_prompt()) + '</p><div class="p1-section-action">' + link('/collections/', 'Explore Outfits', 'home-button home-button-gold') + '</div>', 'Design references to discuss, not claims of ready-made stock or previous Mr Sewing production.')
+    return section('outfit-inspiration', 'Outfit Inspiration', '<div class="p1-inspiration-grid">' + cards + '</div><p class="p1-reference-prompt">' + escape(reference_enquiry_prompt()) + '</p><div class="p1-section-action">' + link('/collections/', 'Explore Gallery', 'home-button home-button-gold') + '</div>', 'Design references to discuss, not claims of ready-made stock or previous Mr Sewing production.')
 
 
 def styletext():

@@ -24,7 +24,9 @@ def ordered_designs(designs):
     """Apply the same verified-date policy to whole and category galleries."""
     from media_sorting import newest_first
     evidence={r['id']:r for r in json.loads((ROOT/'_data/collection-designs.json').read_text())['designs']}
-    return newest_first(designs,evidence=evidence)
+    ordered=newest_first(designs,evidence=evidence)
+    # Genuine completed work leads the reference browser; dates sort within each group.
+    return [d for d in ordered if d["provenance"]=="made_by_mr_sewing"]+[d for d in ordered if d["provenance"]!="made_by_mr_sewing"]
 
 def load():
     content=json.loads((ROOT/'_data/collection-designs.json').read_text());registry=json.loads((ROOT/'_data/collection-id-registry.json').read_text())
@@ -78,7 +80,7 @@ def load():
             assert any(record['id'] in category['designIds'] for category in publication_categories()), 'Prepared family must have deliberate published category placement'
         if record['published'] and permitted:
             item={k:record[k] for k in ['id','slug','name','gender','styles','occasions','colors','garmentType','description','provenance']}|{'images':images}
-            item.update({key:record[key] for key in ['family','catalogueNumbers','metadataReviewStatus','publicationBlockers','proposedCategoryId','categoryId'] if key in record})
+            item.update({key:record[key] for key in ['stockIllustration','projectRoute','family','catalogueNumbers','metadataReviewStatus','publicationBlockers','proposedCategoryId','categoryId','galleryReference'] if key in record})
             project=evidence.get(record['images'][0]['src'])
             if project:item.update(name=project['title'],description=project['context'],provenance='made_by_mr_sewing')
             # These two category assignments were explicitly owner-approved in the homepage brief.
@@ -110,7 +112,7 @@ def load():
 def picture(image,eager=False):
     attrs=f'width="{image["width"]}" height="{image["height"]}" alt="{escape(image["alt"],quote=True)}" decoding="async" loading="'+('eager" fetchpriority="high"' if eager else 'lazy"')
     fit=';object-fit:contain;background:#000' if image.get('fit')=='contain' else ''
-    src=f'<img src="{image["thumb"]}" srcset="{image["srcset"]}" sizes="{SIZES if not eager else "(min-width: 768px) 680px, 100vw"}" {attrs} style="object-position:{image["position"]}{fit}">'
+    src=f'<img data-image-src="{image["src"]}" src="{image["thumb"]}" srcset="{image["srcset"]}" sizes="{SIZES if not eager else "(min-width: 768px) 680px, 100vw"}" {attrs} style="object-position:{image["position"]}{fit}">'
     return ('<picture><source type="image/avif" srcset="'+image['avif']+'" sizes="'+(SIZES if not eager else '(min-width: 768px) 680px, 100vw')+'">'+src+'</picture>') if image['avif'] else src
 
 def design_name(d):
@@ -130,6 +132,12 @@ def design_name(d):
     if d['gender'] == 'men':return (style+' Tailored Suit').strip()
     return 'Garment Design Inspiration'
 
+def photo_description(design):
+    text=design.get('description','')
+    if design.get('stockIllustration') or design.get('workmanshipLabel')=='Stock Illustration':
+        return re.split(r'(?<=\.)\s+',text,maxsplit=1)[0]
+    return text
+
 def workmanship_label(design):
     """Only the completion/permission-gated loader can supply the work mark."""
     from project_catalog import projects
@@ -137,9 +145,12 @@ def workmanship_label(design):
     verified=(design.get('provenance')=='made_by_mr_sewing'
               and bool(design.get('images'))
               and all(image['src'] in completed for image in design['images']))
-    return 'Made by Mr Sewing' if verified else 'Design Inspiration'
+    return 'Made by Mr Sewing' if verified else 'Stock Illustration' if design.get('stockIllustration') else 'Design Inspiration'
 
 def design_route(d):
+    if d.get('projectRoute'):
+        assert re.fullmatch(r'/our-work/[a-z0-9-]+/',d['projectRoute']),'Verified project route required'
+        return d['projectRoute']
     return '/collections/designs/'+d['slug']+'/'
 
 def design_description(d):
@@ -149,7 +160,8 @@ def card(design,eager=False,priority=False):
     photo=picture(design["images"][0])
     if eager:photo=photo.replace('loading="lazy"','loading="eager"')
     if priority:photo=photo.replace('loading="eager"','loading="eager" fetchpriority="high"',1)
-    return f'<article class="show-card" data-id="{design["id"]}"><a class="design-preview view-details-btn" data-quotation-view="{design["id"]}" href="{design_route(design)}">{photo}<span class="show-card-copy">{escape(design_name(design))}</span><span class="show-workmanship">{workmanship_label(design)}</span></a><p class="show-quotation-status">Made to order · quotation required</p><button type="button" class="home-button" data-quotation-design="{design["id"]}">Request This Design</button></article>'
+    request='<a class="show-design-details" href="'+design_route(design)+'">Design details</a>' if design.get('galleryReference') else '<button type="button" class="home-button" data-quotation-design="'+design['id']+'">Request This Design</button>'
+    return f'<article class="show-card" data-id="{design["id"]}"><a class="design-preview view-details-btn" data-quotation-view="{design["id"]}" href="{design_route(design)}">{photo}<span class="show-card-copy">{escape(design_name(design))}</span><span class="show-workmanship">{workmanship_label(design)}</span></a><p class="show-quotation-status">Made to order · quotation required</p>{request}</article>'
 
 def chrome(route):
     header=delivery(re.sub(r'<img\b[^>]*>',reserve_image_space,shared.header(route)),'header')
@@ -272,7 +284,7 @@ def render_design(d,designs):
     thumbnails=''.join('<button type="button" data-photo="'+str(i)+'" aria-label="View photograph '+str(i+1)+'">'+identified_picture(photo,i)+'</button>' for i,photo in enumerate(d['images'])) if len(d['images'])>1 else ''
     if len(d['images'])>1:
         thumbnails+='<noscript><nav aria-label="Full garment photographs">'+''.join('<a class="home-text-link" href="'+escape(photo['src'],quote=True)+'">View photograph '+str(i+1)+'</a>' for i,photo in enumerate(d['images']))+'</nav></noscript>'
-    values={'header':header,'footer':footer,'route':route,'name':escape(name),'meta_title':escape(name+' — Design | Mr Sewing Fashion',quote=True),'meta_description':escape('Explore '+name.lower()+' with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences.',quote=True),'description':escape(design_description(d),quote=True),'workmanship':workmanship_label(d),'styles':shared.component_css()+'\n'+ICON_CSS+'\n'+(ROOT/'_templates/collections.css').read_text(),'photo':identified_picture(image,0,True),'image':image['src'],'image_alt':escape(image['alt'],quote=True),'whatsapp':escape('/services/custom-tailoring/fabric/?'+urlencode(selection),quote=True),'schema':json_script(schema),'data':json_script({'design':public_data(d)}),'similar':''.join(card(other) for other in similar) or '<p class="related-empty">'+('There are no other approved designs in this category yet.' if assigned else 'Explore the suit categories for more design inspiration.')+'</p>','more':''.join(card(other) for other in more) or '<p class="related-empty">Explore the suit categories for more design inspiration.</p>','thumbnails':thumbnails}
+    values={'header':header,'footer':footer,'route':route,'name':escape(name),'meta_title':escape(name+' — Design | Mr Sewing Fashion',quote=True),'meta_description':escape('Explore '+name.lower()+' with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences.',quote=True),'description':escape(photo_description(d) if d.get('stockIllustration') else design_description(d),quote=True),'workmanship':workmanship_label(d),'styles':shared.component_css()+'\n'+ICON_CSS+'\n'+(ROOT/'_templates/collections.css').read_text(),'photo':identified_picture(image,0,True),'image':image['src'],'image_alt':escape(image['alt'],quote=True),'whatsapp':escape('/services/custom-tailoring/fabric/?'+urlencode(selection),quote=True),'schema':json_script(schema),'data':json_script({'design':public_data(d)}),'similar':''.join(card(other) for other in similar) or '<p class="related-empty">'+('There are no other approved designs in this category yet.' if assigned else 'Explore the suit categories for more design inspiration.')+'</p>','more':''.join(card(other) for other in more) or '<p class="related-empty">Explore the suit categories for more design inspiration.</p>','thumbnails':thumbnails}
     html=fill('collection-design.html',values)
     from suit_references import assignment,category_label
     c=assignment(d['id'])
@@ -289,6 +301,11 @@ def render_design(d,designs):
         html=html.replace('</head>','<script type="application/ld+json">'+json_script(breadcrumb_schema)+'</script></head>',1)
     from design_families import family_navigation
     html=html.replace('<section class="design-related"',family_navigation(d,designs,picture)+'<section class="design-related"',1)
+    if d.get('galleryReference') and not d.get('stockIllustration'):
+        html=html.replace('<p class="design-note">','<details class="photo-information"><summary>Photo information</summary><p>Design reference, not completed Mr Sewing work or a real-client record. Styling accessories and other garments shown are not included; confirm exact specifications and feasibility.</p></details><p class="design-note">',1)
+    if d.get('stockIllustration'):
+        credit=d['stockIllustration'];note='<details class="photo-information"><summary>Photo information &amp; credits</summary><p class="stock-photo-credit">Stock illustration, not completed Mr Sewing work. Photo: '+escape(credit['photographer'])+' · <a href="'+escape(credit['sourceURL'],quote=True)+'" rel="noopener">Source</a> · <a href="'+escape(credit['licenseURL'],quote=True)+'" rel="noopener">License</a>. No endorsement implied.</p><p>'+escape(d['description'])+'</p></details>'
+        html=html.replace('<p class="design-note">',note+'<p class="design-note">',1)
     from announcement_bar import decorate as with_offer
     return with_offer(html)
 

@@ -11,6 +11,9 @@ ROOT=Path(__file__).resolve().parents[1]
 def configuration():
     data=json.loads((ROOT/'_data/universal-service-configuration.json').read_text())
     assert data['schemaVersion']==1 and data['publication']=='protected-staging-review'
+    from commercial_policy import model,discounts
+    current=model();data['onsite']['rates']=current['onsiteBaseFees']
+    data['rules']['commercialGuidance']={'discountNotice':discounts(),'confirmationRequired':True,'startingPricesAreFinal':False,'expressPercent':current['timing']['expressPercent'],'combinedCleaningPercent':current['combinedCleaningPercent']}
     assert len(data['onsite']['activities'])==7
     assert len(data['onsite']['rates']['kigali'])==len(data['onsite']['rates']['outside'])==6
     return data
@@ -179,7 +182,15 @@ def classify_categories(configuration, designs, source, suit_categories, aliases
                 if style is None:
                     style={'id':tag['id'],'name':tag['name'],'status':'approved-publication','designIds':[]};styles.append(style)
                 if ident not in style['designIds']:style['designIds'].append(ident)
-        result.append({**{k:v for k,v in raw.items() if k!='styleExamples'},'designIds':ids,'styles':styles,'sharedReferenceIds':shared,'referenceStatus':'group-assessment; capability confirmation required' if raw['garment']=='group' else ('approved-publication' if ids else 'approved-garment-photographs-pending'),'styleExamples':[{'name':n,'status':'owner-evaluation; not a confirmed capability'} for n in raw.get('styleExamples',[])]})
+        merged=[]; semantic={}
+        for style in styles:
+            key=re.sub(r'[^a-z0-9]+','',style['name'].casefold().replace('&','and'))
+            if key in semantic:
+                prior=semantic[key]
+                prior['designIds']=list(dict.fromkeys(prior['designIds']+style['designIds']))
+            else:semantic[key]=style;merged.append(style)
+        styles=merged
+        result.append({**{k:v for k,v in raw.items() if k!='styleExamples'},'designIds':ids,'styles':styles,'sharedReferenceIds':shared,**({'displayDesignIds':[i for i in canonical_ids if raw['id']in placements[i]and source[i].get('catalogueMetadata',{}).get('groupDisplayApproved')is True]}if raw['garment']=='group'else{}),'referenceStatus':'group-assessment; capability confirmation required' if raw['garment']=='group' else ('approved-publication' if ids else 'approved-garment-photographs-pending'),'styleExamples':[{'name':n,'status':'owner-evaluation; not a confirmed capability'} for n in raw.get('styleExamples',[])]})
     return result,tags
 
 
@@ -199,7 +210,7 @@ def catalogue():
         projects=[{'id':p,'route':v['route'],'name':v['name']} for p,v in portfolios.items() if v['designRef']==d['id']]
         family=[row for row in designs if canonical(row['id'])==d['id']]
         project_name=next((p['name'] for p in portfolios.values() if p['designRef']==d['id']),None) if len(family)>1 else None
-        records.append({'id':d['id'],'name':project_name or design_name(d),'route':design_route(d),'categoryIds':[c['id'] for c in categories if d['id'] in c['designIds']],'styles':list(dict.fromkeys(style for row in family for style in row['styles'])),'description':d.get('description') or 'Discuss this made-to-order design reference and your requirements.','images':images,'gender':metadata.get('audience',d['gender']),'audiences':metadata.get('audiences',[metadata.get('audience',d['gender'])]),'garment':metadata.get('garmentType',d.get('garmentType','suit')),'garmentTypes':metadata.get('garmentTypes',[metadata.get('garmentType',d.get('garmentType','suit'))]),'provenance':d['provenance'],'workmanshipLabel':workmanship_label(d),'madeToOrder':True,'availability':'Available on Backorder' if record.get('shopEnquiry',{}).get('enabled') else 'Made to order; quotation and confirmation required','shopEligible':record.get('shopEnquiry',{}).get('enabled') is True,'quantityDiscountEligible':metadata.get('quantityDiscountEligible') is True,'fabricEligibility':metadata.get('fabricEligibility',{}),'metadataApprovalReference':metadata.get('approvalReference'),'styleTags':style_tags[d['id']],'pricing':approved_starting_price(record),'projects':projects})
+        records.append({'galleryReference':record.get('galleryReference') is True,'id':d['id'],'name':project_name or design_name(d),'route':design_route(d),'categoryIds':[c['id'] for c in categories if d['id'] in c['designIds']],'styles':list(dict.fromkeys(style for row in family for style in row['styles'])),'description':d.get('description') or 'Discuss this made-to-order design reference and your requirements.','images':images,'gender':metadata.get('audience',d['gender']),'audiences':metadata.get('audiences',[metadata.get('audience',d['gender'])]),'garment':metadata.get('garmentType',d.get('garmentType','suit')),'garmentTypes':metadata.get('garmentTypes',[metadata.get('garmentType',d.get('garmentType','suit'))]),'provenance':d['provenance'],'workmanshipLabel':workmanship_label(d),'madeToOrder':True,'availability':'Made to order / subject to assessment','shopEligible':record.get('shopEnquiry',{}).get('enabled') is True,'quantityDiscountEligible':metadata.get('quantityDiscountEligible') is True,'fabricEligibility':metadata.get('fabricEligibility',{}),'metadataApprovalReference':metadata.get('approvalReference'),'styleTags':style_tags[d['id']],'pricing':approved_starting_price(record),'projects':projects})
     fc=fabric_catalogue();fabrics=[]
     for collection in fc['collections']:
         for style in collection['styles']:

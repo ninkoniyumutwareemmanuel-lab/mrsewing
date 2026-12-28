@@ -1,0 +1,33 @@
+/* Owner review pilot: /mensuits/ only. Shared controls/navigation stay shared. */
+.mensuits-pilot .breadcrumb{margin-bottom:12px}
+.mensuits-pilot .mensuits-pilot-intro{max-width:900px;padding:10px 0 22px}
+.mensuits-pilot .mensuits-pilot-intro h1{font-size:clamp(36px,5vw,62px);margin:10px 0 14px}
+.mensuits-pilot .mensuits-pilot-intro>p{max-width:65ch;font-size:16px;line-height:1.65;margin:0 0 12px}
+.mensuits-pilot .mensuits-pilot-intro .p2-hero-actions{margin-top:18px}
+.mensuits-pilot #designs{margin-top:0;padding-top:16px}
+.mensuits-pilot #designs>.p1-section-heading{margin-bottom:16px}
+.mensuits-pilot .mensuits-design-group{margin:20px 0 36px;min-width:0}
+.mensuits-pilot .mensuits-design-group>h3{font:500 clamp(24px,3vw,31px)/1.25 Georgia,serif;color:#eed18c;margin:0 0 18px}
+.mensuits-pilot .mensuits-design-group:not(:has(.p2-design-card:not([hidden]))){display:none}
+.mensuits-pilot .mensuits-browse-help{margin:0 0 16px;border-bottom:1px solid #51452f}
+.mensuits-pilot .mensuits-browse-help>summary,.mensuits-pilot .mensuits-fabric-choices>summary{cursor:pointer;min-height:44px;padding:12px 0;color:#edd29b}
+.mensuits-pilot .mensuits-browse-help p,.mensuits-pilot .mensuits-fabric-choices p{font-size:14px;line-height:1.75;color:#ded5c6}
+.mensuits-pilot .mensuits-fabric-choices{margin:20px 0 0;padding-bottom:12px;border-bottom:1px solid #51452f}
+.mensuits-pilot .mensuits-fabric-choices .fabric-classification h3{font-size:23px;margin:22px 0 8px}
+.mensuits-pilot .mensuits-faq-answer{font-size:14px;line-height:1.8;color:#ded5c6;margin:12px 0}
+@media(max-width:600px){
+ .mensuits-pilot .mensuits-pilot-intro{padding:6px 0 18px}
+ .mensuits-pilot .mensuits-pilot-intro>p{font-size:15px}
+ .mensuits-pilot .mensuits-pilot-intro .p2-hero-actions{gap:10px}
+ .mensuits-pilot .mensuits-design-group{margin-top:14px}
+ .mensuits-pilot .mensuits-design-group>h3{font-size:25px;margin-bottom:14px}
+}
+
+/* Only this landing: concise introduction and a quiet in-gallery basket. */
+.mensuits-pilot .mensuits-pilot-intro{padding:4px 0 10px}
+.mensuits-pilot .mensuits-pilot-intro h1{margin:8px 0 12px;padding-right:58px;box-sizing:border-box;font-size:clamp(31px,5vw,62px)}
+.mensuits-pilot .mensuits-gallery-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin-bottom:8px}
+.mensuits-pilot .mensuits-gallery-tools .mr-quotation-context,.mensuits-pilot .mensuits-browse-help{margin:0}
+.mensuits-pilot .mensuits-gallery-tools .mr-quotation-launcher{border:0;background:transparent;box-shadow:none;font-size:13px;padding:4px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.mensuits-pilot .mensuits-browse-help{border:0}
+.mensuits-pilot .mensuits-browse-help>summary{font-size:12px}

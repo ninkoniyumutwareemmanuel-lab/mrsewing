@@ -1,14 +1,14 @@
 {
   "/": {
     "title": "Professional Tailor in Kigali | Mr Sewing Fashion",
-    "description": "Professional tailoring in Kigali, Rwanda. Explore custom-made suits, made-to-measure clothing, men's and women's styles, fittings and design consultations."
+    "description": "Your tailor in Kigali, Rwanda for custom clothing, alterations, uniforms, care, on-site assistance and curtains. Remote enquiries and international delivery are individually agreed."
   },
   "/about/": {
     "title": "About Mr Sewing Fashion | Bespoke Tailoring in Kigali",
     "description": "Meet Mr Sewing Fashion, a Kigali tailoring and garment-assistance brand operated by NINKONIYUMUTWARE NEXUS LTD in Rwanda."
   },
   "/collections/": {
-    "title": "Outfits — Suit & Clothing Designs | Mr Sewing Fashion",
+    "title": "Gallery — Suit & Clothing Designs | Mr Sewing Fashion",
     "description": "Browse approved suit and clothing design references at Mr Sewing Fashion in Kigali. Explore styles and share a reference for a custom-tailoring quotation."
   },
   "/collections/designs/ivory-elegance-shawl-tuxedo-black-tie/": {
@@ -176,8 +176,8 @@
     "description": "Follow the suit measurement guide from Mr Sewing Fashion in Kigali, Rwanda. Learn which measurements to take, review sizing guidance or arrange a fitting."
   },
   "/mensuits/": {
-    "title": "Men's Suits in Kigali | Mr Sewing Fashion",
-    "description": "Explore men’s suit design references by style at Mr Sewing Fashion in Kigali. Choose a category, view a reference or send your own design for assessment."
+    "title": "Men’s Suits in Kigali | Custom Tailoring | Mr Sewing Fashion",
+    "description": "Explore men’s suit designs and completed Mr Sewing work in Kigali. Discuss fabric, fit and occasion, or request a quotation with or without selecting a design."
   },
   "/mensuits/double-breasted/": {
     "title": "Men's Double-Breasted Suits | Mr Sewing Fashion, Kigali",
@@ -245,7 +245,7 @@
   },
   "/services/garment-care/": {
     "title": "Garment Care & Cleaning in Kigali | Mr Sewing Fashion",
-    "description": "Discuss garment care and cleaning in Kigali, Rwanda. Share the garment type, care requirements and condition for service suitability and quotation."
+    "description": "Request garment cleaning, pressing or finishing in Kigali, Rwanda. The team assesses material, condition and suitable treatment before confirming scope and quotation."
   },
   "/services/mobile-fitting/": {
     "title": "On-site Tailoring Appointments in Kigali | Mr Sewing Fashion",
@@ -280,8 +280,8 @@
     "description": "Explore three-piece tailoring references. Browse design references for an individually assessed tailoring quotation."
   },
   "/payments/": {
-    "title": "Payments & Express Service | Mr Sewing Fashion, Kigali",
-    "description": "Understand tailoring payment stages, individually approved Standard advance exceptions, Express eligibility, agreed charges and payment verification at Mr Sewing Fashion."
+    "title": "Payments & Advance Arrangements | Mr Sewing Fashion, Kigali",
+    "description": "Review tailoring payment stages, approved advance arrangements and payment verification at Mr Sewing Fashion. For urgent work, see Express Tailoring availability."
   },
   "/benefits/": {
     "title": "Offers, Discounts & Suit Benefits | Mr Sewing Fashion",
@@ -324,8 +324,8 @@
     "description": "Discuss custom jackets and separates in Kigali. Share the intended use, design, fit and fabric direction for assessment and an individual quotation."
   },
   "/uniforms-group-orders/": {
-    "title": "Uniforms & Group Tailoring Enquiries | Mr Sewing Fashion",
-    "description": "Prepare a uniform or group tailoring enquiry in Kigali. Discuss organization requirements, garments, quantities, sizing, fabrics, fittings and a feasible schedule."
+    "title": "Uniforms & Group Orders in Kigali, Rwanda | Mr Sewing Fashion",
+    "description": "Discuss uniforms and group tailoring enquiries for companies, choirs, churches and wedding groups in Kigali, Rwanda. Share garment, quantity, fabric and fitting needs."
   },
   "/collections/designs/legacy-navy-graduation-suit/": {
     "title": "Legacy Navy Graduation Suit | Mr Sewing Fashion",
@@ -338,11 +338,51 @@
   },
   "/our-work/legacy-navy-graduation-suit/": {
     "title": "Legacy Navy Graduation Suit | Our Work | Mr Sewing Fashion",
-    "description": "Legacy Navy Graduation Suit: completed Mr Sewing tailoring in Kigali, Rwanda. View 8 approved project photographs and discuss a similar outfit.",
+    "description": "Legacy Navy Graduation Suit: completed Mr Sewing tailoring in Kigali, Rwanda. View 5 approved project photographs and discuss a similar outfit.",
     "publicationSource": {
       "generator": "approved-photograph-publication-v1",
       "kind": "project",
       "id": "legacy-navy-graduation-suit"
     }
+  },
+  "/services/curtains/": {
+    "title": "Custom Curtains & Installation in Kigali | Amarido | Mr Sewing Fashion",
+    "description": "Discuss custom curtains (Amarido) in Kigali: fabric and style selection, on-site measurement, made-to-measure sewing and hanging or installation by agreement."
+  },
+  "/services/": {
+    "title": "Tailoring Services in Kigali | Mr Sewing Fashion",
+    "description": "Tailoring services in Kigali, Rwanda: custom clothing, alterations, garment care, on-site appointments, curtains, Express, VIP, wedding and graduation tailoring."
+  },
+  "/services/express-tailoring/": {
+    "title": "Express Tailoring in Kigali | Mr Sewing Fashion",
+    "description": "Express tailoring in Kigali: 2–5 days for made-to-order clothing; 24–48 hours for alterations and garment care, subject to assessment and agreed completion."
+  },
+  "/services/wedding-tailoring/": {
+    "title": "Wedding & Ceremony Tailoring in Kigali | Mr Sewing Fashion",
+    "description": "Plan wedding and ceremony tailoring in Kigali, Rwanda: suits, coordinated clothing, fabric choices and fittings. Local and overseas enquiries receive individual assessment."
+  },
+  "/services/graduation-tailoring/": {
+    "title": "Graduation Suits & Tailoring in Kigali | Mr Sewing Fashion",
+    "description": "Explore four genuine graduation tailoring projects in Kigali, Rwanda: navy suits, a navy jacket with tan trousers, an off-white suit and coordinated ceremony clothing."
+  },
+  "/collections/designs/mustard-gold-three-piece-suit/": {
+    "title": "Mustard Gold Three-Piece Suit — Design | Mr Sewing Fashion",
+    "description": "Explore mustard gold three-piece suit with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/taupe-three-piece-suit-with-double-breasted-waistcoat/": {
+    "title": "Taupe Three-Piece Suit with Double-Breasted Waistcoat — Design | Mr Sewing Fashion",
+    "description": "Explore taupe three-piece suit with double-breasted waistcoat with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/camel-brown-double-breasted-two-piece-suit/": {
+    "title": "Camel Brown Double-Breasted Two-Piece Suit — Design | Mr Sewing Fashion",
+    "description": "Explore camel brown double-breasted two-piece suit with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/diamond-lattice-peak-lapel-tuxedo/": {
+    "title": "Diamond-Lattice Peak-Lapel Tuxedo — Design | Mr Sewing Fashion",
+    "description": "Explore diamond-lattice peak-lapel tuxedo with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
+  },
+  "/collections/designs/asymmetric-buckle-closure-suit/": {
+    "title": "Asymmetric Buckle-Closure Suit — Design | Mr Sewing Fashion",
+    "description": "Explore asymmetric buckle-closure suit with Mr Sewing Fashion in Kigali. View the garment photographs and discuss your custom-tailoring preferences."
   }
 }

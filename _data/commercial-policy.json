@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "authority": "Owner-approved pricing/policy batch following clean01dfd473; customer-safe structured source",
+  "activation": "owner-review; no production publication or changes to accepted commitments",
+  "currency": "RWF",
+  "qualityOrder": [
+    3,
+    2,
+    1
+  ],
+  "ordinary": [
+    {
+      "id": "jacket",
+      "label": "Jacket",
+      "startingRwf": {
+        "3": 115000,
+        "2": 150000,
+        "1": 185000
+      }
+    },
+    {
+      "id": "trousers",
+      "label": "Trousers",
+      "startingRwf": {
+        "3": 45000,
+        "2": 65000,
+        "1": 85000
+      }
+    },
+    {
+      "id": "waistcoat",
+      "label": "Waistcoat",
+      "startingRwf": {
+        "3": 60000,
+        "2": 85000,
+        "1": 110000
+      }
+    },
+    {
+      "id": "shirt",
+      "label": "Shirt",
+      "startingRwf": {
+        "3": 50000,
+        "2": 75000,
+        "1": 100000
+      }
+    },
+    {
+      "id": "two-piece",
+      "label": "Two-piece suit",
+      "startingRwf": {
+        "3": 150000,
+        "2": 200000,
+        "1": 250000
+      }
+    },
+    {
+      "id": "three-piece",
+      "label": "Three-piece suit",
+      "startingRwf": {
+        "3": 200000,
+        "2": 275000,
+        "1": 350000
+      }
+    },
+    {
+      "id": "two-piece-shirt",
+      "label": "Two-piece suit + shirt",
+      "startingRwf": {
+        "3": 200000,
+        "2": 275000,
+        "1": 350000
+      }
+    },
+    {
+      "id": "three-piece-shirt",
+      "label": "Three-piece suit + shirt",
+      "startingRwf": {
+        "3": 250000,
+        "2": 350000,
+        "1": 450000
+      }
+    }
+  ],
+  "fabrics": {
+    "standard": [
+      "cotton",
+      "polyester"
+    ],
+    "topTier": [
+      "wool",
+      "cashmere",
+      "linen"
+    ],
+    "otherPremium": "Other confirmed premium fabrics",
+    "topTierPricing": "individual quotation",
+    "quality1": "Highest Standard quality; not premium tier",
+    "legacyTierMapping": null,
+    "specialAppearance": "Patterned & Special fabrics require sourcing, availability confirmation and individual quotation, including those made from Standard materials."
+  },
+  "alterations": [
+    {
+      "id": "dress",
+      "label": "Standard dress",
+      "startingRwf": 35000
+    },
+    {
+      "id": "ceremonial-dress",
+      "label": "Ceremonial dress",
+      "startingRwf": 50000
+    },
+    {
+      "id": "classic-trousers",
+      "label": "Classic trousers",
+      "startingRwf": 35000
+    },
+    {
+      "id": "other-trousers",
+      "label": "Jeans / other trousers",
+      "startingRwf": 50000
+    },
+    {
+      "id": "shirt",
+      "label": "Standard shirt",
+      "startingRwf": 35000
+    },
+    {
+      "id": "special-shirt",
+      "label": "Special-design shirt",
+      "startingRwf": 50000
+    },
+    {
+      "id": "skirt",
+      "label": "Skirt",
+      "startingRwf": 35000
+    },
+    {
+      "id": "waistcoat",
+      "label": "Waistcoat",
+      "startingRwf": 35000
+    },
+    {
+      "id": "suit-jacket",
+      "label": "Suit jacket only",
+      "startingRwf": 75000
+    },
+    {
+      "id": "coat",
+      "label": "Coat / overcoat",
+      "startingRwf": 75000
+    }
+  ],
+  "combinedCleaningPercent": 20,
+  "timing": {
+    "approvalDate": "2026-12-28",
+    "source": "Latest explicit owner correction in this task; approved operational estimates only, effective Terms replacement separately gated",
+    "services": {
+      "custom-tailoring": {
+        "label": "Custom Tailoring & Suits (including clothing made to order)",
+        "standard": "1–3 weeks",
+        "express": "2–5 days"
+      },
+      "alterations": {
+        "label": "Clothing Alterations & Repairs",
+        "standard": "one week",
+        "express": "24–48 hours"
+      },
+      "garment-care": {
+        "label": "Garment Care & Cleaning, including dry cleaning when accepted",
+        "standard": "one week",
+        "express": "24–48 hours"
+      }
+    },
+    "expressPercent": 35,
+    "conditions": "Subject to feasibility, inspection where needed, materials, fittings, capacity and mutually agreed completion; requested deadlines are not automatically accepted.",
+    "individualSchedules": [
+      "curtains",
+      "onsite",
+      "uniforms-group-orders",
+      "vip"
+    ],
+    "timeUnitDefinitions": "No new calendar/working-time definition approved",
+    "acceptedOrders": "Existing accepted orders retain their agreed terms and completion arrangements"
+  },
+  "discounts": {
+    "completeSuits": {
+      "minimum": 2,
+      "percent": 10,
+      "basis": "total qualifying complete-suit order"
+    },
+    "returning": {
+      "minimumSeparatePurchases": 2,
+      "percent": 5,
+      "verification": "Verified purchase history; applicable goods and eligibility confirmed by team"
+    },
+    "stacking": false,
+    "automaticApplication": false,
+    "unresolved": "Separate pieces, suit-plus-shirt combinations, outfits, special fabrics, mixed services and group/organization arrangements require eligibility confirmation; no inferred calculation"
+  },
+  "referral": {
+    "suitRwf": 10000,
+    "shirtRwf": 5000,
+    "retainedConditions": [
+      "new customer",
+      "first qualifying order only",
+      "attribution before first deposit",
+      "one referrer",
+      "no self-referral",
+      "verified completed order",
+      "full payment",
+      "handover",
+      "no automatic repeat commission"
+    ],
+    "payoutDeadlineDays": null
+  },
+  "startingPriceDisclaimer": "Ordinary standard-design starting prices, not fixed prices or ceilings. The final quotation depends on actual material, design, work and finish. Accepted quotations and binding commitments retain their agreed terms. Tuxedos and special designs require their own individual quotation; this ordinary guide does not set a premium or tuxedo rate.",
+  "unknownPrices": [
+    "standalone cleaning",
+    "uniform repairs",
+    "curtains",
+    "premium fabrics",
+    "customer-supplied material work",
+    "unlisted/special work"
+  ],
+  "pending": [
+    "discount scope for separate pieces and combinations",
+    "effective authorized legal PDF",
+    "tax/final payable confirmation",
+    "additional appointment/transport eligibility rules"
+  ],
+  "onsiteBaseFees": {
+    "kigali": [
+      100000,
+      110000,
+      120000,
+      130000,
+      140000,
+      150000
+    ],
+    "outside": [
+      150000,
+      160000,
+      170000,
+      180000,
+      190000,
+      200000
+    ]
+  }
+}

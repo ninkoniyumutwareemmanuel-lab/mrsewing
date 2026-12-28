@@ -146,9 +146,21 @@ def service_projects(route):
     from project_catalog import for_service
     approved=for_service(route)
     if not approved:return ''
-    cards=''.join('<article class="work-project"><a href="/our-work/'+escape(p['slug'],quote=True)+'/">'+project_picture(p['images'][0],sizes='(min-width: 1000px) 380px, 90vw')+'<h3>'+escape(p['title'])+'</h3><span class="workmanship-mark">Made by Mr Sewing</span></a></article>' for p in approved[:3])
+    cards=''
+    for p in (approved if route=='/services/graduation-tailoring/'else approved[:3]):
+        card='<article class="work-project"><a href="/our-work/'+escape(p['slug'],quote=True)+'/">'+project_picture(p['images'][0],sizes='(min-width: 1000px) 380px, 90vw')+'<h3>'+escape(p['title'])+'</h3><span class="workmanship-mark">Made by Mr Sewing</span></a>'
+        if route=='/services/graduation-tailoring/':
+            card+='<nav class="service-project-thumbs" aria-label="Photographs of '+escape(p['title'],quote=True)+'">'+''.join('<a href="'+escape(i['src'],quote=True)+'" aria-label="Open '+escape(i.get('viewLabel')or i['alt'],quote=True)+'">'+project_picture(i,sizes='76px')+'</a>'for i in p['images'])+'</nav>'
+        cards+=card+'</article>'
+
+    if route=='/services/graduation-tailoring/':
+        # Existing cleared academic reference, kept outside the genuine completed-project grid.
+        from build_collections import load,design_route
+        reference=next(d for d in load()[0]if d['id']=='MS-199')
+        academic='<aside class="academic-reference"><h3>Academic garment reference</h3><p class="workmanship-mark">Design Inspiration</p><a href="'+escape(design_route(reference),quote=True)+'">'+project_picture(reference['images'][0],sizes='(min-width:1000px)360px,90vw')+'<h4>'+escape(reference['name'])+'</h4></a><nav class="service-project-thumbs" aria-label="Academic gown, hood and cap reference photographs">'+''.join('<a href="'+escape(i['src'],quote=True)+'" aria-label="Open '+escape(i['alt'],quote=True)+'">'+project_picture(i,sizes='76px')+'</a>'for i in reference['images'])+'</nav></aside>'
+    else:academic=''
     style=(ROOT/'_templates/service-project-preview.css').read_text()
-    return '<style data-service-project-preview>'+style+'</style><section class="service-completed-projects" aria-labelledby="service-projects-title"><h2 id="service-projects-title">Completed Tailoring Projects</h2><div class="work-project-grid">'+cards+'</div></section>'
+    return '<style data-service-project-preview>'+style+'</style><section class="service-completed-projects" aria-labelledby="service-projects-title"><h2 id="service-projects-title">Completed Tailoring Projects</h2><div class="work-project-grid">'+cards+'</div>'+academic+'</section>'
 
 def project_page(p):
     from portfolio_requests import enquiry as portfolio_enquiry

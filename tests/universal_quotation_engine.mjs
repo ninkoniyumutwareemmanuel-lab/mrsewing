@@ -49,7 +49,13 @@ for (const id of groupCategory.sharedReferenceIds || []) {
   const individual = garment(1, { id:'shared-individual', designId:row.id, categoryId:individualCategory });
   const grouped = {...individual, id:'shared-group', categoryId:groupCategory.id};
   valid(individual, true); valid(grouped, true);
-  assert.equal(summarizeQuotation([individual], catalogue).journey, 'ordinary');
+  // Approved complete-outfit scope has no confirmed component-to-piece count.
+  // Keep ordinary classification strict for actual individual garment contexts.
+  const individualSummary = summarizeQuotation([individual], catalogue);
+  const outfitContext = catalogue.categories.find(c => c.id === individualCategory).garment === 'outfit';
+  assert.equal(individualSummary.journey, outfitContext ? 'assessment' : 'ordinary');
+  assert.equal(individualSummary.manufacturedCountRequiresAssessment, outfitContext);
+  assert.equal(individualSummary.garmentQuantity, outfitContext ? null : 1);
   const summary = summarizeQuotation([grouped], catalogue);
   assert.equal(summary.journey, 'group'); assert.equal(summary.discount, 0);
   assert.equal(grouped.designId, individual.designId);
@@ -101,6 +107,13 @@ for (const kind of ['alterations','garment-care']) {
 // Synthetic confirmed rates exist only in this fixture, never generated assets.
 const fixture = clone(catalogue);
 fixture.rules.taxTreatment = 'confirmed-included';
+// fcd44a5c commercial approval holds automatic application. Synthetic bands
+// below test generic future calculation capability, not the shipped offer.
+assert.deepEqual(catalogue.rules.quantityDiscounts, []);
+const commercial = JSON.parse(await readFile(new URL('../_data/commercial-policy.json', import.meta.url), 'utf8'));
+assert.equal(commercial.discounts.automaticApplication, false);
+assert.equal(commercial.discounts.stacking, false);
+fixture.rules.quantityDiscounts = [{minimum:2,maximum:3,percent:5},{minimum:4,maximum:5,percent:10}];
 for (const row of fixture.designs) row.quantityDiscountEligible = true;
 fixture.fabrics[0].quantityDiscountEligible = true;
 fixture.fabrics[0].verifiedCommercialMetadata = {approvalStatus:'approved',approvalReference:'synthetic-private-fixture-only',regularPlain:true,appearance:'plain-solid'};

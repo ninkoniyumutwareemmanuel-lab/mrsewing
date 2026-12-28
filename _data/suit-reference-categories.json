@@ -12,7 +12,8 @@
       "designIds": [
         "MS-149",
         "MS-069",
-        "MS-139"
+        "MS-139",
+        "MS-205"
       ],
       "coverDesignId": "MS-149",
       "assetStatus": "owner-approved reference available"
@@ -27,7 +28,8 @@
       "designIds": [
         "MS-147",
         "MS-117",
-        "MS-140"
+        "MS-140",
+        "MS-190"
       ],
       "coverDesignId": "MS-147",
       "assetStatus": "owner-approved reference available"
@@ -41,7 +43,8 @@
       "route": "/mensuits/tuxedos-formalwear/",
       "designIds": [
         "MS-148",
-        "MS-142"
+        "MS-142",
+        "MS-204"
       ],
       "coverDesignId": "MS-148",
       "assetStatus": "owner-approved reference available"
@@ -55,7 +58,9 @@
       "route": "/mensuits/three-piece/",
       "designIds": [
         "MS-150",
-        "MS-141"
+        "MS-141",
+        "MS-180",
+        "MS-189"
       ],
       "coverDesignId": "MS-150",
       "assetStatus": "owner-approved reference available"

@@ -6,23 +6,22 @@
     {
       "route": "/",
       "pageId": "H01",
-      "primaryTopic": "tailor in Kigali",
+      "primaryTopic": "tailor in Kigali Rwanda",
       "secondaryTopics": [
-        "Mr Sewing Fashion",
-        "Mr Sewing",
-        "tailor shop in Kigali",
-        "tailor for men and women",
-        "seamstress and dressmaker",
-        "tailor in Kigali for visitors"
+        "made-to-measure clothing in Kigali",
+        "suit and garment tailoring in Rwanda",
+        "alterations, garment care and on-site assistance",
+        "curtains and group tailoring enquiries",
+        "remote ordering and individually assessed international delivery"
       ],
       "keywordCandidates": {
         "kigali": "tailor in Kigali",
         "rwanda": "tailoring services in Rwanda",
         "global": "professional tailoring"
       },
-      "searchIntent": "local tailoring and garment service enquiry",
+      "searchIntent": "service information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "Owner-approved bounded SEO correction from verified v15; existing service content and conditional timing preserved. No ranking/volume claims."
     },
     {
       "route": "/about/",
@@ -167,7 +166,7 @@
       "pageId": "I02",
       "primaryTopic": "suit design references in Kigali",
       "secondaryTopics": [
-        "Showroom",
+        "Gallery",
         "tailoring design gallery",
         "men's and women's suit styles",
         "wedding suit inspiration",
@@ -1240,20 +1239,21 @@
     {
       "route": "/payments/",
       "pageId": "G-PAY",
-      "primaryTopic": "tailoring payments and Express conditions",
+      "primaryTopic": "tailoring payments and advance arrangements in Kigali",
       "secondaryTopics": [
-        "tailoring advance payments",
-        "Express tailoring conditions",
-        "payment verification"
+        "garment-order advance and balance arrangements",
+        "verified receipt of payment",
+        "independent service payment conditions",
+        "Express availability assessed before acceptance"
       ],
       "keywordCandidates": {
         "kigali": "tailoring payment arrangements Kigali",
         "rwanda": "custom tailoring payments Rwanda",
         "global": "tailoring payment and Express conditions"
       },
-      "searchIntent": "understand service payment and priority-work requirements",
+      "searchIntent": "payment arrangements and verification",
       "canonical": "https://mrsewingfashion.com/payments/",
-      "basis": "Owner information-architecture instruction, 1 December 2026; source-backed customer information, no search-volume or ranking claim."
+      "basis": "Owner-approved bounded SEO correction from verified v15; existing service content and conditional timing preserved. No ranking/volume claims."
     },
     {
       "route": "/privacy-policy/",
@@ -1361,23 +1361,22 @@
     {
       "route": "/services/garment-care/",
       "pageId": "S03",
-      "primaryTopic": "garment care in Kigali",
+      "primaryTopic": "garment cleaning pressing and finishing in Kigali",
       "secondaryTopics": [
-        "suit cleaning and care",
-        "clothing pressing and finishing",
-        "jacket and trouser care",
-        "formalwear care",
-        "garment condition and care labels",
-        "combined repair and care"
+        "garment cleaning, pressing and finishing assessment",
+        "fabric and garment condition checks",
+        "Standard and Express feasibility",
+        "Check & Fix assessment without automatic repair authorization",
+        "care handover and delivery arrangements"
       ],
       "keywordCandidates": {
         "kigali": "garment care in Kigali",
         "rwanda": "clothing cleaning in Rwanda",
         "global": "garment care and cleaning"
       },
-      "searchIntent": "suitable garment care assessment",
+      "searchIntent": "service information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/services/garment-care/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "Owner-approved bounded SEO correction from verified v15; existing service content and conditional timing preserved. No ranking/volume claims."
     },
     {
       "route": "/services/mobile-fitting/",
@@ -1451,19 +1450,22 @@
     {
       "route": "/uniforms-group-orders/",
       "pageId": "C09",
-      "primaryTopic": "uniform and group tailoring enquiries in Kigali",
+      "primaryTopic": "uniforms and group tailoring enquiries in Kigali Rwanda",
       "secondaryTopics": [
-        "organization garment assessment",
-        "group measurement and garment quotation"
+        "company and organization garment enquiries",
+        "choir, church and wedding group clothing",
+        "shared designs and individual garment variations",
+        "participant measurements and fitting plans",
+        "fabric selection and quantities for group assessment"
       ],
       "keywordCandidates": {
         "kigali": "uniform and group tailoring enquiries in Kigali",
         "rwanda": "uniform and group clothing enquiries in Rwanda",
         "global": "group tailoring quotation"
       },
-      "searchIntent": "assessed organization or group garment enquiry",
+      "searchIntent": "service information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/uniforms-group-orders/",
-      "basis": "Owner consolidated Phase Two assignment, revised 2 December 2026; existing approved category and design records. Editorial keyword candidates only; no search volume, ranking or manufacturing-capability verification is claimed."
+      "basis": "Owner-approved bounded SEO correction from verified v15; existing service content and conditional timing preserved. No ranking/volume claims."
     },
     {
       "route": "/womensuits/",
@@ -1605,6 +1607,192 @@
         "kind": "project",
         "id": "legacy-navy-graduation-suit"
       }
+    },
+    {
+      "route": "/services/curtains/",
+      "pageId": "S-CURTAINS",
+      "primaryTopic": "custom curtains and installation in Kigali",
+      "secondaryTopics": [
+        "Amarido custom curtains",
+        "replacement curtains for homes and apartments",
+        "new-home window and room requirements",
+        "fabric and style consultation",
+        "on-site measurement and agreed hanging or installation"
+      ],
+      "searchIntent": "request a curtain consultation and quotation for measured windows and agreed installation",
+      "canonical": "https://mrsewingfashion.com/services/curtains/",
+      "basis": "Current explicit owner-authorized Curtains batch from207ea93e; no fixed prices, deadlines, hardware, blinds or unapproved photos.",
+      "keywordCandidates": {
+        "kigali": "custom curtains and installation in Kigali",
+        "rwanda": "made-to-measure curtains in Rwanda",
+        "global": "curtain measurement, sewing and installation enquiry"
+      }
+    },
+    {
+      "route": "/collections/designs/mustard-gold-three-piece-suit/",
+      "pageId": "MS-180",
+      "primaryTopic": "Mustard Gold Three-Piece Suit design inspiration",
+      "secondaryTopics": [
+        "suit design reference",
+        "fabric and fit discussion"
+      ],
+      "keywordCandidates": {
+        "kigali": "Mustard Gold Three-Piece Suit design reference in Kigali",
+        "rwanda": "Mustard Gold Three-Piece Suit design inspiration Rwanda",
+        "global": "Mustard Gold Three-Piece Suit suit design reference"
+      },
+      "searchIntent": "view the named illustrative design reference and discuss an assessed quotation",
+      "canonical": "https://mrsewingfashion.com/collections/designs/mustard-gold-three-piece-suit/",
+      "basis": "Existing owner-approved gallery manifest11069e2c and existing eligible detail route; search-map coverage correction only, no stock/completed-work/traffic/ranking claim."
+    },
+    {
+      "route": "/collections/designs/taupe-three-piece-suit-with-double-breasted-waistcoat/",
+      "pageId": "MS-189",
+      "primaryTopic": "Taupe Three-Piece Suit with Double-Breasted Waistcoat design inspiration",
+      "secondaryTopics": [
+        "suit design reference",
+        "fabric and fit discussion"
+      ],
+      "keywordCandidates": {
+        "kigali": "Taupe Three-Piece Suit with Double-Breasted Waistcoat design reference in Kigali",
+        "rwanda": "Taupe Three-Piece Suit with Double-Breasted Waistcoat design inspiration Rwanda",
+        "global": "Taupe Three-Piece Suit with Double-Breasted Waistcoat suit design reference"
+      },
+      "searchIntent": "view the named illustrative design reference and discuss an assessed quotation",
+      "canonical": "https://mrsewingfashion.com/collections/designs/taupe-three-piece-suit-with-double-breasted-waistcoat/",
+      "basis": "Existing owner-approved gallery manifest11069e2c and existing eligible detail route; search-map coverage correction only, no stock/completed-work/traffic/ranking claim."
+    },
+    {
+      "route": "/collections/designs/camel-brown-double-breasted-two-piece-suit/",
+      "pageId": "MS-190",
+      "primaryTopic": "Camel Brown Double-Breasted Two-Piece Suit design inspiration",
+      "secondaryTopics": [
+        "suit design reference",
+        "fabric and fit discussion"
+      ],
+      "keywordCandidates": {
+        "kigali": "Camel Brown Double-Breasted Two-Piece Suit design reference in Kigali",
+        "rwanda": "Camel Brown Double-Breasted Two-Piece Suit design inspiration Rwanda",
+        "global": "Camel Brown Double-Breasted Two-Piece Suit suit design reference"
+      },
+      "searchIntent": "view the named illustrative design reference and discuss an assessed quotation",
+      "canonical": "https://mrsewingfashion.com/collections/designs/camel-brown-double-breasted-two-piece-suit/",
+      "basis": "Existing owner-approved gallery manifest11069e2c and existing eligible detail route; search-map coverage correction only, no stock/completed-work/traffic/ranking claim."
+    },
+    {
+      "route": "/collections/designs/diamond-lattice-peak-lapel-tuxedo/",
+      "pageId": "MS-204",
+      "primaryTopic": "Diamond-Lattice Peak-Lapel Tuxedo design inspiration",
+      "secondaryTopics": [
+        "suit design reference",
+        "fabric and fit discussion"
+      ],
+      "keywordCandidates": {
+        "kigali": "Diamond-Lattice Peak-Lapel Tuxedo design reference in Kigali",
+        "rwanda": "Diamond-Lattice Peak-Lapel Tuxedo design inspiration Rwanda",
+        "global": "Diamond-Lattice Peak-Lapel Tuxedo suit design reference"
+      },
+      "searchIntent": "view the named illustrative design reference and discuss an assessed quotation",
+      "canonical": "https://mrsewingfashion.com/collections/designs/diamond-lattice-peak-lapel-tuxedo/",
+      "basis": "Existing owner-approved gallery manifest11069e2c and existing eligible detail route; search-map coverage correction only, no stock/completed-work/traffic/ranking claim."
+    },
+    {
+      "route": "/collections/designs/asymmetric-buckle-closure-suit/",
+      "pageId": "MS-205",
+      "primaryTopic": "Asymmetric Buckle-Closure Suit design inspiration",
+      "secondaryTopics": [
+        "suit design reference",
+        "fabric and fit discussion"
+      ],
+      "keywordCandidates": {
+        "kigali": "Asymmetric Buckle-Closure Suit design reference in Kigali",
+        "rwanda": "Asymmetric Buckle-Closure Suit design inspiration Rwanda",
+        "global": "Asymmetric Buckle-Closure Suit suit design reference"
+      },
+      "searchIntent": "view the named illustrative design reference and discuss an assessed quotation",
+      "canonical": "https://mrsewingfashion.com/collections/designs/asymmetric-buckle-closure-suit/",
+      "basis": "Existing owner-approved gallery manifest11069e2c and existing eligible detail route; search-map coverage correction only, no stock/completed-work/traffic/ranking claim."
+    },
+    {
+      "route": "/services/",
+      "pageId": "services",
+      "canonical": "https://mrsewingfashion.com/services/",
+      "primaryTopic": "tailoring services in Kigali Rwanda",
+      "searchIntent": "compare approved tailoring and garment services and request the relevant assessment",
+      "secondaryTopics": [
+        "custom clothing and suit tailoring",
+        "alterations and repairs",
+        "garment care and pressing",
+        "on-site measurements and fittings",
+        "curtains and installation by agreement",
+        "remote tailoring enquiries and assessed international shipping"
+      ],
+      "basis": "Owner-approved bounded SEO correction from verified v15; existing service content and conditional timing preserved. No ranking/volume claims.",
+      "keywordCandidates": {
+        "kigali": "tailoring services in Kigali",
+        "rwanda": "tailoring and garment services in Rwanda",
+        "global": "tailoring service assessment and quotation"
+      }
+    },
+    {
+      "route": "/services/express-tailoring/",
+      "pageId": "services-express-tailoring",
+      "canonical": "https://mrsewingfashion.com/services/express-tailoring/",
+      "primaryTopic": "Express tailoring in Kigali",
+      "searchIntent": "request feasibility assessment for urgent garment work before accepting scope, price and deadline",
+      "secondaryTopics": [
+        "custom tailoring Express 2–5 days subject to feasibility",
+        "alterations and garment-care Express 24–48 hours subject to assessment",
+        "scope, price and mutually agreed completion",
+        "quotation response targets distinct from completion estimates"
+      ],
+      "basis": "Owner-approved bounded SEO correction from verified v15; existing service content and conditional timing preserved. No ranking/volume claims.",
+      "keywordCandidates": {
+        "kigali": "Express tailoring in Kigali",
+        "rwanda": "urgent tailoring assessment in Rwanda",
+        "global": "Express tailoring feasibility and confirmed completion date"
+      }
+    },
+    {
+      "route": "/services/wedding-tailoring/",
+      "pageId": "services-wedding-tailoring",
+      "canonical": "https://mrsewingfashion.com/services/wedding-tailoring/",
+      "primaryTopic": "wedding groom and groomsmen suits in Kigali",
+      "searchIntent": "plan assessed wedding or ceremony garments, fittings and a tailored quotation",
+      "secondaryTopics": [
+        "groom and groomsmen suits",
+        "coordinated wedding-party clothing",
+        "ceremony garment design and fabric selection",
+        "measurements and fitting arrangements",
+        "overseas wedding tailoring enquiries assessed individually"
+      ],
+      "basis": "Owner-approved bounded SEO correction from verified v15; existing service content and conditional timing preserved. No ranking/volume claims.",
+      "keywordCandidates": {
+        "kigali": "wedding and ceremony tailoring in Kigali",
+        "rwanda": "groom and groomsmen tailoring in Rwanda",
+        "global": "custom wedding and ceremony clothing enquiries from abroad"
+      }
+    },
+    {
+      "route": "/services/graduation-tailoring/",
+      "pageId": "services-graduation-tailoring",
+      "canonical": "https://mrsewingfashion.com/services/graduation-tailoring/",
+      "primaryTopic": "graduation suits and tailoring in Kigali",
+      "searchIntent": "browse genuine graduation projects and request an individually assessed garment quotation",
+      "secondaryTopics": [
+        "genuine completed graduation tailoring projects",
+        "navy suit with matching trousers",
+        "navy jacket with tan trousers",
+        "off-white graduation suit",
+        "coordinated graduation ceremony clothing",
+        "graduation fabric, measurements and fitting enquiry"
+      ],
+      "basis": "Owner-approved bounded SEO correction from verified v15; existing service content and conditional timing preserved. No ranking/volume claims.",
+      "keywordCandidates": {
+        "kigali": "graduation suits and tailoring in Kigali",
+        "rwanda": "graduation outfit tailoring in Rwanda",
+        "global": "custom graduation suits and coordinated ceremony clothing"
+      }
     }
   ],
   "temporarilyExcludedPages": {
@@ -1654,5 +1842,5 @@
       }
     ]
   },
-  "evidenceStandard": "Local/implicit/international English candidates from the approved V1 register and actual page content. No fresh GSC, search volumes, CPC, ranking or Meta account results are claimed. No meta-keywords tags or unsupported translated/foreign-city landing pages."
+  "evidenceStandard": "Editorial keyword candidates based on approved page content, not measured search volume, rankings or guaranteed delivery. seo-search-intent.json is authoritative; seo-keyword-map.json is its generated compatibility projection."
 }

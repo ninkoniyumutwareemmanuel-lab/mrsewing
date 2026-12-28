@@ -115,7 +115,7 @@ def dedicated_pages():
 
 def _policy_paragraphs(keys):
     texts = public_texts(facts()['texts'])
-    return ''.join('<p>' + escape(texts[key]) + '</p>' for key in keys)
+    return ''.join('<p>' + escape(value) + '</p>' for value in dict.fromkeys(texts[key] for key in keys))
 
 
 def render_destination(route):
@@ -142,7 +142,7 @@ def render_destination(route):
     for row in sections:
         body += '<section class="release-section service-hub-section" aria-labelledby="' + row['id'] + '"><h2 id="' + row['id'] + '">' + escape(row['title']) + '</h2>'
         body += _policy_paragraphs(row.get('policyKeys', []))
-        body += ''.join('<p>' + escape(expand(value)) + '</p>' for value in row.get('paragraphs', []))
+        body += ''.join('<p>' + escape(value) + '</p>' for value in dict.fromkeys(expand(value) for value in row.get('paragraphs', [])))
         if row.get('links'):
             body += '<div class="service-information-links">' + ''.join('<a class="home-text-link" href="' + escape(_route(url), quote=True) + '">' + escape(label) + '</a>' for url, label in row['links']) + '</div>'
         body += '</section>'
@@ -157,7 +157,7 @@ def search_entries():
     rows = []
     for section in config['sections']:
         keys = section['policyKeys'] + [key for detail in section.get('details', []) for key in detail['policyKeys']]
-        answer = ' '.join(texts[key] for key in keys)
+        answer = ' '.join(texts[key] for key in dict.fromkeys(keys))
         if section['id'] == 'hours':
             from site_shell import hours_summary
             answer = hours_summary() + ' (Kigali time). Confirm visits before travelling.'

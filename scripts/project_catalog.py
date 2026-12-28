@@ -29,26 +29,34 @@ def linked_design(project):
         if 'publicationPermission' in image:
             image_permission=image['publicationPermission']
             assert image_permission.get('approved') is True and image_permission.get('evidenceRef'),'Unverified individual photograph cannot enter a completed project'
+    selected=record['images']
+    if project.get('sourceImagePaths'):
+        assert project.get('splitEvidence'),'Owner-evidenced project partition required'
+        paths=project['sourceImagePaths'];assert len(paths)==len(set(paths)) and set(paths).issubset({i['src']for i in selected})
+        selected=[i for i in selected if i['src']in paths]
     images=[dict(image,permissionEvidenceRef=permission['evidenceRef'],
-                 projectAssociationEvidenceRef=record.get('groupingEvidence') or record['provenanceEvidence']) for image in record['images']]
+                 projectAssociationEvidenceRef=record.get('groupingEvidence') or record['provenanceEvidence']) for image in selected]
     shared={'title':record['name'],'context':record['description'],'images':images,
             'published_at':record['published_at'],'published_at_evidence':record['published_at_evidence']}
     for key,value in shared.items():
         if key in project:
             # Images are maintained only in the canonical garment record.
-            assert key!='images' and project[key]==value,'Linked project must not duplicate or contradict canonical '+key
+            assert key!='images' and (project[key]==value or project.get('splitEvidence') and key in {'title','context'}),'Linked project must not duplicate or contradict canonical '+key
+            if project.get('splitEvidence') and key in {'title','context'}:shared[key]=project[key]
     return dict(project,**shared)
 
 def projects():
-    records=json.loads((ROOT/'_data/customer-projects.json').read_text())['projects'];published=[];linked=set()
+    records=json.loads((ROOT/'_data/customer-projects.json').read_text())['projects'];published=[];linked={}
     for p in records:
         assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',p['slug'])
         if not p.get('published'):continue
         assert p.get('completedWorkEvidence') and p.get('publicationPermission',{}).get('approved') is True and p['publicationPermission'].get('evidenceRef'),'Completion and publication permission required'
         p=linked_design(p)
         if p.get('sourceDesignId'):
-            assert p['sourceDesignId'] not in linked,'One completed project per canonical garment'
-            linked.add(p['sourceDesignId'])
+            paths={i['src']for i in p['images']};prior=linked.setdefault(p['sourceDesignId'],set())
+            assert not prior.intersection(paths),'Project partitions cannot repeat a canonical photograph'
+            if prior:assert p.get('splitEvidence'),'Multiple project cards require explicit owner evidence'
+            prior.update(paths)
         assert p.get('title') and p.get('context') and p.get('images')
         routes=p.get('serviceRoutes',[])
         assert isinstance(routes,list) and len(routes)==len(set(routes)),'Unique service routes required'

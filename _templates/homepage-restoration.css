@@ -21,7 +21,6 @@
 .home-information-action{margin:24px 0 0}
 /* Home keeps the original hero unobstructed. Its information panel opens from
  * the established planning section; service pages keep their fixed side tab. */
-@media(max-width:699px){.homepage-restored .mr-service-tools{display:none}}
 @media(max-width:760px){.home-clothing-destinations{margin-top:36px;padding-top:26px}.home-clothing-destinations nav ul{gap:0 22px}.home-pricing-overview dl{grid-template-columns:1fr}.home-pricing-overview dl>div{flex-direction:column;gap:7px}.home-pricing-overview dd{text-align:left}}
 
 .homepage-restored #customer-information .home-information-action .home-button-outline{color:#302714;border-color:#78602d;background:transparent}.homepage-restored #customer-information .home-information-action .home-button-outline:focus-visible{outline:3px solid #654710;outline-offset:3px}

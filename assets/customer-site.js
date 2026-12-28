@@ -13,9 +13,11 @@ window.MrEnquirySubmission||=function(storageKey){
 
 /* Shared navigation: native links/disclosures plus a focus-safe mobile menu. */
 (function setupHomepageMenu() {
+  window.MrInitNavigation = setupHomepageMenu;
   const button = document.querySelector('.home-menu-toggle');
   const menu = document.getElementById('home-navigation');
-  if (!button || !menu) return;
+  if (!button || !menu || button.dataset.mrNavigationBound === "true") return;
+  button.dataset.mrNavigationBound = "true";
   const mobile = matchMedia('(max-width: 1099px)');
   const disclosures = [...menu.querySelectorAll('details')];
   const background = new Map();
@@ -25,6 +27,10 @@ window.MrEnquirySubmission||=function(storageKey){
   backdrop.setAttribute('aria-hidden', 'true');
   document.body.append(backdrop);
   function open() { return mobile.matches && button.getAttribute('aria-expanded') === 'true'; }
+  function visibleTargets(disclosure) {
+    return [...disclosure.querySelectorAll('a[href],summary,button:not([disabled])')]
+      .filter(node => node !== disclosure.querySelector(':scope>summary') && node.getClientRects().length && !node.closest('[inert]'));
+  }
   function setBackground(blocked) {
     if (blocked) {
       for (const node of document.querySelectorAll('main,body>footer,#site-footer,.selected-design-bar,.mr-service-tools[data-service-experience],.mr-service-contact-bar[data-service-contact-bar]')) {
@@ -54,12 +60,16 @@ window.MrEnquirySubmission||=function(storageKey){
     if (restoreFocus) button.focus({ preventScroll: true });
   }
   for (const disclosure of disclosures) {
-    const summary = disclosure.querySelector('summary');
+    const summary = disclosure.querySelector(':scope>summary');
     if (!summary) continue;
     summary.setAttribute('aria-expanded', String(disclosure.open));
     disclosure.addEventListener('toggle', () => {
       summary.setAttribute('aria-expanded', String(disclosure.open));
-      if (disclosure.open) for (const other of disclosures) if (other !== disclosure) other.open = false;
+      // A nested garment group closes its siblings, never its open ancestor.
+      // Native details[name] supplies the same grouping without JavaScript.
+      if (disclosure.open) for (const other of disclosures) {
+        if (other !== disclosure && other.parentElement?.parentElement === disclosure.parentElement?.parentElement) other.open = false;
+      }
     });
     disclosure.addEventListener('keydown', event => {
       if (event.key === 'Escape' && disclosure.open) {
@@ -67,7 +77,7 @@ window.MrEnquirySubmission||=function(storageKey){
         disclosure.open = false; summary.focus();
       } else if (event.target === summary && ['ArrowDown', 'ArrowUp'].includes(event.key)) {
         event.preventDefault(); disclosure.open = true;
-        const links = [...disclosure.querySelectorAll('a[href]')];
+        const links = visibleTargets(disclosure);
         (event.key === 'ArrowDown' ? links[0] : links.at(-1))?.focus();
       }
     });
@@ -89,6 +99,21 @@ window.MrEnquirySubmission||=function(storageKey){
     }
   });
   document.addEventListener('click', event => {
+    const trigger = !event.defaultPrevented && event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey
+      ? event.target.closest?.('[data-nav-open="what-we-make"]') : null;
+    if (trigger) {
+      event.preventDefault();
+      const choices = document.getElementById('what-we-make');
+      if (!choices) return;
+      if (mobile.matches) setOpen(true);
+      choices.open = true;
+      requestAnimationFrame(() => {
+        const target = visibleTargets(choices)[0] || choices.querySelector(':scope>summary');
+        target?.focus({preventScroll:true});
+        target?.scrollIntoView({block:'nearest',inline:'nearest'});
+      });
+      return;
+    }
     if (!menu.contains(event.target) && !button.contains(event.target)) setOpen(false);
   });
   document.addEventListener('keydown', event => {

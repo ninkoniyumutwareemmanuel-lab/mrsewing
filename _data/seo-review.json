@@ -1,0 +1,137 @@
+{
+  "metadata": {
+    "/": {
+      "title": "Professional Tailor in Kigali | Mr Sewing Fashion",
+      "description": "Your tailor in Kigali, Rwanda for custom clothing, alterations, uniforms, care, on-site assistance and curtains. Remote enquiries and international delivery are individually agreed."
+    },
+    "/services/": {
+      "title": "Tailoring Services in Kigali | Mr Sewing Fashion",
+      "description": "Tailoring services in Kigali, Rwanda: custom clothing, alterations, garment care, on-site appointments, curtains, Express, VIP, wedding and graduation tailoring."
+    },
+    "/services/express-tailoring/": {
+      "title": "Express Tailoring in Kigali | Mr Sewing Fashion",
+      "description": "Express tailoring in Kigali: 2–5 days for made-to-order clothing; 24–48 hours for alterations and garment care, subject to assessment and agreed completion."
+    },
+    "/services/wedding-tailoring/": {
+      "title": "Wedding & Ceremony Tailoring in Kigali | Mr Sewing Fashion",
+      "description": "Plan wedding and ceremony tailoring in Kigali, Rwanda: suits, coordinated clothing, fabric choices and fittings. Local and overseas enquiries receive individual assessment."
+    },
+    "/services/graduation-tailoring/": {
+      "title": "Graduation Suits & Tailoring in Kigali | Mr Sewing Fashion",
+      "description": "Explore four genuine graduation tailoring projects in Kigali, Rwanda: navy suits, a navy jacket with tan trousers, an off-white suit and coordinated ceremony clothing."
+    },
+    "/uniforms-group-orders/": {
+      "title": "Uniforms & Group Orders in Kigali, Rwanda | Mr Sewing Fashion",
+      "description": "Discuss uniforms and group tailoring enquiries for companies, choirs, churches and wedding groups in Kigali, Rwanda. Share garment, quantity, fabric and fitting needs."
+    },
+    "/services/garment-care/": {
+      "title": "Garment Care & Cleaning in Kigali | Mr Sewing Fashion",
+      "description": "Request garment cleaning, pressing or finishing in Kigali, Rwanda. The team assesses material, condition and suitable treatment before confirming scope and quotation."
+    },
+    "/payments/": {
+      "title": "Payments & Advance Arrangements | Mr Sewing Fashion, Kigali",
+      "description": "Review tailoring payment stages, approved advance arrangements and payment verification at Mr Sewing Fashion. For urgent work, see Express Tailoring availability."
+    }
+  },
+  "photos": {
+    "/": {
+      "src": "/assets/homepage-photo-first/tailor-at-work-1600.webp",
+      "alt": "Illustration of a tailor marking fabric with chalk; not a photograph of the Mr Sewing workshop"
+    },
+    "/our-work/": {
+      "src": "/assets/images/legacy-graduation-03-full-suit.webp",
+      "alt": "Legacy Navy Graduation Suit — Made by Mr Sewing"
+    },
+    "/contact/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion logo"
+    },
+    "/uniforms-group-orders/": {
+      "src": "/assets/images/royal-blue-and-crimson-family-ceremony-family-cover.jpg",
+      "alt": "Royal blue and crimson coordinated family ceremony outfits — genuine Mr Sewing group work"
+    },
+    "/clothing/mens-shirts/": {
+      "src": "/assets/images/navy-gold-geometric-trim-band-collar-shirt.webp",
+      "alt": "Geometric Gold-Trim Band-Collar Shirt — Design Inspiration, not completed Mr Sewing work"
+    },
+    "/clothing/mens-trousers/": {
+      "src": "/assets/images/navy-slim-tapered-dress-trousers-front-white-studio.webp",
+      "alt": "Navy slim tapered dress trousers — approved design inspiration, not a complete-outfit substitute"
+    },
+    "/clothing/womens-trousers/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion — a cleared women’s trouser photograph is still required"
+    },
+    "/clothing/complete-outfits/": {
+      "src": "/assets/images/ivory-band-collar-shirt-matching-trousers.webp",
+      "alt": "Ivory Band-Collar Shirt & Trousers — Design Inspiration, not completed Mr Sewing work"
+    },
+    "/clothing/jackets-separates/": {
+      "src": "/assets/images/midnight-navy-gold-button-double-breasted-blazer.webp",
+      "alt": "Midnight Navy Gold-Button Double-Breasted Blazer — Design Inspiration, not completed Mr Sewing work"
+    },
+    "/services/curtains/": {
+      "src": "/assets/images/stock-illustrations/curtain-modern-living-room-sheer.webp",
+      "alt": "Stock illustration of sheer curtains, not a Mr Sewing installation"
+    },
+    "/clothing/womens-shirts-blouses/": {
+      "src": "/assets/images/stock-illustrations/womens-white-button-up-shirt-stock.webp",
+      "alt": "White button-up shirt — stock design illustration, not completed Mr Sewing work"
+    },
+    "/services/wedding-tailoring/": {
+      "src": "/assets/images/royal-blue-and-crimson-family-ceremony-family-cover.jpg",
+      "alt": "Genuine Mr Sewing coordinated family ceremony clothing; not a wedding project claim"
+    },
+    "/guides/fabrics/americano/": {
+      "src": "/fabric-americano.webp",
+      "alt": "Illustrative Americano fabric reference, not verified stock"
+    },
+    "/guides/fabrics/cotton/": {
+      "src": "/fabric-cotton.webp",
+      "alt": "Illustrative cotton fabric reference, not verified stock"
+    },
+    "/guides/fabrics/polyester/": {
+      "src": "/fabric-polyester.webp",
+      "alt": "Illustrative Polyester fabric reference, not verified stock"
+    },
+    "/guides/fabrics/star/": {
+      "src": "/fabric-star.webp",
+      "alt": "Illustrative Star fabric reference, not verified stock"
+    },
+    "/guides/fabrics/super/": {
+      "src": "/fabric-super.webp",
+      "alt": "Illustrative Super / Super 100s fabric reference, not verified stock"
+    },
+    "/guides/fabrics/wool/": {
+      "src": "/fabric-wool.webp",
+      "alt": "Illustrative Wool fabric reference, not verified stock"
+    },
+    "/guides/fabrics/": {
+      "src": "/fabric-super.webp",
+      "alt": "Illustrative Super / Super 100s fabric reference, not verified stock"
+    }
+  },
+  "additionalIndexableRoutes": [
+    "/services/",
+    "/services/express-tailoring/",
+    "/services/wedding-tailoring/",
+    "/services/graduation-tailoring/"
+  ],
+  "headings": {
+    "/services/express-tailoring/": "Express Tailoring",
+    "/payments/": "Payments & Advance Arrangements",
+    "/services/wedding-tailoring/": "Wedding & Ceremony Tailoring",
+    "/our-work/legacy-navy-graduation-suit/": "Legacy Navy Graduation Suit — Our Work",
+    "/our-work/soft-ivory-tailoring/": "Soft Ivory Tailoring — Our Work",
+    "/our-work/light-grey-and-navy/": "Light Grey & Navy Contrast — Our Work",
+    "/our-work/off-white-graduation-suit/": "Off-White Graduation Suit — Our Work",
+    "/our-work/cobalt-blue-suit/": "Cobalt Blue Suit — Our Work",
+    "/our-work/blue-jacket-black-trousers/": "Blue Jacket, Dark Foundation — Our Work"
+  },
+  "held": {
+    "/services/curtains/": "Three owner-cleared stock illustrations available; genuine completed curtain/installation photographs remain unavailable.",
+    "/clothing/womens-shirts-blouses/": "One owner-cleared stock shirt illustration available; genuine completed women shirt/blouse photographs remain unavailable.",
+    "dryCleaning": "Owner28December2026 includes dry cleaning in garment-care timing; actual treatment suitability, availability and scope still require assessment.",
+    "selectedAngleOG": "Static host metadata is per canonical design; query-selected photo preserves exact viewer link but cannot vary crawler OG by query without host work."
+  }
+}

@@ -6,6 +6,14 @@ const CONFIG = /*REBUILD_PREVIEW_CONFIG*/ null;
 const COOKIE = '__Host-ms-preview';
 const SESSION_PATH = '/__preview/session';
 const REVIEW_PATH = '/rebuild-review/';
+// REDESIGN-SEO-001: exact legacy aliases in the protected redesign host only.
+// Keep these server-side; the live Pages site and public canonical files stay
+// unchanged. Match raw URL paths so encoded/case/slash lookalikes do not expand
+// this two-path exception.
+const LEGACY_OUTFITS_REDIRECTS = Object.freeze({
+  '/collection.html': '/collections/',
+  '/collection.htm': '/collections/',
+});
 const KEY_PATTERN = /^[A-Za-z0-9_-]{43}$/;
 const MAX_BODY = 512;
 const INTERNAL = new Set([
@@ -210,6 +218,14 @@ async function handle(request, env) {
   }
   if (path === '/robots.txt') return reply(request, 200, 'User-agent: *\nDisallow: /\n');
   if (!await authenticated(request)) return login(request);
+  if (Object.hasOwn(LEGACY_OUTFITS_REDIRECTS, url.pathname)) {
+    const target = LEGACY_OUTFITS_REDIRECTS[url.pathname];
+    const destination = assetKey(target);
+    if (!destination?.key) return unavailable(request);
+    // URL.search retains query ordering, repeated keys and encoded values;
+    // parsing/reserializing URLSearchParams would unnecessarily rewrite them.
+    return reply(request, 301, '', 'text/plain; charset=utf-8', { Location: target + url.search });
+  }
   const selected = assetKey(path);
   if (!selected) return reply(request, 404, 'Not found.');
   if (selected.redirect) return reply(request, 301, '', 'text/plain; charset=utf-8', { Location: selected.redirect + url.search });

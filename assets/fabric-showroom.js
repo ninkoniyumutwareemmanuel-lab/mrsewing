@@ -19,6 +19,13 @@
  if(!detail||!data)return;
  const summary=document.getElementById('fg-selection'),request=document.getElementById('fg-request'),other=document.getElementById('fg-other'),otherLabel=document.getElementById('fg-other-label'),details=document.getElementById('fg-selected-details');
  request.after(status);
+ const colourPreview=document.createElement('div');colourPreview.className='fg-selected-colour';colourPreview.setAttribute('role','img');root.querySelector('.fg-colours')?.prepend(colourPreview);
+ const colourRail=document.createElement('div');colourRail.className='fg-mobile-palette';colourRail.setAttribute('role','group');colourRail.setAttribute('aria-label','All colour preferences');
+ const colourPositions=[...root.querySelectorAll('.fg-swatch')].map(label=>{const marker=document.createComment('colour position');label.before(marker);return{label,marker};});
+ root.querySelector('.fg-colours')?.append(colourRail);
+ const compactColours=matchMedia('(max-width:699px), (max-width:900px) and (max-height:500px) and (pointer:coarse)');
+ function arrangeColours(){root.classList.toggle('fg-compact-palette',compactColours.matches);colourRail.hidden=!compactColours.matches;for(const item of colourPositions){if(compactColours.matches)colourRail.append(item.label);else item.marker.parentNode.insertBefore(item.label,item.marker);}}
+ compactColours.addEventListener('change',arrangeColours);arrangeColours();
  const previous=api?.fabricPreference?.();
  if(previous?.choice==='now'){
   const index=data.styles.findIndex(style=>style.id===previous.fabricRef);
@@ -35,6 +42,7 @@
  }
  function update(){
   const selected=choice(),index=data.styles.findIndex(style=>style.id===selected.fabricRef),pattern=data.patterns.find(p=>p[0]===selected.pattern),colour=data.colors.find(c=>c.id===selected.colour);
+  if(colourPreview){colourPreview.style.backgroundColor=/^#[0-9a-f]{6}$/i.test(colour.hex||'')?colour.hex:'transparent';colourPreview.setAttribute('aria-label',(colour.name||'Colour')+' screen illustration, not a confirmed fabric sample');colourPreview.dataset.colourName=colour.name||'Other';}
   otherLabel.hidden=selected.colour!=='other';other.disabled=otherLabel.hidden;
   const custom=selected.colourDescription;other.setCustomValidity(!custom||/^[\p{L}\p{N} .,'’()/+#-]{1,80}$/u.test(custom)?'':'Use up to 80 letters, numbers and basic colour punctuation.');
   summary.textContent=data.collection+' Collection — '+data.types[index]+' — '+pattern[1]+' — '+(custom||colour.name);

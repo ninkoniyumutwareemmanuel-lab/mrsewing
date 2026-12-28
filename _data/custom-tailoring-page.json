@@ -2,12 +2,8 @@
   "source": "Owner final site-wide pricing and benefits update,12November2026",
   "approvalStatus": "APPROVED FOR STAGING ONLY; Custom Tailoring page scope",
   "announcement": {
-    "messages": [
-      "50% OFF CHILDREN'S SUITS WITH AN ADULT SUIT",
-      "FREE INITIAL SUIT DELIVERY WITHIN KIGALI",
-      "3% OFF ADDITIONAL QUALIFYING SUITS IN BULK ORDERS"
-    ],
+    "messages": [],
     "source": "Owner final approved promotional messages,12November2026"
   },
-  "pricingSource": "_data/suit-package-prices.json"
+  "pricingSource": "_data/commercial-policy.json"
 }

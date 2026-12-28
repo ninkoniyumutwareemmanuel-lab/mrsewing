@@ -4,11 +4,12 @@
   "title": "Service Information & Options",
   "description": "Everything you need to know before ordering.",
   "owners": {
-    "commercialRules": "_data/customer-policy-facts.json via customer_policies.facts and public_content.public_texts",
-    "benefits": "Existing suit and tuxedo package authorities via suit_pricing",
+    "commercialRules": "_data/commercial-policy.json via commercial_policy and customer_policies",
+    "benefits": "_data/commercial-policy.json; accepted historical commitments retain their terms",
     "hours": "_data/business-hours.json and business.json",
     "contacts": "_data/business.json and contact-v2.json",
-    "legacyOrderGuidance": "_data/customer-release.json"
+    "legacyOrderGuidance": "_data/customer-release.json",
+    "turnaround": "_data/commercial-policy.json timing.services; custom tailoring1–3weeks/2–5days; alterations/careoneweek/24–48hours; other services individually confirmed"
   },
   "sections": [
     {
@@ -44,7 +45,7 @@
         "policyCareTime"
       ],
       "destination": "/services/custom-tailoring/#tailoring-conditions",
-      "description": "Find the approved estimate on the page for your service.",
+      "description": "Read the estimate for your service. Existing accepted orders retain their agreed terms and completion arrangements.",
       "links": [
         [
           "/services/custom-tailoring/#tailoring-conditions",
@@ -68,14 +69,14 @@
       "id": "express",
       "title": "Express Service",
       "policyKeys": [
-        "policyExpressTailoring",
+        "policyExpressServices",
         "policyCustomerDelays"
       ],
       "legacyAnchors": [
         "4"
       ],
       "destination": "/payments/#express",
-      "description": "Read eligibility, confirmed arrangements and applicable payment requirements.",
+      "description": "Compare the underlying service’s Express estimate, eligibility and agreed charges.",
       "links": [
         [
           "/payments/#express",
@@ -395,7 +396,7 @@
           "id": "express",
           "title": "Express Eligibility & Payment",
           "policyKeys": [
-            "policyExpressTailoring",
+            "policyExpressServices",
             "policyExpressAdvance",
             "policyDeadlineAssessment",
             "policyCustomerDelays"

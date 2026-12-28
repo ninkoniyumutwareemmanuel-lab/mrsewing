@@ -50,7 +50,9 @@ def render_head(root=ROOT, *, seo=None, business=None, media=None):
     name = _text(business, 'name')
     canonical = _https_url(_text(business, 'url'), 'business URL')
     image = _https_url(_text(business, 'image'), 'social image URL')
-    logo_alt = f'{name} official MS brand logo'
+    social = json.loads((root / '_data/seo-review.json').read_text())['photos']['/'] if (root / '_data/seo-review.json').exists() else None
+    if social: image = 'https://mrsewingfashion.com' + social['src']
+    logo_alt = social['alt'] if social else f'{name} official MS brand logo'
     website = {
         '@type': 'WebSite', '@id': canonical + '#website', 'url': canonical,
         'name': name, 'alternateName': [name, 'Mr Sewing', 'mr_sewing_fashion', 'mrsewingfashion'],
@@ -77,6 +79,10 @@ def render_head(root=ROOT, *, seo=None, business=None, media=None):
     ]:
         lines.append(meta(key, value, property=True))
     image_path = unquote(urlsplit(image).path).lstrip('/')
+    if social and image_path not in media:
+        from PIL import Image
+        with Image.open(root / image_path) as photo:
+            media[image_path] = {'width': photo.width, 'height': photo.height}
     if image_path in media:
         dimensions = media[image_path]
         if not all(isinstance(dimensions.get(key), int) and dimensions[key] > 0 for key in ('width', 'height')):

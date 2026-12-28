@@ -170,9 +170,14 @@
     }
   ],
   "faqIds": [
-    "own-fabric",
+    "tailoring-timing",
+    "measure-options",
     "online-measurements",
-    "production-start"
+    "production-start",
+    "cotton-prices",
+    "measure-prepare",
+    "delivery-arrangements",
+    "own-fabric"
   ],
   "combinations": {
     "title": "Choose Your Fabric and Design Together",

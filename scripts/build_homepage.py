@@ -139,7 +139,8 @@ def render():
                    RESOURCE_CSS, shared.site_css(),
                    (ROOT/'_templates/homepage-motion.css').read_text(),
                    (ROOT/'_templates/homepage-phase1.css').read_text(),
-                   (ROOT/'_templates/homepage-restoration.css').read_text()])
+                   (ROOT/'_templates/homepage-restoration.css').read_text(),
+                   (ROOT/'_templates/homepage-photo-first.css').read_text()])
     template=template.replace('{{hero_preloads}}',hero_preloads(sections['hero']))
     template=template.replace('{{section_styles}}','\n'.join(styles))
     if re.search(r'{{\w+}}',template):raise ValueError('Unexpanded homepage placeholder')
@@ -156,6 +157,7 @@ def main():
     output = finalize(render(), ROOT/'index.html')
     destination = ROOT / 'index.html'
     navigation = (shared.menu_script() + (ROOT/'_templates/homepage-preview.js').read_text() if HOMEPAGE_VISUAL_REVIEW else (ROOT/'_templates/enquiry-submission-guard.js').read_text() + shared.menu_script() + (ROOT/'_templates/homepage-corrective.js').read_text() + (ROOT/'_templates/order-carousel.js').read_text() + (ROOT/'_templates/homepage-galleries.js').read_text() + (ROOT/'_templates/phase-one-pages.js').read_text())
+    navigation += (ROOT/'_templates/homepage-photo-first.js').read_text()
     navigation_path = ROOT / 'assets/homepage.js'
     if args.check:
         if navigation_path.read_text() != navigation:

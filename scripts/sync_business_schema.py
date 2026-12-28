@@ -23,14 +23,14 @@ def update(node, business):
     if not isinstance(node, dict):
         return node
     result = {key: update(value, business) for key, value in node.items()}
-    if result.get('@id') in LEGACY_IDS:
-        result['@id'] = business['@id']
     if result.get('@type') in BUSINESS_TYPES:
         # Preserve legitimate extra fields, such as the about page's description,
         # alternate names and parentOrganization. Do not retain unverified geo data.
         for key in ('geo', 'openingHours', 'specialOpeningHoursSpecification'):
             result.pop(key, None)
+        ident = result.get('@id')
         result.update(deepcopy(business))
+        if ident: result['@id'] = ident
     elif result.get('@type') == 'WebSite':
         if result.get('@id') == 'https://mrsewingfashion.com/#website':
             result['name'] = business['name']

@@ -56,16 +56,18 @@ class SiteShellTests(unittest.TestCase):
     def test_navigation_contract_and_existing_controller_selectors(self):
         header = self.render('header')
         config = shell.configuration(self.fixture)
-        self.assertEqual(config['primaryNavigation'], ['home', 'services', 'suits', 'showroom', 'our-work', 'shop', 'guides', 'faq', 'company'])
+        self.assertEqual(config['primaryNavigation'], ['home', 'services', 'what-we-make', 'our-work', 'shop', 'guides', 'faq', 'company'])
         self.assertEqual(config['serviceNavigation'], ['custom-tailoring', 'alterations', 'garment-care', 'mobile-fitting'])
         self.assertIn('id="home-navigation"', header)
         self.assertIn('class="home-menu-toggle"', header)
         self.assertIn('aria-expanded="false" aria-controls="home-navigation"', header)
-        self.assertIn('class="services-dropdown" data-nav-group="services"><details><summary>Services', header)
-        self.assertEqual(config['guideNavigation'], ['measurements', 'fabrics', 'loyalty', 'referral'])
+        self.assertIn('class="services-dropdown" data-nav-group="services"><details name="primary-navigation-groups"><summary>Services', header)
+        self.assertEqual(config['guideNavigation'], ['measurements', 'fabrics', 'loyalty', 'referral', 'service-information'])
         self.assertEqual(config['companyNavigation'], ['about', 'contact', 'privacy', 'refund'])
         self.assertIn('>Custom Guides <', header)
-        self.assertIn('>Outfits</a>', header)
+        self.assertIn('>What We Make <', header)
+        self.assertIn('>All clothing designs</a>', header)
+        self.assertIn('>Suit tailoring information</a>', header)
         self.assertNotIn('/terms-and-conditions/', header)
         self.assertIn('/shop/', header)
         from shop_release_hold import public_page_navigation
@@ -76,6 +78,29 @@ class SiteShellTests(unittest.TestCase):
         self.assertEqual([a['href'] for a in current], ['/'])
         current = [a for a in Navigation(self.render('header', '/services/alterations/')).links if a.get('aria-current') == 'page']
         self.assertEqual([a['href'] for a in current], ['/services/alterations/'])
+
+    def test_what_we_make_uses_existing_grouped_destinations_without_retiring_hubs(self):
+        config = shell.configuration(self.fixture)
+        header = self.render('header')
+        self.assertEqual([g['id'] for g in config['makeNavigationGroups']], ['suits','shirts-trousers','outfits-jackets','uniforms'])
+        self.assertEqual(header.count('id="what-we-make"'), 1)
+        self.assertEqual(header.count('name="what-we-make-choices"'), 3)
+        hrefs = {a['href'] for a in Navigation(header).links}
+        expected = {'/mensuits/','/womensuits/','/services/wedding-tailoring/',
+                    '/clothing/mens-shirts/','/clothing/womens-shirts-blouses/',
+                    '/clothing/mens-trousers/','/clothing/womens-trousers/',
+                    '/clothing/complete-outfits/','/clothing/jackets-separates/',
+                    '/uniforms-group-orders/','/collections/','/suits/',
+                    '/customer-information/'}
+        self.assertTrue(expected <= hrefs)
+        for key in ['suits','showroom']:
+            self.assertNotIn(key, config['primaryNavigation'])
+        for href in expected:
+            self.assertTrue((ROOT / href.strip('/') / 'index.html').is_file(), href)
+        from html import unescape
+        for group in config['makeNavigationGroups']:
+            if 'entries' in group:
+                self.assertIn(unescape(group['label']), unescape(header))
 
     def test_one_contact_edit_updates_shell_and_combined_action(self):
         self.edit('business.json', lambda d: d.update(telephone='+250 700 000 123', email='synthetic@example.invalid'))

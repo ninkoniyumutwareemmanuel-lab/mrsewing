@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def rules(source=None):
+def historical_rules(source=None):
     if source is None:
         source = json.loads((ROOT / '_data/customer-policy-facts.json').read_text())
     value = source['programmes']
@@ -54,33 +54,21 @@ def rules(source=None):
     return value
 
 
-def wording(source=None):
-    value = rules(source)
-    loyalty, referral, group = (value[key] for key in ['loyalty', 'referral', 'group'])
-    ordinals = {1: 'first', 2: 'second', 3: 'third', 4: 'fourth'}
-    cardinals = {1: 'one', 2: 'two', 3: 'three', 4: 'four'}
-    try:
-        purchase = ordinals[loyalty['minimumSeparatePurchases']]
-        people = cardinals[group['minimumCustomers']]
-    except KeyError as exc:
-        raise ValueError('Programme threshold needs reviewed customer wording') from exc
-    result = {
-        'programmeLoyaltyPercent': str(loyalty['discountPercent']),
-        'programmeLoyaltyPurchaseOrdinal': purchase,
-        'programmeLoyaltyPurchaseOrdinalCapitalized': purchase.capitalize(),
-        'programmeReferralCustomerPercent': str(referral['customerDiscountPercent']),
-        'programmeReferralCommissionRwf': format(referral['commissionPerQualifyingSuitRwf'], ','),
-        'programmeReferralOrderOrdinal': 'first',
-    }
-    result.update({
-        'policyProgrammeLoyalty': 'A ' + result['programmeLoyaltyPercent'] + '% discount begins with the ' + purchase + ' separate qualifying suit purchase.',
-        'policyProgrammeReferralCustomer': 'An eligible new referred customer receives ' + result['programmeReferralCustomerPercent'] + '% off qualifying suits in their first qualifying order. Referral attribution and edge-case procedures are not fully published; confirm participation and eligibility with the team before relying on a benefit.',
-        'policyProgrammeReferrerCommission': 'The approved rate is ' + result['programmeReferralCommissionRwf'] + ' RWF per qualifying suit in the referred customer’s first qualifying order, subject to the approved commission conditions. Attribution, verification and payment procedures require confirmation; this page does not promise automatic eligibility or a payout date.',
-        'policyProgrammeGroup': 'Group: ' + str(group['discountPercent']) + '% for qualifying suit orders placed together by at least ' + people + ' customers, subject to the documented request conditions. Ask the team to confirm those request conditions before ordering.',
-        'policyProgrammeDiscountCombination': 'Customer discounts do not stack on the same suit. Use the single highest eligible customer discount. Referral commission is separate from the customer’s discount.',
-    })
+def rules(source=None):
+    from commercial_policy import model
+    raw=source or json.loads((ROOT/'_data/customer-policy-facts.json').read_text())
+    import copy
+    result=copy.deepcopy(raw['programmes']);c=model()
+    result['loyalty']['discountPercent']=c['discounts']['returning']['percent']
+    result['referral'].update(customerDiscountPercent=None,commissionPerQualifyingSuitRwf=c['referral']['suitRwf'],commissionPerQualifyingShirtRwf=c['referral']['shirtRwf'])
+    result['group'].update(discountPercent=c['discounts']['completeSuits']['percent'],minimumCustomers=None,minimumCompleteSuits=c['discounts']['completeSuits']['minimum'])
+    result['implementationScope']='Human-verified eligibility only; no automatic separate-piece/combination scope or payment'
     return result
 
+def wording(source=None):
+    from commercial_policy import model,texts
+    c=model();result=texts();result.update({'programmeLoyaltyPercent':str(c['discounts']['returning']['percent']),'programmeLoyaltyPurchaseOrdinal':'second','programmeLoyaltyPurchaseOrdinalCapitalized':'Second','programmeReferralCustomerPercent':'Individually assessed','programmeReferralCommissionRwf':format(c['referral']['suitRwf'],','),'programmeReferralShirtCommissionRwf':format(c['referral']['shirtRwf'],','),'programmeReferralOrderOrdinal':'first'})
+    return result
 
 def expand(text, source=None):
     for key, value in wording(source).items():

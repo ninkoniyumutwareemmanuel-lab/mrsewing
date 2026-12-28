@@ -93,7 +93,9 @@ class HomepageArchitectureTests(unittest.TestCase):
         preload = next(attrs for tag, attrs in Elements(hero_preloads(hero)).elements if tag == 'link')
         self.assertEqual(preload['imagesrcset'], image['srcset'])
         self.assertEqual(preload['imagesizes'], image['sizes'])
-        self.assertIn('tailoring-hero', preload['imagesrcset'])
+        approved = json.loads((ROOT / '_data/homepage-hero-delivery.json').read_text())
+        self.assertEqual(preload['imagesrcset'], ', '.join(
+            entry['src'] + ' ' + str(entry['width']) + 'w' for entry in approved['variants']))
 
     def test_support_form_and_current_customer_scripts_preserved(self):
         output = finalize(render(), ROOT / 'index.html')
@@ -128,10 +130,9 @@ class HomepageArchitectureTests(unittest.TestCase):
         previous = json.loads(old('_data/advertising-measurement.json'))
         self.assertEqual(tracking.pop('publicReferrerPaths'), previous.pop('publicReferrerPaths') + ['/suits/', '/customer-information/', '/delivery-and-collection/'] + ['/guides/fabrics/'+slug+'/' for slug in ['super','americano','wool','star','linen','polyester','cotton']])
         self.assertEqual(tracking, previous, 'No tracking identifiers, consent, account or conversion changes')
-        # The 4 December owner instruction restores Main's maintained Home
-        # composition. Its eleven-section order/visual cascade are separately
-        # compared to the exact Main SHA in homepage_main_restoration.py.
-        for name in ('Professional Tailoring <em>&amp; Custom-Made Clothing</em>',
+        # Latest review retains one description and removes the duplicate hero
+        # tagline. Other original sections have dedicated preservation checks.
+        for name in ('Your tailor <em>in Kigali</em>',
                      'Custom suits and clothing, made to suit your design, style and measurements.',
                      'Explore Clothing Designs', 'Professional Tailoring &amp; Personal Service',
                      'On-site Service', 'Customer <em>Support</em>'):

@@ -1,7 +1,7 @@
 [
   {
     "route": "/",
-    "intent": "local tailoring and garment service enquiry",
+    "intent": "service information and assessment enquiry",
     "kigali": "tailor in Kigali",
     "rwanda": "tailoring services in Rwanda",
     "global": "professional tailoring",
@@ -529,7 +529,7 @@
   },
   {
     "route": "/payments/",
-    "intent": "understand service payment and priority-work requirements",
+    "intent": "payment arrangements and verification",
     "kigali": "tailoring payment arrangements Kigali",
     "rwanda": "custom tailoring payments Rwanda",
     "global": "tailoring payment and Express conditions",
@@ -577,7 +577,7 @@
   },
   {
     "route": "/services/garment-care/",
-    "intent": "suitable garment care assessment",
+    "intent": "service information and assessment enquiry",
     "kigali": "garment care in Kigali",
     "rwanda": "clothing cleaning in Rwanda",
     "global": "garment care and cleaning",
@@ -609,7 +609,7 @@
   },
   {
     "route": "/uniforms-group-orders/",
-    "intent": "assessed organization or group garment enquiry",
+    "intent": "service information and assessment enquiry",
     "kigali": "uniform and group tailoring enquiries in Kigali",
     "rwanda": "uniform and group clothing enquiries in Rwanda",
     "global": "group tailoring quotation",
@@ -680,5 +680,85 @@
       "kind": "project",
       "id": "legacy-navy-graduation-suit"
     }
+  },
+  {
+    "route": "/services/curtains/",
+    "intent": "request a curtain consultation and quotation for measured windows and agreed installation",
+    "kigali": "custom curtains and installation in Kigali",
+    "rwanda": "made-to-measure curtains in Rwanda",
+    "global": "curtain measurement, sewing and installation enquiry",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/collections/designs/mustard-gold-three-piece-suit/",
+    "intent": "view the named illustrative design reference and discuss an assessed quotation",
+    "kigali": "Mustard Gold Three-Piece Suit design reference in Kigali",
+    "rwanda": "Mustard Gold Three-Piece Suit design inspiration Rwanda",
+    "global": "Mustard Gold Three-Piece Suit suit design reference",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/collections/designs/taupe-three-piece-suit-with-double-breasted-waistcoat/",
+    "intent": "view the named illustrative design reference and discuss an assessed quotation",
+    "kigali": "Taupe Three-Piece Suit with Double-Breasted Waistcoat design reference in Kigali",
+    "rwanda": "Taupe Three-Piece Suit with Double-Breasted Waistcoat design inspiration Rwanda",
+    "global": "Taupe Three-Piece Suit with Double-Breasted Waistcoat suit design reference",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/collections/designs/camel-brown-double-breasted-two-piece-suit/",
+    "intent": "view the named illustrative design reference and discuss an assessed quotation",
+    "kigali": "Camel Brown Double-Breasted Two-Piece Suit design reference in Kigali",
+    "rwanda": "Camel Brown Double-Breasted Two-Piece Suit design inspiration Rwanda",
+    "global": "Camel Brown Double-Breasted Two-Piece Suit suit design reference",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/collections/designs/diamond-lattice-peak-lapel-tuxedo/",
+    "intent": "view the named illustrative design reference and discuss an assessed quotation",
+    "kigali": "Diamond-Lattice Peak-Lapel Tuxedo design reference in Kigali",
+    "rwanda": "Diamond-Lattice Peak-Lapel Tuxedo design inspiration Rwanda",
+    "global": "Diamond-Lattice Peak-Lapel Tuxedo suit design reference",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/collections/designs/asymmetric-buckle-closure-suit/",
+    "intent": "view the named illustrative design reference and discuss an assessed quotation",
+    "kigali": "Asymmetric Buckle-Closure Suit design reference in Kigali",
+    "rwanda": "Asymmetric Buckle-Closure Suit design inspiration Rwanda",
+    "global": "Asymmetric Buckle-Closure Suit suit design reference",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/services/",
+    "intent": "compare approved tailoring and garment services and request the relevant assessment",
+    "kigali": "tailoring services in Kigali",
+    "rwanda": "tailoring and garment services in Rwanda",
+    "global": "tailoring service assessment and quotation",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/services/express-tailoring/",
+    "intent": "request feasibility assessment for urgent garment work before accepting scope, price and deadline",
+    "kigali": "Express tailoring in Kigali",
+    "rwanda": "urgent tailoring assessment in Rwanda",
+    "global": "Express tailoring feasibility and confirmed completion date",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/services/wedding-tailoring/",
+    "intent": "plan assessed wedding or ceremony garments, fittings and a tailored quotation",
+    "kigali": "wedding and ceremony tailoring in Kigali",
+    "rwanda": "groom and groomsmen tailoring in Rwanda",
+    "global": "custom wedding and ceremony clothing enquiries from abroad",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/services/graduation-tailoring/",
+    "intent": "browse genuine graduation projects and request an individually assessed garment quotation",
+    "kigali": "graduation suits and tailoring in Kigali",
+    "rwanda": "graduation outfit tailoring in Rwanda",
+    "global": "custom graduation suits and coordinated ceremony clothing",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
   }
 ]

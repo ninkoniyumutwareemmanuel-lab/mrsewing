@@ -254,7 +254,7 @@ async function infoAndContactChecks(item,width) {
   assert.equal(await assistance.count(),1);
   const outer=page.locator('.mr-service-contact-bar[data-service-contact-bar]');assert.equal(await outer.count(),1);
   const actions=await outer.locator('a').evaluateAll(nodes=>nodes.map(n=>({action:n.dataset.serviceContact,label:n.textContent.trim(),href:n.getAttribute('href')})));
-  assert.deepEqual(actions.map(n=>n.action),['call','whatsapp','quote']);assert.deepEqual(actions.map(n=>n.label),['Call Us','WhatsApp','Request Quote']);
+  assert.deepEqual(actions.map(n=>n.action),['call','whatsapp','quote']);assert.deepEqual(actions.map(n=>n.label),['Call','WhatsApp','Request a Quote']);
   assert.equal(actions[0].href,'tel:'+business.telephone);
   const whatsapp=new URL(actions[1].href,ORIGIN);assert.equal(whatsapp.pathname,'/whatsapp/');assert(whatsapp.searchParams.get('text'));
   const quoteExpected=item.service==='custom-tailoring'?'/services/custom-tailoring/special-order/':'/request/'+item.service+'/';assert.equal(actions[2].href,quoteExpected);

@@ -75,9 +75,9 @@ def service_catalogue(service):
                      + _photo(service, key, label) + '<div><h3>' + escape(label) + '</h3><p>' + escape(description) + '</p>'
                      + ('<span class="mr-service-assessment">Availability and suitability require assessment</span>' if review else '')
                      + '<p class="mr-service-starting-price">' + price_label + '</p>'
-                     + '<button type="button" class="home-button home-button-gold" data-quotation-open="' + service + '" '
-                     + preset + '="' + code + '"' + note + '>Request an Assessment</button></div></article>')
-    return ('<section class="mr-service-catalogue" data-service-catalogue="' + service + '" aria-labelledby="service-catalogue-title">'
+                     + '<button type="button" class="home-button home-button-outline" data-quotation-open="' + service + '" '
+                     + preset + '="' + code + '"' + note + '>Choose ' + escape(label) + '</button></div></article>')
+    return ('<section id="service-enquiry" class="mr-service-catalogue" data-service-catalogue="' + service + '" aria-labelledby="service-catalogue-title">'
             '<h2 id="service-catalogue-title">' + title + '</h2><p>' + intro + '</p><div class="mr-service-choice-grid">'
             + ''.join(cards) + '</div><p class="service-small">Explanatory illustrations. A selection requests assessment; it does not authorize work, confirm a treatment or add a payment.</p></section>')
 
@@ -101,7 +101,7 @@ def onsite_activity_grid():
             '<p>Use the activities relevant to your requirements within the agreed reserved time. There is no separate activity or personnel charge.</p>'
             '<ol class="mr-onsite-activity-grid">' + cards + '</ol>'
             '<p>The team confirms the feasible scope, participants and workload. Garment production, actual repairs, cleaning, extra hours and further visits are separate agreed work.</p>'
-            '<button type="button" class="home-button home-button-gold" data-quotation-open="onsite">Prepare My On-site Request</button></section>')
+            '<button type="button" class="home-button home-button-outline" data-quotation-open="onsite">Prepare My On-site Request</button></section>')
 
 
 def styletext():

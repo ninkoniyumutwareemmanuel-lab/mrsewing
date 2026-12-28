@@ -53,7 +53,10 @@
         }
       ],
       "editorialBasis": "Visible garment details; no customer-specific history asserted",
-      "testimonial": null
+      "testimonial": null,
+      "serviceRoutes": [
+        "/services/graduation-tailoring/"
+      ]
     },
     {
       "slug": "light-grey-and-navy",
@@ -214,16 +217,347 @@
       },
       "serviceRoutes": [
         "/services/custom-tailoring/",
-        "/services/graduation-tailoring/",
-        "/services/wedding-tailoring/"
+        "/services/graduation-tailoring/"
       ],
-      "editorial": [
+      "editorial": [],
+      "testimonial": null,
+      "sourceImagePaths": [
+        "/assets/images/legacy-graduation-03-full-suit.webp",
+        "/assets/images/legacy-graduation-01-portrait.webp",
+        "/assets/images/legacy-graduation-02-duo.webp",
+        "/assets/images/legacy-graduation-04-academic-gown.webp",
+        "/assets/images/legacy-graduation-05-angled-portrait.webp"
+      ],
+      "splitEvidence": "OwnerV19 Dec27Kigali supersedes earlier one-project presentation: five Legacy suit photographs and three navy jacket/tan-trouser photographs form separate project cards. No shared-person identity is asserted.",
+      "categoryIds": [
+        "mens-suits"
+      ]
+    },
+    {
+      "slug": "royal-blue-crimson-family-ceremony-2026-12-27",
+      "title": "Royal Blue & Crimson Coordinated Family Ceremony Outfits",
+      "context": "Genuine Mr Sewing Fashion work featuring coordinated family ceremony clothing: blue tailored suits with red tie and pocket-square accents, a crimson embellished floor-length dress, and a coordinating child's dress with cropped jacket, waist bow and silver-tone belt. All six original photographs show this same coordinated family project.",
+      "published": true,
+      "completedWorkEvidence": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names.",
+      "publicationPermission": {
+        "approved": true,
+        "evidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names."
+      },
+      "images": [
         {
-          "heading": "Additional blazer styling",
-          "text": "Additional photographs show the navy double-breasted blazer styled with cream trousers. Discuss the required garment combination when requesting a quotation."
+          "src": "/assets/images/royal-blue-and-crimson-family-ceremony-family-cover.jpg",
+          "originalPath": "assets/images/royal-blue-and-crimson-family-ceremony-family-cover.jpg",
+          "width": 853,
+          "height": 1280,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Four coordinated family ceremony outfits: crimson dresses and blue suits with red accents.",
+          "viewLabel": "Original photograph",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names."
+          },
+          "permissionEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names.",
+          "projectAssociationEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names."
+        },
+        {
+          "src": "/assets/images/royal-blue-and-crimson-family-ceremony-woman-crimson-dress.jpg",
+          "originalPath": "assets/images/royal-blue-and-crimson-family-ceremony-woman-crimson-dress.jpg",
+          "width": 853,
+          "height": 1280,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Crimson floor-length ceremony dress with embellished bodice, patterned sleeves and folded shoulder detail.",
+          "viewLabel": "woman-crimson-dress",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names."
+          },
+          "permissionEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names.",
+          "projectAssociationEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names."
+        },
+        {
+          "src": "/assets/images/royal-blue-and-crimson-family-ceremony-man-blue-suit.jpg",
+          "originalPath": "assets/images/royal-blue-and-crimson-family-ceremony-man-blue-suit.jpg",
+          "width": 853,
+          "height": 1280,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Navy-blue two-piece suit styled with a white shirt, red tie and pocket square.",
+          "viewLabel": "man-blue-suit",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names."
+          },
+          "permissionEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names.",
+          "projectAssociationEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names."
+        },
+        {
+          "src": "/assets/images/royal-blue-and-crimson-family-ceremony-children-pair.jpg",
+          "originalPath": "assets/images/royal-blue-and-crimson-family-ceremony-children-pair.jpg",
+          "width": 830,
+          "height": 1244,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Two coordinated children's ceremony outfits, blue suit with red tie and crimson dress with matching jacket.",
+          "viewLabel": "children-pair",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names."
+          },
+          "permissionEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names.",
+          "projectAssociationEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names."
+        },
+        {
+          "src": "/assets/images/royal-blue-and-crimson-family-ceremony-boy-blue-suit.jpg",
+          "originalPath": "assets/images/royal-blue-and-crimson-family-ceremony-boy-blue-suit.jpg",
+          "width": 853,
+          "height": 1280,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Royal blue suit, white shirt, red tie and red pocket square on child.",
+          "viewLabel": "boy-blue-suit",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names."
+          },
+          "permissionEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names.",
+          "projectAssociationEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names."
+        },
+        {
+          "src": "/assets/images/royal-blue-and-crimson-family-ceremony-girl-red-dress.jpg",
+          "originalPath": "assets/images/royal-blue-and-crimson-family-ceremony-girl-red-dress.jpg",
+          "width": 853,
+          "height": 1280,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Crimson formal dress with matching cropped jacket, waist bow and silver-tone belt on child.",
+          "viewLabel": "girl-red-dress",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names."
+          },
+          "permissionEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names.",
+          "projectAssociationEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Made by Mr Sewing Fashion; owner explicitly confirmed all six original photos cleared for website and social media including parent/guardian permission on Dec 27 2026. Do not describe these as design inspirations, or mix individual photos with other projects. Do not publish personal names."
         }
       ],
-      "testimonial": null
+      "categoryIds": [
+        "mens-suits",
+        "complete-outfits",
+        "uniforms-group-orders"
+      ],
+      "serviceRoutes": [
+        "/services/custom-tailoring/",
+        "/services/wedding-tailoring/"
+      ],
+      "mediaDateAdded": "2026-12-27",
+      "mediaDateBasis": "verified-upload",
+      "mediaDateEvidence": "Approved manifest uploaded_at, not a public publication date: 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb",
+      "intake_at": "2026-12-27T10:02:00+02:00",
+      "intake_evidence": "Approved manifest uploaded_at, not a public publication date: 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb",
+      "editorial": [
+        {
+          "heading": "Photograph provenance",
+          "text": "Original approved Mr Sewing project photographs."
+        }
+      ],
+      "testimonial": null,
+      "indexingApproved": false
+    },
+    {
+      "slug": "graduation-ceremony-coordinated-couple-2026-12-27",
+      "title": "Graduation Ceremony — Coordinated Couple",
+      "context": "Genuine Mr Sewing work for a graduation ceremony, featuring black academic wear with gold trim and a white shirt with coordinated dark trousers.",
+      "published": true,
+      "completedWorkEvidence": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names.",
+      "publicationPermission": {
+        "approved": true,
+        "evidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names."
+      },
+      "images": [
+        {
+          "src": "/assets/images/graduation-ceremony-coordinated-couple-original.jpg",
+          "originalPath": "assets/images/graduation-ceremony-coordinated-couple-original.jpg",
+          "width": 864,
+          "height": 1080,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Graduation Ceremony — Coordinated Couple, original photo.",
+          "viewLabel": "Original photograph",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names."
+          },
+          "permissionEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names.",
+          "projectAssociationEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names."
+        },
+        {
+          "src": "/assets/images/graduation-ceremony-coordinated-couple-background-edited-white.webp",
+          "originalPath": "assets/images/graduation-ceremony-coordinated-couple-background-edited-white.webp",
+          "width": 1752,
+          "height": 2336,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Graduation Ceremony — Coordinated Couple, background edited white studio version.",
+          "viewLabel": "background-edited-white",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names."
+          },
+          "permissionEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names.",
+          "projectAssociationEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names.",
+          "editingDisclosure": "Owner-approved AI background edit of the same original; not an additional completed garment or independent evidence."
+        },
+        {
+          "src": "/assets/images/graduation-ceremony-coordinated-couple-background-edited-black.webp",
+          "originalPath": "assets/images/graduation-ceremony-coordinated-couple-background-edited-black.webp",
+          "width": 1752,
+          "height": 2336,
+          "position": "center",
+          "fit": "contain",
+          "alt": "Graduation Ceremony — Coordinated Couple, background edited black studio version.",
+          "viewLabel": "background-edited-black",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names."
+          },
+          "permissionEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names.",
+          "projectAssociationEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names.",
+          "editingDisclosure": "Owner-approved AI background edit of the same original; not an additional completed garment or independent evidence."
+        }
+      ],
+      "categoryIds": [
+        "complete-outfits"
+      ],
+      "serviceRoutes": [
+        "/services/custom-tailoring/",
+        "/services/graduation-tailoring/"
+      ],
+      "mediaDateAdded": "2026-12-27",
+      "mediaDateBasis": "verified-upload",
+      "mediaDateEvidence": "Approved manifest uploaded_at, not a public publication date: 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb",
+      "intake_at": "2026-12-27T10:09:00+02:00",
+      "intake_evidence": "Approved manifest uploaded_at, not a public publication date: 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb",
+      "editorial": [
+        {
+          "heading": "Photograph provenance",
+          "text": "Original photograph with two owner-approved AI background edits of the same image. The edits do not represent additional garments or independent projects."
+        }
+      ],
+      "testimonial": null,
+      "indexingApproved": false
+    },
+    {
+      "slug": "white-ceremony-shirt-dark-trousers-2026-12-27",
+      "title": "White Ceremony Shirt & Dark Trousers",
+      "context": "Genuine Mr Sewing work featuring a white long-sleeved formal shirt and dark tailored trousers, captured in an original full-length studio portrait.",
+      "published": true,
+      "completedWorkEvidence": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names.",
+      "publicationPermission": {
+        "approved": true,
+        "evidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names."
+      },
+      "images": [
+        {
+          "src": "/assets/images/white-ceremony-shirt-dark-trousers-original.jpg",
+          "originalPath": "assets/images/white-ceremony-shirt-dark-trousers-original.jpg",
+          "width": 1436,
+          "height": 1796,
+          "position": "center",
+          "fit": "contain",
+          "alt": "White Ceremony Shirt & Dark Trousers, original photo.",
+          "viewLabel": "Original photograph",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names."
+          },
+          "permissionEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names.",
+          "projectAssociationEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names."
+        },
+        {
+          "src": "/assets/images/white-ceremony-shirt-dark-trousers-background-edited-white.webp",
+          "originalPath": "assets/images/white-ceremony-shirt-dark-trousers-background-edited-white.webp",
+          "width": 1752,
+          "height": 2336,
+          "position": "center",
+          "fit": "contain",
+          "alt": "White Ceremony Shirt & Dark Trousers, background edited white studio version.",
+          "viewLabel": "background-edited-white",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names."
+          },
+          "permissionEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names.",
+          "projectAssociationEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names.",
+          "editingDisclosure": "Owner-approved AI background edit of the same original; not an additional completed garment or independent evidence."
+        },
+        {
+          "src": "/assets/images/white-ceremony-shirt-dark-trousers-background-edited-black.webp",
+          "originalPath": "assets/images/white-ceremony-shirt-dark-trousers-background-edited-black.webp",
+          "width": 1752,
+          "height": 2336,
+          "position": "center",
+          "fit": "contain",
+          "alt": "White Ceremony Shirt & Dark Trousers, background edited black studio version.",
+          "viewLabel": "background-edited-black",
+          "publicationPermission": {
+            "approved": true,
+            "evidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names."
+          },
+          "permissionEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names.",
+          "projectAssociationEvidenceRef": "Owner V19 Dec27Kigali explicitly approves this genuine project as identified in manifest 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb; Owner explicitly confirmed Made by Mr Sewing on Dec 27 2026. Original photo retrieved from the uploaded Gemini reference lightbox; alternate photos are AI background edits of that same original, not independent proof. Keep distinct project records and no personal names.",
+          "editingDisclosure": "Owner-approved AI background edit of the same original; not an additional completed garment or independent evidence."
+        }
+      ],
+      "categoryIds": [
+        "mens-shirts",
+        "complete-outfits"
+      ],
+      "serviceRoutes": [
+        "/services/custom-tailoring/"
+      ],
+      "mediaDateAdded": "2026-12-27",
+      "mediaDateBasis": "verified-upload",
+      "mediaDateEvidence": "Approved manifest uploaded_at, not a public publication date: 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb",
+      "intake_at": "2026-12-27T10:09:00+02:00",
+      "intake_evidence": "Approved manifest uploaded_at, not a public publication date: 977cdc30dff8c9f7328a1a02d9b591a5c5df2deb",
+      "editorial": [
+        {
+          "heading": "Photograph provenance",
+          "text": "Original photograph with two owner-approved AI background edits of the same image. The edits do not represent additional garments or independent projects."
+        }
+      ],
+      "testimonial": null,
+      "indexingApproved": false
+    },
+    {
+      "slug": "legacy-navy-jacket-tan-trousers",
+      "sourceDesignId": "MS-177",
+      "sourceImagePaths": [
+        "/assets/images/midnight-navy-01-cap-portrait.webp",
+        "/assets/images/midnight-navy-02-standing-portrait.webp",
+        "/assets/images/midnight-navy-03-seated-portrait.webp"
+      ],
+      "splitEvidence": "OwnerV19 Dec27Kigali supersedes earlier one-project presentation: five Legacy suit photographs and three navy jacket/tan-trouser photographs form separate project cards. No shared-person identity is asserted.",
+      "title": "Navy Jacket & Tan Trousers",
+      "context": "A navy double-breasted jacket styled with light tan trousers. Three approved photographs show this jacket-and-trouser styling.",
+      "published": true,
+      "completedWorkEvidence": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only. Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles. OwnerV19 Dec27Kigali supersedes earlier one-project presentation: five Legacy suit photographs and three navy jacket/tan-trouser photographs form separate project cards. No shared-person identity is asserted.",
+      "publicationPermission": {
+        "approved": true,
+        "evidenceRef": "Owner Photo Publication directive and explicit17December2026 follow-up: five exact assets in commita9c3e598566825556a115ceab36ef50300c4dadf; completed Mr Sewing graduation project;03 is cover; publication permission for both people and visible names confirmed. Protected staging only. Owner17December2026 supplementary instruction explicitly groups three Midnight Navy styling photographs from7cdf9bbe4f2dda3c916701aa4a7b4ee5cc8d93f0 with the five Legacy photos in one completed graduation project/reference, keeping Legacy03cover. These are approved blazer-and-cream-trouser styling views, not relabelled as exact matching navy-trouser angles."
+      },
+      "serviceRoutes": [
+        "/services/custom-tailoring/",
+        "/services/graduation-tailoring/"
+      ],
+      "categoryIds": [
+        "jackets-separates",
+        "complete-outfits"
+      ],
+      "editorial": [],
+      "testimonial": null,
+      "indexingApproved": false
     }
   ],
   "pendingPhotos": []

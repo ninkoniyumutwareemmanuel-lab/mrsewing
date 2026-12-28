@@ -6,3 +6,7 @@
 .service-completed-projects .work-project img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#11140f}
 .service-completed-projects .work-project h3{margin:14px 0 6px;font-size:1.15rem;line-height:1.4}
 .service-completed-projects .workmanship-mark{font-size:.85rem;color:#d4af37}
+
+.service-completed-projects .service-project-thumbs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;max-width:100%;padding:12px 0}.service-completed-projects .service-project-thumbs a{flex:0 0 66px}.service-completed-projects .service-project-thumbs img{height:88px;width:66px;aspect-ratio:auto}.service-project-thumbs a:focus-visible{outline:2px solid #e0bd66;outline-offset:2px}
+
+.academic-reference{max-width:360px;margin-top:32px}.academic-reference>a{display:block;color:inherit}.academic-reference>a>img{display:block;width:100%;height:340px;object-fit:contain;background:#111}.academic-reference h4{font-size:16px;line-height:1.4}

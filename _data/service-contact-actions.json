@@ -8,6 +8,10 @@
     "vip": "Hello Mr Sewing Fashion, I would like to enquire about your VIP services.",
     "special-order": "Hello Mr Sewing Fashion, I would like to enquire about a special tailoring order.",
     "combined": "Hello Mr Sewing Fashion, I need both garment repairs and professional cleaning.",
-    "suits": "Hello Mr Sewing Fashion, I would like to discuss a custom-made suit and request a quotation."
+    "suits": "Hello Mr Sewing Fashion, I would like to discuss a custom-made suit and request a quotation.",
+    "curtains": "Hello Mr Sewing Fashion. I would like to discuss custom curtains (Amarido), measurement and installation. Please help me start a curtain enquiry.",
+    "express": "Hello Mr Sewing Fashion. I would like to discuss an Express request and the exact deadline for the service I need. Please assess availability and the quotation.",
+    "wedding-tailoring": "Hello Mr Sewing Fashion. I would like to discuss wedding or civil-wedding tailoring, my occasion date and a quotation.",
+    "graduation-tailoring": "Hello Mr Sewing Fashion. I would like to discuss graduation tailoring, my occasion date and a quotation."
   }
 }
