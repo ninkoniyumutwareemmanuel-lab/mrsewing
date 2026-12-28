@@ -192,6 +192,11 @@ class ProductionReleaseBoundaryTests(unittest.TestCase):
                 preview = [call for call in command.call_args_list
                            if any(str(item).endswith("build_rebuild_preview.py") for item in call.args[0])]
                 self.assertEqual(len(preview), preview_calls)
+                if runtime_calls:
+                    called = [str(item) for invocation in command.call_args_list for item in invocation.args[0]]
+                    self.assertFalse(any(item.endswith('build_collections.py') for item in called))
+                    self.assertTrue(any(item.endswith('seo_core_services.py') for item in called))
+
 
 
 if __name__ == "__main__":
