@@ -52,6 +52,9 @@ class V1Catalogue(unittest.TestCase):
   source=load('collection-designs.json')['designs'];family=next(r for r in source if r['id']=='MS-275');paths={i['src']for i in family['images']}
   self.assertTrue(set(family['catalogueMetadata']['categoryPhotoPreferences'].values())<=paths)
   red=next(r for r in source if r['name']=='Red Peplum Top and Matching Skirt');self.assertEqual(red['catalogueMetadata']['categoryIds'],['complete-outfits'])
+ def test_category_browse_help_has_meaningful_content(self):
+  for c in load('v1-service-journeys.json')['pages'].values():
+   s=(ROOT/c['route'].strip('/')/'index.html').read_text();self.assertIn('only an explicit Save selection',s);self.assertNotIn('<summary>How to use these designs</summary><p></p>',s)
  def test_legacy_host_behaviour_explicit(self):
   from legacy_gallery_redirects import outputs,http_rules
   for n,s in outputs().items():self.assertEqual(n.read_text(),s);self.assertIn("location.search + location.hash",s.replace('location.search+location.hash','location.search + location.hash'));self.assertIn('noindex, follow',s);self.assertIn('url=/collections/',s)

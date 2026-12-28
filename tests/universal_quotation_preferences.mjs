@@ -65,7 +65,14 @@ const priced=garment('mens-suits',{designSource:'catalogue',designId:design.id,q
 const fixture=clone(catalogue);fixture.rules.taxTreatment='confirmed-included';fixture.designs.find(row=>row.id===design.id).quantityDiscountEligible=true;
 Object.assign(fixture.fabrics[0],{quantityDiscountEligible:true,verifiedCommercialMetadata:{approvalStatus:'approved',approvalReference:'isolated-private-test-only',regularPlain:true,appearance:'plain-solid'}});
 fixture.rules.prices=[{kind:'garment',designId:design.id,fabricId:fixture.fabrics[0].id,priority:'standard',patternId:'plain',unitPrice:100000,approvalStatus:'approved',approvalReference:'isolated-private-test-only',quantityDiscountEligible:true}];
-assert.equal(summarizeQuotation([priced],fixture).discount,10000);
+// The approved central policy holds automatic discounts. This old assertion
+// previously expected a removed staging experiment to be active by default.
+assert.equal(summarizeQuotation([priced],fixture).discount,0);
+const isolatedDiscountFixture=clone(fixture);
+isolatedDiscountFixture.rules.stagingOnly=true;
+isolatedDiscountFixture.rules.quantityDiscounts=[{minimum:2,maximum:3,percent:5}];
+assert.equal(summarizeQuotation([priced],isolatedDiscountFixture,{staging:true}).discount,10000);
+assert.equal(summarizeQuotation([priced,outfit],isolatedDiscountFixture,{staging:true}).discount,0);
 assert.equal(summarizeQuotation([priced,outfit],fixture).discount,0);
 assert.equal(summarizeQuotation([{...priced,customization:{fit:'slim'}}],fixture).knownSubtotal,0);
 assert.deepEqual(catalogue.rules.prices,[]);
@@ -84,5 +91,7 @@ const payment=ui.slice(ui.indexOf('function showSuccess(result)'));
 assert(payment.includes("['Bank Transfer', 'MobileMoney', 'MoMo Merchant Code']"));
 assert(payment.includes('method.disabled = true'));assert(payment.includes('proof.disabled = true'));assert(payment.includes('privateArea(box)'));
 assert(payment.includes("'For accepted enquiry reference ' + result.reference"));assert(payment.includes('after verified payment instructions and actual payment'));assert(payment.includes('Do not send PINs or passwords'));assert(payment.includes('staff must verify actual receipt'));
-assert(!ui.includes('Add to My Quotation — Add Only'));assert(ui.includes("'Add to My Quotation'"));
+// V20 owner wording removed repeated My Quotation controls. Explicit saving
+// still retains exactly the same validated selection/recovery behavior.
+assert(!ui.includes('Add to My Quotation — Add Only'));assert(ui.includes("'Save selection'"));
 console.log('PASS bounded category preferences, strict component schemas, manual outfit count/pricing gate, ordinary/group preservation, safe recovery and private provider-field handover; no real transports.');

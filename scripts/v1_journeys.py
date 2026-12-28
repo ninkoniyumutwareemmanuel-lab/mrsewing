@@ -30,7 +30,7 @@ def render(category, model):
         ordered.append(design)
     designs = ordered
     body = cover(category) + service_tools('custom-tailoring')
-    body += _section('designs', 'Explore Design References', gallery(category, designs, [], _card, _filters, ''))
+    body += _section('designs', 'Explore Design References', gallery(category, designs, [], _card, _filters, 'Tap a photograph to inspect its related views. Request a design or discuss your own requirements; only an explicit Save selection adds a quotation item. Use Request a Quote to review saved choices or contact the team.'))
     body += _section('requirements', 'Plan your requirements', '<ul>' + ''.join('<li>' + escape(x) + '</li>' for x in row['requirements']) + '</ul>' + _button('Discuss My Requirements', css='home-button home-button-outline'))
     body += _section('process', 'From enquiry to agreed work', '<ol class="p1-process"><li><h3>Share the actual specification</h3><p>Choose a cleared reference or describe your own garment. List each piece, quantity and preferred date.</p></li><li><h3>Review fabric, measurements and feasibility</h3><p>The team assesses material, construction, measurement and fitting arrangements before confirming the scope and quotation.</p></li><li><h3>Agree the order</h3><p>An enquiry or saved selection is not an accepted order. Custom production starts with the official production-start notice.</p></li></ol>')
     body += _section('fabric-and-fit', 'Fabric and fittings', '<p>' + escape(fabrics()) + '</p><p>Discuss measurement and fitting arrangements with the team. You do not need completed measurements to begin an enquiry. <a href="/guides/fabrics/">Fabric Guide</a> · <a href="/measurements/">Measurements &amp; Fittings</a>.</p>')
