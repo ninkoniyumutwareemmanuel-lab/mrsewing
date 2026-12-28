@@ -234,4 +234,5 @@ def finalize(source,path):
     source=__import__('image_scheduling').finalize(source,route)
     source=__import__('shared_review_ui').decorate(source,path)
     source=__import__('seo_review').decorate(source,path)
+    source=__import__('v101_customer_review').decorate(source,path)
     return '\n'.join(line.rstrip() for line in source.splitlines())+'\n'

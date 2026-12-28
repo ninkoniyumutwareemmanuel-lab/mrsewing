@@ -334,7 +334,7 @@ function initialiseQuotation(scope, shell) {
     const design = designById(id);
     if (!design) { setView('viewer', 'Design unavailable'); content.append(paragraph('Please select a published design or ask for design advice.')); return; }
     setView('viewer', design.name);
-    content.append(designPresentation(design, categoryId), button('Request This Design', () => showConfiguration('garment', id, categoryId)), paragraph('Viewing this reference does not add it to your quotation.'));
+    content.append(designPresentation(design, categoryId), window.MrDesignSharing?.buttons(design.route||'',id)||paragraph('Use Contact to discuss this reference.'), paragraph('Viewing this reference does not add it to your quotation.'));
     if (!design.reviewOnly) {
       supportEvent('design_view', { service: 'custom-tailoring', publicDesignId: design.id });
       supportEvent('photo_open', { service: 'custom-tailoring', publicDesignId: design.id, publicPhotoIndex: photoPositions.get(design.id) || 0 });

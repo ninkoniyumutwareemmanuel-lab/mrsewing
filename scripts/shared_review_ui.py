@@ -35,6 +35,7 @@ class Sections(HTMLParser):
    return
   if not self.depth:
    ident=a.get('id','');cl=a.get('class','');phase=a.get('data-phase-section','')
+   if tag=='section'and('faq'in ident or 'faq'in a.get('aria-labelledby','')):return
    if tag!='section' or not (phase in {'how-it-works','garment-assessment','collection-dropoff','measurements-fittings','standard-express','pricing','fabrics','fabric-choices','ordering','timelines','garment-preparation','fabric-and-fit','order-process','completion-estimates','mensuits-faq','service-info-mobile','onsite-process'} or 'mr-onsite-package' in cl or ident in {'service-categories','service-assessment','service-requirements','service-quotation','service-info-timing','service-process','service-handover','event-faq'} or ident.startswith('curtain-') and ident!='curtain-enquiry' or 'service-review' in cl or 'service-information' in cl or 'mensuits-guidance' in cl):return
   if tag in {'script','style','form','button','img','picture','iframe','nav'}:
    if not void:self.skip=1
@@ -190,6 +191,21 @@ def outputs():
   if not p.exists():continue
   row=topic(route);html=''.join(Sections(p.read_text()).out)
   if route=='/collections/':html=''.join(Sections((ROOT/'clothing/complete-outfits/index.html').read_text()).out)
+  if route=='/services/vip/':
+   from service_landings import configuration
+   r=configuration()['vip']
+   for title,body in [('assessmentTitle','assessment'),('pricingTitle','pricing'),('timingTitle','timing'),('handoverTitle','handover')]:html+='<section><h2>'+escape(r[title])+'</h2><p>'+escape(r[body])+'</p></section>'
+  # Practical prices come directly from the commercial authority,not a duplicate main-page table.
+  from commercial_policy import price_section,route_kind
+  if route_kind(route)and'data-commercial-guide'not in html:html+=price_section(route)
   if not html:html='<p>Read the existing service guidance and discuss your requirements with the team.</p><p><a href="'+route+'">'+escape(MAIN[route])+'</a></p>'
+  # A guide is inserted into its service page:namespace its own IDs so the
+  # practical table/anchors never collide with main-page compatibility anchors.
+  ids=set(re.findall(r'(?<![-\w])id="([^"]+)"',html));prefix='ordering-'+row['id']+'-'
+  html=re.sub(r'(?<![-\w])id="([^"]+)"',lambda m:'id="'+prefix+m[1]+'"',html)
+  html=re.sub(r'href="#([^"]+)"',lambda m:'href="#'+(prefix+m[1]if m[1]in ids else m[1])+'"',html)
+  html=re.sub(r'(aria-labelledby|aria-describedby|aria-controls|for)="([^"]+)"',lambda m:m[1]+'="'+' '.join(prefix+x if x in ids else x for x in m[2].split())+'"',html)
+  html=re.sub(r'url\(#([^)]*)\)',lambda m:'url(#'+(prefix+m[1]if m[1]in ids else m[1])+')',html)
   result[ROOT/row['asset'].lstrip('/')]=json.dumps({'schemaVersion':1,'id':row['id'],'route':route,'title':row['label'],'html':html},ensure_ascii=False)+'\n'
+
  return result

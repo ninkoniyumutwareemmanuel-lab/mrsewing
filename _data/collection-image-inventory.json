@@ -30587,6 +30587,34 @@
         "assets/images/blue-tonal-embroidered-wide-sleeve-tunic-model-white-studio.webp"
       ],
       "sha256": "f9e9859239dd204065e180ffba0b7a233bfb3d4561e0513d01f2b11e38b7cd2e"
+    },
+    {
+      "originalImagePath": "assets/measurement-reading/tape-inches-cm.svg",
+      "sourceOriginal": "assets/measurement-reading/tape-inches-cm.svg",
+      "designId": null,
+      "galleryLocation": "/measurements/#tape-reading-guide",
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original educational vector diagram",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "V1.01 owner-authorized tape-reading guide"
+      ]
+    },
+    {
+      "originalImagePath": "assets/measurement-reading/wrist.svg",
+      "sourceOriginal": "assets/measurement-reading/wrist.svg",
+      "designId": null,
+      "galleryLocation": "/measurements/#tape-reading-guide",
+      "groupedWithOtherPhotographs": false,
+      "provenance": "original educational vector diagram",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": null,
+      "legacyReferences": [
+        "V1.01 owner-authorized tape-reading guide"
+      ]
     }
   ],
   "missingLegacyReferences": [],
