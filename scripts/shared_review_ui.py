@@ -104,6 +104,12 @@ def decorate(source,path):
    from service_experience import service_tools
    source=source.replace('</body>',service_tools(service_scope(route)or'custom-tailoring',contacts=False)+'</body>')
    source=re.sub(r'<aside\b[^>]*class="mr-service-tools".*?</aside>','',source,flags=re.S)
+  # Newly registered main services can obtain the panel here rather than from
+  # the historical service decorator. Install its existing controller too.
+  required=''
+  if not re.search(r'<link\b[^>]*href="/assets/service-experience.css(?:\?|\")',source):required+='<link rel="stylesheet" href="/assets/service-experience.css?v=20261202">'
+  if not re.search(r'<script\b[^>]*src="/assets/service-experience.js(?:\?|\")',source):required+='<script src="/assets/service-experience.js?v=20261202" defer></script>'
+  if required:source=source.replace('</head>',required+'</head>',1)
   if 'data-service-info-size' not in source:
    source=source.replace('<button type="button" data-service-info-close', '<button type="button" data-service-info-size aria-expanded="false" aria-label="Expand information panel to full screen">Expand</button><button type="button" data-service-info-close')
   rows=[topic(r)for r in MAIN_SERVICES]if route=='/'else[topic(route)]

@@ -63,6 +63,7 @@ class V1Catalogue(unittest.TestCase):
   self.assertEqual(hashlib.sha256((ROOT/c['output']).read_bytes()).hexdigest(),c['sha256'])
  def test_event_scope_and_no_garment_basket(self):
   s=(ROOT/'services/event-textiles/index.html').read_text();self.assertNotIn('data-universal-quotation',s);self.assertEqual(s.count('data-service-contact-bar'),1);self.assertIn('href="/services/event-textiles/#event-enquiry"',s)
+  self.assertIn('/assets/service-experience.js',s)
   script=(ROOT/'_templates/event-textile-enquiry.js').read_text();self.assertNotIn('localStorage',script);self.assertNotIn('fetch(',script);self.assertNotIn('sendBeacon',script)
   story=(ROOT/'our-work/fifa-council-meeting-table-textiles/index.html').read_text();self.assertIn('No FIFA endorsement',story);self.assertIn('owner confirms',story);self.assertNotIn('data-quotation-design',story)
  def test_legacy_host_behaviour_explicit(self):
