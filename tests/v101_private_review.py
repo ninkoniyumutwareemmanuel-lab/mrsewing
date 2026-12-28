@@ -13,4 +13,8 @@ for n in['_data/commercial-policy.json','_data/customer-projects.json','terms-an
  assert(R/n).read_bytes()==subprocess.check_output(['git','show',B+':'+n],cwd=R),n
 for n in subprocess.check_output(['git','ls-files','*.pdf'],cwd=R,text=True).splitlines():assert(R/n).read_bytes()==subprocess.check_output(['git','show',B+':'+n],cwd=R),n
 s=(R/'assets/measurement-reading/tape-inches-cm.svg').read_text();assert '2.54'in s and'32'in s
+for n in['scripts/build_photo_only_gallery.py','scripts/build_photo_viewer.py','scripts/private_candidate_preview.py']:
+ assert '(?=[\\s>])'in(R/n).read_text(),n
+assert '<script-script'not in(R/'collections/index.html').read_text()
+assert 'quotation-bootstrap.js'in(R/'collections/index.html').read_text()
 print('PASS shared generated asset parity,two accessible share actions,optional legacy enquiry dependency,frozen prices/projects/effective Terms/PDFs,educational tape reference')

@@ -39,7 +39,7 @@ def render(route):
   body+=_section('project-photographs','Project photographs','<div class="p2-empty-photo-area" aria-hidden="true"></div><p>Project photographs will be shown only after the exact room/setup association and publication suitability are verified. No borrowed FIFA photograph or unrelated room image is substituted.</p>')
   body+=_section('project-enquiry','Discuss your own table specification','<p>For a separate event, start with table dimensions, quantity, fabric and pleating requirements, venue and date. <a href="'+ROUTES[0]+'#event-enquiry">Prepare an event textile enquiry</a>. Each specification and completion arrangement requires its own assessment and quotation.</p>')
  body+=_section('related-services','Related services','<p><a href="/services/curtains/">Curtains &amp; Installation</a> · <a href="/uniforms-group-orders/">Uniforms &amp; Group Orders</a> · <a href="/services/mobile-fitting/">On-site Service</a>.</p>')
- source=_frame(route,heading,seo['description'],body).replace(' data-universal-quotation','')
+ source=_frame(route,heading,seo['description'],body).replace(' data-universal-quotation ',' ')
  source=re.sub(r'<script\b[^>]*src="/assets/quotation-bootstrap.js"[^>]*></script>','',source)
  actions=contact_actions('custom-tailoring').replace('href="/services/custom-tailoring/special-order/"','href="'+ROUTES[0]+'#event-enquiry"').replace(' data-quotation-open="garment"','')
  actions=re.sub(r'(data-service-contact="whatsapp" href=")[^"]*',r'\g<1>/whatsapp/?text=Hello%20Mr%20Sewing%20Fashion.%20I%20would%20like%20an%20individual%20quotation%20for%20event%20table%20covers%20and%20skirting.',actions)
@@ -49,7 +49,7 @@ def render(route):
  if is_service:source=source.replace('</head>','<script src="/assets/event-textile-enquiry.js" defer></script><style>[data-event-textile-enquiry] label{display:block}[data-event-textile-enquiry] input{width:100%;max-width:650px;min-height:44px;padding:10px;box-sizing:border-box}</style></head>')
  source=finalize(source,ROOT/route.strip('/')/'index.html')
  # A non-garment textile enquiry must not reopen a saved garment basket.
- source=re.sub(r'\sdata-universal-quotation(?:="[^"]*")?','',source)
+ source=re.sub(r'\sdata-universal-quotation(?:="[^"]*")?(?=[\s>])','',source)
  source=re.sub(r'<script\b[^>]*data-universal-quotation-script[^>]*>.*?</script>','',source,flags=re.S)
  return source
 

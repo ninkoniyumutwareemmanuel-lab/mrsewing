@@ -143,7 +143,7 @@ def install(baseline,manifest,output):
    if t=='section'and a.get('id')=='designs':return '<section id="designs" class="home-shell"><h2>Explore Photographs</h2><p class="private-review-note">Owner-private review. Exact public photo clearance remains pending.</p>'+tabs(records)+grid(records)+'</section>'
    if 'data-quotation-context'in a:return''
   s=Edits(s,choose).result();
-  if newpage:s=re.sub(r'\sdata-universal-quotation(?:="[^"]*")?|\sdata-quotation-category="[^"]*"','',s)
+  if newpage:s=re.sub(r'\sdata-universal-quotation(?:="[^"]*")?(?=[\s>])|\sdata-quotation-category="[^"]*"','',s)
   s=attach(s,records);path.parent.mkdir(parents=True,exist_ok=True);path.write_text(s);affected.append(str(path.relative_to(output)))
  # Private-only navigation entries,never a replacement of the existing menu.
  for p in output.rglob('*.html'):
@@ -162,7 +162,7 @@ def install(baseline,manifest,output):
    continue
   title=escape(g['name']);s=re.sub(r'<title>.*?</title>','<title>'+title+' | Private Mr Sewing review</title>',shell)
   main='<main class="home-shell"><p><a href="'+('/our-work/'if g['kind']=='project'else'/collections/')+'">← '+('Our Work'if g['kind']=='project'else'Gallery')+'</a></p>'+grid([g])+'<h1>'+title+'</h1><p>'+escape(g['description'])+'</p><p>'+escape(g['provenanceLabel'])+'</p><div class="design-actions">'+__import__('v101_customer_review').shares(g['route'],g['id'])+'</div><p><a href="'+routes[g['categoryIds'][0]]+'">'+escape(labels[g['categoryIds'][0]])+'</a></p></main>'
-  s=Edits(s,lambda t,a:main if t=='main'else None).result();s=s.replace('<body ','<body data-private-candidate-detail="true" ',1);s=re.sub(r'\sdata-universal-quotation(?:="[^"]*")?|\sdata-quotation-category="[^"]*"','',s);s=re.sub(r'(<link[^>]*rel="canonical"[^>]*href=")[^"]+',lambda m:m[1]+'https://mrsewingfashion.com'+g['route'],s)
+  s=Edits(s,lambda t,a:main if t=='main'else None).result();s=s.replace('<body ','<body data-private-candidate-detail="true" ',1);s=re.sub(r'\sdata-universal-quotation(?:="[^"]*")?(?=[\s>])|\sdata-quotation-category="[^"]*"','',s);s=re.sub(r'(<link[^>]*rel="canonical"[^>]*href=")[^"]+',lambda m:m[1]+'https://mrsewingfashion.com'+g['route'],s)
   s=private_metadata(s,g['name'],g['description'],g['route'],g['images'][0]);path.parent.mkdir(parents=True,exist_ok=True);path.write_text(attach(s,[g]));affected.append(str(path.relative_to(output)))
  # Service gallery uses the SAME event group;no second project or stock image.
  events=[g for g in new if g['categoryIds']==['event-textiles']];p=output/'services/event-textiles/index.html';s=p.read_text();at=s.find('</section>',s.index('<main'));block='<section class="home-shell"><h2>Table-cover and skirting work</h2>'+grid(events)+'</section>';s=s[:at+10]+block+s[at+10:]if at>=0 else s.replace('</main>',block+'</main>',1);p.write_text(attach(s,events));affected.append(str(p.relative_to(output)))

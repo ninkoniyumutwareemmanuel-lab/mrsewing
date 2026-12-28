@@ -27,7 +27,7 @@ def decorate(s,path):
   if t=='section'and'show-introduction'in a.get('class',''):return intro
   if t=='section'and'show-browser'in a.get('class',''):return browser
   if a.get('id')=='service-pricing'or'data-quotation-context'in a or'data-before-ordering-launch'in a:return''
- s=Edits(s,choose).result();s=re.sub(r'<script data-gallery-priority>.*?</script>','',s,flags=re.S);s=re.sub(r'\sdata-universal-quotation(?:="[^"]*")?','',s);s=s.replace('class="showroom-browse-page"','class="showroom-browse-page gallery-photo-only"')
+ s=Edits(s,choose).result();s=re.sub(r'<script data-gallery-priority>.*?</script>','',s,flags=re.S);s=re.sub(r'\sdata-universal-quotation(?:="[^"]*")?(?=[\s>])','',s);s=s.replace('class="showroom-browse-page"','class="showroom-browse-page gallery-photo-only"')
  s=re.sub(r'<script\b[^>]*src="/assets/(?:collections-v3|gallery-photo-grid)\.js[^\"]*"[^>]*>\s*</script>','',s);s=re.sub(r'<link\b[^>]*href="/assets/gallery-photo-grid.css[^\"]*"[^>]*>','',s)
  s=re.sub(r'(<script id="showroom-data" type="application/json">).*?(</script>)',lambda m:m[1]+json.dumps(data,ensure_ascii=False,separators=(',',':'))+m[2],s,flags=re.S)
  assets='<link rel="stylesheet" href="/assets/gallery-photo-grid.css"><script src="/assets/gallery-photo-grid.js" defer></script>'

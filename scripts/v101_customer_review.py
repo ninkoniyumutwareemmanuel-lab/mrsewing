@@ -41,6 +41,9 @@ def decorate(s,path):
  path=Path(path);rel=path.relative_to(ROOT).as_posix()if path.is_relative_to(ROOT)else path.as_posix()
  if any(t in rel for t in ['terms-and-conditions','refund-policy','privacy-policy','staff/']):return s
  if 'data-shared-review-ui'not in s:return s
+ # Repair legacy generated attribute-prefix damage;bounded owners no longer
+ # strip the prefix from data-universal-quotation-script.
+ s=s.replace('<script-script ','<script data-universal-quotation-script ').replace('</script-script>','</script>')
  from site_seo import route_for
  route=route_for(ROOT/rel)
  from shared_review_ui import MAIN
