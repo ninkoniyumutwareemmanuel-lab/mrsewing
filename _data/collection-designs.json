@@ -16913,7 +16913,11 @@
           }
         ],
         "quantityDiscountEligible": false,
-        "groupDisplayApproved": true
+        "groupDisplayApproved": true,
+        "categoryPhotoPreferences": {
+          "womens-dresses": "/assets/images/royal-blue-and-crimson-family-ceremony-woman-crimson-dress.jpg",
+          "childrens-occasionwear": "/assets/images/royal-blue-and-crimson-family-ceremony-children-pair.jpg"
+        }
       },
       "projectRoute": "/our-work/royal-blue-crimson-family-ceremony-2026-12-27/",
       "intake_at": "2026-12-27T10:02:00+02:00",
@@ -19410,16 +19414,14 @@
           "outfit"
         ],
         "categoryIds": [
-          "complete-outfits",
-          "womens-suits"
+          "complete-outfits"
         ],
         "styleTags": [
           {
             "id": "v1-design-reference",
             "name": "Design references",
             "categoryIds": [
-              "complete-outfits",
-              "womens-suits"
+              "complete-outfits"
             ]
           }
         ],

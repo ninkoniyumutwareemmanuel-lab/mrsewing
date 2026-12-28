@@ -15,11 +15,20 @@ def render(category, model):
     from mensuits_pilot import cover
     from category_layout import gallery, decorate
     from service_experience import service_tools
-    from commercial_policy import timing, fabrics, express_charges
+    from commercial_policy import timing, fabrics, express_charges, texts
     row = pages()[category['id']]
     ids = set(category.get('displayDesignIds', category['designIds'])) - set(category.get('sharedReferenceIds', []))
     category = {**category, 'styles': [{**s, 'designIds': [i for i in s.get('designIds', []) if i in ids]} for s in category['styles'] if s['id'] == 'all' or any(i in ids for i in s.get('designIds', []))]}
     designs = [d for d in model['designs'] if d['id'] in ids]
+    raw = {r['id']: r for r in json.loads((ROOT / '_data/collection-designs.json').read_text())['designs']}
+    ordered = []
+    for design in designs:
+        preferred = raw[design['id']].get('catalogueMetadata', {}).get('categoryPhotoPreferences', {}).get(category['id'])
+        if preferred:
+            assert preferred in {i['src'] for i in design['images']}, 'Category photo must belong to its verified design/project'
+            design = {**design, 'images': sorted(design['images'], key=lambda i: i['src'] != preferred)}
+        ordered.append(design)
+    designs = ordered
     body = cover(category) + service_tools('custom-tailoring')
     body += _section('designs', 'Explore Design References', gallery(category, designs, [], _card, _filters, ''))
     body += _section('requirements', 'Plan your requirements', '<ul>' + ''.join('<li>' + escape(x) + '</li>' for x in row['requirements']) + '</ul>' + _button('Discuss My Requirements', css='home-button home-button-outline'))
@@ -27,7 +36,7 @@ def render(category, model):
     body += _section('fabric-and-fit', 'Fabric and fittings', '<p>' + escape(fabrics()) + '</p><p>Discuss measurement and fitting arrangements with the team. You do not need completed measurements to begin an enquiry. <a href="/guides/fabrics/">Fabric Guide</a> · <a href="/measurements/">Measurements &amp; Fittings</a>.</p>')
     schedule = timing('custom-tailoring') if row['schedule'] == 'custom-tailoring' else 'The schedule for this specification or group is confirmed individually after assessment. Ordinary garment estimates do not automatically confirm a group or specialist deadline.'
     body += _section('pricing', 'Quotation and completion', '<details data-service-pricing><summary>Pricing &amp; completion</summary><p>Individual quotation required for this category. Published ordinary suit, shirt or trouser prices are not automatically assigned to these garments. Unknown charges are not zero.</p><p>' + escape(schedule) + '</p><p>' + escape(express_charges()) + '</p><p>Any discounts, inclusions, delivery and tax treatment require confirmation for the actual quotation. <a href="/payments/">Payments &amp; Express</a> · <a href="/delivery-and-collection/">Delivery &amp; Collection</a>.</p></details>')
-    body += _section('service-faq', 'Questions about ' + row['name'], ''.join('<details><summary>' + escape(f['question']) + '</summary><p>' + escape(f['answer']) + '</p></details>' for f in row['faqs']))
+    body += _section('service-faq', 'Questions about ' + row['name'], ''.join('<details><summary>' + escape(f['question']) + '</summary><p>' + escape(texts().get(f.get('factKey'), f['answer'])) + '</p></details>' for f in row['faqs']))
     body += _section('remote-or-onsite', 'Start in Kigali or from abroad', '<p>Contact our Kigali team before arranging travel or sending material. Discuss remote measurements, references and any necessary fittings. International shipping, its costs and timing are assessed separately; no destination or delivery guarantee is implied.</p><p><a href="/booking/">Request a consultation</a> · <a href="/services/mobile-fitting/">Discuss an on-site appointment</a>.</p>')
     body += _section('related-services', 'Related services and guidance', '<nav aria-label="Related services">' + ' · '.join('<a href="' + escape(r, quote=True) + '">' + escape({'/services/custom-tailoring/':'Custom Tailoring','/uniforms-group-orders/':'Uniforms & Group Orders','/services/mobile-fitting/':'On-site Service','/measurements/':'Measurements','/clothing/graduation-gowns-caps/':'Graduation Gowns & Caps','/clothing/clergy-wear/':'Clergy Wear','/clothing/childrens-occasionwear/':'Children’s Occasionwear'}.get(r, r)) + '</a>' for r in row['related']) + '</nav>')
     body += _section('clothing-categories', 'Explore More Clothing', category_links(category['id']))

@@ -50,7 +50,8 @@
       "faqs": [
         {
           "question": "How is children’s clothing priced?",
-          "answer": "The team assesses the actual design, material, size and requirements. There is no automatic children’s promotional discount under the current schedule; existing accepted commitments remain unchanged."
+          "answer": "The team assesses the actual design, material, size and requirements. There is no automatic children’s promotional discount under the current schedule; existing accepted commitments remain unchanged.",
+          "factKey": "policyParentChild"
         },
         {
           "question": "Who should manage the enquiry?",
@@ -127,8 +128,8 @@
           "answer": "You can request an assessment of customer-supplied fabric. The team confirms suitability, sufficient material, pattern matching and the tailoring-only quotation before work is agreed."
         },
         {
-          "question": "Why is there no garment photograph here yet?",
-          "answer": "A cleared photograph with confirmed category and provenance is still required. You can enquire using your own reference; unrelated clothing and unapproved candidate photos are not substituted."
+          "question": "Can I enquire without a Gallery reference?",
+          "answer": "Yes. Share a description, sketch or reference link and describe the actual fabric you want assessed. Confirm garment details, pattern placement and available material with the team before agreeing the work."
         }
       ],
       "related": [
@@ -172,7 +173,7 @@
         "/services/mobile-fitting/",
         "/measurements/"
       ],
-      "schedule": "individual",
+      "schedule": "custom-tailoring",
       "pricing": "individual",
       "photoScope": "Permission-checked records only; no candidate inventory or fabricated work",
       "requiresGroupSpecifications": false
@@ -207,7 +208,7 @@
         "/services/mobile-fitting/",
         "/measurements/"
       ],
-      "schedule": "individual",
+      "schedule": "custom-tailoring",
       "pricing": "individual",
       "photoScope": "Permission-checked records only; no candidate inventory or fabricated work",
       "requiresGroupSpecifications": true

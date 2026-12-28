@@ -1,4 +1,4 @@
-"""Synchronize existing shared headers/assets without regenerating page content."""
+"""Synchronize shared header links only; never regenerate page content or controls."""
 import argparse,subprocess
 from pathlib import Path
 from build_homepage import Section
@@ -16,11 +16,9 @@ def outputs():
   if name.endswith('.html'):
    parser=Section(s,'header',('id','home'));parser.feed(s)
    if parser.markup:new=new.replace(parser.markup,component('header',route_for(p)).rstrip(),1)
-  if name.endswith(".html"):
-   from service_experience import decorate
-   from universal_experience import decorate as quotation
-   from image_scheduling import finalize
-   new=finalize(quotation(decorate(new,p),p),route_for(p))
+  # Header data changes must not rerun retired service/quotation adapters.
+  # Shared controls have their own canonical projection; invoking old adapters
+  # here revived duplicate fixed bars on Gallery and Our Work.
   if new!=s:out[p]=new
  return out
 if __name__=='__main__':

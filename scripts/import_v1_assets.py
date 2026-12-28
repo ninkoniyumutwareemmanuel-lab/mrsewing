@@ -28,7 +28,7 @@ def main():
   indices=merges.get(idx,[idx]);members=[ds[i]for i in indices];pp=[q for member in members for q in [member,*member.get('alternate_images',[])]];name=names.get(idx,d['name']);cats=[];garments=[]
   if d['category']=='Men’s Jackets':cats=['jackets-separates'];garments=['jacket']
   elif d['category']=='Men’s Outfits':cats=['complete-outfits'];garments=['outfit']
-  elif d['category']=='Women’s Outfits':cats=['complete-outfits','womens-suits'];garments=['outfit'];
+  elif d['category']=='Women’s Outfits':cats=['complete-outfits'];garments=['outfit'];
   elif d['category']=='Wedding & Ceremony':
    cats=['complete-outfits'];garments=['outfit']
    if any(w in name.casefold()for w in ['dress','gown']):cats.append('womens-dresses')

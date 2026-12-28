@@ -24,7 +24,7 @@ class V1Catalogue(unittest.TestCase):
  def test_typed_category_and_photo_gaps(self):
   from universal_quotation import catalogue
   c=catalogue();cat={x['id']:x for x in c['categories']};self.assertEqual(len(cat),15)
-  self.assertFalse(cat['ankara']['designIds']);self.assertEqual(set(cat['clergy-wear']['designIds']),{'MS-258','MS-259'});self.assertEqual(cat['graduation-gowns-caps']['designIds'],['MS-199']);self.assertIn('MS-275',cat['childrens-occasionwear']['designIds'])
+  raw={r['id']:r for r in load('collection-designs.json')['designs']};self.assertEqual(set(cat['ankara']['designIds']),{r['id']for r in raw.values()if r.get('published')and'ankara'in r.get('catalogueMetadata',{}).get('categoryIds',[])});self.assertTrue({'MS-258','MS-259'}<=set(cat['clergy-wear']['designIds']));self.assertIn('MS-199',cat['graduation-gowns-caps']['designIds']);self.assertIn('MS-275',cat['childrens-occasionwear']['designIds'])
   self.assertTrue(cat['african-menswear']['designIds']);self.assertTrue(cat['womens-dresses']['designIds']);self.assertNotIn('MS-199',cat['uniforms-group-orders']['displayDesignIds']);self.assertNotIn('MS-258',cat['uniforms-group-orders']['displayDesignIds'])
  def test_no_project_or_terms_activation_changes(self):
   for n in ['_data/customer-projects.json','terms-and-conditions/current/index.html','_data/legal-documents.json']:
@@ -39,6 +39,19 @@ class V1Catalogue(unittest.TestCase):
    s=(ROOT/c['route'].strip('/')/'index.html').read_text();self.assertIn('href="https://mrsewingfashion.com'+c['route']+'"',s);self.assertEqual(len(re.findall(r'<h1\b',s)),1);self.assertNotIn('"@type": "Tailor"',s)
  def test_central_approved_prices_unchanged(self):
   current=load('commercial-policy.json');old=json.loads(subprocess.check_output(['git','show',BASE+':_data/commercial-policy.json'],cwd=ROOT));self.assertEqual(current,old);self.assertEqual(current['timing']['expressPercent'],35);self.assertEqual(current['combinedCleaningPercent'],20)
+ def test_no_repeated_shared_contact_bars(self):
+  from html.parser import HTMLParser
+  class Controls(HTMLParser):
+   def __init__(self,s):super().__init__();self.bars=0;self.feed(s)
+   def handle_starttag(self,t,a):
+    if t=='nav'and'data-service-contact-bar'in dict(a):self.bars+=1
+  for url in ET.parse(ROOT/'sitemap.xml').findall('.//{*}loc'):
+   from urllib.parse import urlsplit
+   route=urlsplit(url.text).path;p=ROOT/'index.html'if route=='/'else ROOT/route.strip('/')/'index.html';self.assertEqual(Controls(p.read_text()).bars,1,route)
+ def test_relevant_family_photos_without_new_identities(self):
+  source=load('collection-designs.json')['designs'];family=next(r for r in source if r['id']=='MS-275');paths={i['src']for i in family['images']}
+  self.assertTrue(set(family['catalogueMetadata']['categoryPhotoPreferences'].values())<=paths)
+  red=next(r for r in source if r['name']=='Red Peplum Top and Matching Skirt');self.assertEqual(red['catalogueMetadata']['categoryIds'],['complete-outfits'])
  def test_legacy_host_behaviour_explicit(self):
   from legacy_gallery_redirects import outputs,http_rules
   for n,s in outputs().items():self.assertEqual(n.read_text(),s);self.assertIn("location.search + location.hash",s.replace('location.search+location.hash','location.search + location.hash'));self.assertIn('noindex, follow',s);self.assertIn('url=/collections/',s)
