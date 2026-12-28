@@ -184,6 +184,30 @@
     "graduation-gowns-caps": {
       "label": "Graduation Gowns & Caps",
       "href": "/clothing/graduation-gowns-caps/"
+    },
+    "rwandan-traditional-wear": {
+      "label": "Rwandan Traditional Wear",
+      "href": "/clothing/rwandan-traditional-wear/"
+    },
+    "womens-kimonos": {
+      "label": "Women’s Kimonos & Kimono Sets",
+      "href": "/clothing/womens-kimonos/"
+    },
+    "womens-jumpsuits": {
+      "label": "Women’s Jumpsuits",
+      "href": "/clothing/womens-jumpsuits/"
+    },
+    "womens-blazers": {
+      "label": "Women’s Blazers & Blazer-Dress Enquiries",
+      "href": "/clothing/womens-blazers/"
+    },
+    "bomber-jackets": {
+      "label": "Bomber Jacket Enquiries",
+      "href": "/clothing/bomber-jackets/"
+    },
+    "event-textiles": {
+      "label": "Event Textiles & Table Covers",
+      "href": "/services/event-textiles/"
     }
   },
   "primaryNavigation": [
@@ -205,7 +229,8 @@
     "express",
     "vip",
     "wedding-suits",
-    "graduation"
+    "graduation",
+    "event-textiles"
   ],
   "footerServices": [
     "custom-tailoring",
@@ -278,7 +303,9 @@
       "entries": [
         "complete-outfits",
         "jackets-separates",
-        "all-designs"
+        "all-designs",
+        "womens-blazers",
+        "bomber-jackets"
       ]
     },
     {
@@ -290,13 +317,16 @@
       "label": "Dresses & Family Occasions",
       "entries": [
         "womens-dresses",
-        "childrens-occasionwear"
+        "childrens-occasionwear",
+        "womens-jumpsuits",
+        "womens-kimonos"
       ]
     },
     {
       "id": "african-style",
       "label": "African & Print Clothing",
       "entries": [
+        "rwandan-traditional-wear",
         "african-menswear",
         "ankara"
       ]
@@ -312,6 +342,10 @@
     {
       "id": "curtains",
       "destination": "curtains"
+    },
+    {
+      "id": "event-textiles",
+      "destination": "event-textiles"
     }
   ]
 }

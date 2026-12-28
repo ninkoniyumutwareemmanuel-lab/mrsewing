@@ -290,7 +290,10 @@ export function summarizeQuotation(items, catalogue, { staging = true } = {}) {
     if (!result.valid) errors.push(...result.errors); else normalized.push(result.value);
   }
   if (new Set(normalized.map(i => i.id)).size !== normalized.length) errors.push('Quotation item IDs must be distinct.');
-  const outfit = item => item.kind === 'garment' && record(catalogue.categories, item.categoryId)?.garment === 'outfit';
+  const outfit = item => {
+    const category = record(catalogue.categories, item.categoryId);
+    return item.kind === 'garment' && (category?.garment === 'outfit' || category?.manufacturedCountRequiresAssessment === true);
+  };
   const manufacturedCountRequiresAssessment = normalized.some(outfit);
   const knownGarmentQuantity = normalized.filter(i => i.kind === 'garment' && !outfit(i)).reduce((n, i) => n + i.quantity, 0);
   const garmentQuantity = manufacturedCountRequiresAssessment ? null : knownGarmentQuantity;
@@ -314,7 +317,7 @@ export function summarizeQuotation(items, catalogue, { staging = true } = {}) {
       if (staging === true && catalogue.rules?.stagingOnly === true && !manufacturedCountRequiresAssessment && journey === 'ordinary' && price.discountEligible && band) discount = Math.round(price.amount * band.percent / 100);
       if (item.fabric.choice !== 'select') unknowns.push('Fabric suitability, supply and pricing require confirmation.');
       if (Object.keys(item.customization || {}).length) unknowns.push('Customization preferences require staff assessment of design, suitability and pricing; no requested option is guaranteed.');
-      if (outfit(item)) unknowns.push('Complete Outfit components, manufactured garment count and component pricing require staff assessment. Component quantities and photographs do not establish billable garment pieces.');
+      if (outfit(item)) unknowns.push(record(catalogue.categories, item.categoryId)?.garment === 'outfit' ? 'Complete Outfit components, manufactured garment count and component pricing require staff assessment. Component quantities and photographs do not establish billable garment pieces.' : 'The required pieces, manufactured garment count and component quotation require staff assessment. Photographs, styling and set quantities do not establish billable garment pieces.');
       if (manufacturedCountRequiresAssessment) unknowns.push('Manufactured count requires staff assessment; automatic manufacturing quantity discounts are held pending outfit counting and pricing confirmation.');
     } else if (item.kind !== 'onsite') {
       const amount = servicePrice(item, catalogue);

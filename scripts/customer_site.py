@@ -326,6 +326,7 @@ def outputs():
  out.update(__import__('universal_quotation').outputs())
  out.update(__import__('universal_experience').outputs())
  out.update(__import__('curtains').outputs())
+ out.update(__import__('v1_additional_services').outputs())
  # Existing legacy-root builders own the suit/Services canonical copies.
  # New category pages have one generator; the existing Mobile builder owns its
  # compatibility aliases and delegates to the same new On-site renderer.

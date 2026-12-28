@@ -133,6 +133,34 @@
     "/guides/fabrics/": {
       "src": "/fabric-super.webp",
       "alt": "Illustrative Super / Super 100s fabric reference, not verified stock"
+    },
+    "/clothing/rwandan-traditional-wear/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion logo; a suitable cleared category photograph is pending"
+    },
+    "/clothing/womens-kimonos/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion logo; a suitable cleared category photograph is pending"
+    },
+    "/clothing/womens-jumpsuits/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion logo; a suitable cleared category photograph is pending"
+    },
+    "/clothing/bomber-jackets/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion logo; a suitable cleared category photograph is pending"
+    },
+    "/services/event-textiles/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion logo; exact event photographs awaiting clearance"
+    },
+    "/our-work/fifa-council-meeting-table-textiles/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion logo; exact event photographs awaiting clearance"
+    },
+    "/collections/": {
+      "src": "/assets/social/gallery-design-references-v1.jpg",
+      "alt": "Three cleared Design Inspiration references: a navy dinner jacket, burgundy women’s skirt suit and blue embroidered tunic; not completed Mr Sewing work"
     }
   },
   "additionalIndexableRoutes": [
@@ -145,7 +173,9 @@
     "/clothing/african-menswear/",
     "/clothing/ankara/",
     "/clothing/clergy-wear/",
-    "/clothing/graduation-gowns-caps/"
+    "/clothing/graduation-gowns-caps/",
+    "/services/event-textiles/",
+    "/our-work/fifa-council-meeting-table-textiles/"
   ],
   "headings": {
     "/services/express-tailoring/": "Express Tailoring",
@@ -162,6 +192,10 @@
     "/services/curtains/": "Three owner-cleared stock illustrations available; genuine completed curtain/installation photographs remain unavailable.",
     "/clothing/womens-shirts-blouses/": "One owner-cleared stock shirt illustration available; genuine completed women shirt/blouse photographs remain unavailable.",
     "dryCleaning": "Owner28December2026 includes dry cleaning in garment-care timing; actual treatment suitability, availability and scope still require assessment.",
-    "selectedAngleOG": "Static host metadata is per canonical design; query-selected photo preserves exact viewer link but cannot vary crawler OG by query without host work."
+    "selectedAngleOG": "Static host metadata is per canonical design; query-selected photo preserves exact viewer link but cannot vary crawler OG by query without host work.",
+    "/clothing/rwandan-traditional-wear/": "Candidate photographs are not publication clearance; only matching cleared originals may replace this honest image gap.",
+    "/clothing/womens-kimonos/": "Candidate photographs are not publication clearance; only matching cleared originals may replace this honest image gap.",
+    "/clothing/womens-jumpsuits/": "Candidate photographs are not publication clearance; only matching cleared originals may replace this honest image gap.",
+    "/clothing/bomber-jackets/": "Candidate photographs are not publication clearance; only matching cleared originals may replace this honest image gap."
   }
 }

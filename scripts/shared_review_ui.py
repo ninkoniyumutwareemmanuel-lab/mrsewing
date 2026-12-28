@@ -9,7 +9,7 @@ MAIN={
  '/':'Home','/services/custom-tailoring/':'Custom Tailoring','/services/alterations/':'Alterations & Repairs',
  '/services/garment-care/':'Garment Care','/services/mobile-fitting/':'On-site Service','/services/vip/':'VIP Service',
  '/services/express-tailoring/':'Express Service','/services/wedding-tailoring/':'Wedding & Ceremony Tailoring',
- '/services/graduation-tailoring/':'Graduation Tailoring','/services/curtains/':'Curtains',
+ '/services/graduation-tailoring/':'Graduation Tailoring','/services/curtains/':'Curtains','/services/event-textiles/':'Event Textiles',
  '/suits/':'a Suit','/mensuits/':"a Men’s Suit",'/womensuits/':"a Women’s Suit",
  '/clothing/mens-trousers/':"Men’s Trousers",'/clothing/womens-trousers/':"Women’s Trousers",
  '/clothing/mens-shirts/':"a Men’s Shirt",'/clothing/womens-shirts-blouses/':"Women’s Shirts & Blouses",
@@ -35,7 +35,7 @@ class Sections(HTMLParser):
    return
   if not self.depth:
    ident=a.get('id','');cl=a.get('class','');phase=a.get('data-phase-section','')
-   if tag!='section' or not (phase in {'how-it-works','garment-assessment','collection-dropoff','measurements-fittings','standard-express','pricing','fabrics','fabric-choices','ordering','timelines','garment-preparation','fabric-and-fit','order-process','completion-estimates','mensuits-faq','service-info-mobile','onsite-process'} or 'mr-onsite-package' in cl or ident in {'service-categories','service-assessment','service-requirements','service-quotation','service-info-timing','service-process','service-handover'} or ident.startswith('curtain-') and ident!='curtain-enquiry' or 'service-review' in cl or 'service-information' in cl or 'mensuits-guidance' in cl):return
+   if tag!='section' or not (phase in {'how-it-works','garment-assessment','collection-dropoff','measurements-fittings','standard-express','pricing','fabrics','fabric-choices','ordering','timelines','garment-preparation','fabric-and-fit','order-process','completion-estimates','mensuits-faq','service-info-mobile','onsite-process'} or 'mr-onsite-package' in cl or ident in {'service-categories','service-assessment','service-requirements','service-quotation','service-info-timing','service-process','service-handover','event-faq'} or ident.startswith('curtain-') and ident!='curtain-enquiry' or 'service-review' in cl or 'service-information' in cl or 'mensuits-guidance' in cl):return
   if tag in {'script','style','form','button','img','picture','iframe','nav'}:
    if not void:self.skip=1
    return

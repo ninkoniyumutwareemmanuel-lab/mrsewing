@@ -808,5 +808,61 @@
     "rwanda": "academic gowns and caps Rwanda",
     "global": "institutional academic attire quotation",
     "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/clothing/rwandan-traditional-wear/",
+    "intent": "garment-specific service assessment and quotation enquiry",
+    "kigali": "rwandan traditional wear Kigali",
+    "rwanda": "rwandan traditional wear Rwanda",
+    "global": "rwandan traditional wear made-to-measure enquiry",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/clothing/womens-kimonos/",
+    "intent": "garment-specific service assessment and quotation enquiry",
+    "kigali": "women’s kimonos & kimono sets Kigali",
+    "rwanda": "women’s kimonos & kimono sets Rwanda",
+    "global": "women’s kimonos & kimono sets made-to-measure enquiry",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/clothing/womens-jumpsuits/",
+    "intent": "garment-specific service assessment and quotation enquiry",
+    "kigali": "women’s jumpsuits Kigali",
+    "rwanda": "women’s jumpsuits Rwanda",
+    "global": "women’s jumpsuits made-to-measure enquiry",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/clothing/womens-blazers/",
+    "intent": "garment-specific service assessment and quotation enquiry",
+    "kigali": "women’s blazers & blazer-dress enquiries Kigali",
+    "rwanda": "women’s blazers & blazer-dress enquiries Rwanda",
+    "global": "women’s blazers & blazer-dress enquiries made-to-measure enquiry",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/clothing/bomber-jackets/",
+    "intent": "garment-specific service assessment and quotation enquiry",
+    "kigali": "bomber jacket enquiries Kigali",
+    "rwanda": "bomber jacket enquiries Rwanda",
+    "global": "bomber jacket enquiries made-to-measure enquiry",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/services/event-textiles/",
+    "intent": "event textile service enquiry",
+    "kigali": "event table covers Kigali",
+    "rwanda": "custom event textiles Rwanda",
+    "global": "meeting table cover and skirting enquiry",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/our-work/fifa-council-meeting-table-textiles/",
+    "intent": "owner-confirmed textile work and event context",
+    "kigali": "Mr Sewing table textiles Kigali",
+    "rwanda": "custom event textiles Rwanda",
+    "global": "meeting table cover and skirting enquiry",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
   }
 ]

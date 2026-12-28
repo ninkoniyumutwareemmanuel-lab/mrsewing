@@ -169,7 +169,7 @@
   },
   "/loyalty-program/": {
     "title": "Loyalty Program | Mr Sewing Fashion, Kigali",
-    "description": "Learn about the 3% loyalty discount for qualifying repeat suit purchases at Mr Sewing Fashion in Kigali, Rwanda."
+    "description": "Learn about the 5% loyalty benefit for eligible returning suit customers at Mr Sewing Fashion in Kigali, Rwanda, subject to verified purchase history and confirmed eligibility."
   },
   "/measurements/": {
     "title": "Suit Measurement Guide, Kigali | Mr Sewing Fashion",
@@ -408,5 +408,33 @@
   "/clothing/graduation-gowns-caps/": {
     "title": "Graduation Gowns & Caps in Kigali | Mr Sewing Fashion",
     "description": "Discuss academic gowns and caps separately from graduation suits. Begin with your institution’s approved specification, quantities, size range and event date for assessment."
+  },
+  "/clothing/rwandan-traditional-wear/": {
+    "title": "Rwandan Traditional Wear in Kigali | Mr Sewing Fashion",
+    "description": "Discuss Rwandan traditional-wear requirements with our Kigali team. Identify the actual garment and occasion, then agree fabric, measurements and fitting arrangements."
+  },
+  "/clothing/womens-kimonos/": {
+    "title": "Women’s Kimonos & Kimono Sets in Kigali | Mr Sewing Fashion",
+    "description": "Discuss a kimono-style layer or coordinated set for made-to-measure assessment in Kigali. Confirm the length, sleeve shape, closure and each required piece rather than assuming a photograph includes a complete outfit."
+  },
+  "/clothing/womens-jumpsuits/": {
+    "title": "Women’s Jumpsuits in Kigali | Mr Sewing Fashion",
+    "description": "Start a jumpsuit enquiry with your preferred silhouette, occasion and fitting requirements. Our Kigali team assesses the design and fabric before confirming made-to-measure work."
+  },
+  "/clothing/womens-blazers/": {
+    "title": "Women’s Blazers & Blazer-Dress Enquiries in Kigali | Mr Sewing Fashion",
+    "description": "Explore cleared blazer illustrations or discuss a separate jacket or blazer-dress reference. Confirm whether you need a jacket or a dress, then agree the length, closure, fit and fabric."
+  },
+  "/clothing/bomber-jackets/": {
+    "title": "Bomber Jacket Enquiries in Kigali | Mr Sewing Fashion",
+    "description": "Discuss a bomber-style jacket reference with our Kigali team. Confirm the garment shape, closure, cuffs, hem and fabric requirements before an individual quotation."
+  },
+  "/services/event-textiles/": {
+    "title": "Event Textiles & Table Covers in Kigali | Mr Sewing Fashion",
+    "description": "Discuss custom table covers and skirting for wedding, meeting and corporate events in Kigali, Rwanda. Dimensions, quantity, fabric, setup and dates require an individual quotation."
+  },
+  "/our-work/fifa-council-meeting-table-textiles/": {
+    "title": "Meeting Table Textiles — Mr Sewing Work in Kigali",
+    "description": "Owner-confirmed Mr Sewing fitted black table covers and pleated skirting for the FIFA Council meeting setting in Kigali, March 2023. Event context and textile scope are distinguished."
   }
 }

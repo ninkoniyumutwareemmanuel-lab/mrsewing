@@ -30566,6 +30566,27 @@
       "legacyReferences": [
         "_data/post-launch-v1-asset-staging-2026-12-27.json"
       ]
+    },
+    {
+      "originalImagePath": "assets/social/gallery-design-references-v1.jpg",
+      "sourceOriginal": "assets/social/gallery-design-references-v1.jpg",
+      "designId": null,
+      "galleryLocation": "/collections/",
+      "groupedWithOtherPhotographs": false,
+      "provenance": "design_inspiration",
+      "rightsStatus": "approved",
+      "missing": false,
+      "excludedReason": "Derived social layout only; not a separate garment or original photograph",
+      "legacyReferences": [
+        "_data/gallery-social-preview.json",
+        "_data/seo-review.json"
+      ],
+      "derivedFrom": [
+        "assets/images/v1-navy-satin-peak-lapel-dinner-jacket-white-studio.webp",
+        "Burgundy Royale Women's Skirt Suit.webp",
+        "assets/images/blue-tonal-embroidered-wide-sleeve-tunic-model-white-studio.webp"
+      ],
+      "sha256": "f9e9859239dd204065e180ffba0b7a233bfb3d4561e0513d01f2b11e38b7cd2e"
     }
   ],
   "missingLegacyReferences": [],

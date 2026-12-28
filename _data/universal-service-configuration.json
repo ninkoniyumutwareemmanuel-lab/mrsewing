@@ -156,7 +156,8 @@
       "styleExamples": [
         "Family ceremony",
         "Children’s tailoring"
-      ]
+      ],
+      "manufacturedCountRequiresAssessment": true
     },
     {
       "id": "african-menswear",
@@ -170,7 +171,8 @@
         "Agbada references",
         "Senator / tunic enquiries",
         "Boubou enquiries"
-      ]
+      ],
+      "manufacturedCountRequiresAssessment": true
     },
     {
       "id": "ankara",
@@ -182,7 +184,8 @@
       "styleExamples": [
         "Print placement",
         "Own fabric"
-      ]
+      ],
+      "manufacturedCountRequiresAssessment": true
     },
     {
       "id": "clergy-wear",
@@ -205,6 +208,66 @@
       "styleExamples": [
         "Academic gown references",
         "Institutional enquiries"
+      ],
+      "manufacturedCountRequiresAssessment": true
+    },
+    {
+      "id": "rwandan-traditional-wear",
+      "name": "Rwandan Traditional Wear",
+      "route": "/clothing/rwandan-traditional-wear/",
+      "gender": "all",
+      "garment": "traditional-garment",
+      "description": "Discuss Rwandan traditional-wear requirements with our Kigali team. Identify the actual garment and occasion, then agree fabric, measurements and fitting arrangements.",
+      "styleExamples": [
+        "Imishanana enquiries"
+      ],
+      "manufacturedCountRequiresAssessment": true
+    },
+    {
+      "id": "womens-kimonos",
+      "name": "Women’s Kimonos & Kimono Sets",
+      "route": "/clothing/womens-kimonos/",
+      "gender": "women",
+      "garment": "kimono",
+      "description": "Discuss a kimono-style layer or coordinated set for made-to-measure assessment in Kigali. Confirm the length, sleeve shape, closure and each required piece rather than assuming a photograph includes a complete outfit.",
+      "styleExamples": [
+        "Kimono-style layers",
+        "Coordinated set enquiries"
+      ],
+      "manufacturedCountRequiresAssessment": true
+    },
+    {
+      "id": "womens-jumpsuits",
+      "name": "Women’s Jumpsuits",
+      "route": "/clothing/womens-jumpsuits/",
+      "gender": "women",
+      "garment": "jumpsuit",
+      "description": "Start a jumpsuit enquiry with your preferred silhouette, occasion and fitting requirements. Our Kigali team assesses the design and fabric before confirming made-to-measure work.",
+      "styleExamples": [
+        "Jumpsuit enquiries"
+      ]
+    },
+    {
+      "id": "womens-blazers",
+      "name": "Women’s Blazers & Blazer-Dress Enquiries",
+      "route": "/clothing/womens-blazers/",
+      "gender": "women",
+      "garment": "jacket",
+      "description": "Explore cleared blazer illustrations or discuss a separate jacket or blazer-dress reference. Confirm whether you need a jacket or a dress, then agree the length, closure, fit and fabric.",
+      "styleExamples": [
+        "Blazer references",
+        "Blazer-dress enquiries"
+      ]
+    },
+    {
+      "id": "bomber-jackets",
+      "name": "Bomber Jacket Enquiries",
+      "route": "/clothing/bomber-jackets/",
+      "gender": "all",
+      "garment": "jacket",
+      "description": "Discuss a bomber-style jacket reference with our Kigali team. Confirm the garment shape, closure, cuffs, hem and fabric requirements before an individual quotation.",
+      "styleExamples": [
+        "Bomber-style enquiries"
       ]
     }
   ],

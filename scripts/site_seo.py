@@ -75,6 +75,8 @@ if _public_reference_routes:
 _phase_two = ROOT / '_data/universal-service-configuration.json'
 if _phase_two.is_file():
     INDEXABLE_ROUTES.update(c['route'] for c in json.loads(_phase_two.read_text())['categories'])
+from v1_additional_services import ROUTES as _v1_service_routes
+INDEXABLE_ROUTES.update(_v1_service_routes)
 from shop_release_hold import public_indexing, public_page_navigation
 if not public_indexing():
     INDEXABLE_ROUTES = {route for route in INDEXABLE_ROUTES if not route.startswith('/shop/')}

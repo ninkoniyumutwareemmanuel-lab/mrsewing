@@ -1901,6 +1901,132 @@
       "searchIntent": "service information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/clothing/graduation-gowns-caps/",
       "basis": "Owner-approved V1.00 category architecture; exact garment/specification/feasibility assessment;no volume or ranking claims"
+    },
+    {
+      "route": "/clothing/rwandan-traditional-wear/",
+      "pageId": "V1-rwandan-traditional-wear",
+      "primaryTopic": "rwandan traditional wear Kigali",
+      "secondaryTopics": [
+        "specific garment, fabric and fitting assessment",
+        "individual made-to-measure enquiry in Rwanda",
+        "remote enquiry and separately assessed international shipping"
+      ],
+      "keywordCandidates": {
+        "kigali": "rwandan traditional wear Kigali",
+        "rwanda": "rwandan traditional wear Rwanda",
+        "global": "rwandan traditional wear made-to-measure enquiry"
+      },
+      "searchIntent": "garment-specific service assessment and quotation enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/rwandan-traditional-wear/",
+      "basis": "Owner V1 continuation; no prices, stock, composition or manufacturing guarantee inferred from candidate photos"
+    },
+    {
+      "route": "/clothing/womens-kimonos/",
+      "pageId": "V1-womens-kimonos",
+      "primaryTopic": "women’s kimonos & kimono sets Kigali",
+      "secondaryTopics": [
+        "specific garment, fabric and fitting assessment",
+        "individual made-to-measure enquiry in Rwanda",
+        "remote enquiry and separately assessed international shipping"
+      ],
+      "keywordCandidates": {
+        "kigali": "women’s kimonos & kimono sets Kigali",
+        "rwanda": "women’s kimonos & kimono sets Rwanda",
+        "global": "women’s kimonos & kimono sets made-to-measure enquiry"
+      },
+      "searchIntent": "garment-specific service assessment and quotation enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/womens-kimonos/",
+      "basis": "Owner V1 continuation; no prices, stock, composition or manufacturing guarantee inferred from candidate photos"
+    },
+    {
+      "route": "/clothing/womens-jumpsuits/",
+      "pageId": "V1-womens-jumpsuits",
+      "primaryTopic": "women’s jumpsuits Kigali",
+      "secondaryTopics": [
+        "specific garment, fabric and fitting assessment",
+        "individual made-to-measure enquiry in Rwanda",
+        "remote enquiry and separately assessed international shipping"
+      ],
+      "keywordCandidates": {
+        "kigali": "women’s jumpsuits Kigali",
+        "rwanda": "women’s jumpsuits Rwanda",
+        "global": "women’s jumpsuits made-to-measure enquiry"
+      },
+      "searchIntent": "garment-specific service assessment and quotation enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/womens-jumpsuits/",
+      "basis": "Owner V1 continuation; no prices, stock, composition or manufacturing guarantee inferred from candidate photos"
+    },
+    {
+      "route": "/clothing/womens-blazers/",
+      "pageId": "V1-womens-blazers",
+      "primaryTopic": "women’s blazers & blazer-dress enquiries Kigali",
+      "secondaryTopics": [
+        "specific garment, fabric and fitting assessment",
+        "individual made-to-measure enquiry in Rwanda",
+        "remote enquiry and separately assessed international shipping"
+      ],
+      "keywordCandidates": {
+        "kigali": "women’s blazers & blazer-dress enquiries Kigali",
+        "rwanda": "women’s blazers & blazer-dress enquiries Rwanda",
+        "global": "women’s blazers & blazer-dress enquiries made-to-measure enquiry"
+      },
+      "searchIntent": "garment-specific service assessment and quotation enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/womens-blazers/",
+      "basis": "Owner V1 continuation; no prices, stock, composition or manufacturing guarantee inferred from candidate photos"
+    },
+    {
+      "route": "/clothing/bomber-jackets/",
+      "pageId": "V1-bomber-jackets",
+      "primaryTopic": "bomber jacket enquiries Kigali",
+      "secondaryTopics": [
+        "specific garment, fabric and fitting assessment",
+        "individual made-to-measure enquiry in Rwanda",
+        "remote enquiry and separately assessed international shipping"
+      ],
+      "keywordCandidates": {
+        "kigali": "bomber jacket enquiries Kigali",
+        "rwanda": "bomber jacket enquiries Rwanda",
+        "global": "bomber jacket enquiries made-to-measure enquiry"
+      },
+      "searchIntent": "garment-specific service assessment and quotation enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/bomber-jackets/",
+      "basis": "Owner V1 continuation; no prices, stock, composition or manufacturing guarantee inferred from candidate photos"
+    },
+    {
+      "route": "/services/event-textiles/",
+      "pageId": "V1-event-service",
+      "primaryTopic": "event table textiles Kigali",
+      "secondaryTopics": [
+        "fitted table covers and pleated skirting",
+        "event textile specification and quotation in Rwanda",
+        "remote event enquiry and individually agreed arrangements"
+      ],
+      "keywordCandidates": {
+        "kigali": "event table covers Kigali",
+        "rwanda": "custom event textiles Rwanda",
+        "global": "meeting table cover and skirting enquiry"
+      },
+      "searchIntent": "event textile service enquiry",
+      "canonical": "https://mrsewingfashion.com/services/event-textiles/",
+      "basis": "Owner-confirmed event and textile scope; supplied official references; no endorsement or direct-contract claim"
+    },
+    {
+      "route": "/our-work/fifa-council-meeting-table-textiles/",
+      "pageId": "V1-event-case",
+      "primaryTopic": "Mr Sewing meeting table covers Kigali",
+      "secondaryTopics": [
+        "fitted table covers and pleated skirting",
+        "event textile specification and quotation in Rwanda",
+        "remote event enquiry and individually agreed arrangements"
+      ],
+      "keywordCandidates": {
+        "kigali": "Mr Sewing table textiles Kigali",
+        "rwanda": "custom event textiles Rwanda",
+        "global": "meeting table cover and skirting enquiry"
+      },
+      "searchIntent": "owner-confirmed textile work and event context",
+      "canonical": "https://mrsewingfashion.com/our-work/fifa-council-meeting-table-textiles/",
+      "basis": "Owner-confirmed event and textile scope; supplied official references; no endorsement or direct-contract claim"
     }
   ],
   "temporarilyExcludedPages": {

@@ -7253,6 +7253,13 @@
             "categoryIds": [
               "mens-suits"
             ]
+          },
+          {
+            "id": "three-piece",
+            "name": "Three-piece",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -8100,6 +8107,20 @@
             "categoryIds": [
               "mens-suits"
             ]
+          },
+          {
+            "id": "double-breasted",
+            "name": "Double-breasted",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "three-piece",
+            "name": "Three-piece",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -8244,6 +8265,20 @@
           {
             "id": "double-breasted-suits",
             "name": "Double-breasted suits",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "double-breasted",
+            "name": "Double-breasted",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "two-piece",
+            "name": "Two-piece",
             "categoryIds": [
               "mens-suits"
             ]
@@ -9756,6 +9791,13 @@
             "categoryIds": [
               "jackets-separates"
             ]
+          },
+          {
+            "id": "double-breasted",
+            "name": "Double-breasted",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -9870,6 +9912,13 @@
           {
             "id": "wedding-and-ceremony-tuxedos",
             "name": "Wedding and ceremony tuxedos",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "tuxedo-dinner",
+            "name": "Tuxedo & Dinner",
             "categoryIds": [
               "mens-suits"
             ]
@@ -10200,6 +10249,20 @@
             "categoryIds": [
               "mens-suits"
             ]
+          },
+          {
+            "id": "double-breasted",
+            "name": "Double-breasted",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "tuxedo-dinner",
+            "name": "Tuxedo & Dinner",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -10517,6 +10580,13 @@
           {
             "id": "double-breasted-suits",
             "name": "Double-breasted suits",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "double-breasted",
+            "name": "Double-breasted",
             "categoryIds": [
               "mens-suits"
             ]
@@ -10844,6 +10914,13 @@
           {
             "id": "tuxedos-formalwear",
             "name": "Tuxedos & Formalwear",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "tuxedo-dinner",
+            "name": "Tuxedo & Dinner",
             "categoryIds": [
               "mens-suits"
             ]
@@ -11401,6 +11478,13 @@
             "categoryIds": [
               "mens-suits"
             ]
+          },
+          {
+            "id": "tuxedo-dinner",
+            "name": "Tuxedo & Dinner",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -11487,6 +11571,13 @@
           {
             "id": "double-breasted-suits",
             "name": "Double-breasted suits",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "double-breasted",
+            "name": "Double-breasted",
             "categoryIds": [
               "mens-suits"
             ]
@@ -11785,6 +11876,13 @@
             "categoryIds": [
               "womens-suits"
             ]
+          },
+          {
+            "id": "three-piece",
+            "name": "Three-piece",
+            "categoryIds": [
+              "womens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -11960,6 +12058,13 @@
           {
             "id": "double-breasted-trouser-suits",
             "name": "Double-breasted trouser suits",
+            "categoryIds": [
+              "womens-suits"
+            ]
+          },
+          {
+            "id": "double-breasted",
+            "name": "Double-breasted",
             "categoryIds": [
               "womens-suits"
             ]
@@ -13957,6 +14062,13 @@
             "categoryIds": [
               "mens-suits"
             ]
+          },
+          {
+            "id": "three-piece",
+            "name": "Three-piece",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -14135,6 +14247,13 @@
             "categoryIds": [
               "mens-suits"
             ]
+          },
+          {
+            "id": "tuxedo-dinner",
+            "name": "Tuxedo & Dinner",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -14221,6 +14340,20 @@
           {
             "id": "double-breasted-suits",
             "name": "Double-breasted suits",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "double-breasted",
+            "name": "Double-breasted",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "two-piece",
+            "name": "Two-piece",
             "categoryIds": [
               "mens-suits"
             ]
@@ -15067,6 +15200,13 @@
             "categoryIds": [
               "mens-suits"
             ]
+          },
+          {
+            "id": "double-breasted",
+            "name": "Double-breasted",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -15576,6 +15716,13 @@
             "name": "Men's double-breasted blazer",
             "categoryIds": [
               "jackets-separates",
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "double-breasted",
+            "name": "Double-breasted",
+            "categoryIds": [
               "mens-suits"
             ]
           }
@@ -16109,6 +16256,13 @@
           {
             "id": "double-breasted-suits",
             "name": "Double-breasted suits",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "double-breasted",
+            "name": "Double-breasted",
             "categoryIds": [
               "mens-suits"
             ]
@@ -16745,6 +16899,13 @@
             "categoryIds": [
               "mens-suits"
             ]
+          },
+          {
+            "id": "double-breasted",
+            "name": "Double-breasted",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -17233,6 +17394,13 @@
             "categoryIds": [
               "mens-suits"
             ]
+          },
+          {
+            "id": "three-piece",
+            "name": "Three-piece",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -17414,6 +17582,13 @@
             "categoryIds": [
               "mens-suits"
             ]
+          },
+          {
+            "id": "double-breasted",
+            "name": "Double-breasted",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -17531,6 +17706,13 @@
             "categoryIds": [
               "mens-suits"
             ]
+          },
+          {
+            "id": "double-breasted",
+            "name": "Double-breasted",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -17597,7 +17779,7 @@
       "mediaDateEvidence": "First approved file intake 2026-12-27T14:44:49+02:00 in 63c541ea004d8ca946897a64baa8c4c6ac958e4c;not public publication.",
       "catalogueMetadata": {
         "approvalStatus": "approved",
-        "approvalReference": "Owner-approved lateV19 stock illustration 63c541ea004d8ca946897a64baa8c4c6ac958e4c;not genuineMrSewingwork,retailstock,endorsement,price or confirmed manufacturing specification. Source/license metadata supplied by owner.",
+        "approvalReference": "Owner-approved lateV19 stock illustration 63c541ea004d8ca946897a64baa8c4c6ac958e4c;not genuineMrSewingwork,retailstock,endorsement,price or confirmed manufacturing specification. Source/license metadata supplied by owner. Owner V1 continuation: relevant existing cleared women blazer stock illustrations, not blazer-dress proof.",
         "audiences": [
           "women"
         ],
@@ -17605,14 +17787,16 @@
           "jacket"
         ],
         "categoryIds": [
-          "jackets-separates"
+          "jackets-separates",
+          "womens-blazers"
         ],
         "styleTags": [
           {
             "id": "stock-reference",
             "name": "Stock design references",
             "categoryIds": [
-              "jackets-separates"
+              "jackets-separates",
+              "womens-blazers"
             ]
           }
         ],
@@ -17757,7 +17941,7 @@
       "mediaDateEvidence": "First approved file intake 2026-12-27T14:44:49+02:00 in 63c541ea004d8ca946897a64baa8c4c6ac958e4c;not public publication.",
       "catalogueMetadata": {
         "approvalStatus": "approved",
-        "approvalReference": "Owner-approved lateV19 stock illustration 63c541ea004d8ca946897a64baa8c4c6ac958e4c;not genuineMrSewingwork,retailstock,endorsement,price or confirmed manufacturing specification. Source/license metadata supplied by owner.",
+        "approvalReference": "Owner-approved lateV19 stock illustration 63c541ea004d8ca946897a64baa8c4c6ac958e4c;not genuineMrSewingwork,retailstock,endorsement,price or confirmed manufacturing specification. Source/license metadata supplied by owner. Owner V1 continuation: relevant existing cleared women blazer stock illustrations, not blazer-dress proof.",
         "audiences": [
           "women"
         ],
@@ -17765,14 +17949,16 @@
           "jacket"
         ],
         "categoryIds": [
-          "jackets-separates"
+          "jackets-separates",
+          "womens-blazers"
         ],
         "styleTags": [
           {
             "id": "stock-reference",
             "name": "Stock design references",
             "categoryIds": [
-              "jackets-separates"
+              "jackets-separates",
+              "womens-blazers"
             ]
           }
         ],
@@ -18121,6 +18307,13 @@
             "categoryIds": [
               "mens-suits"
             ]
+          },
+          {
+            "id": "single-breasted",
+            "name": "Single-breasted",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -18300,6 +18493,13 @@
           {
             "id": "v1-design-reference",
             "name": "Design references",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "single-breasted",
+            "name": "Single-breasted",
             "categoryIds": [
               "mens-suits"
             ]
@@ -18940,6 +19140,13 @@
             "categoryIds": [
               "mens-suits"
             ]
+          },
+          {
+            "id": "single-breasted",
+            "name": "Single-breasted",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -19147,6 +19354,13 @@
           {
             "id": "v1-design-reference",
             "name": "Design references",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "single-breasted",
+            "name": "Single-breasted",
             "categoryIds": [
               "mens-suits"
             ]
@@ -19511,6 +19725,13 @@
           {
             "id": "v1-design-reference",
             "name": "Design references",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "single-breasted",
+            "name": "Single-breasted",
             "categoryIds": [
               "mens-suits"
             ]
@@ -20375,6 +20596,13 @@
             "categoryIds": [
               "mens-suits"
             ]
+          },
+          {
+            "id": "single-breasted",
+            "name": "Single-breasted",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -20466,6 +20694,13 @@
             "categoryIds": [
               "mens-suits"
             ]
+          },
+          {
+            "id": "single-breasted",
+            "name": "Single-breasted",
+            "categoryIds": [
+              "mens-suits"
+            ]
           }
         ],
         "quantityDiscountEligible": false
@@ -20554,6 +20789,13 @@
           {
             "id": "v1-design-reference",
             "name": "Design references",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "single-breasted",
+            "name": "Single-breasted",
             "categoryIds": [
               "mens-suits"
             ]
@@ -21582,6 +21824,13 @@
           {
             "id": "v1-design-reference",
             "name": "Design references",
+            "categoryIds": [
+              "mens-suits"
+            ]
+          },
+          {
+            "id": "single-breasted",
+            "name": "Single-breasted",
             "categoryIds": [
               "mens-suits"
             ]
