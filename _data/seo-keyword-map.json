@@ -760,5 +760,53 @@
     "rwanda": "graduation outfit tailoring in Rwanda",
     "global": "custom graduation suits and coordinated ceremony clothing",
     "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/clothing/womens-dresses/",
+    "intent": "service information and assessment enquiry",
+    "kigali": "dress tailor in Kigali",
+    "rwanda": "custom occasion dresses Rwanda",
+    "global": "made-to-measure dress enquiry from abroad",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/clothing/childrens-occasionwear/",
+    "intent": "service information and assessment enquiry",
+    "kigali": "children’s occasionwear tailor Kigali",
+    "rwanda": "children’s ceremony clothing Rwanda",
+    "global": "remote family clothing tailoring enquiry",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/clothing/african-menswear/",
+    "intent": "service information and assessment enquiry",
+    "kigali": "African menswear tailor Kigali",
+    "rwanda": "Nigerian-style menswear Rwanda",
+    "global": "senator tunic boubou agbada tailoring enquiry",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/clothing/ankara/",
+    "intent": "service information and assessment enquiry",
+    "kigali": "Ankara tailor Kigali",
+    "rwanda": "African print tailoring Rwanda",
+    "global": "customer-supplied printed fabric tailoring",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/clothing/clergy-wear/",
+    "intent": "service information and assessment enquiry",
+    "kigali": "cassock tailoring enquiry Kigali",
+    "rwanda": "Catholic clergy wear Rwanda",
+    "global": "clergy garment specifications and group enquiry",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
+  },
+  {
+    "route": "/clothing/graduation-gowns-caps/",
+    "intent": "service information and assessment enquiry",
+    "kigali": "graduation gown enquiry Kigali",
+    "rwanda": "academic gowns and caps Rwanda",
+    "global": "institutional academic attire quotation",
+    "method": "Generated compatibility projection of seo-search-intent.json. Editorial candidates only; no measured search volume or ranking."
   }
 ]

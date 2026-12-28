@@ -1,7 +1,7 @@
 {
   "rule": "R41; V1 SEO Master; comprehensive staging completion",
-  "date": "2026-12-03",
-  "scope": "Production-eligible canonical pages only; entire protected staging remains noindex. Explicitly excludes transactional selections/forms, booking/private routes, held Shop, Terms/PDF transition, thin legacy pages and duplicate process helpers.",
+  "date": "2026-12-28",
+  "scope": "V1.00 local candidate: preserve all94 verified live route intents and add6 substantive category/enquiry destinations;private exportnoindex;no live indexing action",
   "pages": [
     {
       "route": "/",
@@ -1793,6 +1793,114 @@
         "rwanda": "graduation outfit tailoring in Rwanda",
         "global": "custom graduation suits and coordinated ceremony clothing"
       }
+    },
+    {
+      "route": "/clothing/womens-dresses/",
+      "pageId": "V1-womens-dresses",
+      "primaryTopic": "dress tailor in Kigali",
+      "secondaryTopics": [
+        "Women’s Dresses design and fabric assessment",
+        "measurements, fittings and individual quotation",
+        "remote enquiry and individually assessed international shipping"
+      ],
+      "keywordCandidates": {
+        "kigali": "dress tailor in Kigali",
+        "rwanda": "custom occasion dresses Rwanda",
+        "global": "made-to-measure dress enquiry from abroad"
+      },
+      "searchIntent": "service information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/womens-dresses/",
+      "basis": "Owner-approved V1.00 category architecture; exact garment/specification/feasibility assessment;no volume or ranking claims"
+    },
+    {
+      "route": "/clothing/childrens-occasionwear/",
+      "pageId": "V1-childrens-occasionwear",
+      "primaryTopic": "children’s occasionwear tailor Kigali",
+      "secondaryTopics": [
+        "Children’s Occasionwear design and fabric assessment",
+        "measurements, fittings and individual quotation",
+        "remote enquiry and individually assessed international shipping"
+      ],
+      "keywordCandidates": {
+        "kigali": "children’s occasionwear tailor Kigali",
+        "rwanda": "children’s ceremony clothing Rwanda",
+        "global": "remote family clothing tailoring enquiry"
+      },
+      "searchIntent": "service information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/childrens-occasionwear/",
+      "basis": "Owner-approved V1.00 category architecture; exact garment/specification/feasibility assessment;no volume or ranking claims"
+    },
+    {
+      "route": "/clothing/african-menswear/",
+      "pageId": "V1-african-menswear",
+      "primaryTopic": "African menswear tailor Kigali",
+      "secondaryTopics": [
+        "African & Nigerian-Style Menswear design and fabric assessment",
+        "measurements, fittings and individual quotation",
+        "remote enquiry and individually assessed international shipping"
+      ],
+      "keywordCandidates": {
+        "kigali": "African menswear tailor Kigali",
+        "rwanda": "Nigerian-style menswear Rwanda",
+        "global": "senator tunic boubou agbada tailoring enquiry"
+      },
+      "searchIntent": "service information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/african-menswear/",
+      "basis": "Owner-approved V1.00 category architecture; exact garment/specification/feasibility assessment;no volume or ranking claims"
+    },
+    {
+      "route": "/clothing/ankara/",
+      "pageId": "V1-ankara",
+      "primaryTopic": "Ankara tailor Kigali",
+      "secondaryTopics": [
+        "Ankara & African-Print Clothing design and fabric assessment",
+        "measurements, fittings and individual quotation",
+        "remote enquiry and individually assessed international shipping"
+      ],
+      "keywordCandidates": {
+        "kigali": "Ankara tailor Kigali",
+        "rwanda": "African print tailoring Rwanda",
+        "global": "customer-supplied printed fabric tailoring"
+      },
+      "searchIntent": "service information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/ankara/",
+      "basis": "Owner-approved V1.00 category architecture; exact garment/specification/feasibility assessment;no volume or ranking claims"
+    },
+    {
+      "route": "/clothing/clergy-wear/",
+      "pageId": "V1-clergy-wear",
+      "primaryTopic": "cassock tailoring enquiry Kigali",
+      "secondaryTopics": [
+        "Catholic Clergy Wear & Cassock Enquiries design and fabric assessment",
+        "measurements, fittings and individual quotation",
+        "remote enquiry and individually assessed international shipping"
+      ],
+      "keywordCandidates": {
+        "kigali": "cassock tailoring enquiry Kigali",
+        "rwanda": "Catholic clergy wear Rwanda",
+        "global": "clergy garment specifications and group enquiry"
+      },
+      "searchIntent": "service information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/clergy-wear/",
+      "basis": "Owner-approved V1.00 category architecture; exact garment/specification/feasibility assessment;no volume or ranking claims"
+    },
+    {
+      "route": "/clothing/graduation-gowns-caps/",
+      "pageId": "V1-graduation-gowns-caps",
+      "primaryTopic": "graduation gown enquiry Kigali",
+      "secondaryTopics": [
+        "Graduation Gowns & Caps design and fabric assessment",
+        "measurements, fittings and individual quotation",
+        "remote enquiry and individually assessed international shipping"
+      ],
+      "keywordCandidates": {
+        "kigali": "graduation gown enquiry Kigali",
+        "rwanda": "academic gowns and caps Rwanda",
+        "global": "institutional academic attire quotation"
+      },
+      "searchIntent": "service information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/graduation-gowns-caps/",
+      "basis": "Owner-approved V1.00 category architecture; exact garment/specification/feasibility assessment;no volume or ranking claims"
     }
   ],
   "temporarilyExcludedPages": {

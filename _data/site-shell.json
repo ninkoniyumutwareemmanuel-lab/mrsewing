@@ -160,6 +160,30 @@
     "graduation": {
       "label": "Graduation Tailoring",
       "href": "/services/graduation-tailoring/"
+    },
+    "womens-dresses": {
+      "label": "Women’s Dresses",
+      "href": "/clothing/womens-dresses/"
+    },
+    "childrens-occasionwear": {
+      "label": "Children’s Occasionwear",
+      "href": "/clothing/childrens-occasionwear/"
+    },
+    "african-menswear": {
+      "label": "African & Nigerian-Style Menswear",
+      "href": "/clothing/african-menswear/"
+    },
+    "ankara": {
+      "label": "Ankara & African-Print Clothing",
+      "href": "/clothing/ankara/"
+    },
+    "clergy-wear": {
+      "label": "Catholic Clergy Wear & Cassock Enquiries",
+      "href": "/clothing/clergy-wear/"
+    },
+    "graduation-gowns-caps": {
+      "label": "Graduation Gowns & Caps",
+      "href": "/clothing/graduation-gowns-caps/"
     }
   },
   "primaryNavigation": [
@@ -260,6 +284,30 @@
     {
       "id": "uniforms",
       "destination": "uniforms-group-orders"
+    },
+    {
+      "id": "dresses-occasion",
+      "label": "Dresses & Family Occasions",
+      "entries": [
+        "womens-dresses",
+        "childrens-occasionwear"
+      ]
+    },
+    {
+      "id": "african-style",
+      "label": "African & Print Clothing",
+      "entries": [
+        "african-menswear",
+        "ankara"
+      ]
+    },
+    {
+      "id": "specialist-garments",
+      "label": "Clergy & Academic Clothing",
+      "entries": [
+        "clergy-wear",
+        "graduation-gowns-caps"
+      ]
     },
     {
       "id": "curtains",

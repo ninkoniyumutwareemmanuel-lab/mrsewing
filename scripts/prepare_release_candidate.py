@@ -143,6 +143,11 @@ def projection(root=ROOT, mode='production'):
         # genuine page aliases, but let omitted media return404 rather than302to200.
         text=out['_redirects'].decode().split('# Staging-only R59 held')[0]
         out['_redirects']=text.encode()
+    # GitHub Pages ignores Cloudflare's HTTP redirect table. Include the two
+    # exact safe static fallback pages, including the legacy .htm spelling.
+    from legacy_gallery_redirects import ALIASES
+    for name in ALIASES:
+        if (root / name).is_file():out[name]=(root / name).read_bytes()
     out['.nojekyll']=b''
     queued=list(out);visited=set();missing=[]
     while queued:

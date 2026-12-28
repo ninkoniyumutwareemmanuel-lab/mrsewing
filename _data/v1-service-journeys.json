@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "authority": "Owner-approved V1.00 local working cycle,28December2026;research informs original content,not copied claims",
+  "pages": {
+    "womens-dresses": {
+      "route": "/clothing/womens-dresses/",
+      "name": "Women’s Dresses",
+      "intro": "Made-to-measure dresses in Kigali, from an occasion reference or your own idea. Discuss the silhouette, fabric and fitting plan before agreeing the work.",
+      "requirements": [
+        "Occasion, design reference and preferred silhouette",
+        "Length, neckline, sleeve and fit preferences",
+        "Fabric direction or customer-supplied fabric for assessment",
+        "Measurements, fitting arrangements and preferred date"
+      ],
+      "faqs": [
+        {
+          "question": "Can I request a dress without choosing a photograph?",
+          "answer": "Yes. Share a sketch, reference link or description. The team assesses construction, fabric suitability and fittings before confirming a quotation."
+        },
+        {
+          "question": "Are the wedding photographs completed Mr Sewing dresses?",
+          "answer": "Only photographs explicitly labelled Made by Mr Sewing are verified work. Wedding and ceremony reference photographs are Design Inspiration; no accessory, other person’s garment or exact reproduction is automatically included."
+        },
+        {
+          "question": "How do remote dress enquiries work?",
+          "answer": "Begin with your requirements and measurement questions. Agree how measurements and fittings can be assessed before production. Any international delivery is separately assessed; a deadline or destination does not guarantee shipping."
+        }
+      ],
+      "related": [
+        "/services/custom-tailoring/",
+        "/uniforms-group-orders/",
+        "/services/mobile-fitting/",
+        "/measurements/"
+      ],
+      "schedule": "custom-tailoring",
+      "pricing": "individual",
+      "photoScope": "Permission-checked records only; no candidate inventory or fabricated work",
+      "requiresGroupSpecifications": false
+    },
+    "childrens-occasionwear": {
+      "route": "/clothing/childrens-occasionwear/",
+      "name": "Children’s Occasionwear",
+      "intro": "Discuss made-to-measure children’s clothing for a family celebration or ceremony. Begin with the actual garment, measurements and fitting needs; pricing is assessed individually.",
+      "requirements": [
+        "Parent or guardian’s contact and garment requirements",
+        "Child’s measurements and any fitting arrangements",
+        "Occasion, approximate quantity and preferred date",
+        "Fabric and design preferences; photographs only with appropriate permission"
+      ],
+      "faqs": [
+        {
+          "question": "How is children’s clothing priced?",
+          "answer": "The team assesses the actual design, material, size and requirements. There is no automatic children’s promotional discount under the current schedule; existing accepted commitments remain unchanged."
+        },
+        {
+          "question": "Who should manage the enquiry?",
+          "answer": "A parent or guardian should discuss the child’s measurements, fitting needs and any photographs. Ordinary enquiry or payment is not consent to use a child’s photograph for marketing."
+        },
+        {
+          "question": "Can a family coordinate different garments?",
+          "answer": "Yes, discuss the requirements for each person and each garment. Shared colours do not create a fixed package or automatic discount; group scope and completion are confirmed individually."
+        }
+      ],
+      "related": [
+        "/services/custom-tailoring/",
+        "/uniforms-group-orders/",
+        "/services/mobile-fitting/",
+        "/measurements/"
+      ],
+      "schedule": "custom-tailoring",
+      "pricing": "individual",
+      "photoScope": "Permission-checked records only; no candidate inventory or fabricated work",
+      "requiresGroupSpecifications": false
+    },
+    "african-menswear": {
+      "route": "/clothing/african-menswear/",
+      "name": "African & Nigerian-Style Menswear",
+      "intro": "Explore approved tunic-and-trouser and agbada design references, or discuss your own African or Nigerian-style menswear requirements with our Kigali team.",
+      "requirements": [
+        "Exact garment reference and intended occasion",
+        "Tunic length, neckline, sleeve and embroidery requirements",
+        "Whether trousers, an outer robe or other pieces are required",
+        "Fabric, measurements, fittings and preferred completion date"
+      ],
+      "faqs": [
+        {
+          "question": "Are senator, tunic, boubou and agbada interchangeable?",
+          "answer": "No. Share the exact reference and name you use. The team confirms the cut, layers, length and individual pieces; a photograph is not a promise of a particular regional construction or included accessories."
+        },
+        {
+          "question": "Does a photograph confirm the fabric or embroidery?",
+          "answer": "No. Appearance does not establish composition, origin, availability or embroidery method. Confirm the material and finishing in the individual quotation."
+        },
+        {
+          "question": "Can I enquire from outside Rwanda?",
+          "answer": "Yes. Discuss the design and proposed measurement and fitting arrangements remotely before committing. Sourcing and any international delivery require assessment and separate agreement."
+        }
+      ],
+      "related": [
+        "/services/custom-tailoring/",
+        "/uniforms-group-orders/",
+        "/services/mobile-fitting/",
+        "/measurements/"
+      ],
+      "schedule": "custom-tailoring",
+      "pricing": "individual",
+      "photoScope": "Permission-checked records only; no candidate inventory or fabricated work",
+      "requiresGroupSpecifications": false
+    },
+    "ankara": {
+      "route": "/clothing/ankara/",
+      "name": "Ankara & African-Print Clothing",
+      "intro": "Discuss an Ankara or African-print garment around your chosen cloth and design. Confirm the actual material, pattern placement and garment requirements with the team.",
+      "requirements": [
+        "Garment type and reference or sketch",
+        "Photograph or description of the actual cloth",
+        "Pattern placement, matching and available fabric length",
+        "Measurements, fitting plan, quantity and preferred date"
+      ],
+      "faqs": [
+        {
+          "question": "Does a printed photograph prove the cloth is Ankara?",
+          "answer": "No. A pattern alone does not establish origin, composition or stock. The team assesses your actual fabric before confirming suitability and cutting requirements."
+        },
+        {
+          "question": "Can I supply my own printed cloth?",
+          "answer": "You can request an assessment of customer-supplied fabric. The team confirms suitability, sufficient material, pattern matching and the tailoring-only quotation before work is agreed."
+        },
+        {
+          "question": "Why is there no garment photograph here yet?",
+          "answer": "A cleared photograph with confirmed category and provenance is still required. You can enquire using your own reference; unrelated clothing and unapproved candidate photos are not substituted."
+        }
+      ],
+      "related": [
+        "/services/custom-tailoring/",
+        "/uniforms-group-orders/",
+        "/services/mobile-fitting/",
+        "/measurements/"
+      ],
+      "schedule": "custom-tailoring",
+      "pricing": "individual",
+      "photoScope": "Permission-checked records only; no candidate inventory or fabricated work",
+      "requiresGroupSpecifications": false
+    },
+    "clergy-wear": {
+      "route": "/clothing/clergy-wear/",
+      "name": "Catholic Clergy Wear & Cassock Enquiries",
+      "intro": "Discuss a Catholic cassock or another supported clergy garment using an exact reference. The cut, religious details, material and feasibility are confirmed individually.",
+      "requirements": [
+        "Exact garment name and reference; intended use",
+        "Length, collar, closure and any separately requested sash or cape",
+        "Measurements, fabric and fitting requirements",
+        "Individual or group quantity and preferred date"
+      ],
+      "faqs": [
+        {
+          "question": "Can I request a Catholic cassock?",
+          "answer": "Use an exact reference and explain the collar, closure, length and other requirements. Approved cassock photographs are inspiration for assessment, not evidence of completed Mr Sewing clergy work or a guarantee that every vestment can be made."
+        },
+        {
+          "question": "Are a sash, cape and other items included?",
+          "answer": "Only items expressly included in the agreed quotation are supplied. Styling in a photograph does not establish an accessory inclusion."
+        },
+        {
+          "question": "Can a church request several garments?",
+          "answer": "Provide the exact specifications, quantities, individual size list, cloth preference, sample reference and required date for group assessment. Confirm the scope and completion individually."
+        }
+      ],
+      "related": [
+        "/services/custom-tailoring/",
+        "/uniforms-group-orders/",
+        "/services/mobile-fitting/",
+        "/measurements/"
+      ],
+      "schedule": "individual",
+      "pricing": "individual",
+      "photoScope": "Permission-checked records only; no candidate inventory or fabricated work",
+      "requiresGroupSpecifications": false
+    },
+    "graduation-gowns-caps": {
+      "route": "/clothing/graduation-gowns-caps/",
+      "name": "Graduation Gowns & Caps",
+      "intro": "Discuss academic gowns and caps separately from graduation suits. Begin with your institution’s approved specification, quantities, size range and event date for assessment.",
+      "requirements": [
+        "Institution, ceremony date and exact approved specification",
+        "Gown and cap requirements listed separately; any hood or other piece explicitly specified",
+        "Quantities, individual sizes and sample reference",
+        "Fabric, colours, logo requirements and collection or assessed delivery location"
+      ],
+      "faqs": [
+        {
+          "question": "Is a graduation gown the same request as a graduation suit?",
+          "answer": "No. Academic attire and a tailored suit are separate garments and scopes. Verified suit projects do not establish that Mr Sewing made a gown or cap visible in the same photograph."
+        },
+        {
+          "question": "Are gowns or caps available to rent?",
+          "answer": "No rental service is confirmed here. Discuss the actual made-to-measure or group requirement and obtain an individual feasibility and price assessment."
+        },
+        {
+          "question": "What does an institution need to provide?",
+          "answer": "Share the approved design or sample, garment and cap quantities, size list, colours, any logo requirements and the event date. Confirm individual pieces, production arrangements and any delivery in the quotation."
+        }
+      ],
+      "related": [
+        "/services/custom-tailoring/",
+        "/uniforms-group-orders/",
+        "/services/mobile-fitting/",
+        "/measurements/"
+      ],
+      "schedule": "individual",
+      "pricing": "individual",
+      "photoScope": "Permission-checked records only; no candidate inventory or fabricated work",
+      "requiresGroupSpecifications": true
+    },
+    "uniforms-group-orders": {
+      "route": "/uniforms-group-orders/",
+      "name": "Uniforms & Group Orders",
+      "intro": "Plan coordinated clothing for an organization, church, choir, company or ceremony group. Each garment, size range, fabric and completion arrangement is assessed for your actual requirements.",
+      "requirements": [
+        "Organization or group type and contact role",
+        "Garment quantities, individual sizes and design specifications",
+        "Logo or branding requirements, fabric and colours",
+        "Sample or reference link, preferred date and location"
+      ],
+      "faqs": [
+        {
+          "question": "What should a group provide for its quotation?",
+          "answer": "List garment types and quantities, size or measurement arrangements, fabric and colour preferences, logo requirements, a sample or reference and the requested date and location. Staff assess production and completion; no generic group price is assumed."
+        },
+        {
+          "question": "Are ceremony references also business uniforms?",
+          "answer": "No. Coordinated family or wedding-party photographs show only their stated garments. They do not establish a corporate, school, medical, security or other uniform specification; share your actual requirements."
+        },
+        {
+          "question": "Can group members have individual variations?",
+          "answer": "Describe shared requirements and each person’s differences. Keep each garment configuration and quantity in the quotation. Group eligibility, pricing, fitting and schedule require confirmation."
+        }
+      ],
+      "related": [
+        "/clothing/graduation-gowns-caps/",
+        "/clothing/clergy-wear/",
+        "/clothing/childrens-occasionwear/",
+        "/services/mobile-fitting/"
+      ],
+      "schedule": "individual",
+      "pricing": "individual",
+      "requiresGroupSpecifications": true
+    }
+  }
+}

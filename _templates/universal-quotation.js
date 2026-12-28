@@ -749,6 +749,12 @@ function initialiseQuotation(scope, shell) {
       ['organisationType', 'Organization / group type', 'text', true, 100],
       ['contactRole', 'Your role for this group', 'text', true, 160],
       ['measurementArrangements', 'Proposed measurement arrangements', 'textarea', true, 1000],
+      ['garmentSpecifications', 'Garment quantities and specifications (optional)', 'textarea', false, 1000],
+      ['sizeList', 'Individual sizes or measurement list (optional)', 'textarea', false, 1000],
+      ['logoRequirements', 'Logo or branding requirements (optional)', 'textarea', false, 500],
+      ['fabricPreference', 'Fabric and colour requirements (optional)', 'textarea', false, 500],
+      ['sampleReference', 'Sample or reference link (optional)', 'url', false, 500],
+      ['location', 'Group location / assessed delivery destination (optional)', 'text', false, 500],
       ['requestedCompletionDate', 'Preferred group completion date (optional)', 'date', false, 20],
       ['requirements', 'Group purpose, sizing, participants and requirements (optional)', 'textarea', false, 2000]
     ];
@@ -846,6 +852,7 @@ function initialiseQuotation(scope, shell) {
     if (groupDraft.contactRole) lines.push('Contact role: ' + groupDraft.contactRole);
     if (groupDraft.measurementArrangements) lines.push('Measurement arrangements: ' + groupDraft.measurementArrangements);
     if (groupDraft.requestedCompletionDate) lines.push('Preferred group completion: ' + groupDraft.requestedCompletionDate);
+    [['garmentSpecifications', 'Garment quantities/specifications'], ['sizeList', 'Individual sizes'], ['logoRequirements', 'Logo requirements'], ['fabricPreference', 'Fabric/colours'], ['sampleReference', 'Sample reference'], ['location', 'Group location']].forEach(([key, label]) => { if (groupDraft[key]) lines.push(label + ': ' + groupDraft[key]); });
     if (groupDraft.requirements) lines.push('Group requirements: ' + groupDraft.requirements);
     const summary = engine.summarizeQuotation(items, catalogue, { staging });
     if (summary.knownSubtotal > 0) lines.push('Known subtotal for review: ' + money(summary.knownSubtotal));

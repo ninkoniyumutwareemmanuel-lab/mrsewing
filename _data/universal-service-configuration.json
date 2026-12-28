@@ -132,6 +132,80 @@
         "Churches",
         "Wedding groups"
       ]
+    },
+    {
+      "id": "womens-dresses",
+      "name": "Women’s Dresses",
+      "route": "/clothing/womens-dresses/",
+      "gender": "women",
+      "garment": "dress",
+      "description": "Made-to-measure dresses in Kigali, from an occasion reference or your own idea. Discuss the silhouette, fabric and fitting plan before agreeing the work.",
+      "styleExamples": [
+        "Occasion dresses",
+        "Bridal references",
+        "Day dresses"
+      ]
+    },
+    {
+      "id": "childrens-occasionwear",
+      "name": "Children’s Occasionwear",
+      "route": "/clothing/childrens-occasionwear/",
+      "gender": "all",
+      "garment": "childrens-occasionwear",
+      "description": "Discuss made-to-measure children’s clothing for a family celebration or ceremony. Begin with the actual garment, measurements and fitting needs; pricing is assessed individually.",
+      "styleExamples": [
+        "Family ceremony",
+        "Children’s tailoring"
+      ]
+    },
+    {
+      "id": "african-menswear",
+      "name": "African & Nigerian-Style Menswear",
+      "route": "/clothing/african-menswear/",
+      "gender": "men",
+      "garment": "african-outfit",
+      "description": "Explore approved tunic-and-trouser and agbada design references, or discuss your own African or Nigerian-style menswear requirements with our Kigali team.",
+      "styleExamples": [
+        "Tunic & trouser references",
+        "Agbada references",
+        "Senator / tunic enquiries",
+        "Boubou enquiries"
+      ]
+    },
+    {
+      "id": "ankara",
+      "name": "Ankara & African-Print Clothing",
+      "route": "/clothing/ankara/",
+      "gender": "all",
+      "garment": "print-outfit",
+      "description": "Discuss an Ankara or African-print garment around your chosen cloth and design. Confirm the actual material, pattern placement and garment requirements with the team.",
+      "styleExamples": [
+        "Print placement",
+        "Own fabric"
+      ]
+    },
+    {
+      "id": "clergy-wear",
+      "name": "Catholic Clergy Wear & Cassock Enquiries",
+      "route": "/clothing/clergy-wear/",
+      "gender": "all",
+      "garment": "clergy-garment",
+      "description": "Discuss a Catholic cassock or another supported clergy garment using an exact reference. The cut, religious details, material and feasibility are confirmed individually.",
+      "styleExamples": [
+        "Cassock references"
+      ]
+    },
+    {
+      "id": "graduation-gowns-caps",
+      "name": "Graduation Gowns & Caps",
+      "route": "/clothing/graduation-gowns-caps/",
+      "gender": "all",
+      "garment": "academic-gown",
+      "description": "Discuss academic gowns and caps separately from graduation suits. Begin with your institution’s approved specification, quantities, size range and event date for assessment.",
+      "styleExamples": [
+        "Academic gown references",
+        "Institutional enquiries"
+      ]
     }
   ],
   "services": [
