@@ -4,11 +4,11 @@
   const d=JSON.parse(document.getElementById('design-data').textContent).design;
   const $=id=>document.getElementById(id),dialog=$('photo-viewer'),img=dialog.querySelector('img');
   const url=new URL(d.url,location.origin).href;
-  let ctx={};try{ctx=JSON.parse(sessionStorage.getItem('mrsewing-request-context-v1')||'{}');}catch{}const params=new URLSearchParams(location.search);document.querySelector('.design-enquiry').href='/services/custom-tailoring/fabric/?'+new URLSearchParams({service:'custom-tailoring',order:'standard',design:d.id,photo:new URL(d.images[0].src,'https://mrsewingfashion.com').href,experience:(params.get('experience')||ctx.experience)==='vip'?'vip':'standard',priority:(params.get('priority')||ctx.priority)==='express'?'express':'standard',...(d.suitCategory?{category:d.gender,suitCategory:d.suitCategory}:{})});if(d.categoryUrl)document.querySelector('.design-back').href=d.categoryUrl;
+  let ctx={};try{ctx=JSON.parse(sessionStorage.getItem('mrsewing-request-context-v1')||'{}');}catch{}const params=new URLSearchParams(location.search);const enquiry=document.querySelector('.design-enquiry');if(enquiry)enquiry.href='/services/custom-tailoring/fabric/?'+new URLSearchParams({service:'custom-tailoring',order:'standard',design:d.id,photo:new URL(d.images[0].src,'https://mrsewingfashion.com').href,experience:(params.get('experience')||ctx.experience)==='vip'?'vip':'standard',priority:(params.get('priority')||ctx.priority)==='express'?'express':'standard',...(d.suitCategory?{category:d.gender,suitCategory:d.suitCategory}:{})});if(d.categoryUrl)document.querySelector('.design-back').href=d.categoryUrl;
   let index=0,previousOverflow='',opener=null,sharing=false;
   function photo(){
-    const i=d.images[index],link=document.querySelector('.design-enquiry'),u=new URL(link.href);
-    u.searchParams.set('photo',new URL(i.src,'https://mrsewingfashion.com').href);link.href=u.href;
+    const i=d.images[index],link=document.querySelector('.design-enquiry');
+    if(link){const u=new URL(link.href);u.searchParams.set('photo',new URL(i.src,'https://mrsewingfashion.com').href);link.href=u.href;}
     window.mrRequestContext?.update({photo:new URL(i.src,'https://mrsewingfashion.com').href});
     const thumb=document.querySelector('[data-photo="'+index+'"] picture'),current=$('open-photo').querySelector('picture');
     if(thumb&&current){
