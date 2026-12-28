@@ -26,6 +26,9 @@ class V1Catalogue(unittest.TestCase):
   c=catalogue();cat={x['id']:x for x in c['categories']};self.assertEqual(len(cat),20)
   raw={r['id']:r for r in load('collection-designs.json')['designs']};self.assertEqual(set(cat['ankara']['designIds']),{r['id']for r in raw.values()if r.get('published')and'ankara'in r.get('catalogueMetadata',{}).get('categoryIds',[])});self.assertTrue({'MS-258','MS-259'}<=set(cat['clergy-wear']['designIds']));self.assertIn('MS-199',cat['graduation-gowns-caps']['designIds']);self.assertIn('MS-275',cat['childrens-occasionwear']['designIds'])
   self.assertTrue(cat['african-menswear']['designIds']);self.assertTrue(cat['womens-dresses']['designIds']);self.assertNotIn('MS-199',cat['uniforms-group-orders']['displayDesignIds']);self.assertNotIn('MS-258',cat['uniforms-group-orders']['displayDesignIds'])
+  for special in ['bomber-jackets','womens-blazers']:
+   explicit={r['id']for r in raw.values()if r.get('published')and special in r.get('catalogueMetadata',{}).get('categoryIds',[])}
+   self.assertEqual(set(cat[special]['designIds']),explicit,'A broad jacket type must not imply a specialized style')
  def test_no_project_or_terms_activation_changes(self):
   for n in ['_data/customer-projects.json','terms-and-conditions/current/index.html','_data/legal-documents.json']:
    p=ROOT/n

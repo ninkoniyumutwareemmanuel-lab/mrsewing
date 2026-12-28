@@ -257,7 +257,8 @@
       "styleExamples": [
         "Blazer references",
         "Blazer-dress enquiries"
-      ]
+      ],
+      "metadataAssociation": "explicit-only"
     },
     {
       "id": "bomber-jackets",
@@ -268,7 +269,8 @@
       "description": "Discuss a bomber-style jacket reference with our Kigali team. Confirm the garment shape, closure, cuffs, hem and fabric requirements before an individual quotation.",
       "styleExamples": [
         "Bomber-style enquiries"
-      ]
+      ],
+      "metadataAssociation": "explicit-only"
     }
   ],
   "services": [

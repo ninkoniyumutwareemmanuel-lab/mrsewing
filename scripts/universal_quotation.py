@@ -124,7 +124,7 @@ def classify_categories(configuration, designs, source, suit_categories, aliases
     aliases=aliases or {};canonical=lambda ident:aliases.get(ident,ident)
     canonical_ids=list(dict.fromkeys(canonical(d['id']) for d in designs))
     known={c['id']:c for c in configuration['categories']}
-    garment_aliases={'suit':'suit','tuxedo':'suit','trouser':'trousers','trousers':'trousers','pants':'trousers','shirt':'shirt','blouse':'shirt','outfit':'outfit','complete outfit':'outfit','jacket':'jacket','blazer':'jacket','uniform':'group','group':'group'}
+    garment_aliases={'suit':'suit','tuxedo':'suit','trouser':'trousers','trousers':'trousers','pants':'trousers','shirt':'shirt','blouse':'shirt','outfit':'outfit','complete outfit':'outfit','jacket':'jacket','blazer':'jacket','uniform':'group','group':'group',**{name:name for name in ('dress','jumpsuit','kimono','traditional-garment','clergy-garment','academic-gown','african-outfit','print-outfit','childrens-occasionwear')}}
     placements={ident:set() for ident in canonical_ids};tags={ident:[] for ident in canonical_ids}
     for suit in suit_categories:
         for raw_id in suit['designIds']:
@@ -149,7 +149,7 @@ def classify_categories(configuration, designs, source, suit_categories, aliases
         if isinstance(garments,str):garments=[garments]
         garments={garment_aliases.get(str(g).casefold().strip()) for g in garments}
         for category in known.values():
-            if category['garment'] in garments and (category['gender']=='all' or category['gender'] in audiences):placements[ident].add(category['id'])
+            if category.get('metadataAssociation')!='explicit-only' and category['garment'] in garments and (category['gender']=='all' or category['gender'] in audiences):placements[ident].add(category['id'])
         raw_tags=metadata.get('styleTags',record.get('styleTags',[]))
         if not raw_tags:
             labels={re.sub(r'[^a-z0-9]+','-',name.casefold()).strip('-'):name for c in known.values() for name in c.get('styleExamples',[])}
