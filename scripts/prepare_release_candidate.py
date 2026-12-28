@@ -150,7 +150,11 @@ def projection(root=ROOT, mode='production'):
         if name in visited:continue
         visited.add(name)
         if Path(name).suffix.lower()not in ('.html','.css','.js','.mjs','.json','.webmanifest'):continue
-        if mode=='production':out[name]=public_review_projection(name,out[name])
+        if mode=='production':
+            if name.endswith('.html'):
+                # Runtime-loaded HTML fragments must obey the same Shop hold as full pages.
+                out[name]=public_page_navigation(out[name].decode(),root=root).encode()
+            out[name]=public_review_projection(name,out[name])
         text=out[name].decode(errors='replace');strong=[]
         if name.endswith('.html'):
             doc=References();doc.feed(text)
