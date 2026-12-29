@@ -10,6 +10,8 @@ def outputs():
  out[ROOT/'assets/universal-quotation-engine.mjs']=(ROOT/'scripts/edge/universal-quotation-engine.mjs').read_text();out[ROOT/'assets/daily-photo-order.mjs']=(ROOT/'scripts/edge/daily-photo-order.mjs').read_text()
  from enquiry_options import customer_client
  out[ROOT/'assets/customer-site.js']=customer_client()
+ from service_experience import topic_content
+ payload=json.loads((ROOT/'assets/service-information/faq.json').read_text());payload['html']=topic_content('faq');out[ROOT/'assets/service-information/faq.json']=json.dumps(payload,ensure_ascii=False)+'\n'
  from shared_review_ui import outputs as shared_outputs
  out[ROOT/'assets/shared-photo-groups.json']=shared_outputs()[ROOT/'assets/shared-photo-groups.json']
  groups=json.loads(out[ROOT/'assets/shared-photo-groups.json'])['groups']

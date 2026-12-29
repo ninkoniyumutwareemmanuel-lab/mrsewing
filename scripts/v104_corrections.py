@@ -68,6 +68,7 @@ def decorate(s,path,groups=None):
    return block
   s=re.sub(r'<select\b(?=[^>]*id="garmentType")[^>]*>.*?</select>',garment,s,flags=re.S)
  if not canonical.startswith(('/terms-and-conditions/','/privacy-policy/','/refund-policy/','/review/general-terms-proposed/')):
+  s=s.replace('Can I visit the main workshop or Downtown location?','How can I arrange a visit or on-site consultation?')
   old=json.loads((ROOT/'_data/customer-policy-facts.json').read_text()).get('policyMeasurementLocations','')
   if old:s=s.replace(old,'Main Workshop: KN 441 St, Norvège, Karama, Kigali. Confirm consultation or on-site arrangements with Mr Sewing before travelling.')
  # A base href=/ must not send service-local hash navigation back to Home.
