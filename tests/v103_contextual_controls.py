@@ -27,3 +27,8 @@ original=(R/'index.html').read_text();commentless=re.sub(r'<!--.*?-->','',origin
 projected=decorate(commentless,R/'index.html');twice=decorate(re.sub(r'<!--.*?-->','',projected,flags=re.S),R/'index.html')
 assert twice.count('data-contact-toggle')==1 and twice.count('id="mrContactActions"')==1,'Commentless safe export must not duplicate Contact'
 print('PASS comment-independent shared Contact projection after repeat safe export')
+controller=(R/'_templates/service-experience.js').read_text()
+assert controller==(R/'assets/service-experience.js').read_text()
+assert 'body.scrollHeight <= body.clientHeight + 1 ? halfReading : body.scrollTop'in controller
+assert 'if (expanded && !full) halfReading = body.scrollTop;'in controller
+print('PASS generated/source guide controller parity; compact reading survives non-scrollable desktop full view')
