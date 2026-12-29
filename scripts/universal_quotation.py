@@ -124,7 +124,7 @@ def classify_categories(configuration, designs, source, suit_categories, aliases
     aliases=aliases or {};canonical=lambda ident:aliases.get(ident,ident)
     canonical_ids=list(dict.fromkeys(canonical(d['id']) for d in designs))
     known={c['id']:c for c in configuration['categories']}
-    garment_aliases={'suit':'suit','tuxedo':'suit','trouser':'trousers','trousers':'trousers','pants':'trousers','shirt':'shirt','blouse':'shirt','outfit':'outfit','complete outfit':'outfit','jacket':'jacket','blazer':'jacket','uniform':'group','group':'group',**{name:name for name in ('dress','jumpsuit','kimono','traditional-garment','clergy-garment','academic-gown','african-outfit','print-outfit','childrens-occasionwear')}}
+    garment_aliases={'suit':'suit','tuxedo':'suit','trouser':'trousers','trousers':'trousers','pants':'trousers','shirt':'shirt','blouse':'shirt','skirt':'skirt','outfit':'outfit','complete outfit':'outfit','jacket':'jacket','blazer':'jacket','uniform':'group','group':'group',**{name:name for name in ('dress','jumpsuit','kimono','traditional-garment','clergy-garment','academic-gown','african-outfit','print-outfit','childrens-occasionwear')}}
     placements={ident:set() for ident in canonical_ids};tags={ident:[] for ident in canonical_ids}
     for suit in suit_categories:
         for raw_id in suit['designIds']:

@@ -15,6 +15,14 @@ MAIN={
  '/clothing/mens-shirts/':"a Men’s Shirt",'/clothing/womens-shirts-blouses/':"Women’s Shirts & Blouses",
  '/clothing/complete-outfits/':'a Complete Outfit','/clothing/jackets-separates/':'a Jacket',
  '/uniforms-group-orders/':'Uniforms & Group Orders'}
+# V1.03: relevant landing/style pages reuse the same practical guide controller.
+MAIN.update({c['route']:c['name'] for c in json.loads((ROOT/'_data/universal-service-configuration.json').read_text())['categories']})
+MAIN.update({'/services/':'Services','/collections/':'Gallery'})
+for _gender in ('men','women'):
+ for _style,_label in [('single-breasted','Single-Breasted Suits'),('double-breasted','Double-Breasted Suits'),('three-piece','Three-Piece Suits')]:
+  MAIN['/'+_gender+'suits/'+_style+'/']=('Men’s ' if _gender=='men' else 'Women’s ')+_label
+MAIN.update({'/mensuits/tuxedos-formalwear/':'Tuxedos & Formalwear','/mensuits/kaunda/':'Kaunda Suits','/womensuits/skirt-suits/':'Women’s Skirt Suits'})
+OVERVIEWS={'/','/services/','/collections/'}
 MAIN_SERVICES=[r for r in MAIN if r.startswith('/services/')]
 ASSETS=('shared-review-ui.css','shared-review-ui.js','photo-browser.js')
 
@@ -22,7 +30,7 @@ def eligible(source,route):
  return '<main' in source and '<footer' in source and not route.startswith(('/terms-and-conditions/','/staff/')) and not ('http-equiv="refresh"'in source and '<h1'not in source)
 
 def heading(route):
- return 'Before Ordering'if route=='/'else'Curtain Ordering Guide'if route=='/services/curtains/'else'Before Ordering '+MAIN[route]
+ return 'Before You Order' if route in OVERVIEWS else 'Before You Order — '+MAIN[route]
 
 class Sections(HTMLParser):
  """Read existing relevant service information, not a second commercial source."""
@@ -113,10 +121,10 @@ def decorate(source,path):
   if required:source=source.replace('</head>',required+'</head>',1)
   if 'data-service-info-size' not in source:
    source=source.replace('<button type="button" data-service-info-close', '<button type="button" data-service-info-size aria-expanded="false" aria-label="Expand information panel to full screen">Expand</button><button type="button" data-service-info-close')
-  rows=[topic(r)for r in MAIN_SERVICES]if route=='/'else[topic(route)]
+  rows=[topic(r) for r in (MAIN_SERVICES if route!='/collections/' else [r for r in MAIN if r.startswith(('/clothing/','/mensuits','/womensuits')) or r=='/uniforms-group-orders/'])] if route in OVERVIEWS else [topic(route)]
   nav='<nav class="mr-service-topic-menu" aria-label="Ordering information"><ul>'+''.join('<li><a href="'+r['route']+'" data-service-topic="'+r['id']+'">'+escape(MAIN.get(r['route'],r['label']))+'</a></li>'for r in rows)+'</ul></nav>'
   source=re.sub(r'<div data-service-info-home>.*?(?=<div data-service-info-view)',lambda m:'<div data-service-info-home>'+nav+'</div>',source,flags=re.S)
-  config={'service':service_scope(route)or'custom-tailoring','heading':heading(route),'topics':rows,'directTopic':route!='/'}
+  config={'service':service_scope(route)or'custom-tailoring','heading':heading(route),'topics':rows,'directTopic':route not in OVERVIEWS}
   source=re.sub(r'(<script\b[^>]*data-service-experience-config[^>]*>).*?</script>',lambda m:m[1]+json.dumps(config,ensure_ascii=False).replace('<','\\u003c')+'</script>',source,flags=re.S)
   source=re.sub(r'(<h2 id="mrServiceInfoTitle">).*?</h2>',lambda m:m[1]+escape(heading(route))+'</h2>',source)
   source=re.sub(r'<nav\b[^>]*data-service-panel-contact[^>]*>.*?</nav>','',source,flags=re.S)
@@ -136,6 +144,7 @@ def decorate(source,path):
  source=re.sub(r'<footer\b[^>]*class="[^"]*(?:homepage-footer|support-footer|standalone-footer)[^"]*"[^>]*>.*?</footer>',lambda m:footer,source,flags=re.S)
  source=re.sub(r'\sdata-service-launcher-restore(?:="[^"]*")?', '', source)
  source=re.sub(r'\sdata-information-tab="[^"]*"','',source)
+ source=source.replace('Close Service Information &amp; Options','Close Before You Order').replace('>Service Information &amp; Options</button>','>Before You Order</button>')
  source=re.sub(r'<body\b', '<body data-shared-review-ui',source,count=1)if 'data-shared-review-ui'not in source else source
  viewer_script=''if route.startswith(('/privacy-policy/','/refund-policy/','/terms-and-conditions/','/staff/'))else'<script src="/assets/photo-browser.js" defer></script>'
  return source.replace('</head>','<link rel="stylesheet" href="/assets/shared-review-ui.css"><script src="/assets/shared-review-ui.js" defer></script>'+viewer_script+'</head>',1)
@@ -184,9 +193,10 @@ def outputs():
  def stamp(g):return max([stamps.get(i,0)for i in g.get('designIds',[])]+([datetime.fromisoformat(g['intakeAt']).timestamp()]if g.get('intakeAt')else[0]))
  ranked=sorted(groups,key=lambda g:(-stamp(g),g.get('galleryRank',1000000)))
  for rank,g in enumerate(ranked):g['galleryRank']=rank
+ groups=__import__('v103_corrections').enrich_groups(groups)
  result[ROOT/'assets/shared-photo-groups.json']=json.dumps({'groups':groups},ensure_ascii=False)+'\n'
  for route in MAIN:
-  if route=='/':continue
+  if route in OVERVIEWS:continue
   p=ROOT/route.strip('/')/'index.html'
   if not p.exists():continue
   from ordering_summary import body as ordering_body
@@ -200,7 +210,7 @@ def outputs():
   html=re.sub(r'url\(#([^)]*)\)',lambda m:'url(#'+(prefix+m[1]if m[1]in ids else m[1])+')',html)
   result[ROOT/row['asset'].lstrip('/')]=json.dumps({'schemaVersion':1,'id':row['id'],'route':route,'title':row['label'],'html':html},ensure_ascii=False)+'\n'
 
- # Retain the legacy data destination without reviving a Gallery launcher.
+ # Legacy guide data stays available for native fallback links.
  from ordering_summary import body as ordering_body
- result[ROOT/'assets/service-information/orderingcollections.json']=json.dumps({'schemaVersion':1,'id':'orderingcollections','route':'/collections/','title':'Outfit ordering information','html':ordering_body('/clothing/complete-outfits/')},ensure_ascii=False)+'\n'
+ result[ROOT/'assets/service-information/orderingcollections.json']=json.dumps({'schemaVersion':1,'id':'orderingcollections','route':'/collections/','title':'Before You Order — Complete Outfits','html':ordering_body('/clothing/complete-outfits/')},ensure_ascii=False)+'\n'
  return result

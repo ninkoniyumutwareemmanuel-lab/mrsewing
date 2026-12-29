@@ -9,7 +9,7 @@ def outputs():
  for suffix in ['*.html','*.htm']:
   for p in sorted(ROOT.rglob(suffix)):
    if p.relative_to(ROOT).parts[0]in['.git','.github','docs','artifacts','node_modules']:continue
-   before=p.read_text();after=decorate(before,p)
+   before=p.read_text();after=__import__('v103_corrections').decorate(decorate(before,p),p)
    if before!=after:out[p]=after
  return out
 def main():

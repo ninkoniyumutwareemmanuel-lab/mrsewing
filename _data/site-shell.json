@@ -212,6 +212,14 @@
     "mens-nigerian-bubu-kaftans": {
       "label": "Men’s Nigerian Bubu & Kaftans",
       "href": "/clothing/mens-nigerian-bubu-kaftans/"
+    },
+    "made-in-rwanda-shirts": {
+      "label": "Made in Rwanda Shirts",
+      "href": "/clothing/made-in-rwanda-shirts/"
+    },
+    "womens-skirts": {
+      "label": "Women’s Skirts",
+      "href": "/clothing/womens-skirts/"
     }
   },
   "primaryNavigation": [
@@ -298,7 +306,8 @@
         "mens-shirts",
         "womens-shirts-blouses",
         "mens-trousers",
-        "womens-trousers"
+        "womens-trousers",
+        "made-in-rwanda-shirts"
       ]
     },
     {
@@ -323,7 +332,8 @@
         "womens-dresses",
         "childrens-occasionwear",
         "womens-jumpsuits",
-        "womens-kimonos"
+        "womens-kimonos",
+        "womens-skirts"
       ]
     },
     {

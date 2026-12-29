@@ -1,7 +1,7 @@
 """Small shared V1.01 customer-entry projection; commercial/legal owners stay intact."""
 from pathlib import Path
 from functools import lru_cache
-from html import escape
+from html import escape,unescape
 from urllib.parse import urlencode
 import json,re
 from html.parser import HTMLParser
@@ -94,7 +94,7 @@ def decorate(s,path):
  if route.startswith(('/clothing/','/mensuits/','/womensuits/'))or route=='/uniforms-group-orders/':
   title=re.search(r'<h1\b[^>]*>(.*?)</h1>',s,re.S)
   if title:
-   text='Hello Mr Sewing. I would like to discuss '+re.sub('<[^>]+>','',title[1])+'. '+('For a group,please advise on quantity,sizes,design,fabric,sample and preferred date. 'if route=='/uniforms-group-orders/'else'')+'https://mrsewingfashion.com'+route
+   text='Hello Mr Sewing. I would like to discuss '+unescape(re.sub('<[^>]+>','',title[1]))+'. '+('For a group, please advise on quantity, sizes, design, fabric, sample and preferred date. 'if route=='/uniforms-group-orders/'else'')+'https://mrsewingfashion.com'+route
    s=re.sub(r'(<a\b(?=[^>]*data-service-contact="whatsapp")[^>]*href=")[^"]*',lambda m:m[1]+escape('/whatsapp/?'+urlencode({'text':text}),quote=True),s)
 
  s=s.replace('Request This Design opens the configurator here; only Save selection saves an approved catalogue selection.','Use the small share icons to send the exact design link to Mr Sewing or share it elsewhere. An enquiry does not require saved selections.')

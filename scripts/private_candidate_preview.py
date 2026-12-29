@@ -59,7 +59,7 @@ def strip_owned_sections(source):
 def refresh_site(output,library,new):
  """Refresh grouped catalogue/story projections without re-encoding old photos."""
  output=Path(output)
- config=json.loads((ROOT/'_data/universal-service-configuration.json').read_text());categories=config['categories'];extra=[dict(id='womens-skirts',name="Women’s Skirts",route='/clothing/womens-skirts/'),dict(id='made-in-rwanda-shirts',name='Made in Rwanda Shirts',route='/clothing/made-in-rwanda-shirts/')];categories+=extra
+ config=json.loads((ROOT/'_data/universal-service-configuration.json').read_text());categories=config['categories'];extra=[dict(id='womens-skirts',name="Women’s Skirts",route='/clothing/womens-skirts/'),dict(id='made-in-rwanda-shirts',name='Made in Rwanda Shirts',route='/clothing/made-in-rwanda-shirts/')];categories += [c for c in extra if c['id'] not in {row['id'] for row in categories}]
  labels={c['id']:c['name']for c in categories};labels['event-textiles']='Event Textiles'
  routes={c['id']:c['route']for c in categories};routes['event-textiles']='/services/event-textiles/'
  browse_categories=categories+[dict(id='event-textiles',name='Event Textiles',route='/services/event-textiles/')]

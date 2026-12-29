@@ -186,6 +186,11 @@ function initialiseQuotation(scope, shell) {
       await load();
       if (!dialog.open) return;
       if (foreignRecovery) { items = engine.recoverableQuotation(foreignRecovery, catalogue); foreignRecovery = null; updateCount(); }
+      const selected = window.MrSelectedPhotoContext;
+      if (selected?.origin === location.pathname && selected.id === id && !selected.privateReviewOnly) {
+        const design = designById(id), at = design?.images.findIndex(p => p.src === selected.photo);
+        if (at >= 0) photoPositions.set(id,at);
+      }
       if (kind === 'view') showViewer(id, categoryId);
       else if (kind === 'basket') showBasket();
       else showConfiguration(kind === 'design' ? 'garment' : kind, id, categoryId, undefined, -1, { workCode: trigger?.dataset.quotationWork, careCode: trigger?.dataset.quotationCare, assessmentNote: trigger?.dataset.quotationAssessmentNote });
@@ -378,6 +383,11 @@ function initialiseQuotation(scope, shell) {
       ...(['alterations', 'garment-care'].includes(kind) ? { categoryId: 'suit', serviceFabric: { choice: 'unknown' } } : {}),
       ...(kind === 'onsite' ? { appointment: { purpose: 'independent', region: 'kigali', duration: 1, activities: catalogue.onsite.activities.map(a => a.id) } } : {})
     };
+    const selected = window.MrSelectedPhotoContext;
+    if (!existing && design && selected?.origin === location.pathname && selected.id === design.id && design.images.some(p=>p.src===selected.photo)) {
+      const link = new URL(design.route,'https://mrsewingfashion.com');link.searchParams.set('viewPhoto',selected.photo);
+      item.requirements = 'Selected design photograph: '+link.href;
+    }
     if (!existing && ['alterations', 'garment-care'].includes(kind)) {
       const service = catalogue.services.find(s => s.id === kind);
       if (service.workOptions.some(row => row.id === preset.workCode)) item.options.workCodes = [preset.workCode];

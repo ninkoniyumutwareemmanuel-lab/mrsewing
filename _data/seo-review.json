@@ -161,6 +161,14 @@
     "/collections/": {
       "src": "/assets/social/gallery-design-references-v1.jpg",
       "alt": "Three cleared Design Inspiration references: a navy dinner jacket, burgundy women’s skirt suit and blue embroidered tunic; not completed Mr Sewing work"
+    },
+    "/clothing/childrens-occasionwear/": {
+      "src": "/MR LOGO.jpg",
+      "alt": "Mr Sewing Fashion — relevant cleared garment-only category share image pending"
+    },
+    "/clothing/womens-dresses/": {
+      "src": "/MR LOGO.jpg",
+      "alt": "Mr Sewing Fashion — relevant cleared garment-only category share image pending"
     }
   },
   "additionalIndexableRoutes": [

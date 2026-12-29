@@ -448,6 +448,68 @@
         "/services/custom-tailoring/",
         "/measurements/"
       ]
+    },
+    "made-in-rwanda-shirts": {
+      "route": "/clothing/made-in-rwanda-shirts/",
+      "name": "Made in Rwanda Shirts",
+      "intro": "Discuss a made-to-measure shirt with our tailor and shirt maker in Kigali, Rwanda. Share the cut, collar, sleeves and any print reference for a garment made to your agreed requirements.",
+      "requirements": [
+        "Share a photograph or describe the shirt fit, collar, sleeves, cuffs and closure.",
+        "Give quantity, fabric or print preferences, measurement arrangements and a preferred date.",
+        "A design reference does not confirm fabric availability, accessories or a fixed quotation."
+      ],
+      "schedule": "custom-tailoring",
+      "faqs": [
+        {
+          "question": "Can I request my own shirt design?",
+          "answer": "Yes. Share the actual reference and explain the changes you want. Fabric, construction, measurements, fittings and the quotation are confirmed before production."
+        },
+        {
+          "question": "Are these references completed Mr Sewing work?",
+          "answer": "Completed work is labelled separately. Design inspiration and owner-private review references are not proof of completed work, stock or public publication permission."
+        },
+        {
+          "question": "Can I start from outside Rwanda?",
+          "answer": "Contact the Kigali team with the reference, quantity and preferred date. Remote measurements and any fittings or international shipping are individually assessed; availability, costs and completion must be agreed."
+        }
+      ],
+      "related": [
+        "/services/custom-tailoring/",
+        "/clothing/mens-shirts/",
+        "/measurements/",
+        "/guides/fabrics/"
+      ]
+    },
+    "womens-skirts": {
+      "route": "/clothing/womens-skirts/",
+      "name": "Women’s Skirts",
+      "intro": "Explore skirt references or describe your own skirt to our tailor and skirt maker in Kigali, Rwanda. Discuss silhouette, length, waistband, fabric and fitting needs for work or a celebration.",
+      "requirements": [
+        "Share a photograph or describe the skirt silhouette, length, waistband and closure.",
+        "Give quantity, fabric or print preferences, measurement arrangements and a preferred date.",
+        "A design reference does not confirm fabric availability, accessories or a fixed quotation."
+      ],
+      "schedule": "custom-tailoring",
+      "faqs": [
+        {
+          "question": "Can I request my own skirt design?",
+          "answer": "Yes. Share the actual reference and explain the changes you want. Fabric, construction, measurements, fittings and the quotation are confirmed before production."
+        },
+        {
+          "question": "Are these references completed Mr Sewing work?",
+          "answer": "Completed work is labelled separately. Design inspiration and owner-private review references are not proof of completed work, stock or public publication permission."
+        },
+        {
+          "question": "Can I start from outside Rwanda?",
+          "answer": "Contact the Kigali team with the reference, quantity and preferred date. Remote measurements and any fittings or international shipping are individually assessed; availability, costs and completion must be agreed."
+        }
+      ],
+      "related": [
+        "/services/custom-tailoring/",
+        "/clothing/womens-shirts-blouses/",
+        "/measurements/",
+        "/guides/fabrics/"
+      ]
     }
   }
 }

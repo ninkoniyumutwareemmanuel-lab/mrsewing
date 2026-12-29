@@ -284,6 +284,30 @@
         "Bomber-style enquiries"
       ],
       "metadataAssociation": "explicit-only"
+    },
+    {
+      "id": "made-in-rwanda-shirts",
+      "name": "Made in Rwanda Shirts",
+      "route": "/clothing/made-in-rwanda-shirts/",
+      "gender": "all",
+      "garment": "shirt",
+      "description": "Discuss a made-to-measure shirt with our tailor and shirt maker in Kigali, Rwanda. Share the cut, collar, sleeves and any print reference for a garment made to your agreed requirements.",
+      "styleExamples": [
+        "Shirt design references"
+      ],
+      "metadataAssociation": "explicit-only"
+    },
+    {
+      "id": "womens-skirts",
+      "name": "Women’s Skirts",
+      "route": "/clothing/womens-skirts/",
+      "gender": "women",
+      "garment": "skirt",
+      "description": "Explore skirt references or describe your own skirt to our tailor and skirt maker in Kigali, Rwanda. Discuss silhouette, length, waistband, fabric and fitting needs for work or a celebration.",
+      "styleExamples": [
+        "Skirt design references"
+      ],
+      "metadataAssociation": "explicit-only"
     }
   ],
   "services": [
