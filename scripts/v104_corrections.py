@@ -17,6 +17,9 @@ def decorate(s,path,groups=None):
   def scope(m):
    tag=re.sub(r'\sdata-quotation-(?:category|style)="[^"]*"','',m[0]);return tag[:-1]+' data-quotation-category="'+cat+'" data-quotation-style="'+style+'">'
   s=re.sub(r'<(?:body|main)\b[^>]*data-universal-quotation[^>]*>',scope,s)
+ if canonical=='/':
+  motion=(ROOT/'_templates/homepage-galleries.js').read_text()
+  s=re.sub(r'(<script\b[^>]*>)(.*?)(</script>)',lambda m:m[1]+motion+m[3]if'MrHomeRailPhotoIntent='in m[2]else m[0],s,flags=re.S)
  # Semantic navigation intent;true photo controls and project/design galleries stay viewer actions.
  def navigation(m):
   if '<img'not in m[0]or'data-navigation-intent'in m[1]:return m[0]
@@ -42,7 +45,31 @@ def decorate(s,path,groups=None):
  if re.search(r'<form\b[^>]*data-kind="(?:support|consultation)"',s):s=re.sub(r'(<select\b(?=[^>]*id="requestService")[^>]*>).*?</select>',topics,s,flags=re.S)
  if canonical.startswith('/booking-workplace'):
   s=re.sub(r'<option\b[^>]*>[^<]*MIC[^<]*</option>','',s)
-  s=re.sub(r'MIC Building[^<\.]*','Main Workshop — KN 441 St, Norvège, Karama, Kigali',s)
+  s=s.replace('MIC Building (Downtown Kigali)','Main Workshop — KN 441 St, Norvège, Karama, Kigali')
+ if canonical=='/contact/':
+  def contact_article(m):
+   if 'MIC Building'not in m[0]:return m[0]
+   return '<article><span class="contact-number">02 / Consultation planning</span><h3>Arrange your consultation</h3><p>Please contact the Main Workshop to confirm consultation arrangements before travelling.</p><a class="home-text-link" href="/services/mobile-fitting/">On-site Service information</a></article>'
+  s=re.sub(r'<article\b[^>]*>.*?</article>',contact_article,s,flags=re.S)
+  def schema(m):
+   def walk(v):
+    if isinstance(v,dict):
+     if str(v.get('@id','')).endswith('#downtown-consultation') or 'MIC Building'in str((v.get('address')or{}).get('streetAddress','')if isinstance(v.get('address'),dict)else''):return None
+     return {k:y for k,x in v.items()if(y:=walk(x))is not None}
+    if isinstance(v,list):return [x for child in v if(x:=walk(child))is not None]
+    return v
+   return m[1]+json.dumps(walk(json.loads(m[2])),ensure_ascii=False).replace('<','\\u003c')+m[3]
+  s=re.sub(r'(<script[^>]*type="application/ld\+json"[^>]*>)(.*?)(</script>)',schema,s,flags=re.S)
+ if canonical=='/measurement-submission/':
+  def garment(m):
+   block=m[0]
+   for label in ['Trousers','Skirt','Dress','Jacket','Children’s clothing','Other — describe below']:
+    if '>'+escape(label)+'</option>'not in block:block=block.replace('</select>','<option value="'+escape(label,quote=True)+'">'+escape(label)+'</option></select>')
+   return block
+  s=re.sub(r'<select\b(?=[^>]*id="garmentType")[^>]*>.*?</select>',garment,s,flags=re.S)
+ if not canonical.startswith(('/terms-and-conditions/','/privacy-policy/','/refund-policy/','/review/general-terms-proposed/')):
+  old=json.loads((ROOT/'_data/customer-policy-facts.json').read_text()).get('policyMeasurementLocations','')
+  if old:s=s.replace(old,'Main Workshop: KN 441 St, Norvège, Karama, Kigali. Confirm consultation or on-site arrangements with Mr Sewing before travelling.')
  # A base href=/ must not send service-local hash navigation back to Home.
  if canonical in ['/services/event-textiles/','/services/curtains/']:
   anchor='#event-enquiry'if'event-textiles'in canonical else'#curtain-enquiry'

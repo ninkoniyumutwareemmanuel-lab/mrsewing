@@ -119,6 +119,7 @@ def enrich_groups(groups):
   for c in model['categories']:
    if c.get('projectAssociationFromDesign') and any(c['id'] in d['categoryIds'] for d in rows) and c['id'] not in g.get('categoryIds',[]):g.setdefault('categoryIds',[]).append(c['id'])
   # Unknown mixed-audience records do not become filler for men/women.
+  audiences-= {'unclassified','unknown','unspecified','mixed','all'}
   g['relatedMetadata']={'garments':sorted(garments),'audiences':sorted(audiences),'styles':sorted(styles)}
   if 'stock-illustrations/curtain-' in str(g.get('images',[])):
    g['stockIllustration']=True;g['provenanceLabel']='Stock illustration — not a completed Mr Sewing installation'

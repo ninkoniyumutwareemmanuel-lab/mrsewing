@@ -10,13 +10,14 @@ const clone=value=>structuredClone(value);
 const garment=(categoryId='mens-shirts',patch={})=>({id:'g1',kind:'garment',categoryId,designSource:'advice',quantity:1,fabric:{choice:'advice'},...patch});
 const valid=item=>{const result=validateConfiguration(item,catalogue,{submission:true});assert.equal(result.valid,true,result.errors.join('; '));return result.value;};
 const invalid=item=>assert.equal(validateConfiguration(item,catalogue,{submission:true}).valid,false,JSON.stringify(item));
+// V1.04 owner explicitly requires fastening and piece-count as separate, bounded axes.
 const expected={
  'mens-shirts':['collar','cuff','sleeve','fit'],
  'womens-shirts-blouses':['collar','cuff','sleeve','fit','neckline','silhouette'],
  'mens-trousers':['fit','waist','leg','pleats'],
  'womens-trousers':['fit','waist','leg','pleats'],
- 'mens-suits':['fit','lapel','fastening'],
- 'womens-suits':['fit','lapel','fastening','neckline','silhouette'],
+ 'mens-suits':['fit','lapel','fastening','suitPieces'],
+ 'womens-suits':['fit','lapel','fastening','neckline','silhouette','suitPieces'],
  'jackets-separates':['fit','lapel','fastening'],
  'complete-outfits':[], 'uniforms-group-orders':[]
 };

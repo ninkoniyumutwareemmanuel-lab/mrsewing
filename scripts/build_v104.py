@@ -2,14 +2,14 @@
 from pathlib import Path
 import json
 from v104_corrections import ROOT,decorate
-ASSETS=['photo-browser.js','gallery-photo-grid.js','gallery-photo-grid.css','shared-review-ui.js','shared-review-ui.css','homepage-galleries.js','universal-quotation.js','quotation-bootstrap.js','service-experience.js','event-textile-enquiry.js']
+ASSETS=['photo-browser.js','gallery-photo-grid.js','gallery-photo-grid.css','shared-review-ui.js','shared-review-ui.css','universal-quotation.js','quotation-bootstrap.js','service-experience.js','event-textile-enquiry.js','quotation-arrangements.js','v101-customer-review.js']
 def outputs():
  out={ROOT/'assets'/n:(ROOT/'_templates'/n).read_text()for n in ASSETS}
  from universal_quotation import outputs as quotation_outputs
  # Catalogue bytes/prices intentionally unchanged;generate only updated rule engine.
  out[ROOT/'assets/universal-quotation-engine.mjs']=(ROOT/'scripts/edge/universal-quotation-engine.mjs').read_text();out[ROOT/'assets/daily-photo-order.mjs']=(ROOT/'scripts/edge/daily-photo-order.mjs').read_text()
- from customer_site import outputs as customer_outputs
- out[ROOT/'assets/customer-site.js']=customer_outputs()[ROOT/'assets/customer-site.js']
+ from enquiry_options import customer_client
+ out[ROOT/'assets/customer-site.js']=customer_client()
  from shared_review_ui import outputs as shared_outputs
  out[ROOT/'assets/shared-photo-groups.json']=shared_outputs()[ROOT/'assets/shared-photo-groups.json']
  groups=json.loads(out[ROOT/'assets/shared-photo-groups.json'])['groups']

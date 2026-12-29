@@ -391,7 +391,10 @@ function initialiseQuotation(scope, shell) {
       ...(['alterations', 'garment-care'].includes(kind) ? { categoryId: 'suit', serviceFabric: { choice: 'unknown' } } : {}),
       ...(kind === 'onsite' ? { appointment: { purpose: 'independent', region: 'kigali', duration: 1, activities: catalogue.onsite.activities.map(a => a.id) } } : {})
     };
-    if (!existing && kind === 'garment' && catalogue.categories.find(c=>c.id===item.categoryId)?.styles.some(s=>s.id===preset.styleContext)) item.styleContext=preset.styleContext;
+    if (!existing && kind === 'garment' && catalogue.categories.find(c=>c.id===item.categoryId)?.styles.some(s=>s.id===preset.styleContext)) {
+      item.styleContext=preset.styleContext;
+      item.customization={...(preset.styleContext.includes('double-breasted')?{fastening:'double-breasted'}:preset.styleContext.includes('single-breasted')?{fastening:'single-breasted'}:{}),...(preset.styleContext.includes('three-piece')?{suitPieces:'three-piece'}:{})};
+    }
     const selected = window.MrSelectedPhotoContext;
     if (!existing && design && selected?.origin === location.pathname && selected.id === design.id && design.images.some(p=>p.src===selected.photo)) {
       item.cataloguePhoto = { designId: design.id, index: design.images.findIndex(p => p.src === selected.photo) };

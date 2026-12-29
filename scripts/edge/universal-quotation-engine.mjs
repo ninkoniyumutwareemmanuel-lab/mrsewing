@@ -30,6 +30,7 @@ const minutes = value => typeof value === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\
 // come from the authoritative catalogue rather than submitted UI metadata.
 const preference = (id, name, choices) => ({ id, name, choices: choices.map(([id, name]) => ({ id, name })) });
 const PREFERENCES = {
+  suitPieces: preference('suitPieces','Suit pieces preference',[['two-piece','Two-piece'],['three-piece','Three-piece']]),
   fit: preference('fit', 'Fit preference', [['regular', 'Regular'], ['slim', 'Slim'], ['relaxed', 'Relaxed']]),
   collar: preference('collar', 'Collar preference', [['classic', 'Classic collar'], ['spread', 'Spread collar'], ['button-down', 'Button-down collar'], ['stand', 'Stand collar']]),
   cuff: preference('cuff', 'Cuff preference', [['button', 'Button cuff'], ['double', 'Double cuff'], ['no-cuff', 'No cuff']]),
@@ -49,6 +50,7 @@ export function customizationFields(categoryId, catalogue) {
     : category.garment === 'trousers' ? ['fit', 'waist', 'leg', 'pleats']
     : ['suit', 'jacket'].includes(category.garment) ? ['fit', 'lapel', 'fastening'] : [];
   if (category.gender === 'women' && ['shirt', 'suit', 'jacket'].includes(category.garment)) fields.push('neckline', 'silhouette');
+  if (category.garment === 'suit') fields.push('suitPieces');
   return fields.map(id => structuredClone(PREFERENCES[id]));
 }
 
