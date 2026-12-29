@@ -401,7 +401,18 @@ function initialiseQuotation(scope, shell) {
     const form = privateArea(node('form', null, 'mr-q-form')); form.noValidate = true;
     const error = errorsAt(form), controls = node('div', null, 'mr-q-grid'); form.append(controls);
     let readMain, quantity, priority, delivery, requirements, live, save, variant;
+    let selectedPhotoLine = '';
+    if (design && typeof item.requirements === 'string') {
+      for (const line of item.requirements.split('\n')) {
+        if (!line.startsWith('Selected design photograph: ')) continue;
+        try { const ref = new URL(line.slice('Selected design photograph: '.length));
+          if (ref.origin === 'https://mrsewingfashion.com' && ref.pathname === design.route && design.images.some(p=>p.src === ref.searchParams.get('viewPhoto'))) selectedPhotoLine = line;
+        } catch {}
+      }
+    }
     function showSelectedDesign(selected, selectedCategory) {
+      // Remove only our exact auto-reference when the customer intentionally changes design/source;keep their other requirements.
+      if (selectedPhotoLine && selected?.id !== design?.id && requirements) requirements.value = requirements.value.split('\n').filter(line=>line!==selectedPhotoLine).join('\n').trim();
       media.replaceChildren(); media.hidden = !selected; layout.classList.toggle('mr-q-no-design', !selected);
       if (selected) media.append(designPresentation(selected, selectedCategory));
     }

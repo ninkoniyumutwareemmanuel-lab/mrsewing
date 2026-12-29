@@ -96,27 +96,27 @@
     "subject": "Uniform Tailor & Maker"
   },
   "/mensuits/single-breasted/": {
-    "intro": "Discuss single-breasted suit references with a suit maker for business or formal wear. Confirm the actual pieces, fabric, fit and date.",
+    "intro": "Discuss men’s single-breasted suits with a suit maker for business or ceremony wear. Confirm the fabric, fit, measurements and preferred date.",
     "subject": "Men’s Single-Breasted Suit Tailor"
   },
   "/mensuits/double-breasted/": {
-    "intro": "Discuss double-breasted suit references with a suit maker for structured business or ceremony clothing. Confirm the actual pieces, fabric, fit and date.",
+    "intro": "Discuss men’s double-breasted suits with a suit maker for business or ceremony wear. Confirm the fabric, fit, measurements and preferred date.",
     "subject": "Men’s Double-Breasted Suit Tailor"
   },
   "/mensuits/three-piece/": {
-    "intro": "Discuss three-piece suit references with a suit maker for a coordinated jacket, waistcoat and trousers or agreed skirt combination. Confirm the actual pieces, fabric, fit and date.",
+    "intro": "Discuss a three-piece men’s suit with a jacket, waistcoat and trousers. Confirm the fabric, fit, measurements and preferred date.",
     "subject": "Men’s Three-Piece Suit Tailor"
   },
   "/womensuits/single-breasted/": {
-    "intro": "Discuss single-breasted suit references with a suit maker for business or formal wear. Confirm the actual pieces, fabric, fit and date.",
+    "intro": "Discuss women’s single-breasted suits with a suit maker for business or ceremony wear. Confirm the fabric, fit, measurements and preferred date.",
     "subject": "Women’s Single-Breasted Suit Tailor"
   },
   "/womensuits/double-breasted/": {
-    "intro": "Discuss double-breasted suit references with a suit maker for structured business or ceremony clothing. Confirm the actual pieces, fabric, fit and date.",
+    "intro": "Discuss women’s double-breasted suits with a suit maker for business or ceremony wear. Confirm the fabric, fit, measurements and preferred date.",
     "subject": "Women’s Double-Breasted Suit Tailor"
   },
   "/womensuits/three-piece/": {
-    "intro": "Discuss three-piece suit references with a suit maker for a coordinated jacket, waistcoat and trousers or agreed skirt combination. Confirm the actual pieces, fabric, fit and date.",
+    "intro": "Discuss a women’s three-piece suit reference and confirm each coordinated piece. Confirm the fabric, fit, measurements and preferred date.",
     "subject": "Women’s Three-Piece Suit Tailor"
   },
   "/mensuits/tuxedos-formalwear/": {
@@ -124,7 +124,11 @@
     "subject": "Men’s Tuxedo Tailor & Maker"
   },
   "/mensuits/kaunda/": {
-    "intro": "Share the exact Kaunda-style jacket and trouser reference, collar, pockets and fit. Names vary; confirm any Bacos terminology and the actual specification with the team.",
+    "intro": "Share the exact Kaunda-style jacket and trouser reference, collar, pockets and fit. Names vary; confirm the actual specification with the team.",
     "subject": "Kaunda Suit Tailor & Maker"
+  },
+  "/womensuits/skirt-suits/": {
+    "subject": "Women’s Skirt Suit Tailor & Maker",
+    "intro": "Discuss a coordinated jacket and skirt for work or a ceremony. Confirm the individual pieces, fabric, measurements and fitting arrangements with the team."
   }
 }

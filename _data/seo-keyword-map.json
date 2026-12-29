@@ -468,7 +468,7 @@
     "intent": "garment-specific tailoring information and assessment enquiry",
     "kigali": "Men’s Three-Piece Suit Tailor in Kigali",
     "rwanda": "Men’s Three-Piece Suit Tailor in Rwanda",
-    "global": "Men’s Three-Piece Suit Tailor with assessed remote ordering",
+    "global": "Men’s Three-Piece Suit Tailor with assessed remote enquiry",
     "method": "Editorial candidates, no volume/ranking claim. Canonical source: seo-search-intent.json."
   },
   {
@@ -642,9 +642,9 @@
   {
     "route": "/womensuits/skirt-suits/",
     "intent": "specific suit construction and style selection",
-    "kigali": "women's skirt suits in Kigali",
-    "rwanda": "women's skirt suits in Rwanda",
-    "global": "women's skirt suits design references",
+    "kigali": "Women’s Skirt Suit Tailor & Maker in Kigali",
+    "rwanda": "Women’s Skirt Suit Tailor & Maker in Rwanda",
+    "global": "Women’s Skirt Suit Tailor & Maker with assessed remote enquiry",
     "method": "Editorial candidates, no volume/ranking claim. Canonical source: seo-search-intent.json."
   },
   {
@@ -652,7 +652,7 @@
     "intent": "garment-specific tailoring information and assessment enquiry",
     "kigali": "Women’s Three-Piece Suit Tailor in Kigali",
     "rwanda": "Women’s Three-Piece Suit Tailor in Rwanda",
-    "global": "Women’s Three-Piece Suit Tailor with assessed remote ordering",
+    "global": "Women’s Three-Piece Suit Tailor with assessed remote enquiry",
     "method": "Editorial candidates, no volume/ranking claim. Canonical source: seo-search-intent.json."
   },
   {
@@ -661,7 +661,12 @@
     "kigali": "legacy navy graduation suit custom tailoring in Kigali",
     "rwanda": "Legacy Navy Graduation Suit custom tailoring in Rwanda",
     "global": "Legacy Navy Graduation Suit custom-tailoring photograph reference",
-    "method": "Editorial candidates, no volume/ranking claim. Canonical source: seo-search-intent.json."
+    "method": "Editorial candidates, no volume/ranking claim. Canonical source: seo-search-intent.json.",
+    "publicationSource": {
+      "generator": "approved-photograph-publication-v1",
+      "kind": "design",
+      "id": "MS-177"
+    }
   },
   {
     "route": "/our-work/legacy-navy-graduation-suit/",
@@ -669,7 +674,12 @@
     "kigali": "legacy navy graduation suit completed tailoring project in Kigali",
     "rwanda": "Legacy Navy Graduation Suit completed tailoring project in Rwanda",
     "global": "Legacy Navy Graduation Suit completed tailoring project photographs",
-    "method": "Editorial candidates, no volume/ranking claim. Canonical source: seo-search-intent.json."
+    "method": "Editorial candidates, no volume/ranking claim. Canonical source: seo-search-intent.json.",
+    "publicationSource": {
+      "generator": "approved-photograph-publication-v1",
+      "kind": "project",
+      "id": "legacy-navy-graduation-suit"
+    }
   },
   {
     "route": "/services/curtains/",

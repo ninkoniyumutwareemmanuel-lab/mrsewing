@@ -17303,7 +17303,8 @@
         ],
         "categoryIds": [
           "mens-shirts",
-          "complete-outfits"
+          "complete-outfits",
+          "made-in-rwanda-shirts"
         ],
         "styleTags": [
           {
@@ -17311,7 +17312,8 @@
             "name": "Formal shirt",
             "categoryIds": [
               "mens-shirts",
-              "complete-outfits"
+              "complete-outfits",
+              "made-in-rwanda-shirts"
             ]
           }
         ],

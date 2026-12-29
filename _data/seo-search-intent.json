@@ -1,7 +1,7 @@
 {
   "rule": "R41; V1 SEO Master; comprehensive staging completion",
-  "date": "2026-12-28",
-  "scope": "V1.00 local candidate: preserve all94 verified live route intents and add6 substantive category/enquiry destinations;private exportnoindex;no live indexing action",
+  "date": "2026-12-29",
+  "scope": "V1.03 private source candidate: preserve all108V1.02 routes,add2substantialcategories;semanticservice/category correction;privateexportnoindex;no indexing or ranking claim",
   "pages": [
     {
       "route": "/",
@@ -1057,7 +1057,7 @@
       "pageId": "C01-kaunda",
       "primaryTopic": "Kaunda Suit Tailor & Maker in Kigali Rwanda",
       "secondaryTopics": [
-        "Share the exact Kaunda-style jacket and trouser reference, collar, pockets and fit. Names vary; confirm any Bacos terminology and the actual specification with the team.",
+        "Share the exact Kaunda-style jacket and trouser reference, collar, pockets and fit. Names vary; confirm the actual specification with the team.",
         "local and remote garment enquiries",
         "fabric, measurement and fitting assessment"
       ],
@@ -1100,7 +1100,7 @@
       "keywordCandidates": {
         "kigali": "Men’s Three-Piece Suit Tailor in Kigali",
         "rwanda": "Men’s Three-Piece Suit Tailor in Rwanda",
-        "global": "Men’s Three-Piece Suit Tailor with assessed remote ordering"
+        "global": "Men’s Three-Piece Suit Tailor with assessed remote enquiry"
       },
       "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/mensuits/three-piece/",
@@ -1509,7 +1509,7 @@
     {
       "route": "/womensuits/skirt-suits/",
       "pageId": "C02-skirt-suits",
-      "primaryTopic": "women's skirt suits in Kigali",
+      "primaryTopic": "Women’s Skirt Suit Tailor & Maker in Kigali Rwanda",
       "secondaryTopics": [
         "women's skirt suits design references",
         "custom women's skirt suits",
@@ -1517,9 +1517,9 @@
         "style reference selection before a quotation"
       ],
       "keywordCandidates": {
-        "kigali": "women's skirt suits in Kigali",
-        "rwanda": "women's skirt suits in Rwanda",
-        "global": "women's skirt suits design references"
+        "kigali": "Women’s Skirt Suit Tailor & Maker in Kigali",
+        "rwanda": "Women’s Skirt Suit Tailor & Maker in Rwanda",
+        "global": "Women’s Skirt Suit Tailor & Maker with assessed remote enquiry"
       },
       "searchIntent": "specific suit construction and style selection",
       "canonical": "https://mrsewingfashion.com/womensuits/skirt-suits/",
@@ -1537,7 +1537,7 @@
       "keywordCandidates": {
         "kigali": "Women’s Three-Piece Suit Tailor in Kigali",
         "rwanda": "Women’s Three-Piece Suit Tailor in Rwanda",
-        "global": "Women’s Three-Piece Suit Tailor with assessed remote ordering"
+        "global": "Women’s Three-Piece Suit Tailor with assessed remote enquiry"
       },
       "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/womensuits/three-piece/",

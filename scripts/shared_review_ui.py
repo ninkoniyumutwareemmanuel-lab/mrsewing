@@ -10,7 +10,7 @@ MAIN={
  '/services/garment-care/':'Garment Care','/services/mobile-fitting/':'On-site Service','/services/vip/':'VIP Service',
  '/services/express-tailoring/':'Express Service','/services/wedding-tailoring/':'Wedding & Ceremony Tailoring',
  '/services/graduation-tailoring/':'Graduation Tailoring','/services/curtains/':'Curtains','/services/event-textiles/':'Event Textiles',
- '/suits/':'a Suit','/mensuits/':"a Men’s Suit",'/womensuits/':"a Women’s Suit",
+ '/suits/':'Suits','/mensuits/':"a Men’s Suit",'/womensuits/':"a Women’s Suit",
  '/clothing/mens-trousers/':"Men’s Trousers",'/clothing/womens-trousers/':"Women’s Trousers",
  '/clothing/mens-shirts/':"a Men’s Shirt",'/clothing/womens-shirts-blouses/':"Women’s Shirts & Blouses",
  '/clothing/complete-outfits/':'a Complete Outfit','/clothing/jackets-separates/':'a Jacket',
@@ -23,7 +23,7 @@ for _gender in ('men','women'):
   MAIN['/'+_gender+'suits/'+_style+'/']=('Men’s ' if _gender=='men' else 'Women’s ')+_label
 MAIN.update({'/mensuits/tuxedos-formalwear/':'Tuxedos & Formalwear','/mensuits/kaunda/':'Kaunda Suits','/womensuits/skirt-suits/':'Women’s Skirt Suits'})
 OVERVIEWS={'/','/services/','/collections/'}
-MAIN_SERVICES=[r for r in MAIN if r.startswith('/services/')]
+MAIN_SERVICES=[r for r in MAIN if r.startswith('/services/') and r not in OVERVIEWS]+['/suits/','/uniforms-group-orders/']
 ASSETS=('shared-review-ui.css','shared-review-ui.js','photo-browser.js')
 
 def eligible(source,route):
@@ -98,7 +98,7 @@ def decorate(source,path):
  source=re.sub(r'<link\b[^>]*href="/assets/service-information-edge-tab.css[^\"]*"[^>]*>|<script\b[^>]*src="/assets/service-information-edge-tab.js[^\"]*"[^>]*>\s*</script>','',source)
  existing_contact=re.search(r'<nav\b[^>]*data-service-contact-bar[^>]*>.*?</nav>',source,re.S)
  contact_markup=existing_contact[0] if existing_contact else None
- source=re.sub(r'<div data-shared-contact>.*?</div><!--shared-contact-->','',source,flags=re.S)
+ source=re.sub(r'<div\b[^>]*\bdata-shared-contact(?:="[^"]*")?[^>]*>.*?</div>(?:<!--shared-contact-->)?','',source,flags=re.S)
  source=re.sub(r'<aside\b[^>]*class="mr-service-tools".*?</aside>','',source,flags=re.S)
  source=re.sub(r'<button\b[^>]*data-before-ordering-launch[^>]*>.*?</button>','',source,flags=re.S)
  source=re.sub(r'<nav\b[^>]*data-service-contact-bar[^>]*>.*?</nav>','',source,flags=re.S)
@@ -145,6 +145,7 @@ def decorate(source,path):
  source=re.sub(r'\sdata-service-launcher-restore(?:="[^"]*")?', '', source)
  source=re.sub(r'\sdata-information-tab="[^"]*"','',source)
  source=source.replace('Close Service Information &amp; Options','Close Before You Order').replace('>Service Information &amp; Options</button>','>Before You Order</button>')
+ source=re.sub(r'(<(?:button|a)\b(?=[^>]*data-service-information-open)[^>]*>).*?(</(?:button|a)>)',lambda m:m[1]+'Before You Order'+m[2],source,flags=re.S)
  source=re.sub(r'<body\b', '<body data-shared-review-ui',source,count=1)if 'data-shared-review-ui'not in source else source
  viewer_script=''if route.startswith(('/privacy-policy/','/refund-policy/','/terms-and-conditions/','/staff/'))else'<script src="/assets/photo-browser.js" defer></script>'
  return source.replace('</head>','<link rel="stylesheet" href="/assets/shared-review-ui.css"><script src="/assets/shared-review-ui.js" defer></script>'+viewer_script+'</head>',1)
