@@ -208,6 +208,10 @@
     "event-textiles": {
       "label": "Event Textiles & Table Covers",
       "href": "/services/event-textiles/"
+    },
+    "mens-nigerian-bubu-kaftans": {
+      "label": "Men’s Nigerian Bubu & Kaftans",
+      "href": "/clothing/mens-nigerian-bubu-kaftans/"
     }
   },
   "primaryNavigation": [
@@ -328,6 +332,7 @@
       "entries": [
         "rwandan-traditional-wear",
         "african-menswear",
+        "mens-nigerian-bubu-kaftans",
         "ankara"
       ]
     },

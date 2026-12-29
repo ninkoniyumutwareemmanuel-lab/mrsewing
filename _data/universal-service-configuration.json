@@ -175,6 +175,19 @@
       "manufacturedCountRequiresAssessment": true
     },
     {
+      "id": "mens-nigerian-bubu-kaftans",
+      "name": "Men’s Nigerian Bubu & Kaftans",
+      "route": "/clothing/mens-nigerian-bubu-kaftans/",
+      "gender": "men",
+      "garment": "african-outfit",
+      "metadataAssociation": "explicit-only",
+      "description": "Discuss loose, wide-sleeved Bubu and kaftan-style tunics with our tailor and garment maker in Kigali, Rwanda. Explore the blue tunic-and-trouser reference or start a remote enquiry.",
+      "styleExamples": [
+        "Loose wide-sleeve Bubu & kaftan references"
+      ],
+      "manufacturedCountRequiresAssessment": true
+    },
+    {
       "id": "ankara",
       "name": "Ankara & African-Print Clothing",
       "route": "/clothing/ankara/",

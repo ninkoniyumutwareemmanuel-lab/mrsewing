@@ -416,6 +416,38 @@
       "pricing": "individual",
       "photoScope": "Only permission-checked approved records; new candidate packages remain private pending exact clearance",
       "requiresGroupSpecifications": false
+    },
+    "mens-nigerian-bubu-kaftans": {
+      "route": "/clothing/mens-nigerian-bubu-kaftans/",
+      "name": "Men’s Nigerian Bubu & Kaftans",
+      "intro": "Discuss loose, wide-sleeved Bubu and kaftan-style tunics with our tailor and garment maker in Kigali, Rwanda. Explore the blue tunic-and-trouser reference or start a remote enquiry.",
+      "requirements": [
+        "Share the exact Bubu, boubou or kaftan reference; names vary, so the cut and pieces are confirmed.",
+        "Specify loose silhouette, wide sleeve, tunic length, neckline and desired motif.",
+        "Confirm whether matching trousers or other pieces are required; accessories are not included by a photograph.",
+        "Discuss fabric, measurements, fittings, quantity and the preferred completion date."
+      ],
+      "schedule": "custom-tailoring",
+      "faqs": [
+        {
+          "question": "How is this different from Agbada or a fitted senator outfit?",
+          "answer": "This reference shows a loose, wide-sleeved tunic and trousers. An Agbada outer robe/layered ensemble and a closer-fitting senator-style tunic are different specifications. Share your exact reference rather than relying on the name alone."
+        },
+        {
+          "question": "Do the model and garment-only views show identical embroidery?",
+          "answer": "No. The approved reference family contains geometric motif variants: the model view and garment-only view differ. Choose the exact motif and construction to discuss; appearance does not establish embroidery technique, fabric or a confirmed price."
+        },
+        {
+          "question": "Can I start from outside Kigali or Rwanda?",
+          "answer": "Yes. Begin a remote enquiry with the reference, required pieces, quantities and measurement arrangements. Fittings, feasibility and any international shipping, costs and schedule are individually assessed; no destination or delivery guarantee is implied."
+        }
+      ],
+      "related": [
+        "/clothing/african-menswear/",
+        "/clothing/complete-outfits/",
+        "/services/custom-tailoring/",
+        "/measurements/"
+      ]
     }
   }
 }

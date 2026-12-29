@@ -2027,6 +2027,26 @@
       "searchIntent": "owner-confirmed textile work and event context",
       "canonical": "https://mrsewingfashion.com/our-work/fifa-council-meeting-table-textiles/",
       "basis": "Owner-confirmed event and textile scope; supplied official references; no endorsement or direct-contract claim"
+    },
+    {
+      "route": "/clothing/mens-nigerian-bubu-kaftans/",
+      "pageId": "V102-BUBU",
+      "primaryTopic": "men’s Nigerian Bubu and kaftan tailoring in Kigali Rwanda",
+      "secondaryTopics": [
+        "loose wide-sleeve tunic and trousers",
+        "Bubu garment maker in Kigali",
+        "kaftan maker in Rwanda",
+        "remote garment enquiry and assessed international shipping",
+        "distinction from Agbada and fitted senator styling"
+      ],
+      "keywordCandidates": {
+        "kigali": "Bubu tailor and maker in Kigali",
+        "rwanda": "Nigerian kaftan tailoring in Rwanda",
+        "global": "custom men’s Bubu and kaftan remote enquiry"
+      },
+      "searchIntent": "reference browsing and specification-led tailoring enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/mens-nigerian-bubu-kaftans/",
+      "basis": "Owner29Dec2026 explicit category approval;MS225 exact wide-sleeve construction and motif variants inspected;no demand/ranking/fabric/price claim."
     }
   ],
   "temporarilyExcludedPages": {

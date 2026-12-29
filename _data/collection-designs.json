@@ -12116,8 +12116,8 @@
           "height": 1440,
           "position": "center",
           "fit": "contain",
-          "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, model view on white studio background.",
-          "viewLabel": "Primary design reference",
+          "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers — model styling, geometric motif variant A, white background. Design inspiration;not identical-angle proof.",
+          "viewLabel": "model styling, geometric motif variant A",
           "publicationPermission": {
             "approved": true,
             "evidenceRef": "Owner-approved Gallery asset-only manifest 0b14fdc0817a0e81da9cea3b24f5770dcab1211a; reference illustrations only; no completed-work/stock/material/price/accessory inclusion claim."
@@ -12130,8 +12130,8 @@
           "height": 1440,
           "position": "center",
           "fit": "contain",
-          "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, garment-only view on white studio background.",
-          "viewLabel": "garment-only — white background",
+          "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers — garment-only styling, geometric motif variant B, white background. Design inspiration;not identical-angle proof.",
+          "viewLabel": "garment-only styling, geometric motif variant B",
           "publicationPermission": {
             "approved": true,
             "evidenceRef": "Owner-approved Gallery asset-only manifest 0b14fdc0817a0e81da9cea3b24f5770dcab1211a; reference illustrations only; no completed-work/stock/material/price/accessory inclusion claim."
@@ -12144,8 +12144,8 @@
           "height": 1440,
           "position": "center",
           "fit": "contain",
-          "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, garment-only view on black studio background.",
-          "viewLabel": "garment-only — black background",
+          "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers — garment-only styling, geometric motif variant B, black background. Design inspiration;not identical-angle proof.",
+          "viewLabel": "garment-only styling, geometric motif variant B",
           "publicationPermission": {
             "approved": true,
             "evidenceRef": "Owner-approved Gallery asset-only manifest 0b14fdc0817a0e81da9cea3b24f5770dcab1211a; reference illustrations only; no completed-work/stock/material/price/accessory inclusion claim."
@@ -12158,8 +12158,8 @@
           "height": 1440,
           "position": "center",
           "fit": "contain",
-          "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers, model view on black studio background.",
-          "viewLabel": "model — black background",
+          "alt": "Blue Tonal-Embroidered Wide-Sleeve Tunic & Trousers — model styling, geometric motif variant A, black background. Design inspiration;not identical-angle proof.",
+          "viewLabel": "model styling, geometric motif variant A",
           "publicationPermission": {
             "approved": true,
             "evidenceRef": "Owner-approved Gallery asset-only manifest 0b14fdc0817a0e81da9cea3b24f5770dcab1211a; reference illustrations only; no completed-work/stock/material/price/accessory inclusion claim."
@@ -12168,7 +12168,7 @@
       ],
       "catalogueMetadata": {
         "approvalStatus": "approved",
-        "approvalReference": "Owner-approved Gallery asset-only manifest 0b14fdc0817a0e81da9cea3b24f5770dcab1211a; reference illustrations only; no completed-work/stock/material/price/accessory inclusion claim.;OwnerV1.00 approved category refinement,28Dec2026;no new provenance/material/origin claim.",
+        "approvalReference": "Owner-approved Gallery asset-only manifest 0b14fdc0817a0e81da9cea3b24f5770dcab1211a; reference illustrations only; no completed-work/stock/material/price/accessory inclusion claim.;OwnerV1.00 approved category refinement,28Dec2026;no new provenance/material/origin claim.;Owner29Dec2026 explicitly approved Bubu/kaftan category using MS225;motif variants distinguished.",
         "audiences": [
           "men"
         ],
@@ -12177,7 +12177,8 @@
         ],
         "categoryIds": [
           "complete-outfits",
-          "african-menswear"
+          "african-menswear",
+          "mens-nigerian-bubu-kaftans"
         ],
         "styleTags": [
           {
@@ -12192,6 +12193,13 @@
             "name": "Tunic & trouser references",
             "categoryIds": [
               "african-menswear"
+            ]
+          },
+          {
+            "id": "wide-sleeve-bubu-kaftan",
+            "name": "Loose wide-sleeve Bubu & kaftan reference",
+            "categoryIds": [
+              "mens-nigerian-bubu-kaftans"
             ]
           }
         ],
