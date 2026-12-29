@@ -271,6 +271,7 @@
       if (target) {
         event.preventDefault();
         const navigate = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (location.hash !== url.hash) history.pushState({...history.state}, '', location.pathname + location.search + url.hash);
           target.style.scrollMarginTop = ((document.getElementById('site-header')?.getBoundingClientRect().height || 100) + 16) + 'px';
           target.scrollIntoView({block: 'start'});
           if (!target.hasAttribute('tabindex')) { target.tabIndex = -1; target.addEventListener('blur', () => target.removeAttribute('tabindex'), {once: true}); }

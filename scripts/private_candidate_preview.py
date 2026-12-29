@@ -94,7 +94,7 @@ def refresh_site(output,library,new):
   s=re.sub(r'\sdata-owner-private-candidates="true"','',s);s=re.sub(r'<body\b', '<body data-owner-private-candidates="true"',s,count=1)
   if 'gallery-photo-only'not in re.search(r'<body[^>]*>',s)[0]:s=re.sub(r'(<body[^>]*class=")',r'\1gallery-photo-only ',s,count=1)if re.search(r'<body[^>]*class=',s)else s.replace('<body ','<body class="gallery-photo-only" ',1)
   s=s.replace('</head>','<link rel="stylesheet" href="/assets/gallery-photo-grid.css"><script src="/assets/gallery-photo-grid.js" defer></script><script src="/assets/photo-browser.js" defer></script><style>.show-grid{width:100%}.show-browser{margin-block:1rem}body.gallery-photo-only .show-grid img{object-fit:contain}.private-review-note{font-size:.85rem;color:#d6bd89}</style></head>',1)
-  return s.replace('</body>','<script id="showroom-data" type="application/json">'+json.dumps({'designs':[{'id':g['id'],'categoryIds':g.get('categoryIds',[])}for g in records]},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script></body>',1)
+  return s.replace('</body>','<script id="showroom-data" type="application/json">'+json.dumps({'designs':[{'id':g['id'],'categoryIds':g.get('categoryIds',[]),'intakeAt':g.get('intakeAt')}for g in records]},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script></body>',1)
  affected=[]
  for name,kind in [('collections/index.html',None),('collections.html',None),('our-work/index.html','project')]:
   path=output/name;s=path.read_text();records=[g for g in library['groups']if g['kind']in(['project']if kind else['project','design'])]

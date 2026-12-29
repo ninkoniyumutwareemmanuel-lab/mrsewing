@@ -193,7 +193,9 @@ def outputs():
  stamps={r['id']:datetime.fromisoformat(r['firstIntake'].replace('Z','+00:00')).timestamp()for r in orderRecords}
  def stamp(g):return max([stamps.get(i,0)for i in g.get('designIds',[])]+([datetime.fromisoformat(g['intakeAt']).timestamp()]if g.get('intakeAt')else[0]))
  ranked=sorted(groups,key=lambda g:(-stamp(g),g.get('galleryRank',1000000)))
- for rank,g in enumerate(ranked):g['galleryRank']=rank
+ for rank,g in enumerate(ranked):
+  g['galleryRank']=rank
+  if stamp(g):g['intakeAt']=datetime.fromtimestamp(stamp(g),__import__('datetime').timezone.utc).isoformat()
  groups=__import__('v103_corrections').enrich_groups(groups)
  result[ROOT/'assets/shared-photo-groups.json']=json.dumps({'groups':groups},ensure_ascii=False)+'\n'
  for route in MAIN:

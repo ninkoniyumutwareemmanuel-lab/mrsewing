@@ -73,9 +73,9 @@ function startQuotationShell(scope) {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     const quote = event.target.closest?.('[data-service-contact="quote"]');
     const selected = window.MrSelectedPhotoContext;
-    if (quote && selected?.origin === location.pathname && /^MS-\d+$/.test(selected.id||'') && !selected.privateReviewOnly && !location.pathname.startsWith('/services/curtains/')) { event.preventDefault(); event.stopImmediatePropagation(); request('design',selected.id,quote,selected.categoryId); return; }
+    if (quote && selected?.origin === location.pathname && /^MS-\d+$/.test(selected.id||'') && !selected.privateReviewOnly && !/^\/services\/(curtains|event-textiles)\//.test(location.pathname)) { event.preventDefault(); event.stopImmediatePropagation(); request('design',selected.id,quote,selected.categoryId); return; }
 
-    if (quote && restoreCount() > 0 && scope.dataset.quotationLauncher !== 'hidden' && !location.pathname.startsWith('/services/curtains/')) { event.preventDefault(); event.stopImmediatePropagation(); request('basket', null, quote); return; }
+    if (quote && restoreCount() > 0 && scope.dataset.quotationLauncher !== 'hidden' && !/^\/services\/(curtains|event-textiles)\//.test(location.pathname)) { event.preventDefault(); event.stopImmediatePropagation(); request('basket', null, quote); return; }
     const target = event.target.closest?.('[data-quotation-view], [data-quotation-design], [data-quotation-open], [data-quotation-filter], [data-quotation-style-prev], [data-quotation-style-next]');
     if (!target || !scope.contains(target) && !target.closest('[data-universal-quotation]')) return;
     event.preventDefault(); event.stopImmediatePropagation();

@@ -57,6 +57,7 @@ function itemLines(item,index,catalogue,quote){
  const category=lookup(catalogue.categories,item.categoryId),design=lookup(catalogue.designs,item.designId),service=lookup(catalogue.services,item.kind==='garment'?'custom-tailoring':item.kind),fabric=lookup(catalogue.fabrics,item.fabric?.id),colour=lookup(catalogue.colours,item.fabric?.colourId),pattern=lookup(catalogue.patterns,item.fabric?.patternId);
  const lines=[(index+1)+'. '+(item.kind==='garment'?category?.name||'Custom Tailoring':service?.name||item.kind)+' | Quantity: '+item.quantity,'Configuration reference: '+item.id];
  if(item.kind==='garment'){
+  if(item.styleContext)lines.push('Style preference: '+lookup(catalogue.categories,item.categoryId).styles.find(s=>s.id===item.styleContext).name);
   lines.push('Design source: '+({catalogue:'Approved website design reference',customer:'Customer reference shared separately; no files attached',advice:'Professional design advice requested'}[item.designSource]));
   if(design){lines.push('Design: '+design.name+' ['+design.id+']','Design page: '+canonicalURL(design.route));for(const image of design.images||[])if(image.src)lines.push('Design photograph: '+canonicalURL(image.src));}
   if(design&&item.cataloguePhoto){const link=new URL(canonicalURL(design.route));link.searchParams.set('viewPhoto',design.images[item.cataloguePhoto.index].src);lines.push('Selected design photograph: '+link.href);}

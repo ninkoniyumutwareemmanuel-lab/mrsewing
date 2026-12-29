@@ -108,10 +108,11 @@ def enrich_groups(groups):
   garments={v for d in rows for v in d.get('garmentTypes',[d.get('garment')]) if v}
   audiences={v for d in rows for v in d.get('audiences',[d.get('gender')]) if v}
   styles={v for d in rows for v in d.get('styles',[]) if v}
-  if not rows:
+  if not garments or not audiences:
    for ident in g.get('categoryIds',[]):
     c=cats.get(ident)
     if c and c['garment']!='group':garments.add(c['garment']);audiences.add(c['gender'])
+  garments={ {'tuxedo':'suit','blazer':'jacket'}.get(v,v) for v in garments };audiences={ {'male':'men','female':'women'}.get(v,v) for v in audiences }
   # Style labels come from approved textual metadata, never photo resemblance.
   for style in ['single-breasted','double-breasted','three-piece','two-piece','tuxedo','kaunda','agbada','bubu','senator']:
    if style in (g.get('name','')+' '+g.get('description','')).lower():styles.add(style)

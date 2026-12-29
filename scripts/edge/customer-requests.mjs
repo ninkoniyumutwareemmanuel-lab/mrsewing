@@ -1,7 +1,7 @@
 /* Private intake API. No binding defaults, public object URLs or production enablement. */
 import {references as referenceData,portfolio as portfolioData} from './request-data.mjs';
 import {applyEffectiveTerms} from '../../functions/_lib/terms-consent.js';
-const services=['Custom Tailoring & Suits','Clothing Alterations & Repairs','Garment Care & Cleaning','Mobile Tailoring, Styling & Event Assistance','VIP Services'];
+import {enquiryServices as services} from '../../functions/_lib/enquiry-service-options.js';
 export const limits={maxFiles:3,maxFileBytes:3*1024*1024,maxPixels:20000000};
 const allowed=['Fabric Preference','Selected Photograph URL','Project Page URL','VIP Assistance','Occasion or Purpose','Design Link','Design Image','Other Garment','Portfolio Reference','Portfolio Project','Full Name','Phone Number','Email Address','Location','Quantity','Preferred Date','Fabric Preferences','Measurements','Garment Type','Garment Condition','Handover Preference','Assistance Type','Preferred Time','Participants','Event Details','Customer Message','Service','Service Experience','Design Order Type','Design Reference','Design Name','Suit Category','Suit Category Reference','Suit Audience','Fabric Choice','Selected Fabric','Fabric Reference','Fabric Category','Fabric Tier','Fabric Availability','Fabric Assistance','Order Priority','After-hours Request'];
 const headers={'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow','Cross-Origin-Resource-Policy':'same-origin'};

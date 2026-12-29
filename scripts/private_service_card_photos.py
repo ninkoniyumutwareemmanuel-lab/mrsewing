@@ -38,7 +38,7 @@ def overlay_page(source,service,rows,prefix='/assets/owner-private-service-cards
   original=re.sub(r'<noscript\b[^>]*>.*?</noscript>','',m[0],flags=re.S)
   text,count=re.subn(r'<img\b[^>]*>',lambda _:image,original,count=1);assert count==1
   text=text.replace('class="mr-service-choice"','class="mr-service-choice" data-photo-card',1)
-  text=text.replace('<div>','<div><small class="mr-service-photo-caption">AI-assisted illustration · not actual Mr Sewing staff, workshop or customer work.</small>',1)
+  # One section-level subtle AI attribution;alt text remains explicit on every image.
   assert '/assets/service-illustrations/'not in text
   return text
  source=re.sub(r'(<article\b[^>]*data-service-option="([^"]+)"[^>]*>).*?</article>',card,source,flags=re.S);assert set(seen)==set(bykey)and len(seen)==6

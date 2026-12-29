@@ -2,7 +2,7 @@
  * this engine never accepts prices, paid status or eligibility from a client.
  * Estimates and appointment preferences never confirm an order or payable sum.
  */
-const ITEM_KEYS = ['id', 'kind', 'designSource', 'designId', 'cataloguePhoto', 'categoryId', 'quantity', 'fabric', 'customization', 'components', 'serviceFabric', 'options', 'requirements', 'appointment'];
+const ITEM_KEYS = ['id', 'kind', 'designSource', 'designId', 'cataloguePhoto', 'styleContext', 'categoryId', 'quantity', 'fabric', 'customization', 'components', 'serviceFabric', 'options', 'requirements', 'appointment'];
 const OPTION_KEYS = ['priority', 'workCodes', 'careCodes', 'checkFix', 'washing', 'delivery', 'groupOrder'];
 const APPOINTMENT_KEYS = ['purpose', 'region', 'duration', 'date', 'startTime', 'address', 'participants', 'workload', 'activities', 'orderReference'];
 const PURPOSES = ['independent', 'custom-tailoring', 'alterations', 'garment-care'];
@@ -170,6 +170,10 @@ export function validateConfiguration(item, catalogue, { submission = false } = 
       if (own(item, 'designId')) errors.push('A catalogue design requires the catalogue design preference.');
       if (own(item, 'cataloguePhoto')) errors.push('A catalogue photograph requires the catalogue design preference.');
     }
+    if (own(item, 'styleContext')) {
+      if (typeof item.styleContext !== 'string' || item.styleContext === 'all' || !category?.styles?.some(s=>s.id===item.styleContext)) errors.push('Choose an approved style context for this clothing category.');
+      else value.styleContext=item.styleContext;
+    }
     value.fabric = normalizeFabric(item.fabric, item.categoryId, catalogue, errors);
     if (own(item, 'customization')) value.customization = normalizeCustomization(item.customization, item.categoryId, catalogue, errors);
     if (own(item, 'components')) {
@@ -177,7 +181,7 @@ export function validateConfiguration(item, catalogue, { submission = false } = 
       else value.components = normalizeComponents(item.components, catalogue, errors);
     }
   } else {
-    if (own(item, 'designSource') || own(item, 'designId') || own(item, 'cataloguePhoto') || own(item, 'fabric')) errors.push('Design and fabric configuration applies only to manufactured garments.');
+    if (own(item, 'designSource') || own(item, 'designId') || own(item, 'cataloguePhoto') || own(item, 'styleContext') || own(item, 'fabric')) errors.push('Design and fabric configuration applies only to manufactured garments.');
     if (own(item, 'customization') || own(item, 'components')) errors.push('Customization and outfit components apply only to manufactured garments.');
     if (item.kind !== 'onsite') {
       if (!service?.garments?.some(g => g.id === item.categoryId)) errors.push('Choose an approved garment type.'); else value.categoryId = item.categoryId;
@@ -361,6 +365,7 @@ export function recoverableQuotation(items, catalogue) {
     if (!plain(input)) continue;
     const candidate = { id: `i${recovered.length + 1}`, kind: input.kind, quantity: input.quantity };
     if (own(input, 'cataloguePhoto')) candidate.cataloguePhoto = input.cataloguePhoto;
+    if (own(input, 'styleContext')) candidate.styleContext = input.styleContext;
     if (input.kind === 'garment') {
       candidate.categoryId = input.categoryId; candidate.designSource = input.designSource;
       if (input.designSource === 'catalogue') candidate.designId = input.designId;

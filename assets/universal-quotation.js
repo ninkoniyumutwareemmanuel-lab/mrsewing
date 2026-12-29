@@ -193,7 +193,7 @@ function initialiseQuotation(scope, shell) {
       }
       if (kind === 'view') showViewer(id, categoryId);
       else if (kind === 'basket') showBasket();
-      else showConfiguration(kind === 'design' ? 'garment' : kind, id, categoryId, undefined, -1, { workCode: trigger?.dataset.quotationWork, careCode: trigger?.dataset.quotationCare, assessmentNote: trigger?.dataset.quotationAssessmentNote });
+      else showConfiguration(kind === 'design' ? 'garment' : kind, id, categoryId, undefined, -1, { workCode: trigger?.dataset.quotationWork, careCode: trigger?.dataset.quotationCare, styleContext: trigger?.dataset.quotationStyle || document.querySelector('[data-quotation-style]')?.dataset.quotationStyle, assessmentNote: trigger?.dataset.quotationAssessmentNote });
     } catch (error) {
       setView('error', 'Quotation options unavailable');
       content.append(paragraph(error.message), button('Try Again', () => open(kind, id, trigger, categoryId)));
@@ -391,6 +391,7 @@ function initialiseQuotation(scope, shell) {
       ...(['alterations', 'garment-care'].includes(kind) ? { categoryId: 'suit', serviceFabric: { choice: 'unknown' } } : {}),
       ...(kind === 'onsite' ? { appointment: { purpose: 'independent', region: 'kigali', duration: 1, activities: catalogue.onsite.activities.map(a => a.id) } } : {})
     };
+    if (!existing && kind === 'garment' && catalogue.categories.find(c=>c.id===item.categoryId)?.styles.some(s=>s.id===preset.styleContext)) item.styleContext=preset.styleContext;
     const selected = window.MrSelectedPhotoContext;
     if (!existing && design && selected?.origin === location.pathname && selected.id === design.id && design.images.some(p=>p.src===selected.photo)) {
       item.cataloguePhoto = { designId: design.id, index: design.images.findIndex(p => p.src === selected.photo) };
@@ -402,7 +403,7 @@ function initialiseQuotation(scope, shell) {
       if (typeof preset.assessmentNote === 'string' && preset.assessmentNote.length <= 200 && !/[\u0000-\u001f\u007f]/.test(preset.assessmentNote)) item.requirements = preset.assessmentNote;
     }
     setView('configuration', kind === 'garment' ? 'Configure Your Garment' : catalogue.services.find(s => s.id === kind)?.name || 'On-site Service');
-    const layout = node('div', null, kind === 'garment' ? 'mr-q-configuration-layout' : '');
+    const layout = node('div', null, kind === 'garment' ? 'mr-q-configuration-layout' : 'mr-q-service-configuration-layout');
     const media = node('aside', null, 'mr-q-configuration-media');
     if (kind === 'garment') layout.append(media);
     const form = privateArea(node('form', null, 'mr-q-form')); form.noValidate = true;
@@ -443,6 +444,7 @@ function initialiseQuotation(scope, shell) {
     function draft() {
       const result = readMain();
       const value = { ...item, ...result, quantity: quantity ? Number(quantity.value) : 1, requirements: requirements.value.trim(), options: { ...item.options, ...result.options, ...(priority ? { priority: priority.value } : {}), ...(delivery ? { delivery: delivery.checked } : {}) } };
+      if (!result.styleContext) delete value.styleContext;
       if (value.designSource !== 'catalogue') delete value.designId;
       if (photoReference && value.designSource === 'catalogue' && photoReference.designId === value.designId) value.cataloguePhoto = { ...photoReference };
       else delete value.cataloguePhoto;
@@ -526,6 +528,7 @@ function initialiseQuotation(scope, shell) {
       }
     }
     category.addEventListener('change', fillDesigns); source.addEventListener('change', syncDesign); design.addEventListener('change', syncDesign); fillDesigns();
+    const styleWrap=node('div',null,'mr-q-full');parent.append(styleWrap);let style;function styleChoices(){const current=style?.value||item.styleContext||'';styleWrap.replaceChildren();const choices=catalogue.categories.find(c=>c.id===category.value)?.styles.filter(s=>s.id!=='all')||[];style=field(styleWrap,'Style or subtype preference','select',choices.some(s=>s.id===current)?current:'',{choices:[{id:'',name:'Discuss with the team'},...choices]});}styleChoices();category.addEventListener('change',()=>{item.styleContext=undefined;styleChoices();});
     const readFabric = fabricFields(parent, item, category);
     const readCustomization = customizationControls(parent, category, item.customization);
     const components = group(parent, 'Complete Outfit components'); components.classList.add('mr-q-full');
@@ -533,7 +536,7 @@ function initialiseQuotation(scope, shell) {
     const readComponents = outfitComponentFields(components, item.components || []);
     function syncComponents() { components.hidden = catalogue.categories.find(c => c.id === category.value)?.garment !== 'outfit'; readComponents.setEnabled(!components.hidden); }
     category.addEventListener('change', syncComponents); syncComponents();
-    return () => ({ categoryId: category.value, designSource: source.value, ...(source.value === 'catalogue' ? { designId: design.value } : {}), options: { groupOrder: groupOrder.checked }, fabric: readFabric(), customization: readCustomization(), ...(components.hidden ? {} : { components: readComponents() }) });
+    return () => ({ categoryId: category.value, ...(style?.value?{styleContext:style.value}:{}), designSource: source.value, ...(source.value === 'catalogue' ? { designId: design.value } : {}), options: { groupOrder: groupOrder.checked }, fabric: readFabric(), customization: readCustomization(), ...(components.hidden ? {} : { components: readComponents() }) });
   }
 
   function customizationControls(parent, category, initial = {}) {
@@ -811,6 +814,7 @@ function initialiseQuotation(scope, shell) {
       const image = d?.images[item.cataloguePhoto?.designId === d.id ? item.cataloguePhoto.index : 0];
       if (image) { const img = node('img'); img.src = image.thumb || image.src; img.alt = image.alt || d.name; img.loading = 'lazy'; img.width = 80; img.height = 100; card.append(img); }
       const details = node('div'); details.append(node('h3', itemName(item)), paragraph(itemDescription(item)));
+      if(item.styleContext)details.append(paragraph('Style preference: '+(catalogue.categories.find(c=>c.id===item.categoryId)?.styles.find(s=>s.id===item.styleContext)?.name||'')));
       if (item.kind !== 'onsite') {
         const quantityControls = node('div', null, 'mr-q-quantity-controls');
         quantityControls.dataset.quotationItemIndex = String(index);
@@ -872,6 +876,7 @@ function initialiseQuotation(scope, shell) {
     const lines = ['Hello Mr Sewing Fashion. I would like a quotation for:'];
     items.forEach((item, i) => {
       lines.push((i + 1) + '. ' + itemName(item) + ' × ' + item.quantity, itemDescription(item));
+      if(item.styleContext)lines.push('Style preference: '+(catalogue.categories.find(c=>c.id===item.categoryId)?.styles.find(s=>s.id===item.styleContext)?.name||''));
       if (item.designId) lines.push(new URL(designById(item.designId).route, 'https://mrsewingfashion.com').href);
       const selectedLine = cataloguePhotoLine(item);
       if (selectedLine && !item.requirements?.split('\n').includes(selectedLine)) lines.push(selectedLine);
