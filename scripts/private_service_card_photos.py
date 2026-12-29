@@ -46,13 +46,14 @@ def overlay_page(source,service,rows,prefix='/assets/owner-private-service-cards
  source=source.replace('Explanatory illustrations. A selection requests assessment;','AI-assisted illustrations, not actual Mr Sewing work. A selection requests assessment;',1)
  css='''<style data-v102-service-card-photos>.mr-service-choice[data-photo-card]{display:flex;flex-direction:column}.mr-service-choice[data-photo-card]>img{display:block;width:100%;height:auto;min-height:0;aspect-ratio:3/4;object-fit:contain}.mr-service-photo-caption{display:block;font-size:12px;line-height:1.5;color:#dfcda7;margin-bottom:12px}.mr-service-choice[data-photo-card]>div{flex:1}@media(max-width:600px){.mr-service-choice[data-photo-card]{display:block}.mr-service-choice[data-photo-card]>img{height:auto;min-height:0;aspect-ratio:3/4}}</style>'''
  assert 'data-v102-service-card-photos'not in source
- return source.replace('</head>',css+'</head>',1)
+ return source.replace('</head>',css+'<script src="/assets/service-card-controls.js" defer></script></head>',1)
 
 def install(site,archive,expected_sha256):
  site=Path(site).resolve();assert not site.is_relative_to(ROOT)
  assert(site/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n'
  assert"form-action 'none'"in(site/'_headers').read_text()
  rows,files,archive_sha=verified_archive(archive,expected_sha256)
+ (site/'assets/service-card-controls.js').write_bytes((ROOT/'_templates/service-card-controls.js').read_bytes())
  target=site/'assets/owner-private-service-cards';assert not target.exists();target.mkdir()
  for n,v in files.items():(target/n).write_bytes(v)
  proof=[]

@@ -9,6 +9,7 @@ from html import escape
 import argparse,collections,json,re,shutil,hashlib,sys
 from PIL import Image,ImageOps
 from commercial_policy import Edits
+from html.parser import HTMLParser
 
 ROOT=Path(__file__).resolve().parents[1]
 def private_metadata(s,title,description,route,image=None):
@@ -40,47 +41,24 @@ def private_webp_zoom(source):
  import io
  clean=Image.open(io.BytesIO(result));assert clean.size==im.size and clean.convert('RGB').tobytes()==im.convert('RGB').tobytes()and not clean.getexif()
  return result,clean.width,clean.height
-def install(baseline,manifest,output):
- baseline=Path(baseline).resolve();output=Path(output).resolve();manifest=Path(manifest).resolve()
- assert not output.exists()and not output.is_relative_to(ROOT)and not manifest.is_relative_to(ROOT)
- for n in ['index.html','collections/index.html','our-work/index.html']:
-  s=(baseline/n).read_text();assert 'preview-safety.js'in s and re.search(r'<meta[^>]*name="robots"[^>]*content="noindex',s)
- assert (baseline/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n'
- assert "form-action 'none'"in(baseline/'_headers').read_text()
- rows=json.loads(manifest.read_text());assert len(rows)==250
- assert all(r['publicReleaseApproved']is False for r in rows)
- selected=[r for r in rows if r['privateDisposition']=='PRIVATE_REVIEW_ONLY']
- shutil.copytree(baseline,output);assets=output/'assets/owner-private-candidates';assets.mkdir()
- groups=collections.OrderedDict();photoAccounting=[]
- for r in selected:
-  p=Path(r['sourcePath']);assert p.is_file()and hashlib.sha256(p.read_bytes()).hexdigest()==r['sha256']
-  ident=r['sha256'][:20];images={}
-  # Uncropped encodes only. Existing supplied800/2000derivatives are used;
-  # originals remain outside served output;no retouching/model invention.
-  for role,bound in [('thumb',320),('preview',800),('zoom',2000)]:
-   supplied=r.get('previewPath'if role=='preview'else'zoomPath'if role=='zoom'else'')
-   if role=='zoom':
-    preserved=private_webp_zoom(supplied if supplied and Path(supplied).is_file()else p)
-    if preserved:
-     data,w,h=preserved;target=assets/(ident+'-'+role+'.webp');target.write_bytes(data);images[role]={'src':'/'+target.relative_to(output).as_posix(),'width':w,'height':h};continue
-   im=ImageOps.exif_transpose(Image.open(supplied if supplied and Path(supplied).is_file()else p)).convert('RGB');im.thumbnail((bound,bound))
-   target=assets/(ident+'-'+role+'.webp');im.save(target,'WEBP',quality=90,method=5);images[role]={'src':'/'+target.relative_to(output).as_posix(),'width':im.width,'height':im.height}
-  primary=r['primaryCategory'];gid='private-'+hashlib.sha256(r['reviewGroup'].encode()).hexdigest()[:16]
-  g=groups.setdefault(gid,dict(id=gid,kind='project'if r['kind']=='genuine'else'design',name=r['title'],description='',route='/review/designs/'+gid+'/',categoryIds=[primary],images=[],privateReviewOnly=True,publicReleaseApproved=False,provenanceLabel='Owner-confirmed Mr Sewing work · private review; public clearance pending'if r['kind']=='genuine'else'AI-assisted Design Inspiration · private review; not made by Mr Sewing',candidateIds=[],intakeOrder=0))
-  assert g['categoryIds']==[primary],('A story must have one reviewed primary category',gid,primary,g['categoryIds'])
-  g['photoInformation']='Owner-private reference;exact garment/event attribution and public rights remain pending. No accessory sale,inclusion,ready-made stock or price is inferred.'
-  if primary=='event-textiles'and'fifa-event-textiles'in r['reviewGroup']:g.update(name='Black conference table covers and pleated skirting',route='/our-work/fifa-council-meeting-table-textiles/',description='Owner-supplied views for private review of fitted black table covers and pleated skirting. Mr Sewing confirms the textile work for the March2023 Kigali meeting context;exact image/event attribution and public permissions remain for owner confirmation. No FIFA endorsement,direct contract,chair,furniture or AV supply is claimed.')
-  elif primary=='event-textiles':g.update(name='Fitted black table cover — work reference',description='Owner-supplied fitted black table-cover example for private work review. The exact event association is unconfirmed;this preparation view is not represented as proof of a particular meeting.')
-  elif not g['description']:g['description']=r['details']+' Owner-supplied work for private portfolio review.'if r['kind']=='genuine'else r['details']+' Design inspiration for discussing tailoring in Kigali or a remote enquiry;fabric,construction and feasibility require assessment.'
-  # Only one primary garment category;show exact alternate details below photo.
-  g['images'].append(dict(src=images['zoom']['src'],preview=images['preview']['src'],thumb=images['thumb']['src'],width=images['zoom']['width'],height=images['zoom']['height'],alt=r['details'],title=('Dark-green ceremonial outfit with sheer sleeves'if r['candidateId']=='G103'else r['title']),viewLabel=r['details'],fit='contain',position='center',candidateId=r['candidateId'],srcset=images['thumb']['src']+' '+str(images['thumb']['width'])+'w, '+images['preview']['src']+' '+str(images['preview']['width'])+'w',sizes='(max-width:699px) 48vw,(max-width:1099px) 31vw,24vw'))
-  g['candidateIds'].append(r['candidateId']);g['intakeOrder']=max(g['intakeOrder'],r['manifestRow'])
-  photoAccounting.append(dict(candidateId=r['candidateId'],originalSHA256=r['sha256'],privateGroup=gid,primaryCategory=primary,images=images,publicReleaseApproved=False,processing='Uncropped responsive previews;full Gemini zoom or supplied genuine zoom codec pixels preserved with EXIF stripped;no retouch,AI recreation or genuine sourceoriginal copied'))
- library=json.loads((output/'assets/shared-photo-groups.json').read_text());old=library['groups'];new=sorted(groups.values(),key=lambda g:g['intakeOrder'],reverse=True)
- # Keep one story for the existing event-textile route,not a second project.
- routes={g['route']for g in new};old=[g for g in old if g['route']not in routes]
- library['groups']=[g for g in new if g['kind']=='project']+[g for g in old if g['kind']=='project']+[g for g in new if g['kind']!='project']+[g for g in old if g['kind']!='project']
- (output/'assets/shared-photo-groups.json').write_text(json.dumps(library,ensure_ascii=False,separators=(',',':')))
+def strip_owned_sections(source):
+ """Remove only our previously generated textile galleries before refresh."""
+ class Read(HTMLParser):
+  def __init__(self):super().__init__();self.stack=[];self.spans=[];self.lines=[0]+[m.end()for m in re.finditer('\n',source)];self.feed(source)
+  def pos(self):l,c=self.getpos();return self.lines[l-1]+c
+  def handle_starttag(self,t,a):
+   if t=='section':self.stack.append(self.pos())
+  def handle_endtag(self,t):
+   if t=='section'and self.stack:
+    start=self.stack.pop();end=self.pos()+len('</section>');raw=source[start:end]
+    if re.match(r'<section\b[^>]*>\s*<h2>(?:Owner-supplied textile views|Table-cover and skirting work)</h2>',raw):self.spans.append((start,end))
+ reader=Read()
+ for a,b in sorted(reader.spans,reverse=True):source=source[:a]+source[b:]
+ return source
+
+def refresh_site(output,library,new):
+ """Refresh grouped catalogue/story projections without re-encoding old photos."""
+ output=Path(output)
  config=json.loads((ROOT/'_data/universal-service-configuration.json').read_text());categories=config['categories'];extra=[dict(id='womens-skirts',name="Women’s Skirts",route='/clothing/womens-skirts/'),dict(id='made-in-rwanda-shirts',name='Made in Rwanda Shirts',route='/clothing/made-in-rwanda-shirts/')];categories+=extra
  labels={c['id']:c['name']for c in categories};labels['event-textiles']='Event Textiles'
  routes={c['id']:c['route']for c in categories};routes['event-textiles']='/services/event-textiles/'
@@ -113,7 +91,7 @@ def install(baseline,manifest,output):
   s=re.sub(r'<script id="showroom-data".*?</script>','',s,flags=re.S)
   for name in ['gallery-photo-grid.css','gallery-photo-grid.js','photo-browser.js']:
    s=re.sub(r'<(?:link|script)\b[^>]*(?:href|src)="/assets/'+re.escape(name)+r'[^\"]*"[^>]*>(?:\s*</script>)?','',s)
-  s=re.sub(r'<body\b', '<body data-owner-private-candidates="true"',s,count=1)
+  s=re.sub(r'\sdata-owner-private-candidates="true"','',s);s=re.sub(r'<body\b', '<body data-owner-private-candidates="true"',s,count=1)
   if 'gallery-photo-only'not in re.search(r'<body[^>]*>',s)[0]:s=re.sub(r'(<body[^>]*class=")',r'\1gallery-photo-only ',s,count=1)if re.search(r'<body[^>]*class=',s)else s.replace('<body ','<body class="gallery-photo-only" ',1)
   s=s.replace('</head>','<link rel="stylesheet" href="/assets/gallery-photo-grid.css"><script src="/assets/gallery-photo-grid.js" defer></script><script src="/assets/photo-browser.js" defer></script><style>.show-grid{width:100%}.show-browser{margin-block:1rem}body.gallery-photo-only .show-grid img{object-fit:contain}.private-review-note{font-size:.85rem;color:#d6bd89}</style></head>',1)
   return s.replace('</body>','<script id="showroom-data" type="application/json">'+json.dumps({'designs':[{'id':g['id'],'categoryIds':g.get('categoryIds',[])}for g in records]},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script></body>',1)
@@ -158,14 +136,58 @@ def install(baseline,manifest,output):
   path=output/g['route'].strip('/')/'index.html'
   if g['route']=='/our-work/fifa-council-meeting-table-textiles/':
    if path.exists():
-    s=path.read_text();at=s.find('</section>',s.index('<main'));block='<section class="home-shell"><h2>Owner-supplied textile views</h2>'+grid([g])+'</section>';s=s[:at+10]+block+s[at+10:]if at>=0 else s.replace('</main>',block+'</main>',1);path.write_text(attach(s,[g]));affected.append(str(path.relative_to(output)))
+    s=strip_owned_sections(path.read_text());at=s.find('</section>',s.index('<main'));block='<section class="home-shell"><h2>Owner-supplied textile views</h2>'+grid([g])+'</section>';s=s[:at+10]+block+s[at+10:]if at>=0 else s.replace('</main>',block+'</main>',1);path.write_text(attach(s,[g]));affected.append(str(path.relative_to(output)))
    continue
   title=escape(g['name']);s=re.sub(r'<title>.*?</title>','<title>'+title+' | Private Mr Sewing review</title>',shell)
   main='<main class="home-shell"><p><a href="'+('/our-work/'if g['kind']=='project'else'/collections/')+'">← '+('Our Work'if g['kind']=='project'else'Gallery')+'</a></p>'+grid([g])+'<h1>'+title+'</h1><p>'+escape(g['description'])+'</p><p>'+escape(g['provenanceLabel'])+'</p><div class="design-actions">'+__import__('v101_customer_review').shares(g['route'],g['id'])+'</div><p><a href="'+routes[g['categoryIds'][0]]+'">'+escape(labels[g['categoryIds'][0]])+'</a></p></main>'
   s=Edits(s,lambda t,a:main if t=='main'else None).result();s=s.replace('<body ','<body data-private-candidate-detail="true" ',1);s=re.sub(r'\sdata-universal-quotation(?:="[^"]*")?(?=[\s>])|\sdata-quotation-category="[^"]*"','',s);s=re.sub(r'(<link[^>]*rel="canonical"[^>]*href=")[^"]+',lambda m:m[1]+'https://mrsewingfashion.com'+g['route'],s)
   s=private_metadata(s,g['name'],g['description'],g['route'],g['images'][0]);path.parent.mkdir(parents=True,exist_ok=True);path.write_text(attach(s,[g]));affected.append(str(path.relative_to(output)))
  # Service gallery uses the SAME event group;no second project or stock image.
- events=[g for g in new if g['categoryIds']==['event-textiles']];p=output/'services/event-textiles/index.html';s=p.read_text();at=s.find('</section>',s.index('<main'));block='<section class="home-shell"><h2>Table-cover and skirting work</h2>'+grid(events)+'</section>';s=s[:at+10]+block+s[at+10:]if at>=0 else s.replace('</main>',block+'</main>',1);p.write_text(attach(s,events));affected.append(str(p.relative_to(output)))
+ events=[g for g in new if g['categoryIds']==['event-textiles']];p=output/'services/event-textiles/index.html';s=strip_owned_sections(p.read_text());at=s.find('</section>',s.index('<main'));block='<section class="home-shell"><h2>Table-cover and skirting work</h2>'+grid(events)+'</section>';s=s[:at+10]+block+s[at+10:]if at>=0 else s.replace('</main>',block+'</main>',1);p.write_text(attach(s,events));affected.append(str(p.relative_to(output)))
+ return affected
+
+def install(baseline,manifest,output):
+ baseline=Path(baseline).resolve();output=Path(output).resolve();manifest=Path(manifest).resolve()
+ assert not output.exists()and not output.is_relative_to(ROOT)and not manifest.is_relative_to(ROOT)
+ for n in ['index.html','collections/index.html','our-work/index.html']:
+  s=(baseline/n).read_text();assert 'preview-safety.js'in s and re.search(r'<meta[^>]*name="robots"[^>]*content="noindex',s)
+ assert (baseline/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n'
+ assert "form-action 'none'"in(baseline/'_headers').read_text()
+ rows=json.loads(manifest.read_text());assert len(rows)==250
+ assert all(r['publicReleaseApproved']is False for r in rows)
+ selected=[r for r in rows if r['privateDisposition']=='PRIVATE_REVIEW_ONLY']
+ shutil.copytree(baseline,output);assets=output/'assets/owner-private-candidates';assets.mkdir()
+ groups=collections.OrderedDict();photoAccounting=[]
+ for r in selected:
+  p=Path(r['sourcePath']);assert p.is_file()and hashlib.sha256(p.read_bytes()).hexdigest()==r['sha256']
+  ident=r['sha256'][:20];images={}
+  # Uncropped encodes only. Existing supplied800/2000derivatives are used;
+  # originals remain outside served output;no retouching/model invention.
+  for role,bound in [('thumb',320),('preview',800),('zoom',2000)]:
+   supplied=r.get('previewPath'if role=='preview'else'zoomPath'if role=='zoom'else'')
+   if role=='zoom':
+    preserved=private_webp_zoom(supplied if supplied and Path(supplied).is_file()else p)
+    if preserved:
+     data,w,h=preserved;target=assets/(ident+'-'+role+'.webp');target.write_bytes(data);images[role]={'src':'/'+target.relative_to(output).as_posix(),'width':w,'height':h};continue
+   im=ImageOps.exif_transpose(Image.open(supplied if supplied and Path(supplied).is_file()else p)).convert('RGB');im.thumbnail((bound,bound))
+   target=assets/(ident+'-'+role+'.webp');im.save(target,'WEBP',quality=90,method=5);images[role]={'src':'/'+target.relative_to(output).as_posix(),'width':im.width,'height':im.height}
+  primary=r['primaryCategory'];gid='private-'+hashlib.sha256(r['reviewGroup'].encode()).hexdigest()[:16]
+  g=groups.setdefault(gid,dict(id=gid,kind='project'if r['kind']=='genuine'else'design',name=r['title'],description='',route='/review/designs/'+gid+'/',categoryIds=[primary],images=[],privateReviewOnly=True,publicReleaseApproved=False,provenanceLabel='Owner-confirmed Mr Sewing work · private review; public clearance pending'if r['kind']=='genuine'else'AI-assisted Design Inspiration · private review; not made by Mr Sewing',candidateIds=[],intakeOrder=0))
+  assert g['categoryIds']==[primary],('A story must have one reviewed primary category',gid,primary,g['categoryIds'])
+  g['photoInformation']='Owner-private reference;exact garment/event attribution and public rights remain pending. No accessory sale,inclusion,ready-made stock or price is inferred.'
+  if primary=='event-textiles'and'fifa-event-textiles'in r['reviewGroup']:g.update(name='Black conference table covers and pleated skirting',route='/our-work/fifa-council-meeting-table-textiles/',description='Owner-supplied views for private review of fitted black table covers and pleated skirting. Mr Sewing confirms the textile work for the March2023 Kigali meeting context;exact image/event attribution and public permissions remain for owner confirmation. No FIFA endorsement,direct contract,chair,furniture or AV supply is claimed.')
+  elif primary=='event-textiles':g.update(name='Fitted black table cover — work reference',description='Owner-supplied fitted black table-cover example for private work review. The exact event association is unconfirmed;this preparation view is not represented as proof of a particular meeting.')
+  elif not g['description']:g['description']=r['details']+' Owner-supplied work for private portfolio review.'if r['kind']=='genuine'else r['details']+' Design inspiration for discussing tailoring in Kigali or a remote enquiry;fabric,construction and feasibility require assessment.'
+  # Only one primary garment category;show exact alternate details below photo.
+  g['images'].append(dict(src=images['zoom']['src'],preview=images['preview']['src'],thumb=images['thumb']['src'],width=images['zoom']['width'],height=images['zoom']['height'],alt=r['details'],title=('Dark-green ceremonial outfit with sheer sleeves'if r['candidateId']=='G103'else r['title']),viewLabel=r['details'],fit='contain',position='center',candidateId=r['candidateId'],srcset=images['thumb']['src']+' '+str(images['thumb']['width'])+'w, '+images['preview']['src']+' '+str(images['preview']['width'])+'w',sizes='(max-width:699px) 48vw,(max-width:1099px) 31vw,24vw'))
+  g['candidateIds'].append(r['candidateId']);g['intakeOrder']=max(g['intakeOrder'],r['manifestRow'])
+  photoAccounting.append(dict(candidateId=r['candidateId'],originalSHA256=r['sha256'],privateGroup=gid,primaryCategory=primary,images=images,publicReleaseApproved=False,processing='Uncropped responsive previews;full Gemini zoom or supplied genuine zoom codec pixels preserved with EXIF stripped;no retouch,AI recreation or genuine sourceoriginal copied'))
+ library=json.loads((output/'assets/shared-photo-groups.json').read_text());old=library['groups'];new=sorted(groups.values(),key=lambda g:g['intakeOrder'],reverse=True)
+ # Keep one story for the existing event-textile route,not a second project.
+ routes={g['route']for g in new};old=[g for g in old if g['route']not in routes]
+ library['groups']=[g for g in new if g['kind']=='project']+[g for g in old if g['kind']=='project']+[g for g in new if g['kind']!='project']+[g for g in old if g['kind']!='project']
+ (output/'assets/shared-photo-groups.json').write_text(json.dumps(library,ensure_ascii=False,separators=(',',':')))
+ affected=refresh_site(output,library,new)
  for n in ['photo-browser.js','gallery-photo-grid.js']:shutil.copyfile(ROOT/'_templates'/n,output/'assets'/n)
  # Existing shared viewer sees actual per-image details. Private candidate links
  # cannot be silently advertised as existing public URLs.
