@@ -4,6 +4,7 @@ Detailed legal obligations remain at their existing FAQ/agreement destinations.
 These are summaries,never replacement contracts or deadline confirmations.
 """
 from html import escape
+import re
 from commercial_policy import model,money
 
 SCOPE={
@@ -30,7 +31,7 @@ def body(route):
  elif kind=='express':
   faq='express-service';prices=['Eligible Express adds '+str(c['timing']['expressPercent'])+'% of the actual agreed eligible service base;scope and final amount must be confirmed.'];times=['Custom Tailoring & Suits: estimated '+c['timing']['services']['custom-tailoring']['express']+'.','Alterations and Garment Care: estimated '+c['timing']['services']['alterations']['express']+'.','Availability and completion require feasibility,inspection where needed,materials,fittings and capacity confirmation.'];request=['Tell us the actual service and requested deadline first;an urgent enquiry does not reserve a completion slot.']
  elif kind in{'wedding','graduation'}:
-  prices=['Your ceremony garment and any group arrangements are individually quoted;no generic suit table is assumed.'];request=['Share the occasion,date,garment requirements,quantity and design reference if available.','For a group,include individual sizes/variations and the preferred fitting arrangements.']
+  prices=['Your ceremony garment and any group arrangements are individually quoted.'];request=['Share the occasion,date,garment requirements,quantity and design reference if available.','For a group,include individual sizes/variations and the preferred fitting arrangements.']
   if kind=='graduation':request.append('Distinguish a graduation suit from a gown or cap;confirm the exact scope and schedule individually.')
  elif kind=='curtains':
   faq='custom-tailoring';prices=['Fabric/style,measurement,sewing and hanging/installation by agreement are individually quoted.'];request=['Give neighbourhood,room/window counts,new or replacement curtains,and whether a rod/track exists (yes,no or unsure).','Share available window details/photos and an optional preferred date;the team confirms measurement and installation scope.']
@@ -48,7 +49,10 @@ def body(route):
   if timing=='custom-tailoring':times.append('Production begins at the official production-start notice,not when you first request a quote.')
   if kind in{'wedding','graduation'}:times.append('Other ceremony garments and group schedules are individually confirmed.')
   prices.append('Eligible Express surcharge: '+str(c['timing']['expressPercent'])+'% of the actual agreed eligible service base.')
- elif not times:times=['Schedule and any urgent request are individually confirmed for this service;ordinary tailoring timings are not automatically applied.']
- def section(title,items):return '<section class="ordering-quick-section"><h2>'+title+'</h2><ul>'+''.join('<li>'+escape(x)+'</li>'for x in items)+'</ul></section>'
+ elif not times:times=['The schedule and any urgent request are individually confirmed for this service.']
+ def readable(x):
+  x=re.sub(r';(?=\S)','; ',x);x=re.sub(r',(?=[A-Za-z])',', ',x)
+  return x.replace('Quality 1,2 or3','Quality 1, 2 or 3').replace('require100%','require 100%').replace('window:10:00','window: 10:00')
+ def section(title,items):return '<section class="ordering-quick-section"><h2>'+title+'</h2><ul>'+''.join('<li>'+escape(readable(x))+'</li>'for x in items)+'</ul></section>'
  # Links preserve the existing dedicated policy/FAQ authorities,not copied legal walls.
  return '<article data-ordering-summary="'+kind+'">'+section('Price',prices)+section('Timing',times)+section('What to provide',request)+'<p class="ordering-detail-links"><a href="/faq/">Detailed FAQs</a> · <a href="/terms-and-conditions/">Applicable Terms</a> · <a href="'+route+'">Service page</a></p><p>Summary only. Your confirmed quotation and applicable agreement define the scope. Existing accepted orders keep their agreed arrangements.</p></article>'

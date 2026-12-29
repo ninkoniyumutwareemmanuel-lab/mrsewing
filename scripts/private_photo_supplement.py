@@ -5,17 +5,18 @@ files remain byte-identical. Reuses the shared catalogue/viewer projection.
 """
 from pathlib import Path
 from PIL import Image,ImageOps
-import argparse,json,hashlib,collections
+import argparse,json,hashlib,collections,re
 from private_candidate_preview import refresh_site
 ROOT=Path(__file__).resolve().parents[1]
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def pixel(im):return hashlib.sha256(im.width.to_bytes(4,'big')+im.height.to_bytes(4,'big')+im.tobytes()).hexdigest()
-def install(site,decisions):
+def install(site,decisions,batch="safe-supplement"):
+ assert re.fullmatch(r"[a-z0-9-]{1,50}",batch)
  site=Path(site).resolve();decisions=Path(decisions).resolve();assert not site.is_relative_to(ROOT)and not decisions.is_relative_to(ROOT)
  assert(site/'robots.txt').read_text()=='User-agent: *\nDisallow: /\n'and"form-action 'none'"in(site/'_headers').read_text()
  rows=json.loads(decisions.read_text());assert all(r['publicReleaseApproved']is False for r in rows)
- reg=site/'assets/shared-photo-groups.json';data=json.loads(reg.read_text());groups=data['groups'];by={g['id']:g for g in groups};oldPhotos={i['src']:sha(site/i['src'].lstrip('/'))for g in groups if g.get('privateReviewOnly')and g['kind']!='illustration'for i in g['images']};assert len(oldPhotos)==234
- dest=site/'assets/owner-private-v102';assert not dest.exists();dest.mkdir();new=[];account=[];corrections=[]
+ reg=site/'assets/shared-photo-groups.json';data=json.loads(reg.read_text());groups=data['groups'];by={g['id']:g for g in groups};oldPhotos={i['src']:sha(site/i['src'].lstrip('/'))for g in groups if g.get('privateReviewOnly')and g['kind']!='illustration'for i in g['images']};assert sum(n.startswith('/assets/owner-private-candidates/')for n in oldPhotos)==234
+ dest=site/('assets/owner-private-v102'+(''if batch=='safe-supplement'else'-'+batch));assert not dest.exists();dest.mkdir();new=[];account=[];corrections=[]
  # Correct only exact source-described garment classifications,never prices.
  for g in groups:
   ids={p.get('candidateId')for p in g['images']};cat='womens-dresses'if'G045'in ids else'womens-suits'if'G039'in ids else'womens-kimonos'if'G040'in ids else None
@@ -25,7 +26,8 @@ def install(site,decisions):
   if not r['eligible']:account.append(dict(id=r['id'],status=r['gate'],reason=r['reason'],sourceOriginalSHA256=r['sourceOriginalSHA256'],derivativeSHA256=r['assetSHA256']));continue
   source=Path(r['assetPath']);assert sha(source)==r['assetSHA256'];im=ImageOps.exif_transpose(Image.open(source)).convert('RGB');originalSize=im.size
   if r.get('crop'):im=im.crop(tuple(r['crop']))
-  gid=r.get('targetGroup')or family.get(r['family'])
+  computed='v102-'+hashlib.sha256(r['family'].encode()).hexdigest()[:16]
+  gid=r.get('targetGroup')or family.get(r['family'])or(computed if computed in by else None)
   if not gid:
    gid='v102-'+hashlib.sha256(r['family'].encode()).hexdigest()[:16];family[r['family']]=gid
    g=dict(id=gid,kind='project'if r['kind']=='genuine'else'design',route='/review/designs/'+gid+'/',name=r['title'],description=r['caption']+(' Owner-supplied private work reference;exact garment/project attribution and public permissions remain pending.'if r['kind']=='genuine'else' AI-assisted design inspiration only;not actual Mr Sewing work,stock or included accessories.'),provenanceLabel='Owner-supplied private work reference · exact attribution/public permission pending'if r['kind']=='genuine'else'AI-assisted Design Inspiration · not actual Mr Sewing work',privateReviewOnly=True,publicReleaseApproved=False,categoryIds=[r['category']],images=[],candidateIds=[],intakeOrder=r['intakeOrder']);by[gid]=g;new.append(g)
@@ -54,8 +56,9 @@ def install(site,decisions):
  for rank,g in enumerate(g for g in data['groups']if g['kind']in['project','design']):g['galleryRank']=rank
  reg.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')))
  private=[g for g in data['groups']if g.get('privateReviewOnly')and g['kind']in['project','design']];affected=refresh_site(site,data,private)
+ allPaths={i['src']for g in data['groups']for i in g['images']};assert set(oldPhotos)<=allPaths,'An existing grouped view disappeared'
  for n,h in oldPhotos.items():assert sha(site/n.lstrip('/'))==h,'Existing photo bytes changed'
  result=dict(status='PASS_INCREMENTAL_SAFE_SCOPE',baseline='faae178066ea3d639ee7054750a70bf01097e323',reviewedCandidates=len(rows),newRendered=sum(a['status']=='RENDERED_OWNER_PRIVATE'for a in account),exactPixelAliases=deduplicated,specificHolds=[a for a in account if a['status']not in['RENDERED_OWNER_PRIVATE','VERIFIED_EXACT_PIXEL_ALIAS']],newGroups=len(new),existing234FilesPreserved=True,categoryCorrections=corrections,allPrivateGroups=len(private),affected=affected,photos=account,privacySupplement='PENDING;no final package authorized yet',realSends=False)
- (site.parent/'SUPPLEMENT_INSTALLED.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));print(json.dumps({k:v for k,v in result.items()if k not in['photos','affected','specificHolds']},indent=2))
+ (site.parent/('SUPPLEMENT_INSTALLED'+(''if batch=='safe-supplement'else'_'+batch)+'.json')).write_text(json.dumps(result,ensure_ascii=False,indent=2));print(json.dumps({k:v for k,v in result.items()if k not in['photos','affected','specificHolds']},indent=2))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--site',required=True);p.add_argument('--decisions',required=True);a=p.parse_args();install(a.site,a.decisions)
+ p=argparse.ArgumentParser();p.add_argument('--site',required=True);p.add_argument('--decisions',required=True);p.add_argument('--batch',default='safe-supplement');a=p.parse_args();install(a.site,a.decisions,a.batch)
