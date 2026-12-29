@@ -7,7 +7,7 @@ from v101_customer_review import shares
 for n in ASSETS:assert(R/'assets'/n).read_bytes()==(R/'_templates'/n).read_bytes(),n
 assert shares('/collections/designs/ms-117/','MS-117').count('<button')==2
 assert 'data-quotation-design'not in shares('/test/')
-legacy=(R/'assets/collection-design.js').read_text();assert"if(enquiry)enquiry.href="in legacy and'if(link){const u=new URL(link.href)'in legacy
+legacy=(R/'assets/collection-design.js').read_text();assert "if($('share-design'))"in legacy;assert"if(enquiry)enquiry.href="in legacy and'if(link){const u=new URL(link.href)'in legacy
 B='1d6361631e98a4c4e58f433bcd616f729d613849'
 for n in['_data/commercial-policy.json','_data/customer-projects.json','terms-and-conditions/current/index.html']:
  assert(R/n).read_bytes()==subprocess.check_output(['git','show',B+':'+n],cwd=R),n

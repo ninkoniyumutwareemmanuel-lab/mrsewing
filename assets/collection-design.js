@@ -33,9 +33,9 @@
     try{if(!navigator.clipboard?.writeText)throw Error('Unavailable');await navigator.clipboard.writeText(url);$('share-status').textContent='Design link copied.';}
     catch{let input=$('manual-share-link');if(!input){input=document.createElement('input');input.id='manual-share-link';input.className='manual-share-link';input.readOnly=true;input.setAttribute('aria-label','Design link to copy');$('share-status').after(input);}input.value=url;input.focus();input.select();$('share-status').textContent='Select and copy this design link.';}
   }
-  $('share-design').hidden=false;$('share-design').addEventListener('click',async()=>{
+  if($('share-design')){$('share-design').hidden=false;$('share-design').addEventListener('click',async()=>{
     if(sharing)return;sharing=true;$('share-design').disabled=true;$('manual-share-link')?.remove();
     try{if(navigator.share){try{await navigator.share({title:d.name,text:'Explore this design with Mr Sewing.',url});$('share-status').textContent='Design sharing completed.';}catch(e){if(e.name==='AbortError')$('share-status').textContent='Sharing cancelled.';else await copy();}}else await copy();}
     finally{sharing=false;$('share-design').disabled=false;}
-  });
+  });}
 })();
