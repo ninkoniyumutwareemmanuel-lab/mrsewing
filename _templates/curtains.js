@@ -21,7 +21,7 @@
   const anchor=event.target.closest?.('a');if(!anchor)return;const target=new URL(anchor.href,location.href),page=p=>p.replace(/index\.html$/,'');if(target.origin!==location.origin||target.hash!=='#curtain-enquiry'||page(target.pathname)!==page(location.pathname))return;
   event.preventDefault();event.stopImmediatePropagation();
   if(window.MrServiceInformation?.isOpen())window.MrServiceInformation.close();
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{document.getElementById('curtain-enquiry').scrollIntoView({block:'start'});(submitted?success:!review.hidden?review:get('Neighborhood')).focus({preventScroll:true});}));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(location.hash!==target.hash)history.pushState({...history.state},'',location.pathname+location.search+target.hash);document.getElementById('curtain-enquiry').scrollIntoView({block:'start'});(submitted?success:!review.hidden?review:get('Neighborhood')).focus({preventScroll:true});}));
  },true);
  form.addEventListener('input',event=>{event.target.setCustomValidity?.('');chat();});form.addEventListener('change',chat);chat();
  const trigger=form.querySelector('button[type="submit"]');trigger.disabled=false;
