@@ -48,9 +48,21 @@ def decorate(s,path):
    s=s.replace('>'+href+'</a>','>'+escape(label)+'</a>')
  # Preserve the existing support field contract while offering the approved service topics.
  def topics(m):
-  block=m[0]
-  for label in ['Custom Curtains &amp; Installation','Uniforms &amp; Group Orders','Event Textiles','Wedding Tailoring','Graduation Tailoring','VIP Personalized Guidance','Express Service Assessment']:
-   if '<option>'+label+'</option>' not in block:block=block.replace('</select>','<option>'+label+'</option></select>')
+  # Canonical service aliases may already have been expanded by an earlier projection.
+  # Keep the first actual intake option; never append an alias of the same service.
+  block=m[0];seen=set()
+  wedding={'Wedding Tailoring','Wedding & Civil Wedding Tailoring','Wedding & Ceremony Tailoring'}
+  def option(o):
+   label=unescape(re.sub('<[^>]+>','',o[2])).strip()
+   key='Wedding & Ceremony Tailoring' if label in wedding else (o[1],label)
+   if key in seen:return ''
+   seen.add(key)
+   return o[1]+('Wedding &amp; Ceremony Tailoring' if label in wedding else o[2])+'</option>'
+  block=re.sub(r'(<option\b[^>]*>)(.*?)</option>',option,block,flags=re.S)
+  for label in ['Custom Curtains &amp; Installation','Uniforms &amp; Group Orders','Event Textiles','Wedding &amp; Ceremony Tailoring','Graduation Tailoring','VIP Personalized Guidance','Express Service Assessment']:
+   decoded=unescape(label)
+   if not any(unescape(re.sub('<[^>]+>','',o)).strip()==decoded for o in re.findall(r'<option\b[^>]*>(.*?)</option>',block,re.S)):
+    block=block.replace('</select>','<option>'+label+'</option></select>')
   return block
  s=re.sub(r'<select\b(?=[^>]*id="(?:supportTopic|quoteService)")[^>]*>.*?</select>',topics,s,flags=re.S)
  # Contextual existing launcher text only; ordinary customer-information headings remain.

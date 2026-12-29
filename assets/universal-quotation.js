@@ -279,7 +279,14 @@ function initialiseQuotation(scope, shell) {
   }
   function showErrors(el, messages) { el.replaceChildren(...messages.map(message => node('p', message))); el.scrollIntoView({ block: 'nearest' }); }
 
-  function designPresentation(design, categoryId) {
+  function cataloguePhotoLine(item) {
+    const design = designById(item.designId), ref = item.cataloguePhoto;
+    if (!design || ref?.designId !== design.id || !Number.isSafeInteger(ref.index) || !design.images[ref.index]) return '';
+    const link = new URL(design.route, 'https://mrsewingfashion.com');
+    link.searchParams.set('viewPhoto', design.images[ref.index].src);
+    return 'Selected design photograph: ' + link.href;
+  }
+  function designPresentation(design, categoryId, view = {}) {
     const presentation = node('section', null, 'mr-q-design-presentation');
     const category = catalogue.categories.find(c => c.id === categoryId && design.categoryIds.includes(c.id)) || catalogue.categories.find(c => design.categoryIds.includes(c.id));
     if (category) presentation.append(paragraph(category.name));
@@ -288,8 +295,8 @@ function initialiseQuotation(scope, shell) {
     photo.draggable = false; frame.append(photo); presentation.append(frame);
     const controls = node('div', null, 'mr-q-image-controls');
     const count = node('span'); count.setAttribute('aria-live', 'polite');
-    let index = Math.min(photoPositions.get(design.id) || 0, Math.max(0, design.images.length - 1)), zoom = false, startX = null;
-    function paint() {
+    let index = Number.isSafeInteger(view.index) ? view.index : Math.min(photoPositions.get(design.id) || 0, Math.max(0, design.images.length - 1)), zoom = false, startX = null;
+    function paint(changed = true) {
       const image = design.images[index];
       photo.src = image.src; photo.alt = image.alt || design.name;
       if (image.srcset) photo.srcset = image.srcset;
@@ -299,6 +306,7 @@ function initialiseQuotation(scope, shell) {
       photo.style.objectPosition = image.position || 'center';
       if (!design.reviewOnly) { photo.dataset.publicDesignId = design.id; photo.dataset.publicPhotoIndex = String(index); }
       photoPositions.set(design.id, index);
+      if (changed) view.onChange?.(index);
       count.textContent = (index + 1) + ' of ' + design.images.length;
       zoom = false; frame.classList.remove('mr-q-zoomed'); zoomButton.setAttribute('aria-pressed', 'false'); zoomButton.textContent = 'Zoom image';
       if (currentView === 'viewer' && frame.isConnected && !design.reviewOnly) safeView();
@@ -332,7 +340,7 @@ function initialiseQuotation(scope, shell) {
     presentation.append(paragraph(price?.status === 'approved-publication' && price.currency === 'RWF' && Number.isFinite(price.startingPrice) && price.startingPrice > 0 ? 'Starting from ' + money(price.startingPrice) + '. Your selected configuration requires its own quotation.' : 'Starting price: individual quotation required.'));
     presentation.append(paragraph(design.workmanshipLabel), paragraph(design.availability));
     if (design.reviewOnly) presentation.append(paragraph('Protected staging illustration for visual review. This is not an approved design, capability or commercial selection.'));
-    if (design.images.length) paint(); else { photo.remove(); frame.append(paragraph('Ask us about this design.')); controls.hidden = true; zoomButton.hidden = true; }
+    if (design.images.length) paint(false); else { photo.remove(); frame.append(paragraph('Ask us about this design.')); controls.hidden = true; zoomButton.hidden = true; }
     return presentation;
   }
   function showViewer(id, categoryId) {
@@ -385,8 +393,7 @@ function initialiseQuotation(scope, shell) {
     };
     const selected = window.MrSelectedPhotoContext;
     if (!existing && design && selected?.origin === location.pathname && selected.id === design.id && design.images.some(p=>p.src===selected.photo)) {
-      const link = new URL(design.route,'https://mrsewingfashion.com');link.searchParams.set('viewPhoto',selected.photo);
-      item.requirements = 'Selected design photograph: '+link.href;
+      item.cataloguePhoto = { designId: design.id, index: design.images.findIndex(p => p.src === selected.photo) };
     }
     if (!existing && ['alterations', 'garment-care'].includes(kind)) {
       const service = catalogue.services.find(s => s.id === kind);
@@ -401,20 +408,24 @@ function initialiseQuotation(scope, shell) {
     const form = privateArea(node('form', null, 'mr-q-form')); form.noValidate = true;
     const error = errorsAt(form), controls = node('div', null, 'mr-q-grid'); form.append(controls);
     let readMain, quantity, priority, delivery, requirements, live, save, variant;
+    let photoReference = item.cataloguePhoto ? { ...item.cataloguePhoto } : null;
     let selectedPhotoLine = '';
-    if (design && typeof item.requirements === 'string') {
-      for (const line of item.requirements.split('\n')) {
-        if (!line.startsWith('Selected design photograph: ')) continue;
-        try { const ref = new URL(line.slice('Selected design photograph: '.length));
-          if (ref.origin === 'https://mrsewingfashion.com' && ref.pathname === design.route && design.images.some(p=>p.src === ref.searchParams.get('viewPhoto'))) selectedPhotoLine = line;
-        } catch {}
-      }
+    function selectPhotograph(selected, index) {
+      const previous = selectedPhotoLine;
+      photoReference = selected && !selected.reviewOnly && Number.isSafeInteger(index) && selected.images[index] ? { designId: selected.id, index } : null;
+      selectedPhotoLine = photoReference ? cataloguePhotoLine({ designId: selected.id, cataloguePhoto: photoReference }) : '';
+      const text = requirements ? requirements.value : item.requirements || '';
+      const lines = previous ? text.split('\n').filter(line => line !== previous) : text.split('\n');
+      if (selectedPhotoLine && !lines.includes(selectedPhotoLine)) lines.unshift(selectedPhotoLine);
+      if (requirements) requirements.value = lines.join('\n').trim();
+      else item.requirements = lines.join('\n').trim();
     }
+    if (photoReference && design) selectPhotograph(design, photoReference.designId === design.id ? photoReference.index : -1);
     function showSelectedDesign(selected, selectedCategory) {
-      // Remove only our exact auto-reference when the customer intentionally changes design/source;keep their other requirements.
-      if (selectedPhotoLine && selected?.id !== design?.id && requirements) requirements.value = requirements.value.split('\n').filter(line=>line!==selectedPhotoLine).join('\n').trim();
+      // An intentional design/source change clears the old reference, never the customer's other notes.
+      if (photoReference && photoReference.designId !== selected?.id) selectPhotograph(null, -1);
       media.replaceChildren(); media.hidden = !selected; layout.classList.toggle('mr-q-no-design', !selected);
-      if (selected) media.append(designPresentation(selected, selectedCategory));
+      if (selected) media.append(designPresentation(selected, selectedCategory, { index: photoReference?.designId === selected.id ? photoReference.index : 0, onChange: index => selectPhotograph(selected, index) }));
     }
     if (kind === 'garment') readMain = garmentFields(controls, item, showSelectedDesign);
     else if (kind === 'onsite') readMain = onsiteFields(controls, item);
@@ -433,6 +444,8 @@ function initialiseQuotation(scope, shell) {
       const result = readMain();
       const value = { ...item, ...result, quantity: quantity ? Number(quantity.value) : 1, requirements: requirements.value.trim(), options: { ...item.options, ...result.options, ...(priority ? { priority: priority.value } : {}), ...(delivery ? { delivery: delivery.checked } : {}) } };
       if (value.designSource !== 'catalogue') delete value.designId;
+      if (photoReference && value.designSource === 'catalogue' && photoReference.designId === value.designId) value.cataloguePhoto = { ...photoReference };
+      else delete value.cataloguePhoto;
       if (kind === 'garment' && catalogue.categories.find(c => c.id === value.categoryId)?.garment !== 'outfit') delete value.components;
       return value;
     }
@@ -795,7 +808,8 @@ function initialiseQuotation(scope, shell) {
     items.forEach((item, index) => {
       const card = node('article', null, 'mr-q-item');
       const d = designById(item.designId);
-      if (d?.images[0]) { const img = node('img'); img.src = d.images[0].thumb || d.images[0].src; img.alt = d.images[0].alt || d.name; img.loading = 'lazy'; img.width = 80; img.height = 100; card.append(img); }
+      const image = d?.images[item.cataloguePhoto?.designId === d.id ? item.cataloguePhoto.index : 0];
+      if (image) { const img = node('img'); img.src = image.thumb || image.src; img.alt = image.alt || d.name; img.loading = 'lazy'; img.width = 80; img.height = 100; card.append(img); }
       const details = node('div'); details.append(node('h3', itemName(item)), paragraph(itemDescription(item)));
       if (item.kind !== 'onsite') {
         const quantityControls = node('div', null, 'mr-q-quantity-controls');
@@ -823,6 +837,8 @@ function initialiseQuotation(scope, shell) {
           items[index] = result.value; persist(); showBasket();
         });
       }
+      const selectedLine = cataloguePhotoLine(item);
+      if (selectedLine && !item.requirements?.split('\n').includes(selectedLine)) details.append(paragraph(selectedLine));
       if (item.requirements) details.append(paragraph('Requirements: ' + item.requirements));
       componentDescriptions(item).forEach(text => details.append(paragraph(text)));
       if (item.serviceFabric) details.append(paragraph(item.serviceFabric.choice === 'known' ? 'Material reference: ' + ([...catalogue.fabrics, ...(catalogue.educationalFabrics || [])].find(f => f.id === item.serviceFabric.id)?.name || 'Assessment reference') : 'Material: Not Sure — assessment requested' + (item.serviceFabric.description ? '. ' + item.serviceFabric.description : '')));
@@ -857,6 +873,8 @@ function initialiseQuotation(scope, shell) {
     items.forEach((item, i) => {
       lines.push((i + 1) + '. ' + itemName(item) + ' × ' + item.quantity, itemDescription(item));
       if (item.designId) lines.push(new URL(designById(item.designId).route, 'https://mrsewingfashion.com').href);
+      const selectedLine = cataloguePhotoLine(item);
+      if (selectedLine && !item.requirements?.split('\n').includes(selectedLine)) lines.push(selectedLine);
       if (item.requirements) lines.push('Requirements: ' + item.requirements);
       componentDescriptions(item).forEach(text => lines.push(text));
       if (item.kind === 'onsite') {

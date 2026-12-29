@@ -2,7 +2,7 @@
  * this engine never accepts prices, paid status or eligibility from a client.
  * Estimates and appointment preferences never confirm an order or payable sum.
  */
-const ITEM_KEYS = ['id', 'kind', 'designSource', 'designId', 'categoryId', 'quantity', 'fabric', 'customization', 'components', 'serviceFabric', 'options', 'requirements', 'appointment'];
+const ITEM_KEYS = ['id', 'kind', 'designSource', 'designId', 'cataloguePhoto', 'categoryId', 'quantity', 'fabric', 'customization', 'components', 'serviceFabric', 'options', 'requirements', 'appointment'];
 const OPTION_KEYS = ['priority', 'workCodes', 'careCodes', 'checkFix', 'washing', 'delivery', 'groupOrder'];
 const APPOINTMENT_KEYS = ['purpose', 'region', 'duration', 'date', 'startTime', 'address', 'participants', 'workload', 'activities', 'orderReference'];
 const PURPOSES = ['independent', 'custom-tailoring', 'alterations', 'garment-care'];
@@ -159,7 +159,17 @@ export function validateConfiguration(item, catalogue, { submission = false } = 
       const design = record(catalogue.designs, canonicalId);
       if (!design || !category || !category.designIds?.includes(design.id) || !design.categoryIds?.includes(category.id)) errors.push('The selected design does not belong to this category.');
       else value.designId = design.id;
-    } else if (own(item, 'designId')) errors.push('A catalogue design requires the catalogue design preference.');
+      // Only a source-owned design and bounded image index can survive recovery.
+      // Never persist a URL, customer text or a reference belonging to another design.
+      if (own(item, 'cataloguePhoto') && keys(item.cataloguePhoto, ['designId', 'index'], 'Catalogue photograph', errors)) {
+        const photo = item.cataloguePhoto;
+        if (!design || design.reviewOnly === true || photo.designId !== design.id || !integer(photo.index, 0, (design.images?.length || 0) - 1) || typeof design.images[photo.index]?.src !== 'string' || !/^\/(?!\/)/.test(design.images[photo.index].src)) errors.push('Choose an approved photograph of the selected catalogue design.');
+        else value.cataloguePhoto = { designId: design.id, index: photo.index };
+      }
+    } else {
+      if (own(item, 'designId')) errors.push('A catalogue design requires the catalogue design preference.');
+      if (own(item, 'cataloguePhoto')) errors.push('A catalogue photograph requires the catalogue design preference.');
+    }
     value.fabric = normalizeFabric(item.fabric, item.categoryId, catalogue, errors);
     if (own(item, 'customization')) value.customization = normalizeCustomization(item.customization, item.categoryId, catalogue, errors);
     if (own(item, 'components')) {
@@ -167,7 +177,7 @@ export function validateConfiguration(item, catalogue, { submission = false } = 
       else value.components = normalizeComponents(item.components, catalogue, errors);
     }
   } else {
-    if (own(item, 'designSource') || own(item, 'designId') || own(item, 'fabric')) errors.push('Design and fabric configuration applies only to manufactured garments.');
+    if (own(item, 'designSource') || own(item, 'designId') || own(item, 'cataloguePhoto') || own(item, 'fabric')) errors.push('Design and fabric configuration applies only to manufactured garments.');
     if (own(item, 'customization') || own(item, 'components')) errors.push('Customization and outfit components apply only to manufactured garments.');
     if (item.kind !== 'onsite') {
       if (!service?.garments?.some(g => g.id === item.categoryId)) errors.push('Choose an approved garment type.'); else value.categoryId = item.categoryId;
@@ -350,6 +360,7 @@ export function recoverableQuotation(items, catalogue) {
   for (const input of items.slice(0, MAX_ITEMS)) {
     if (!plain(input)) continue;
     const candidate = { id: `i${recovered.length + 1}`, kind: input.kind, quantity: input.quantity };
+    if (own(input, 'cataloguePhoto')) candidate.cataloguePhoto = input.cataloguePhoto;
     if (input.kind === 'garment') {
       candidate.categoryId = input.categoryId; candidate.designSource = input.designSource;
       if (input.designSource === 'catalogue') candidate.designId = input.designId;

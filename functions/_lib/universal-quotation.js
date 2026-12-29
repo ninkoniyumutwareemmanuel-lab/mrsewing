@@ -59,6 +59,7 @@ function itemLines(item,index,catalogue,quote){
  if(item.kind==='garment'){
   lines.push('Design source: '+({catalogue:'Approved website design reference',customer:'Customer reference shared separately; no files attached',advice:'Professional design advice requested'}[item.designSource]));
   if(design){lines.push('Design: '+design.name+' ['+design.id+']','Design page: '+canonicalURL(design.route));for(const image of design.images||[])if(image.src)lines.push('Design photograph: '+canonicalURL(image.src));}
+  if(design&&item.cataloguePhoto){const link=new URL(canonicalURL(design.route));link.searchParams.set('viewPhoto',design.images[item.cataloguePhoto.index].src);lines.push('Selected design photograph: '+link.href);}
   lines.push('Fabric: '+(item.fabric?.choice==='select'?fabric?.name+' ['+fabric?.id+']':item.fabric?.choice==='own'?'Customer-supplied fabric; suitability requires assessment':'Fabric advice requested'));
   if(colour)lines.push('Colour preference: '+colour.name+' ['+colour.id+']');if(pattern)lines.push('Pattern reference: '+pattern.name+' ['+pattern.id+']');
   if(Object.keys(item.customization||{}).length)lines.push('Customization preferences for staff assessment (not guaranteed): '+customizationDescription(item.categoryId,item.customization,catalogue));
