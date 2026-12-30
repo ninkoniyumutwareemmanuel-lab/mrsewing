@@ -112,7 +112,9 @@ def projection(root=ROOT, mode='production'):
         out[str(rel)]=p.read_bytes()
     if mode=='production':
         from shop_release_hold import public_page_navigation
+        approved_contract_assets=__import__('terms_reader').public_contract_assets(root)
         for name in out:
+            if name in approved_contract_assets:continue  # Exact historical accepted agreement bytes.
             out[name]=public_review_projection(name,public_page_navigation(out[name].decode(),root=root).encode())
         from terms_reader import production_terms_html
         for name in ('terms-and-conditions/index.html','terms-and-conditions.html'):
@@ -185,7 +187,7 @@ def projection(root=ROOT, mode='production'):
                 if required:raise ValueError('Staging review illustration referenced by production candidate: '+key)
                 excluded.append(key);continue
             if target.suffix.lower()=='.html'and key not in FRAGMENTS:continue  # Public pages were seeded; fragments can be required runtime assets.
-            if mode=='production'and(key.startswith('assets/policy-documents/')or key.lower().endswith('.pdf'))and key not in __import__('terms_reader').public_contract_assets(root):
+            if mode=='production'and(key.startswith('assets/policy-documents/')or key.lower().endswith('.pdf'))and key not in approved_contract_assets:
                 if required:raise ValueError('Unactivated document referenced by production candidate: '+key)
                 excluded.append(key);continue
             if not target.is_file():
