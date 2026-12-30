@@ -13,7 +13,8 @@ def information():
  return '<p>'+escape(d['scope'])+'</p><ol class="p1-process">'+''.join('<li><h3>'+escape(t)+'</h3><p>'+escape(p)+'</p></li>'for t,p in d['steps'])+'</ol><p>Confirm the curtain-specific scope, quotation and arrangements with the team. Garment package prices, garment advances and independent appointment fees are not automatically applied to this enquiry.</p>'
 def related_link():return '<p data-curtains-related><a class="home-text-link" href="/services/curtains/">Custom Curtains &amp; Installation (Amarido)</a> — fabric and style consultation, measurement and agreed installation.</p>'
 def form():
- from terms_reader import EFFECTIVE_HTML_SHA256
+ from terms_reader import effective_consent_metadata
+ EFFECTIVE_HTML_SHA256=effective_consent_metadata()['sha256']
  existing=(ROOT/'_templates/homepage-quotation.html').read_text();action=unescape(re.search(r'<form[^>]*action="([^"]+)"',existing)[1]);key=unescape(re.search(r'name="access_key" value="([^"]+)"',existing)[1]);assert action=='https://api.web3forms.com/submit'
  def inp(ident,name,label,type='text',required=True,extra=''):
   return '<div><label for="'+ident+'">'+label+(' (required)'if required else ' (optional)')+'</label><input id="'+ident+'" name="'+name+'" type="'+type+'" '+('required 'if required else '')+extra+'></div>'

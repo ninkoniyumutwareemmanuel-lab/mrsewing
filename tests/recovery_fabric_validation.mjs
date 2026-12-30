@@ -1,3 +1,4 @@
+import {acceptedTerms} from './terms-fixture.mjs';
 /* Recovery25Nov2026: canonical collection/style/pattern survives the real
    request handler. Provider and all customer details are synthetic. */
 import assert from 'node:assert/strict';
@@ -16,7 +17,7 @@ const selections=[men,women].map(([design,r],i)=>({design,photo:r.images[0].url,
 const fields={Service:'Custom Tailoring & Suits','Design Order Type':'Standard Order','Design Reference':selections[0].design,'Selected Photograph URL':selections[0].photo,Quantity:'1','Fabric Choice':'Help Me Choose Fabric','Full Name':'Fictional Fabric Recovery QA','Phone Number':'+250780000000',Country:'Rwanda','Delivery Location / Address':'Fictional Kigali test address','Requested Completion Date':'2026-12-29','Requested Completion Time':'14:30','Requested Completion Time Zone':'Africa/Kigali (UTC+02:00)','Customer Message':'Mock only'};
 let calls=0,sent;
 const provider=async(_url,options)=>{calls++;sent=JSON.parse(options.body);return new Response('{"success":true}');};
-async function submit(pref){return handleSelected(new Request('https://mrsewing-staging.pages.dev/api/selected-design-request',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://mrsewing-staging.pages.dev'},body:JSON.stringify({fields,selections,fabricPreference:pref,termsAccepted:true,botcheck:''})}),'fictional-key',provider);}
+async function submit(pref){return handleSelected(new Request('https://mrsewing-staging.pages.dev/api/selected-design-request',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://mrsewing-staging.pages.dev'},body:JSON.stringify({fields,selections,fabricPreference:pref,termsAccepted:acceptedTerms,botcheck:''})}),'fictional-key',provider);}
 for(const collection of catalogue.collections)for(const style of collection.styles){
  const response=await submit({choice:'now',fabricRef:style.id,pattern:'windowpane',colour:'navy-blue',colourDescription:''});
  assert.equal(response.status,200,await response.clone().text());

@@ -1,3 +1,4 @@
+import {resolveAcceptedTerms} from './terms-consent.js';
 /* Existing email intake extension. No orders, payment verification, files or reservations.
  * Retry protection is bounded to this isolate; it is not durable cross-isolate deduplication.
  */
@@ -40,9 +41,10 @@ function contact(raw,now){
 }
 function groupFields(raw,required,now){
  if(raw===undefined){if(required)fail('Complete the group name, group type, contact role and measurement arrangements.');return {};}
- record(raw,['organisationName','organisationType','contactRole','measurementArrangements','requestedCompletionDate','requirements'],'the group requirements');
+ record(raw,['organisationName','organisationType','contactRole','measurementArrangements','requestedCompletionDate','requirements','garmentSpecifications','sizeList','logoRequirements','fabricPreference','sampleReference','location'],'the group requirements');
  const value={};
- for(const [key,max,label]of [['organisationName',160,'the organisation or personal group name'],['organisationType',100,'the organisation or group type'],['contactRole',160,'your group contact role'],['measurementArrangements',1000,'the group measurement arrangements'],['requirements',2000,'the group requirements']])value[key]=text(raw[key],max,label,{required:required&&key!=='requirements',singleLine:['organisationName','organisationType','contactRole'].includes(key)});
+ for(const [key,max,label]of [['organisationName',160,'the organisation or personal group name'],['organisationType',100,'the organisation or group type'],['contactRole',160,'your group contact role'],['measurementArrangements',1000,'the group measurement arrangements'],['requirements',2000,'the group requirements'],['garmentSpecifications',1000,'group garment quantities and specifications'],['sizeList',1000,'the group size list'],['logoRequirements',500,'group logo requirements'],['fabricPreference',500,'group fabric preferences'],['sampleReference',500,'the sample reference link'],['location',500,'the group location']])value[key]=text(raw[key],max,label,{required:required&&['organisationName','organisationType','contactRole','measurementArrangements'].includes(key),singleLine:['organisationName','organisationType','contactRole'].includes(key)});
+ if(value.sampleReference){try{const u=new URL(value.sampleReference);if(!['http:','https:'].includes(u.protocol)||u.username||u.password)fail('Use a public HTTP or HTTPS sample reference link.');}catch{fail('Use a public HTTP or HTTPS sample reference link.');}}
  value.requestedCompletionDate=date(raw.requestedCompletionDate,'group requested completion date');
  if(value.requestedCompletionDate&&value.requestedCompletionDate<new Date(now+2*60*60*1000).toISOString().slice(0,10))fail('Choose a current or future group requested completion date, in Kigali time.');
  return value;
@@ -56,8 +58,10 @@ function itemLines(item,index,catalogue,quote){
  const category=lookup(catalogue.categories,item.categoryId),design=lookup(catalogue.designs,item.designId),service=lookup(catalogue.services,item.kind==='garment'?'custom-tailoring':item.kind),fabric=lookup(catalogue.fabrics,item.fabric?.id),colour=lookup(catalogue.colours,item.fabric?.colourId),pattern=lookup(catalogue.patterns,item.fabric?.patternId);
  const lines=[(index+1)+'. '+(item.kind==='garment'?category?.name||'Custom Tailoring':service?.name||item.kind)+' | Quantity: '+item.quantity,'Configuration reference: '+item.id];
  if(item.kind==='garment'){
+  if(item.styleContext)lines.push('Style preference: '+lookup(catalogue.categories,item.categoryId).styles.find(s=>s.id===item.styleContext).name);
   lines.push('Design source: '+({catalogue:'Approved website design reference',customer:'Customer reference shared separately; no files attached',advice:'Professional design advice requested'}[item.designSource]));
   if(design){lines.push('Design: '+design.name+' ['+design.id+']','Design page: '+canonicalURL(design.route));for(const image of design.images||[])if(image.src)lines.push('Design photograph: '+canonicalURL(image.src));}
+  if(design&&item.cataloguePhoto){const link=new URL(canonicalURL(design.route));link.searchParams.set('viewPhoto',design.images[item.cataloguePhoto.index].src);lines.push('Selected design photograph: '+link.href);}
   lines.push('Fabric: '+(item.fabric?.choice==='select'?fabric?.name+' ['+fabric?.id+']':item.fabric?.choice==='own'?'Customer-supplied fabric; suitability requires assessment':'Fabric advice requested'));
   if(colour)lines.push('Colour preference: '+colour.name+' ['+colour.id+']');if(pattern)lines.push('Pattern reference: '+pattern.name+' ['+pattern.id+']');
   if(Object.keys(item.customization||{}).length)lines.push('Customization preferences for staff assessment (not guaranteed): '+customizationDescription(item.categoryId,item.customization,catalogue));
@@ -113,7 +117,7 @@ function publicSummary(summary){
 }
 export function prepareUniversalQuotation(body,{host,developmentContext,now=Date.now()}={}){
  record(body,['universalQuotation','fields','groupDetails','termsAccepted','botcheck','requestId'],'My Quotation');
- if(body.termsAccepted!==true||body.botcheck!==''&&body.botcheck!==undefined)fail('Terms acceptance and a valid request are required.');
+ resolveAcceptedTerms(body.termsAccepted,body.fields);if(body.botcheck!==''&&body.botcheck!==undefined)fail('Terms acceptance and a valid request are required.');
  if(typeof body.requestId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.requestId))fail('Use a valid quotation request reference.');
  const raw=record(body.universalQuotation,['version','items'],'My Quotation');
  if(raw.version!==1||!Array.isArray(raw.items)||!raw.items.length||raw.items.length>50)fail('Add between one and fifty quotation entries.');
@@ -139,7 +143,7 @@ export function prepareUniversalQuotation(body,{host,developmentContext,now=Date
  fields['Payment Status']='Payment disabled. No verified final payable amount or approved recipient instructions are issued by this enquiry.';
  fields['Appointment Status']='Requested preferences only; availability, scope, eligibility and payment require human confirmation.';
  fields['Request Type']='quotation';fields.Consent='Terms & Conditions and Privacy Policy accepted; enquiry for human review only';
- if(Object.values(group).some(Boolean))fields['Group Requirements']=[['Group / organisation',group.organisationName],['Group type',group.organisationType],['Contact role',group.contactRole],['Measurement arrangements',group.measurementArrangements],['Requested completion date (unconfirmed)',group.requestedCompletionDate],['Group requirements',group.requirements]].filter(([,value])=>value).map(([name,value])=>name+': '+value).join('\n');
+ if(Object.values(group).some(Boolean))fields['Group Requirements']=[['Group / organisation',group.organisationName],['Group type',group.organisationType],['Contact role',group.contactRole],['Measurement arrangements',group.measurementArrangements],['Requested completion date (unconfirmed)',group.requestedCompletionDate],['Garment quantities/specifications',group.garmentSpecifications],['Individual sizes',group.sizeList],['Logo requirements',group.logoRequirements],['Fabric/colours',group.fabricPreference],['Sample reference',group.sampleReference],['Group location',group.location],['Group requirements',group.requirements]].filter(([,value])=>value).map(([name,value])=>name+': '+value).join('\n');
  return {requestId:body.requestId.toLowerCase(),fields,quotation:publicSummary(summary),normalized:{items,fields,group,staging}};
 }
 function stable(value){if(Array.isArray(value))return '['+value.map(stable).join(',')+']';if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(key=>JSON.stringify(key)+':'+stable(value[key])).join(',')+'}';return JSON.stringify(value);}

@@ -431,6 +431,7 @@
         );
         return;
       }
+      try{window.MrTermsConsent.forForm(form);}catch(error){status(message,error.message);return;}
       pending = true;
       form.dataset.sending = 'true';
       const buttons = [...form.querySelectorAll("button")];
@@ -445,10 +446,11 @@
             "Content-Type": "application/json",
             Accept: "application/json",
           },
-          body: JSON.stringify({ kind, customer: values(), ...context(kind) }),
+          body: JSON.stringify({ kind, customer: {...values(),Consent:window.MrTermsConsent.forForm(form)}, ...context(kind) }),
           signal: controller.signal,
         });
         const result = await response.json();
+        if(result.termsReviewRequired)window.MrTermsConsent.reset(form.elements.Consent);
         if (!response.ok || result.success !== true)
           throw Error(
             result.error ||

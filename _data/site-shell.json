@@ -160,6 +160,66 @@
     "graduation": {
       "label": "Graduation Tailoring",
       "href": "/services/graduation-tailoring/"
+    },
+    "womens-dresses": {
+      "label": "Women’s Dresses",
+      "href": "/clothing/womens-dresses/"
+    },
+    "childrens-occasionwear": {
+      "label": "Children’s Occasionwear",
+      "href": "/clothing/childrens-occasionwear/"
+    },
+    "african-menswear": {
+      "label": "African & Nigerian-Style Menswear",
+      "href": "/clothing/african-menswear/"
+    },
+    "ankara": {
+      "label": "Ankara & African-Print Clothing",
+      "href": "/clothing/ankara/"
+    },
+    "clergy-wear": {
+      "label": "Catholic Clergy Wear & Cassock Enquiries",
+      "href": "/clothing/clergy-wear/"
+    },
+    "graduation-gowns-caps": {
+      "label": "Graduation Gowns & Caps",
+      "href": "/clothing/graduation-gowns-caps/"
+    },
+    "rwandan-traditional-wear": {
+      "label": "Rwandan Traditional Wear",
+      "href": "/clothing/rwandan-traditional-wear/"
+    },
+    "womens-kimonos": {
+      "label": "Women’s Kimonos & Kimono Sets",
+      "href": "/clothing/womens-kimonos/"
+    },
+    "womens-jumpsuits": {
+      "label": "Women’s Jumpsuits",
+      "href": "/clothing/womens-jumpsuits/"
+    },
+    "womens-blazers": {
+      "label": "Women’s Blazers & Blazer-Dress Enquiries",
+      "href": "/clothing/womens-blazers/"
+    },
+    "bomber-jackets": {
+      "label": "Bomber Jacket Enquiries",
+      "href": "/clothing/bomber-jackets/"
+    },
+    "event-textiles": {
+      "label": "Event Textiles & Table Covers",
+      "href": "/services/event-textiles/"
+    },
+    "mens-nigerian-bubu-kaftans": {
+      "label": "Men’s Nigerian Bubu & Kaftans",
+      "href": "/clothing/mens-nigerian-bubu-kaftans/"
+    },
+    "made-in-rwanda-shirts": {
+      "label": "Made in Rwanda Shirts",
+      "href": "/clothing/made-in-rwanda-shirts/"
+    },
+    "womens-skirts": {
+      "label": "Women’s Skirts",
+      "href": "/clothing/womens-skirts/"
     }
   },
   "primaryNavigation": [
@@ -181,7 +241,8 @@
     "express",
     "vip",
     "wedding-suits",
-    "graduation"
+    "graduation",
+    "event-textiles"
   ],
   "footerServices": [
     "custom-tailoring",
@@ -245,7 +306,8 @@
         "mens-shirts",
         "womens-shirts-blouses",
         "mens-trousers",
-        "womens-trousers"
+        "womens-trousers",
+        "made-in-rwanda-shirts"
       ]
     },
     {
@@ -254,7 +316,9 @@
       "entries": [
         "complete-outfits",
         "jackets-separates",
-        "all-designs"
+        "all-designs",
+        "womens-blazers",
+        "bomber-jackets"
       ]
     },
     {
@@ -262,8 +326,41 @@
       "destination": "uniforms-group-orders"
     },
     {
+      "id": "dresses-occasion",
+      "label": "Dresses & Family Occasions",
+      "entries": [
+        "womens-dresses",
+        "childrens-occasionwear",
+        "womens-jumpsuits",
+        "womens-kimonos",
+        "womens-skirts"
+      ]
+    },
+    {
+      "id": "african-style",
+      "label": "African & Print Clothing",
+      "entries": [
+        "rwandan-traditional-wear",
+        "african-menswear",
+        "mens-nigerian-bubu-kaftans",
+        "ankara"
+      ]
+    },
+    {
+      "id": "specialist-garments",
+      "label": "Clergy & Academic Clothing",
+      "entries": [
+        "clergy-wear",
+        "graduation-gowns-caps"
+      ]
+    },
+    {
       "id": "curtains",
       "destination": "curtains"
+    },
+    {
+      "id": "event-textiles",
+      "destination": "event-textiles"
     }
   ]
 }

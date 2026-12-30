@@ -1,9 +1,10 @@
+import {acceptedTerms} from './terms-fixture.mjs';
 /* Direct suit enquiries reuse the existing email-only quotation endpoint. Synthetic provider only. */
 import assert from 'node:assert/strict';
 import {handleSelected} from '../functions/_lib/selected-design-handler.js';
 import {commercial} from '../functions/_lib/quotation-commercial-data.js';
 const HOST='https://phase2b.mrsewing-staging.pages.dev',NOW=Date.parse('2026-11-28T10:00:00Z'),DAY=86400000;
-const body={fields:{Service:'Custom Tailoring & Suits','Design Order Type':'Direct Suit Enquiry','Full Name':'Fictional Phase2B QA','Phone Number':'+250780000000','Email Address':'',Country:'Rwanda',Quantity:'2','Suit Audience':'men','Suit Type':'ordinary','Suit Style':'single-breasted','Design Assistance':'advice','Design Description':'','Additional Information':'Synthetic quotation fixture','Fabric Choice':'Help Me Choose Fabric','Requested Completion Date':'2026-12-10','Requested Completion Time':'14:00','Requested Completion Time Zone':'Africa/Kigali (UTC+02:00)'},quotationDetails:{version:2,mode:'direct-suit',city:'Kigali',measurement:{method:'online'},delivery:{method:'delivery',address:''}},termsAccepted:true,botcheck:''};
+const body={fields:{Service:'Custom Tailoring & Suits','Design Order Type':'Direct Suit Enquiry','Full Name':'Fictional Phase2B QA','Phone Number':'+250780000000','Email Address':'',Country:'Rwanda',Quantity:'2','Suit Audience':'men','Suit Type':'ordinary','Suit Style':'single-breasted','Design Assistance':'advice','Design Description':'','Additional Information':'Synthetic quotation fixture','Fabric Choice':'Help Me Choose Fabric','Requested Completion Date':'2026-12-10','Requested Completion Time':'14:00','Requested Completion Time Zone':'Africa/Kigali (UTC+02:00)'},quotationDetails:{version:2,mode:'direct-suit',city:'Kigali',measurement:{method:'online'},delivery:{method:'delivery',address:''}},termsAccepted:acceptedTerms,botcheck:''};
 const changed=patch=>({...body,fields:{...body.fields,...patch}}),arranged=patch=>({...body,quotationDetails:{...body.quotationDetails,...patch}});
 const req=(data=body,headers={})=>new Request(HOST+'/api/selected-design-request',{method:'POST',headers:{'Content-Type':'application/json',Origin:HOST,...headers},body:JSON.stringify(data)});
 let calls=0,sent;

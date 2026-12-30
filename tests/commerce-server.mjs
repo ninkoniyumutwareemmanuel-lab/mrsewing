@@ -1,9 +1,7 @@
+import {acceptedTerms} from './terms-fixture.mjs';
 import fs from "node:fs";
 import assert from "node:assert/strict";
-const { validate, handle } = await import(
-    "data:text/javascript;base64," +
-      fs.readFileSync("functions/_lib/shop-handler.js").toString("base64")
-  ),
+const { validate, handle } = await import('../functions/_lib/shop-handler.js'),
   products = JSON.parse(
     fs.readFileSync(process.env.SHOP_FIXTURE_PATH || "/workspace/review/commerce/fixtures.json"),
   );
@@ -11,7 +9,7 @@ const customer = {
   "Full Name": "Synthetic QA",
   "Phone / WhatsApp": "+250780000000",
   "Email Address": "qa@example.invalid",
-  Consent: "Accepted",
+  Consent:acceptedTerms,
   "Delivery or Collection": "QA collection preference",
   "Preferred Payment Method": "Bank Transfer",
 };

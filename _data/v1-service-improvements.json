@@ -1,0 +1,23 @@
+{
+  "authority": "Owner-approved V1.00 service/customer-journey pass; existing assessment and approval conditions retained",
+  "alterations": {
+    "heading": "Prepare your garment for assessment",
+    "items": [
+      "Identify the garment, fabric if known, and quantity. Choose Not Sure when the material is uncertain.",
+      "Describe the affected areas, condition and desired fit or repair. Several services may be requested on one garment; overlapping work is assessed together.",
+      "Share any fitting needs and preferred completion date. The team confirms feasibility, scope, charges and completion before acceptance."
+    ],
+    "question": "Does selecting several repair services authorize the work?",
+    "answer": "No. Selections describe your request. The team assesses the garment and confirms the applicable work and price; additional chargeable work requires your approval."
+  },
+  "garment-care": {
+    "heading": "Explain the care your garment needs",
+    "items": [
+      "Identify the garment, fabric if known, condition and quantity; choose Not Sure rather than guessing a fabric.",
+      "Describe stains, sensitive areas or special care requirements for assessment. Cleaning method and suitability require confirmation; no stain-removal or fabric-outcome guarantee is implied.",
+      "If requesting Check & Fix, distinguish inspection from repair authorization. Any chargeable repairs require a separately agreed scope and price."
+    ],
+    "question": "Can I request care without knowing the fabric or cleaning method?",
+    "answer": "Yes. Describe the garment and condition and request assessment. The team confirms suitable care, including dry cleaning when accepted, the quotation and completion arrangements before acceptance."
+  }
+}

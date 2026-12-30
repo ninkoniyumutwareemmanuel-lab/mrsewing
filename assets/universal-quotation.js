@@ -186,9 +186,14 @@ function initialiseQuotation(scope, shell) {
       await load();
       if (!dialog.open) return;
       if (foreignRecovery) { items = engine.recoverableQuotation(foreignRecovery, catalogue); foreignRecovery = null; updateCount(); }
+      const selected = window.MrSelectedPhotoContext;
+      if (selected?.origin === location.pathname && selected.id === id && !selected.privateReviewOnly) {
+        const design = designById(id), at = design?.images.findIndex(p => p.src === selected.photo);
+        if (at >= 0) photoPositions.set(id,at);
+      }
       if (kind === 'view') showViewer(id, categoryId);
       else if (kind === 'basket') showBasket();
-      else showConfiguration(kind === 'design' ? 'garment' : kind, id, categoryId, undefined, -1, { workCode: trigger?.dataset.quotationWork, careCode: trigger?.dataset.quotationCare, assessmentNote: trigger?.dataset.quotationAssessmentNote });
+      else showConfiguration(kind === 'design' ? 'garment' : kind, id, categoryId, undefined, -1, { workCode: trigger?.dataset.quotationWork, careCode: trigger?.dataset.quotationCare, styleContext: trigger?.dataset.quotationStyle || document.querySelector('[data-quotation-style]')?.dataset.quotationStyle, assessmentNote: trigger?.dataset.quotationAssessmentNote });
     } catch (error) {
       setView('error', 'Quotation options unavailable');
       content.append(paragraph(error.message), button('Try Again', () => open(kind, id, trigger, categoryId)));
@@ -274,7 +279,14 @@ function initialiseQuotation(scope, shell) {
   }
   function showErrors(el, messages) { el.replaceChildren(...messages.map(message => node('p', message))); el.scrollIntoView({ block: 'nearest' }); }
 
-  function designPresentation(design, categoryId) {
+  function cataloguePhotoLine(item) {
+    const design = designById(item.designId), ref = item.cataloguePhoto;
+    if (!design || ref?.designId !== design.id || !Number.isSafeInteger(ref.index) || !design.images[ref.index]) return '';
+    const link = new URL(design.route, 'https://mrsewingfashion.com');
+    link.searchParams.set('viewPhoto', design.images[ref.index].src);
+    return 'Selected design photograph: ' + link.href;
+  }
+  function designPresentation(design, categoryId, view = {}) {
     const presentation = node('section', null, 'mr-q-design-presentation');
     const category = catalogue.categories.find(c => c.id === categoryId && design.categoryIds.includes(c.id)) || catalogue.categories.find(c => design.categoryIds.includes(c.id));
     if (category) presentation.append(paragraph(category.name));
@@ -283,8 +295,8 @@ function initialiseQuotation(scope, shell) {
     photo.draggable = false; frame.append(photo); presentation.append(frame);
     const controls = node('div', null, 'mr-q-image-controls');
     const count = node('span'); count.setAttribute('aria-live', 'polite');
-    let index = Math.min(photoPositions.get(design.id) || 0, Math.max(0, design.images.length - 1)), zoom = false, startX = null;
-    function paint() {
+    let index = Number.isSafeInteger(view.index) ? view.index : Math.min(photoPositions.get(design.id) || 0, Math.max(0, design.images.length - 1)), zoom = false, startX = null;
+    function paint(changed = true) {
       const image = design.images[index];
       photo.src = image.src; photo.alt = image.alt || design.name;
       if (image.srcset) photo.srcset = image.srcset;
@@ -294,6 +306,7 @@ function initialiseQuotation(scope, shell) {
       photo.style.objectPosition = image.position || 'center';
       if (!design.reviewOnly) { photo.dataset.publicDesignId = design.id; photo.dataset.publicPhotoIndex = String(index); }
       photoPositions.set(design.id, index);
+      if (changed) view.onChange?.(index);
       count.textContent = (index + 1) + ' of ' + design.images.length;
       zoom = false; frame.classList.remove('mr-q-zoomed'); zoomButton.setAttribute('aria-pressed', 'false'); zoomButton.textContent = 'Zoom image';
       if (currentView === 'viewer' && frame.isConnected && !design.reviewOnly) safeView();
@@ -327,14 +340,14 @@ function initialiseQuotation(scope, shell) {
     presentation.append(paragraph(price?.status === 'approved-publication' && price.currency === 'RWF' && Number.isFinite(price.startingPrice) && price.startingPrice > 0 ? 'Starting from ' + money(price.startingPrice) + '. Your selected configuration requires its own quotation.' : 'Starting price: individual quotation required.'));
     presentation.append(paragraph(design.workmanshipLabel), paragraph(design.availability));
     if (design.reviewOnly) presentation.append(paragraph('Protected staging illustration for visual review. This is not an approved design, capability or commercial selection.'));
-    if (design.images.length) paint(); else { photo.remove(); frame.append(paragraph('Ask us about this design.')); controls.hidden = true; zoomButton.hidden = true; }
+    if (design.images.length) paint(false); else { photo.remove(); frame.append(paragraph('Ask us about this design.')); controls.hidden = true; zoomButton.hidden = true; }
     return presentation;
   }
   function showViewer(id, categoryId) {
     const design = designById(id);
     if (!design) { setView('viewer', 'Design unavailable'); content.append(paragraph('Please select a published design or ask for design advice.')); return; }
     setView('viewer', design.name);
-    content.append(designPresentation(design, categoryId), button('Request This Design', () => showConfiguration('garment', id, categoryId)), paragraph('Viewing this reference does not add it to your quotation.'));
+    content.append(designPresentation(design, categoryId), window.MrDesignSharing?.buttons(design.route||'',id)||paragraph('Use Contact to discuss this reference.'), paragraph('Viewing this reference does not add it to your quotation.'));
     if (!design.reviewOnly) {
       supportEvent('design_view', { service: 'custom-tailoring', publicDesignId: design.id });
       supportEvent('photo_open', { service: 'custom-tailoring', publicDesignId: design.id, publicPhotoIndex: photoPositions.get(design.id) || 0 });
@@ -378,6 +391,14 @@ function initialiseQuotation(scope, shell) {
       ...(['alterations', 'garment-care'].includes(kind) ? { categoryId: 'suit', serviceFabric: { choice: 'unknown' } } : {}),
       ...(kind === 'onsite' ? { appointment: { purpose: 'independent', region: 'kigali', duration: 1, activities: catalogue.onsite.activities.map(a => a.id) } } : {})
     };
+    if (!existing && kind === 'garment' && catalogue.categories.find(c=>c.id===item.categoryId)?.styles.some(s=>s.id===preset.styleContext)) {
+      item.styleContext=preset.styleContext;
+      item.customization={...(preset.styleContext.includes('double-breasted')?{fastening:'double-breasted'}:preset.styleContext.includes('single-breasted')?{fastening:'single-breasted'}:{}),...(preset.styleContext.includes('three-piece')?{suitPieces:'three-piece'}:{})};
+    }
+    const selected = window.MrSelectedPhotoContext;
+    if (!existing && design && selected?.origin === location.pathname && selected.id === design.id && design.images.some(p=>p.src===selected.photo)) {
+      item.cataloguePhoto = { designId: design.id, index: design.images.findIndex(p => p.src === selected.photo) };
+    }
     if (!existing && ['alterations', 'garment-care'].includes(kind)) {
       const service = catalogue.services.find(s => s.id === kind);
       if (service.workOptions.some(row => row.id === preset.workCode)) item.options.workCodes = [preset.workCode];
@@ -385,15 +406,30 @@ function initialiseQuotation(scope, shell) {
       if (typeof preset.assessmentNote === 'string' && preset.assessmentNote.length <= 200 && !/[\u0000-\u001f\u007f]/.test(preset.assessmentNote)) item.requirements = preset.assessmentNote;
     }
     setView('configuration', kind === 'garment' ? 'Configure Your Garment' : catalogue.services.find(s => s.id === kind)?.name || 'On-site Service');
-    const layout = node('div', null, kind === 'garment' ? 'mr-q-configuration-layout' : '');
+    const layout = node('div', null, kind === 'garment' ? 'mr-q-configuration-layout' : 'mr-q-service-configuration-layout');
     const media = node('aside', null, 'mr-q-configuration-media');
     if (kind === 'garment') layout.append(media);
     const form = privateArea(node('form', null, 'mr-q-form')); form.noValidate = true;
     const error = errorsAt(form), controls = node('div', null, 'mr-q-grid'); form.append(controls);
     let readMain, quantity, priority, delivery, requirements, live, save, variant;
+    let photoReference = item.cataloguePhoto ? { ...item.cataloguePhoto } : null;
+    let selectedPhotoLine = '';
+    function selectPhotograph(selected, index) {
+      const previous = selectedPhotoLine;
+      photoReference = selected && !selected.reviewOnly && Number.isSafeInteger(index) && selected.images[index] ? { designId: selected.id, index } : null;
+      selectedPhotoLine = photoReference ? cataloguePhotoLine({ designId: selected.id, cataloguePhoto: photoReference }) : '';
+      const text = requirements ? requirements.value : item.requirements || '';
+      const lines = previous ? text.split('\n').filter(line => line !== previous) : text.split('\n');
+      if (selectedPhotoLine && !lines.includes(selectedPhotoLine)) lines.unshift(selectedPhotoLine);
+      if (requirements) requirements.value = lines.join('\n').trim();
+      else item.requirements = lines.join('\n').trim();
+    }
+    if (photoReference && design) selectPhotograph(design, photoReference.designId === design.id ? photoReference.index : -1);
     function showSelectedDesign(selected, selectedCategory) {
+      // An intentional design/source change clears the old reference, never the customer's other notes.
+      if (photoReference && photoReference.designId !== selected?.id) selectPhotograph(null, -1);
       media.replaceChildren(); media.hidden = !selected; layout.classList.toggle('mr-q-no-design', !selected);
-      if (selected) media.append(designPresentation(selected, selectedCategory));
+      if (selected) media.append(designPresentation(selected, selectedCategory, { index: photoReference?.designId === selected.id ? photoReference.index : 0, onChange: index => selectPhotograph(selected, index) }));
     }
     if (kind === 'garment') readMain = garmentFields(controls, item, showSelectedDesign);
     else if (kind === 'onsite') readMain = onsiteFields(controls, item);
@@ -411,7 +447,10 @@ function initialiseQuotation(scope, shell) {
     function draft() {
       const result = readMain();
       const value = { ...item, ...result, quantity: quantity ? Number(quantity.value) : 1, requirements: requirements.value.trim(), options: { ...item.options, ...result.options, ...(priority ? { priority: priority.value } : {}), ...(delivery ? { delivery: delivery.checked } : {}) } };
+      if (!result.styleContext) delete value.styleContext;
       if (value.designSource !== 'catalogue') delete value.designId;
+      if (photoReference && value.designSource === 'catalogue' && photoReference.designId === value.designId) value.cataloguePhoto = { ...photoReference };
+      else delete value.cataloguePhoto;
       if (kind === 'garment' && catalogue.categories.find(c => c.id === value.categoryId)?.garment !== 'outfit') delete value.components;
       return value;
     }
@@ -492,6 +531,7 @@ function initialiseQuotation(scope, shell) {
       }
     }
     category.addEventListener('change', fillDesigns); source.addEventListener('change', syncDesign); design.addEventListener('change', syncDesign); fillDesigns();
+    const styleWrap=node('div',null,'mr-q-full');parent.append(styleWrap);let style;function styleChoices(){const current=style?.value||item.styleContext||'';styleWrap.replaceChildren();const choices=catalogue.categories.find(c=>c.id===category.value)?.styles.filter(s=>s.id!=='all')||[];style=field(styleWrap,'Style or subtype preference','select',choices.some(s=>s.id===current)?current:'',{choices:[{id:'',name:'Discuss with the team'},...choices]});}styleChoices();category.addEventListener('change',()=>{item.styleContext=undefined;styleChoices();});
     const readFabric = fabricFields(parent, item, category);
     const readCustomization = customizationControls(parent, category, item.customization);
     const components = group(parent, 'Complete Outfit components'); components.classList.add('mr-q-full');
@@ -499,7 +539,7 @@ function initialiseQuotation(scope, shell) {
     const readComponents = outfitComponentFields(components, item.components || []);
     function syncComponents() { components.hidden = catalogue.categories.find(c => c.id === category.value)?.garment !== 'outfit'; readComponents.setEnabled(!components.hidden); }
     category.addEventListener('change', syncComponents); syncComponents();
-    return () => ({ categoryId: category.value, designSource: source.value, ...(source.value === 'catalogue' ? { designId: design.value } : {}), options: { groupOrder: groupOrder.checked }, fabric: readFabric(), customization: readCustomization(), ...(components.hidden ? {} : { components: readComponents() }) });
+    return () => ({ categoryId: category.value, ...(style?.value?{styleContext:style.value}:{}), designSource: source.value, ...(source.value === 'catalogue' ? { designId: design.value } : {}), options: { groupOrder: groupOrder.checked }, fabric: readFabric(), customization: readCustomization(), ...(components.hidden ? {} : { components: readComponents() }) });
   }
 
   function customizationControls(parent, category, initial = {}) {
@@ -749,6 +789,12 @@ function initialiseQuotation(scope, shell) {
       ['organisationType', 'Organization / group type', 'text', true, 100],
       ['contactRole', 'Your role for this group', 'text', true, 160],
       ['measurementArrangements', 'Proposed measurement arrangements', 'textarea', true, 1000],
+      ['garmentSpecifications', 'Garment quantities and specifications (optional)', 'textarea', false, 1000],
+      ['sizeList', 'Individual sizes or measurement list (optional)', 'textarea', false, 1000],
+      ['logoRequirements', 'Logo or branding requirements (optional)', 'textarea', false, 500],
+      ['fabricPreference', 'Fabric and colour requirements (optional)', 'textarea', false, 500],
+      ['sampleReference', 'Sample or reference link (optional)', 'url', false, 500],
+      ['location', 'Group location / assessed delivery destination (optional)', 'text', false, 500],
       ['requestedCompletionDate', 'Preferred group completion date (optional)', 'date', false, 20],
       ['requirements', 'Group purpose, sizing, participants and requirements (optional)', 'textarea', false, 2000]
     ];
@@ -768,8 +814,10 @@ function initialiseQuotation(scope, shell) {
     items.forEach((item, index) => {
       const card = node('article', null, 'mr-q-item');
       const d = designById(item.designId);
-      if (d?.images[0]) { const img = node('img'); img.src = d.images[0].thumb || d.images[0].src; img.alt = d.images[0].alt || d.name; img.loading = 'lazy'; img.width = 80; img.height = 100; card.append(img); }
+      const image = d?.images[item.cataloguePhoto?.designId === d.id ? item.cataloguePhoto.index : 0];
+      if (image) { const img = node('img'); img.src = image.thumb || image.src; img.alt = image.alt || d.name; img.loading = 'lazy'; img.width = 80; img.height = 100; card.append(img); }
       const details = node('div'); details.append(node('h3', itemName(item)), paragraph(itemDescription(item)));
+      if(item.styleContext)details.append(paragraph('Style preference: '+(catalogue.categories.find(c=>c.id===item.categoryId)?.styles.find(s=>s.id===item.styleContext)?.name||'')));
       if (item.kind !== 'onsite') {
         const quantityControls = node('div', null, 'mr-q-quantity-controls');
         quantityControls.dataset.quotationItemIndex = String(index);
@@ -796,6 +844,8 @@ function initialiseQuotation(scope, shell) {
           items[index] = result.value; persist(); showBasket();
         });
       }
+      const selectedLine = cataloguePhotoLine(item);
+      if (selectedLine && !item.requirements?.split('\n').includes(selectedLine)) details.append(paragraph(selectedLine));
       if (item.requirements) details.append(paragraph('Requirements: ' + item.requirements));
       componentDescriptions(item).forEach(text => details.append(paragraph(text)));
       if (item.serviceFabric) details.append(paragraph(item.serviceFabric.choice === 'known' ? 'Material reference: ' + ([...catalogue.fabrics, ...(catalogue.educationalFabrics || [])].find(f => f.id === item.serviceFabric.id)?.name || 'Assessment reference') : 'Material: Not Sure — assessment requested' + (item.serviceFabric.description ? '. ' + item.serviceFabric.description : '')));
@@ -829,7 +879,10 @@ function initialiseQuotation(scope, shell) {
     const lines = ['Hello Mr Sewing Fashion. I would like a quotation for:'];
     items.forEach((item, i) => {
       lines.push((i + 1) + '. ' + itemName(item) + ' × ' + item.quantity, itemDescription(item));
+      if(item.styleContext)lines.push('Style preference: '+(catalogue.categories.find(c=>c.id===item.categoryId)?.styles.find(s=>s.id===item.styleContext)?.name||''));
       if (item.designId) lines.push(new URL(designById(item.designId).route, 'https://mrsewingfashion.com').href);
+      const selectedLine = cataloguePhotoLine(item);
+      if (selectedLine && !item.requirements?.split('\n').includes(selectedLine)) lines.push(selectedLine);
       if (item.requirements) lines.push('Requirements: ' + item.requirements);
       componentDescriptions(item).forEach(text => lines.push(text));
       if (item.kind === 'onsite') {
@@ -846,6 +899,7 @@ function initialiseQuotation(scope, shell) {
     if (groupDraft.contactRole) lines.push('Contact role: ' + groupDraft.contactRole);
     if (groupDraft.measurementArrangements) lines.push('Measurement arrangements: ' + groupDraft.measurementArrangements);
     if (groupDraft.requestedCompletionDate) lines.push('Preferred group completion: ' + groupDraft.requestedCompletionDate);
+    [['garmentSpecifications', 'Garment quantities/specifications'], ['sizeList', 'Individual sizes'], ['logoRequirements', 'Logo requirements'], ['fabricPreference', 'Fabric/colours'], ['sampleReference', 'Sample reference'], ['location', 'Group location']].forEach(([key, label]) => { if (groupDraft[key]) lines.push(label + ': ' + groupDraft[key]); });
     if (groupDraft.requirements) lines.push('Group requirements: ' + groupDraft.requirements);
     const summary = engine.summarizeQuotation(items, catalogue, { staging });
     if (summary.knownSubtotal > 0) lines.push('Known subtotal for review: ' + money(summary.knownSubtotal));
@@ -863,7 +917,7 @@ function initialiseQuotation(scope, shell) {
       else showPopup('Terms Reader', box => { box.append(paragraph('The Terms reader is unavailable. Please retry after reloading this page. Your quotation items remain available.')); });
     }, true));
     const privacy = node('a', 'Read Privacy Policy'); privacy.href = '/privacy-policy/'; privacy.target = '_blank'; privacy.rel = 'noopener'; row.append(privacy);
-    const accepted = check(row, 'I have read and agree to the current Terms & Conditions and Privacy Policy.'); accepted.required = true;
+    const accepted = check(row, 'I have read and agree to the current Terms & Conditions and Privacy Policy.'); accepted.required = true; accepted.dataset.termsConsent=''; window.MrTermsConsent?.bind(accepted);
     parent.append(row); return accepted;
   }
   function showWhatsApp() {
@@ -875,6 +929,7 @@ function initialiseQuotation(scope, shell) {
     form.append(button('Open WhatsApp Draft', () => form.requestSubmit()), button('Review quotation', showBasket, true));
     form.addEventListener('submit', event => {
       event.preventDefault(); if (!form.reportValidity() || !agreement.checked) return;
+      try { window.MrTermsConsent.acceptance(agreement); } catch (failure) { showErrors(error,[failure.message]); return; }
       const text = message.value.trim();
       if (encodeURIComponent(text).length > 6000) { showErrors(error, ['This draft is too long for a reliable WhatsApp link. Copy the reviewed message manually into WhatsApp, or use Have a Quote Here.']); return; }
       const url = 'https://wa.me/' + catalogue.contacts.whatsappDigits + '?text=' + encodeURIComponent(text);
@@ -936,6 +991,7 @@ function initialiseQuotation(scope, shell) {
     form.addEventListener('submit', async event => {
       event.preventDefault(); if (busy || uncertainSubmission) return;
       remember(); if (!form.reportValidity() || !agreement.checked) return;
+      try { window.MrTermsConsent.acceptance(agreement); } catch (failure) { showErrors(error,[failure.message]); return; }
       const validations = items.map(item => engine.validateConfiguration(item, catalogue, { submission: true }));
       const errors = validations.flatMap((validation, i) => validation.valid ? [] : validation.errors.map(t => 'Item ' + (i + 1) + ': ' + t));
       const requestedDate = inputs['Requested Completion Date'].value, requestedTime = inputs['Requested Completion Time'].value;
@@ -944,7 +1000,7 @@ function initialiseQuotation(scope, shell) {
       const values = {};
       Object.entries(inputs).forEach(([name, input]) => { if (input.value.trim()) values[name] = input.value.trim(); });
       if (requestedDate) values['Requested Completion Time Zone'] = 'Africa/Kigali (UTC+02:00)';
-      const body = { universalQuotation: { version: 1, items: validations.map(v => v.value) }, fields: values, termsAccepted: true, botcheck: honeypot.value };
+      const body = { universalQuotation: { version: 1, items: validations.map(v => v.value) }, fields: values, termsAccepted: window.MrTermsConsent.acceptance(agreement), botcheck: honeypot.value };
       if (summary.journey === 'group') body.groupDetails = Object.fromEntries(Object.entries(groupDraft).filter(([, value]) => value.trim()).map(([key, value]) => [key, value.trim()]));
       const key = JSON.stringify(body);
       if (requestKey !== key) { requestKey = key; requestId = uid(); }
@@ -966,6 +1022,7 @@ function initialiseQuotation(scope, shell) {
           const failure = Error(result.error || 'Provider acceptance could not be confirmed.');
           failure.retryAllowed = result.retryAllowed === true && ['SUBMISSION_REJECTED', 'SUBMISSION_NOT_SENT'].includes(result.code);
           failure.supportReference = result.reference;
+          if(result.termsReviewRequired)window.MrTermsConsent.reset(agreement);
           throw failure;
         }
         const service = quotationService();

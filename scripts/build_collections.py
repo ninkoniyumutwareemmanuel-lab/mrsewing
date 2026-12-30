@@ -77,7 +77,11 @@ def load():
             assert record['rightsStatus']=='approved' and permission.get('approved') is True and permission.get('evidenceRef'), 'Family publication needs recorded permission'
             assert record.get('metadataReviewStatus')=='approved' and not record.get('publicationBlockers'), 'Family metadata/placement requires final review'
             from suit_references import categories as publication_categories
-            assert any(record['id'] in category['designIds'] for category in publication_categories()), 'Prepared family must have deliberate published category placement'
+            legacy_placement = any(record['id'] in category['designIds'] for category in publication_categories())
+            metadata = record.get('catalogueMetadata', {})
+            known_categories = {c['id'] for c in json.loads((ROOT / '_data/universal-service-configuration.json').read_text())['categories']}
+            reviewed_placement = metadata.get('approvalStatus') == 'approved' and bool(metadata.get('approvalReference')) and bool(metadata.get('categoryIds')) and set(metadata['categoryIds']) <= known_categories
+            assert legacy_placement or reviewed_placement, 'Prepared family must have deliberate reviewed category placement'
         if record['published'] and permitted:
             item={k:record[k] for k in ['id','slug','name','gender','styles','occasions','colors','garmentType','description','provenance']}|{'images':images}
             item.update({key:record[key] for key in ['stockIllustration','projectRoute','family','catalogueNumbers','metadataReviewStatus','publicationBlockers','proposedCategoryId','categoryId','galleryReference'] if key in record})

@@ -19,15 +19,16 @@ def publish_runtime_assets(root=ROOT, *, projection_fn=None):
         if path.is_symlink():
             raise ValueError('Production build does not accept symlinks: ' + str(path.relative_to(root)))
     files, _ = (projection_fn or projection)(root=root, mode='production')
+    from terms_reader import public_contract_assets
+    approved_contract_assets=public_contract_assets(root)
     for name, data in files.items():
         path = PurePosixPath(name)
         if (path.is_absolute() or '..' in path.parts or '\\' in name or
                 any(part in INTERNAL for part in path.parts) or
                 (name != '.nojekyll' and any(part.startswith('.') for part in path.parts)) or
                 name in ('_worker.js', '_routes.json') or
-                name.startswith(STAGING_ONLY_PREFIXES + STAGING_ONLY_ASSET_PREFIXES +
-                                ('assets/policy-documents/',)) or
-                name.lower().endswith('.pdf') or not isinstance(data, bytes)):
+                name.startswith(STAGING_ONLY_PREFIXES + STAGING_ONLY_ASSET_PREFIXES) or
+                ((name.startswith('assets/policy-documents/')or name.lower().endswith('.pdf'))and name not in approved_contract_assets) or not isinstance(data, bytes)):
             raise ValueError('Invalid public production output: ' + name)
     if 'index.html' not in files:
         raise ValueError('Production projection must include its homepage')

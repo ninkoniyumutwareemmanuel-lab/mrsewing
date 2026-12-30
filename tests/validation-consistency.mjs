@@ -1,3 +1,4 @@
+import {acceptedTerms} from './terms-fixture.mjs';
 /* TECH005: active owned intake limits and bypass-client rejection; injected provider only. */
 import assert from 'node:assert/strict';
 import {handleSelected} from '../functions/_lib/selected-design-handler.js';
@@ -13,7 +14,7 @@ const modes={
 };
 let calls=0,sent;
 const provider=async(_url,options)=>{calls++;sent=JSON.parse(options.body);return new Response('{"success":true}');};
-async function submit(body,status=200){const before=calls,response=await handleSelected(new Request(HOST+'/api/selected-design-request',{method:'POST',headers:{'Content-Type':'application/json',Origin:HOST},body:JSON.stringify({...body,termsAccepted:true,botcheck:''})}),'synthetic-only',provider,NOW);assert.equal(response.status,status,await response.clone().text());assert.equal(calls-before,status===200?1:0,'Rejected input cannot reach the provider');}
+async function submit(body,status=200){const before=calls,response=await handleSelected(new Request(HOST+'/api/selected-design-request',{method:'POST',headers:{'Content-Type':'application/json',Origin:HOST},body:JSON.stringify({...body,termsAccepted:acceptedTerms,botcheck:''})}),'synthetic-only',provider,NOW);assert.equal(response.status,status,await response.clone().text());assert.equal(calls-before,status===200?1:0,'Rejected input cannot reach the provider');}
 for(const [mode,body]of Object.entries(modes)){
  await submit(body);assert.equal(sent['Phone Number'],contact['Phone Number']);assert(!sent.replyto);
  for(const patch of[{'Phone Number':'123'},{'Phone Number':'+250780000000\t'},{'Email Address':'person@domain'},{'Email Address':'bad value@example.invalid'},{'Full Name':'Synthetic\nInjected'},{'Full Name':'x'.repeat(161)}])await submit({...body,fields:{...body.fields,...patch}},400);

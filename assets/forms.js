@@ -106,6 +106,7 @@ window.MrEnquirySubmission||=function(storageKey){
     data[emailField] = email || 'Not provided';
     if (email) data.replyto = email;
     if ('Customer Message' in data && !data['Customer Message'].trim()) data['Customer Message'] = 'No message provided';
+    try{data=window.MrTermsConsent.providerFields(form,data);}catch(error){status.textContent=error.message;return;}
     data = state.providerBody(data);
     state.mark();
     pending = true;

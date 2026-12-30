@@ -1,3 +1,4 @@
+import {acceptedTerms} from './terms-fixture.mjs';
 /* Actual controller branches and API with inert controls and injected transport only. */
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -25,7 +26,7 @@ const checks=[];
 
 function fixture(service,bytes){
  const care=service==='garment-care';
- const body={fields:{'Full Name':'Synthetic boundary customer','Phone Number':'+250780000000','Email Address':'',Location:'Kigali, Rwanda',Service:care?'Garment Care & Cleaning':'Clothing Alterations & Repairs','Customer Message':''},serviceDetails:{version:1,service,priority:'standard',afterHours:false,handover:{method:'discuss',address:''},items:Array.from({length:20},()=>({garment:'shirt',other:'',quantity:1,work:care?'':'Assess seam',condition:'é'.repeat(600),fitting:care?'none':'assessment',care:care?['pressing']:[],repairs:''}))},termsAccepted:true,botcheck:''};
+ const body={fields:{'Full Name':'Synthetic boundary customer','Phone Number':'+250780000000','Email Address':'',Location:'Kigali, Rwanda',Service:care?'Garment Care & Cleaning':'Clothing Alterations & Repairs','Customer Message':''},serviceDetails:{version:1,service,priority:'standard',afterHours:false,handover:{method:'discuss',address:''},items:Array.from({length:20},()=>({garment:'shirt',other:'',quantity:1,work:care?'':'Assess seam',condition:'é'.repeat(600),fitting:care?'none':'assessment',care:care?['pressing']:[],repairs:''}))},termsAccepted:acceptedTerms,botcheck:''};
  // Reach the exact wire boundary without exceeding any existing field limit.
  let remaining=bytes-size({...body,requestId:'123e4567-e89b-42d3-a456-426614174000'});
  assert(remaining>=0);

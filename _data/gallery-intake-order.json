@@ -1,6 +1,51 @@
 {
   "basis": "First committed addition of authoritative primary original. Late alternates do not promote a family. Equal timestamps use stableID only; no intra-upload chronology invented.",
   "designIds": [
+    "MS-329",
+    "MS-328",
+    "MS-327",
+    "MS-326",
+    "MS-325",
+    "MS-324",
+    "MS-323",
+    "MS-322",
+    "MS-321",
+    "MS-320",
+    "MS-319",
+    "MS-318",
+    "MS-317",
+    "MS-316",
+    "MS-315",
+    "MS-314",
+    "MS-313",
+    "MS-312",
+    "MS-311",
+    "MS-310",
+    "MS-309",
+    "MS-308",
+    "MS-307",
+    "MS-306",
+    "MS-305",
+    "MS-304",
+    "MS-303",
+    "MS-302",
+    "MS-301",
+    "MS-300",
+    "MS-299",
+    "MS-298",
+    "MS-297",
+    "MS-296",
+    "MS-295",
+    "MS-294",
+    "MS-293",
+    "MS-292",
+    "MS-291",
+    "MS-290",
+    "MS-289",
+    "MS-288",
+    "MS-287",
+    "MS-286",
+    "MS-285",
     "MS-278",
     "MS-279",
     "MS-281",
@@ -140,6 +185,321 @@
     "MS-069"
   ],
   "records": [
+    {
+      "id": "MS-329",
+      "primaryPath": "assets/images/v1-review-40-five-office-suit-styling-combinations-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-328",
+      "primaryPath": "assets/images/v1-review-39-ice-blue-tuxedo-jacket-and-turquoise-embroidered-dress-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-327",
+      "primaryPath": "assets/images/v1-review-38-matching-ice-blue-tuxedo-jackets-with-black-trousers-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-326",
+      "primaryPath": "assets/images/v1-review-36-chocolate-brown-jacket-with-cream-trousers-and-yellow-dress-walking-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-325",
+      "primaryPath": "assets/images/v1-review-35-white-dinner-jacket-and-white-bridal-gown-couple-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-324",
+      "primaryPath": "assets/images/v1-review-34-three-person-ceremony-group-red-sky-blue-and-blush-jackets-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-323",
+      "primaryPath": "assets/images/v1-review-33-deep-blue-single-breasted-suit-with-patterned-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-322",
+      "primaryPath": "assets/images/v1-review-32-terracotta-double-breasted-jacket-and-white-dress-couple-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-321",
+      "primaryPath": "assets/images/v1-review-29-sand-double-breasted-suit-with-blue-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-320",
+      "primaryPath": "assets/images/v1-review-27-periwinkle-double-breasted-suit-with-striped-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-319",
+      "primaryPath": "assets/images/v1-review-26-grey-taupe-double-breasted-suit-with-black-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-318",
+      "primaryPath": "assets/images/v1-review-25-navy-double-breasted-gold-button-suit-with-burgundy-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-317",
+      "primaryPath": "assets/images/v1-review-19-coordinated-black-tuxedos-with-white-and-yellow-ceremony-dresses-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-316",
+      "primaryPath": "assets/images/v1-review-18-black-tuxedo-and-white-ball-gown-dancing-portrait-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-315",
+      "primaryPath": "assets/images/v1-review-15-black-tuxedo-and-beaded-bridal-gown-portrait-1-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-314",
+      "primaryPath": "assets/images/v1-review-14-silver-grey-single-breasted-suit-with-dark-shirt-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-313",
+      "primaryPath": "assets/images/v1-review-13-slate-blue-single-breasted-suit-with-open-collar-white-shirt-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-312",
+      "primaryPath": "assets/images/v1-review-12-dark-charcoal-single-breasted-suit-with-black-shirt-and-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-311",
+      "primaryPath": "assets/images/v1-review-11-navy-double-breasted-mannequin-suit-with-orange-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-310",
+      "primaryPath": "assets/images/v1-review-10-royal-blue-double-breasted-mannequin-suit-with-striped-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-309",
+      "primaryPath": "assets/images/v1-review-09-bright-blue-double-breasted-mannequin-suit-with-patterned-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-308",
+      "primaryPath": "assets/images/v1-review-06-crimson-gold-button-ceremony-suit-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-307",
+      "primaryPath": "assets/images/v1-review-05-royal-blue-gold-button-formal-suit-with-yellow-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-306",
+      "primaryPath": "assets/images/v1-review-04-navy-gold-button-double-breasted-dinner-jacket-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-305",
+      "primaryPath": "assets/images/v1-review-03-taupe-double-breasted-suit-with-black-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-304",
+      "primaryPath": "assets/images/v1-review-02-midnight-blue-gold-button-double-breasted-suit-with-blue-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-303",
+      "primaryPath": "assets/images/v1-review-01-olive-green-single-breasted-suit-with-coordinated-green-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:42:46+02:00",
+      "evidenceCommit": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-302",
+      "primaryPath": "assets/images/v1-red-peplum-top-and-matching-skirt-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-301",
+      "primaryPath": "assets/images/v1-three-coordinated-tuxedo-designs-navy-black-and-white-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-300",
+      "primaryPath": "assets/images/v1-navy-ceremony-jacket-with-burgundy-shirt-and-white-trousers-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-299",
+      "primaryPath": "assets/images/v1-olive-single-breasted-open-collar-suit-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-298",
+      "primaryPath": "assets/images/v1-beige-six-button-double-breasted-suit-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-297",
+      "primaryPath": "assets/images/v1-beige-single-breasted-suit-with-burgundy-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-296",
+      "primaryPath": "assets/images/v1-olive-double-breasted-suit-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-295",
+      "primaryPath": "assets/images/v1-tan-six-button-double-breasted-suit-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-294",
+      "primaryPath": "assets/images/v1-pale-blue-four-button-double-breasted-suit-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-293",
+      "primaryPath": "assets/images/v1-sky-blue-six-button-double-breasted-jacket-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-292",
+      "primaryPath": "assets/images/v1-periwinkle-double-breasted-suit-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-291",
+      "primaryPath": "assets/images/v1-dark-navy-tailored-formal-suit-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-290",
+      "primaryPath": "assets/images/v1-grey-single-breasted-suit-with-brown-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-289",
+      "primaryPath": "assets/images/v1-royal-blue-single-breasted-jacket-with-striped-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-288",
+      "primaryPath": "assets/images/v1-pale-blue-single-breasted-suit-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-287",
+      "primaryPath": "assets/images/v1-camel-double-breasted-suit-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-286",
+      "primaryPath": "assets/images/v1-black-gold-button-double-breasted-suit-with-red-tie-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
+    {
+      "id": "MS-285",
+      "primaryPath": "assets/images/v1-navy-satin-peak-lapel-dinner-jacket-white-studio.webp",
+      "firstIntake": "2026-12-27T20:33:17+02:00",
+      "evidenceCommit": "21bba8592372cf7a1eed3d16246eb81f39263afe",
+      "sourceRef": "fc86a19039ff9255a043fb8e37de8bec3e14c8d2"
+    },
     {
       "id": "MS-278",
       "primaryPath": "assets/images/burnt-orange-three-piece-ceremony-suit-front-black-studio.webp",

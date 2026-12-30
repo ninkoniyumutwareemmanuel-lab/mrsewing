@@ -1,7 +1,7 @@
 /* Private intake API. No binding defaults, public object URLs or production enablement. */
 import {references as referenceData,portfolio as portfolioData} from './request-data.mjs';
-import {applyEffectiveTerms} from '../../functions/_lib/terms-consent.js';
-const services=['Custom Tailoring & Suits','Clothing Alterations & Repairs','Garment Care & Cleaning','Mobile Tailoring, Styling & Event Assistance','VIP Services'];
+import {applyEffectiveTerms,resolveAcceptedTerms} from '../../functions/_lib/terms-consent.js';
+import {enquiryServices as services} from '../../functions/_lib/enquiry-service-options.js';
 export const limits={maxFiles:3,maxFileBytes:3*1024*1024,maxPixels:20000000};
 const allowed=['Fabric Preference','Selected Photograph URL','Project Page URL','VIP Assistance','Occasion or Purpose','Design Link','Design Image','Other Garment','Portfolio Reference','Portfolio Project','Full Name','Phone Number','Email Address','Location','Quantity','Preferred Date','Fabric Preferences','Measurements','Garment Type','Garment Condition','Handover Preference','Assistance Type','Preferred Time','Participants','Event Details','Customer Message','Service','Service Experience','Design Order Type','Design Reference','Design Name','Suit Category','Suit Category Reference','Suit Audience','Fabric Choice','Selected Fabric','Fabric Reference','Fabric Category','Fabric Tier','Fabric Availability','Fabric Assistance','Order Priority','After-hours Request'];
 const headers={'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow','Cross-Origin-Resource-Policy':'same-origin'};
@@ -97,11 +97,20 @@ export async function handle(request,env,fetcher=fetch){
   if(!request.body)return reply({error:'Request body is required.'},400);
   const reader=request.body.getReader();let total=0,parts=[];while(true){const {value,done}=await reader.read();if(done)break;total+=value.byteLength;if(total>10*1024*1024){await reader.cancel();return reply({error:'Request too large.'},413);}parts.push(value);}
   const bytes=new Uint8Array(total);let at=0;for(const part of parts){bytes.set(part,at);at+=part.byteLength;}const form=await new Response(bytes,{headers:{'Content-Type':request.headers.get('content-type')}}).formData();if(form.get('botcheck'))return reply({error:'Request not accepted.'},400);
-  let raw;try{raw=JSON.parse(String(form.get('fields')));}catch(_){return reply({error:'Invalid request details.'},400);}const fields=validateFields(raw);if(form.get('termsAccepted')!=='true')return reply({error:'Terms acceptance is required.'},400);
+  let raw;try{raw=JSON.parse(String(form.get('fields')));}catch(_){return reply({error:'Invalid request details.'},400);}const fields=validateFields(raw);let acceptance;try{acceptance=JSON.parse(String(form.get('termsAccepted')));}catch{acceptance=null;}resolveAcceptedTerms(acceptance,raw);
   const files=form.getAll('files');if(files.length>limits.maxFiles)return reply({error:'Too many images.'},400);const prepared=[];
   for(const f of files){if(typeof f==='string'||f.size===0||f.size>limits.maxFileBytes)return reply({error:'Each image must be no larger than 3 MB.'},400);const bytes=await f.arrayBuffer(),info=inspectImage(bytes,f.type);prepared.push({bytes,info,name:f.name.replace(/[\u0000-\u001f\u007f]/g,'').slice(0,120),hash:await digest(bytes)});}
-  fields['Terms Acceptance']='Customer asserted acceptance at submission';applyEffectiveTerms(fields);
-  const hash=await digest(new TextEncoder().encode(JSON.stringify(fields)+JSON.stringify(prepared.map(f=>f.hash))));const existing=await env.REQUESTS_DB.prepare('SELECT id,payload_hash,email_status FROM customer_requests WHERE idempotency_key=?').bind(idem).first();if(existing){if(existing.payload_hash!==hash)return reply({error:'Request changed. Use a new request token.'},409);return reply({saved:true,reference:existing.id,emailStatus:existing.email_status,duplicate:true});}
+  fields['Terms Acceptance']='Customer asserted acceptance at submission';applyEffectiveTerms(fields,JSON.parse(String(form.get('termsAccepted'))));
+  const hash=await digest(new TextEncoder().encode(JSON.stringify(fields)+JSON.stringify(prepared.map(f=>f.hash))));const existing=await env.REQUESTS_DB.prepare('SELECT id,payload_hash,email_status FROM customer_requests WHERE idempotency_key=?').bind(idem).first();if(existing){
+   let matching=existing.payload_hash===hash;
+   // Read-only compatibility for an already saved historical acceptance whose
+   // route was /current/ before its immutable archive existed. All other fields
+   // and attachment hashes must match exactly;never update the accepted record.
+   const doc=resolveAcceptedTerms(acceptance);
+   if(!matching&&doc.archiveRoute){const legacy={...fields,'Terms Document Route':doc.route};matching=existing.payload_hash===await digest(new TextEncoder().encode(JSON.stringify(legacy)+JSON.stringify(prepared.map(f=>f.hash))));}
+   if(!matching)return reply({error:'This request token belongs to different saved details. Contact Customer Support before another submission.'},409);
+   return reply({saved:true,reference:existing.id,emailStatus:existing.email_status,duplicate:true});}
+
   const captcha=await fetcher('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:String(form.get('captcha')||'').slice(0,2048),remoteip:request.headers.get('CF-Connecting-IP')||''})});const check=await captcha.json();if(!captcha.ok||check.success!==true||check.hostname!==new URL(request.url).hostname||check.action!=='customer_request')return reply({error:'Please complete the security check again.'},400);
   const hour=Math.floor(Date.now()/3600000),key=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.REQUEST_RATE_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);const rate=[...new Uint8Array(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode((request.headers.get('CF-Connecting-IP')||'unknown')+'|'+hour)))].map(v=>v.toString(16).padStart(2,'0')).join('');
   await env.REQUESTS_DB.prepare('DELETE FROM request_rate_limits WHERE expires<?').bind(Date.now()).run();
@@ -112,5 +121,5 @@ export async function handle(request,env,fetcher=fetch){
    await env.REQUESTS_DB.prepare('INSERT INTO customer_requests(id,created_at,idempotency_key,payload_hash,fields_json,attachments_json,status,email_status) VALUES(?,?,?,?,?,?,?,?)').bind(id,record.created_at,idem,hash,record.fields_json,record.attachments_json,'New','pending').run();
    const emailStatus=await sendEmail(record,env,fetcher,new URL(request.url).origin);return reply({saved:true,reference:id,emailStatus},201);
   }catch(error){const saved=await env.REQUESTS_DB.prepare('SELECT id,email_status FROM customer_requests WHERE idempotency_key=?').bind(idem).first();if(saved){if(saved.id!==id)await Promise.allSettled(attachments.map(a=>env.PRIVATE_REQUEST_FILES.delete(a.key)));return reply({saved:true,reference:saved.id,emailStatus:saved.email_status},202);}await Promise.allSettled(attachments.map(a=>env.PRIVATE_REQUEST_FILES.delete(a.key)));throw error;}
- }catch(error){return reply({error:error.status?error.message:'We could not confirm the request. Please contact Customer Support before retrying.'},error.status||503);}
+ }catch(error){return reply({error:error.status?error.message:'We could not confirm the request. Please contact Customer Support before retrying.',...(error.code==='TERMS_REVIEW_REQUIRED'?{code:'SUBMISSION_NOT_SENT',termsReviewRequired:true,retryAllowed:true}:{})},error.status||503);}
 }

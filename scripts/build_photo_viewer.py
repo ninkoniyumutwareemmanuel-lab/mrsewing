@@ -24,7 +24,7 @@ def work(source):
   if tag=='nav'and'work-links'in a.get('class',''):return''
   if 'data-quotation-context'in a:return''
  source=re.sub(r'<p[^>]*data-gallery-status[^>]*>.*?</p>|<div[^>]*data-gallery-end[^>]*>.*?</div>|<noscript><p>All verified completed projects are shown.</p></noscript>','',source,flags=re.S)
- s=Edits(source,choose).result();s=re.sub(r'\sdata-universal-quotation(?:="[^"]*")?','',s)
+ s=Edits(source,choose).result();s=re.sub(r'\sdata-universal-quotation(?:="[^"]*")?(?=[\s>])','',s)
  if 'gallery-photo-only'not in re.search(r'<body[^>]*>',s)[0]:s=re.sub(r'<body\b', '<body class="gallery-photo-only"',s,count=1)
  s=re.sub(r'<script id="showroom-data".*?</script>|<link[^>]*href="/assets/gallery-photo-grid.css"[^>]*>|<script[^>]*src="/assets/gallery-photo-grid.js"[^>]*>\s*</script>','',s,flags=re.S)
  return s.replace('</head>','<link rel="stylesheet" href="/assets/gallery-photo-grid.css"><script src="/assets/gallery-photo-grid.js" defer></script></head>',1).replace('</body>','<script id="showroom-data" type="application/json">'+json.dumps({'designs':payload},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script></body>',1)

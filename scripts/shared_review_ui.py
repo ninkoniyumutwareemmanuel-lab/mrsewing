@@ -9,20 +9,28 @@ MAIN={
  '/':'Home','/services/custom-tailoring/':'Custom Tailoring','/services/alterations/':'Alterations & Repairs',
  '/services/garment-care/':'Garment Care','/services/mobile-fitting/':'On-site Service','/services/vip/':'VIP Service',
  '/services/express-tailoring/':'Express Service','/services/wedding-tailoring/':'Wedding & Ceremony Tailoring',
- '/services/graduation-tailoring/':'Graduation Tailoring','/services/curtains/':'Curtains',
- '/suits/':'a Suit','/mensuits/':"a Men’s Suit",'/womensuits/':"a Women’s Suit",
+ '/services/graduation-tailoring/':'Graduation Tailoring','/services/curtains/':'Curtains','/services/event-textiles/':'Event Textiles',
+ '/suits/':'Suits','/mensuits/':"a Men’s Suit",'/womensuits/':"a Women’s Suit",
  '/clothing/mens-trousers/':"Men’s Trousers",'/clothing/womens-trousers/':"Women’s Trousers",
  '/clothing/mens-shirts/':"a Men’s Shirt",'/clothing/womens-shirts-blouses/':"Women’s Shirts & Blouses",
  '/clothing/complete-outfits/':'a Complete Outfit','/clothing/jackets-separates/':'a Jacket',
  '/uniforms-group-orders/':'Uniforms & Group Orders'}
-MAIN_SERVICES=[r for r in MAIN if r.startswith('/services/')]
+# V1.03: relevant landing/style pages reuse the same practical guide controller.
+MAIN.update({c['route']:c['name'] for c in json.loads((ROOT/'_data/universal-service-configuration.json').read_text())['categories']})
+MAIN.update({'/services/':'Services','/collections/':'Gallery'})
+for _gender in ('men','women'):
+ for _style,_label in [('single-breasted','Single-Breasted Suits'),('double-breasted','Double-Breasted Suits'),('three-piece','Three-Piece Suits')]:
+  MAIN['/'+_gender+'suits/'+_style+'/']=('Men’s ' if _gender=='men' else 'Women’s ')+_label
+MAIN.update({'/mensuits/tuxedos-formalwear/':'Tuxedos & Formalwear','/mensuits/kaunda/':'Kaunda Suits','/womensuits/skirt-suits/':'Women’s Skirt Suits'})
+OVERVIEWS={'/','/services/','/collections/'}
+MAIN_SERVICES=[r for r in MAIN if r.startswith('/services/') and r not in OVERVIEWS]+['/suits/','/uniforms-group-orders/']
 ASSETS=('shared-review-ui.css','shared-review-ui.js','photo-browser.js')
 
 def eligible(source,route):
  return '<main' in source and '<footer' in source and not route.startswith(('/terms-and-conditions/','/staff/')) and not ('http-equiv="refresh"'in source and '<h1'not in source)
 
 def heading(route):
- return 'Before Ordering'if route=='/'else'Curtain Ordering Guide'if route=='/services/curtains/'else'Before Ordering '+MAIN[route]
+ return 'Before You Order' if route in OVERVIEWS else 'Before You Order — '+MAIN[route]
 
 class Sections(HTMLParser):
  """Read existing relevant service information, not a second commercial source."""
@@ -35,7 +43,8 @@ class Sections(HTMLParser):
    return
   if not self.depth:
    ident=a.get('id','');cl=a.get('class','');phase=a.get('data-phase-section','')
-   if tag!='section' or not (phase in {'how-it-works','garment-assessment','collection-dropoff','measurements-fittings','standard-express','pricing','fabrics','fabric-choices','ordering','timelines','garment-preparation','fabric-and-fit','order-process','completion-estimates','mensuits-faq','service-info-mobile','onsite-process'} or 'mr-onsite-package' in cl or ident in {'service-categories','service-assessment','service-requirements','service-quotation','service-info-timing','service-process','service-handover'} or ident.startswith('curtain-') and ident!='curtain-enquiry' or 'service-review' in cl or 'service-information' in cl or 'mensuits-guidance' in cl):return
+   if tag=='section'and('faq'in ident or 'faq'in a.get('aria-labelledby','')):return
+   if tag!='section' or not (phase in {'how-it-works','garment-assessment','collection-dropoff','measurements-fittings','standard-express','pricing','fabrics','fabric-choices','ordering','timelines','garment-preparation','fabric-and-fit','order-process','completion-estimates','mensuits-faq','service-info-mobile','onsite-process'} or 'mr-onsite-package' in cl or ident in {'service-categories','service-assessment','service-requirements','service-quotation','service-info-timing','service-process','service-handover','event-faq'} or ident.startswith('curtain-') and ident!='curtain-enquiry' or 'service-review' in cl or 'service-information' in cl or 'mensuits-guidance' in cl):return
   if tag in {'script','style','form','button','img','picture','iframe','nav'}:
    if not void:self.skip=1
    return
@@ -89,7 +98,7 @@ def decorate(source,path):
  source=re.sub(r'<link\b[^>]*href="/assets/service-information-edge-tab.css[^\"]*"[^>]*>|<script\b[^>]*src="/assets/service-information-edge-tab.js[^\"]*"[^>]*>\s*</script>','',source)
  existing_contact=re.search(r'<nav\b[^>]*data-service-contact-bar[^>]*>.*?</nav>',source,re.S)
  contact_markup=existing_contact[0] if existing_contact else None
- source=re.sub(r'<div data-shared-contact>.*?</div><!--shared-contact-->','',source,flags=re.S)
+ source=re.sub(r'<div\b[^>]*\bdata-shared-contact(?:="[^"]*")?[^>]*>.*?</div>(?:<!--shared-contact-->)?','',source,flags=re.S)
  source=re.sub(r'<aside\b[^>]*class="mr-service-tools".*?</aside>','',source,flags=re.S)
  source=re.sub(r'<button\b[^>]*data-before-ordering-launch[^>]*>.*?</button>','',source,flags=re.S)
  source=re.sub(r'<nav\b[^>]*data-service-contact-bar[^>]*>.*?</nav>','',source,flags=re.S)
@@ -104,12 +113,18 @@ def decorate(source,path):
    from service_experience import service_tools
    source=source.replace('</body>',service_tools(service_scope(route)or'custom-tailoring',contacts=False)+'</body>')
    source=re.sub(r'<aside\b[^>]*class="mr-service-tools".*?</aside>','',source,flags=re.S)
+  # Newly registered main services can obtain the panel here rather than from
+  # the historical service decorator. Install its existing controller too.
+  required=''
+  if not re.search(r'<link\b[^>]*href="/assets/service-experience.css(?:\?|\")',source):required+='<link rel="stylesheet" href="/assets/service-experience.css?v=20261202">'
+  if not re.search(r'<script\b[^>]*src="/assets/service-experience.js(?:\?|\")',source):required+='<script src="/assets/service-experience.js?v=20261202" defer></script>'
+  if required:source=source.replace('</head>',required+'</head>',1)
   if 'data-service-info-size' not in source:
    source=source.replace('<button type="button" data-service-info-close', '<button type="button" data-service-info-size aria-expanded="false" aria-label="Expand information panel to full screen">Expand</button><button type="button" data-service-info-close')
-  rows=[topic(r)for r in MAIN_SERVICES]if route=='/'else[topic(route)]
+  rows=[topic(r) for r in (MAIN_SERVICES if route!='/collections/' else [r for r in MAIN if r.startswith(('/clothing/','/mensuits','/womensuits')) or r=='/uniforms-group-orders/'])] if route in OVERVIEWS else [topic(route)]
   nav='<nav class="mr-service-topic-menu" aria-label="Ordering information"><ul>'+''.join('<li><a href="'+r['route']+'" data-service-topic="'+r['id']+'">'+escape(MAIN.get(r['route'],r['label']))+'</a></li>'for r in rows)+'</ul></nav>'
   source=re.sub(r'<div data-service-info-home>.*?(?=<div data-service-info-view)',lambda m:'<div data-service-info-home>'+nav+'</div>',source,flags=re.S)
-  config={'service':service_scope(route)or'custom-tailoring','heading':heading(route),'topics':rows,'directTopic':route!='/'}
+  config={'service':service_scope(route)or'custom-tailoring','heading':heading(route),'topics':rows,'directTopic':route not in OVERVIEWS}
   source=re.sub(r'(<script\b[^>]*data-service-experience-config[^>]*>).*?</script>',lambda m:m[1]+json.dumps(config,ensure_ascii=False).replace('<','\\u003c')+'</script>',source,flags=re.S)
   source=re.sub(r'(<h2 id="mrServiceInfoTitle">).*?</h2>',lambda m:m[1]+escape(heading(route))+'</h2>',source)
   source=re.sub(r'<nav\b[^>]*data-service-panel-contact[^>]*>.*?</nav>','',source,flags=re.S)
@@ -129,8 +144,12 @@ def decorate(source,path):
  source=re.sub(r'<footer\b[^>]*class="[^"]*(?:homepage-footer|support-footer|standalone-footer)[^"]*"[^>]*>.*?</footer>',lambda m:footer,source,flags=re.S)
  source=re.sub(r'\sdata-service-launcher-restore(?:="[^"]*")?', '', source)
  source=re.sub(r'\sdata-information-tab="[^"]*"','',source)
+ source=source.replace('Close Service Information &amp; Options','Close Before You Order').replace('>Service Information &amp; Options</button>','>Before You Order</button>')
+ source=re.sub(r'(<(?:button|a)\b(?=[^>]*data-service-information-open)[^>]*>).*?(</(?:button|a)>)',lambda m:m[1]+'Before You Order'+m[2],source,flags=re.S)
  source=re.sub(r'<body\b', '<body data-shared-review-ui',source,count=1)if 'data-shared-review-ui'not in source else source
  viewer_script=''if route.startswith(('/privacy-policy/','/refund-policy/','/terms-and-conditions/','/staff/'))else'<script src="/assets/photo-browser.js" defer></script>'
+ from v1042_corrections import control_labels
+ source=control_labels(source)
  return source.replace('</head>','<link rel="stylesheet" href="/assets/shared-review-ui.css"><script src="/assets/shared-review-ui.js" defer></script>'+viewer_script+'</head>',1)
 
 def outputs():
@@ -176,14 +195,27 @@ def outputs():
  stamps={r['id']:datetime.fromisoformat(r['firstIntake'].replace('Z','+00:00')).timestamp()for r in orderRecords}
  def stamp(g):return max([stamps.get(i,0)for i in g.get('designIds',[])]+([datetime.fromisoformat(g['intakeAt']).timestamp()]if g.get('intakeAt')else[0]))
  ranked=sorted(groups,key=lambda g:(-stamp(g),g.get('galleryRank',1000000)))
- for rank,g in enumerate(ranked):g['galleryRank']=rank
+ for rank,g in enumerate(ranked):
+  g['galleryRank']=rank
+  if stamp(g):g['intakeAt']=datetime.fromtimestamp(stamp(g),__import__('datetime').timezone.utc).isoformat()
+ groups=__import__('v103_corrections').enrich_groups(groups)
  result[ROOT/'assets/shared-photo-groups.json']=json.dumps({'groups':groups},ensure_ascii=False)+'\n'
  for route in MAIN:
-  if route=='/':continue
+  if route in OVERVIEWS:continue
   p=ROOT/route.strip('/')/'index.html'
   if not p.exists():continue
-  row=topic(route);html=''.join(Sections(p.read_text()).out)
-  if route=='/collections/':html=''.join(Sections((ROOT/'clothing/complete-outfits/index.html').read_text()).out)
-  if not html:html='<p>Read the existing service guidance and discuss your requirements with the team.</p><p><a href="'+route+'">'+escape(MAIN[route])+'</a></p>'
+  from ordering_summary import body as ordering_body
+  row=topic(route);html=ordering_body(route)
+  # A guide is inserted into its service page:namespace its own IDs so the
+  # practical table/anchors never collide with main-page compatibility anchors.
+  ids=set(re.findall(r'(?<![-\w])id="([^"]+)"',html));prefix='ordering-'+row['id']+'-'
+  html=re.sub(r'(?<![-\w])id="([^"]+)"',lambda m:'id="'+prefix+m[1]+'"',html)
+  html=re.sub(r'href="#([^"]+)"',lambda m:'href="#'+(prefix+m[1]if m[1]in ids else m[1])+'"',html)
+  html=re.sub(r'(aria-labelledby|aria-describedby|aria-controls|for)="([^"]+)"',lambda m:m[1]+'="'+' '.join(prefix+x if x in ids else x for x in m[2].split())+'"',html)
+  html=re.sub(r'url\(#([^)]*)\)',lambda m:'url(#'+(prefix+m[1]if m[1]in ids else m[1])+')',html)
   result[ROOT/row['asset'].lstrip('/')]=json.dumps({'schemaVersion':1,'id':row['id'],'route':route,'title':row['label'],'html':html},ensure_ascii=False)+'\n'
+
+ # Legacy guide data stays available for native fallback links.
+ from ordering_summary import body as ordering_body
+ result[ROOT/'assets/service-information/orderingcollections.json']=json.dumps({'schemaVersion':1,'id':'orderingcollections','route':'/collections/','title':'Before You Order — Complete Outfits','html':ordering_body('/clothing/complete-outfits/')},ensure_ascii=False)+'\n'
  return result
