@@ -46,9 +46,8 @@ class ReleaseCandidateTests(unittest.TestCase):
         effective = 'terms-and-conditions/current/index.html'
         review = 'terms-and-conditions/review/index.html'
         self.assertEqual(files[compatibility], (ROOT / compatibility).read_bytes())
-        self.assertIn('termsPdfDialog', files[compatibility].decode())
-        self.assertIn('authorized for staging review, not the officially effective Terms',
-                      files[compatibility].decode())
+        self.assertNotIn('termsPdfDialog', files[compatibility].decode())
+        self.assertIn('data-terms-prospective',files[compatibility].decode())
         self.assertEqual(files[effective], (ROOT / effective).read_bytes())
         self.assertNotIn('termsPdfDialog', files[effective].decode())
         self.assertEqual(files[review], (ROOT / review).read_bytes())

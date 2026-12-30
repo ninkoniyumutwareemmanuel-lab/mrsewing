@@ -29,6 +29,8 @@ def effective_consent_metadata(root=ROOT):
     root = Path(root)
     revision = root / '_data/effective-terms.json'
     if revision.exists():
+        legacy=json.loads((root/'_data/policy-documents.json').read_text())['documents']['terms-and-conditions']
+        if legacy.get('currentVersion') is not None:raise ValueError('Received review PDFs remain unactivated')
         data = json.loads(revision.read_text()); current = data['current']
         if data.get('authority', '').startswith('Owner explicit narrow Terms decision') is False or data.get('prospectiveOnly') is not True:
             raise ValueError('Terms revision lacks explicit prospective owner authority')
