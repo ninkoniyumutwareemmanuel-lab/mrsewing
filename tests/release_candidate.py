@@ -21,8 +21,8 @@ class ReleaseCandidateTests(unittest.TestCase):
         self.assertGreater(len(self.files), 400)
         for name in self.files:
             self.assertFalse(set(Path(name).parts) & INTERNAL, name)
-            self.assertFalse(name.endswith('.pdf'), name)
-            self.assertNotIn('assets/policy-documents/', name)
+            self.assertTrue(not name.endswith('.pdf') or name in __import__('terms_reader').public_contract_assets(ROOT), name)
+            self.assertTrue('assets/policy-documents/' not in name or name in __import__('terms_reader').public_contract_assets(ROOT), name)
             self.assertFalse(name.startswith(STAGING_ONLY_PREFIXES),name)
         for name in ('index.html', 'mensuits/index.html', 'womensuits/index.html',
                      'collections/index.html', 'guides/fabrics/index.html',

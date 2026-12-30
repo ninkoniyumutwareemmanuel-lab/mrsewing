@@ -188,6 +188,7 @@ def information(route):
   info=configuration()
   return frame(route,info['title'],info['description'],render_hub())
  if route=='/terms-and-conditions/':
+  if (ROOT/'_data/effective-terms.json').exists():return __import__('terms_reader').production_terms_html(root=ROOT)
   from terms_reader import render
   return frame(route,'Terms PDF — Protected Staging Review','Review the unactivated Terms PDF; current effective customer Terms remain unchanged.',render())
  if route=='/terms-and-conditions/review/':

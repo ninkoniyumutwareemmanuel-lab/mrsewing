@@ -185,7 +185,7 @@ def projection(root=ROOT, mode='production'):
                 if required:raise ValueError('Staging review illustration referenced by production candidate: '+key)
                 excluded.append(key);continue
             if target.suffix.lower()=='.html'and key not in FRAGMENTS:continue  # Public pages were seeded; fragments can be required runtime assets.
-            if mode=='production'and(key.startswith('assets/policy-documents/')or key.lower().endswith('.pdf')):
+            if mode=='production'and(key.startswith('assets/policy-documents/')or key.lower().endswith('.pdf'))and key not in __import__('terms_reader').public_contract_assets(root):
                 if required:raise ValueError('Unactivated document referenced by production candidate: '+key)
                 excluded.append(key);continue
             if not target.is_file():

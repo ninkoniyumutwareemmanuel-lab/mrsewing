@@ -1,2 +1,3 @@
-// Existing effective HTML agreement; not a PDF activation.
-export const effectiveTerms={"id":"general-2026-11-05-r6","route":"/terms-and-conditions/current/","kind":"preserved-effective-html","sha256":"fe399bcc00e0bbec9409bb0228a6f50cc4f9c873d13be4fbeb05ba903b00165e"};
+// Owner-approved prospective revision;old accepted identities remain immutable.
+export const effectiveTerms={"id":"general-2026-12-30-timing-quantity-r1","route":"/terms-and-conditions/current/","kind":"owner-approved-revised-html","sha256":"1f8edc9401c6b424471265ac1d0db554f0bef6757059a079104bb7ea3e5a522a","pdfRoute":"/assets/policy-documents/terms-and-conditions/general-2026-12-30-timing-quantity-r1.pdf","pdfSHA256":"1a34031096831a167fe879ebcdbab86596001497eb28b0a986874ddba4ddd59c"};
+export const historicalTerms=[{"id":"general-2026-11-05-r6","route":"/terms-and-conditions/current/","kind":"preserved-effective-html","sha256":"fe399bcc00e0bbec9409bb0228a6f50cc4f9c873d13be4fbeb05ba903b00165e","archiveRoute":"/assets/policy-documents/terms-and-conditions/history/general-2026-11-05-r6.html"}];

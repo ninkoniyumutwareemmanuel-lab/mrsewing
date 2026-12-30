@@ -27,6 +27,18 @@ def effective_consent_metadata(root=ROOT):
     An official document replacement requires a separately reviewed migration.
     """
     root = Path(root)
+    revision = root / '_data/effective-terms.json'
+    if revision.exists():
+        data = json.loads(revision.read_text()); current = data['current']
+        if data.get('authority', '').startswith('Owner explicit narrow Terms decision') is False or data.get('prospectiveOnly') is not True:
+            raise ValueError('Terms revision lacks explicit prospective owner authority')
+        for route, expected in [(current['route']+'index.html', current['sha256']), (current['pdfRoute'], current['pdfSHA256'])]:
+            if hashlib.sha256((root / route.lstrip('/')).read_bytes()).hexdigest() != expected:
+                raise ValueError('Approved Terms HTML/PDF fingerprint mismatch')
+        for old in data['historical']:
+            if hashlib.sha256((root / old['archiveRoute'].lstrip('/')).read_bytes()).hexdigest() != old['sha256']:
+                raise ValueError('Historic accepted agreement changed')
+        return current
     document = json.loads((root / '_data/policy-documents.json').read_text())['documents']['terms-and-conditions']
     source = (root / 'terms-and-conditions/current/index.html').read_bytes()
     fingerprint = hashlib.sha256(source).hexdigest()
@@ -255,3 +267,11 @@ def render():
         '</dialog></section>'
         '<script src="/assets/terms-reader.js?v=r55-20261121" defer></script>'
     )
+
+
+def public_contract_assets(root=ROOT):
+    root=Path(root)
+    if not (root/'_data/effective-terms.json').exists():return set()
+    effective_consent_metadata(root)
+    data=json.loads((root/'_data/effective-terms.json').read_text())
+    return {data['current']['pdfRoute'].lstrip('/'),*[x['archiveRoute'].lstrip('/') for x in data['historical']]}
