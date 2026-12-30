@@ -148,6 +148,8 @@ def decorate(source,path):
  source=re.sub(r'(<(?:button|a)\b(?=[^>]*data-service-information-open)[^>]*>).*?(</(?:button|a)>)',lambda m:m[1]+'Before You Order'+m[2],source,flags=re.S)
  source=re.sub(r'<body\b', '<body data-shared-review-ui',source,count=1)if 'data-shared-review-ui'not in source else source
  viewer_script=''if route.startswith(('/privacy-policy/','/refund-policy/','/terms-and-conditions/','/staff/'))else'<script src="/assets/photo-browser.js" defer></script>'
+ from v1042_corrections import control_labels
+ source=control_labels(source)
  return source.replace('</head>','<link rel="stylesheet" href="/assets/shared-review-ui.css"><script src="/assets/shared-review-ui.js" defer></script>'+viewer_script+'</head>',1)
 
 def outputs():

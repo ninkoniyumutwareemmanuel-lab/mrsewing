@@ -8,7 +8,7 @@
  window.addEventListener('click',e=>{if(e.target.closest?.('[data-shared-contact] [data-service-contact]'))collapse();},true);
  document.addEventListener('click',e=>{if(contact&&!contact.contains(e.target))collapse();else if(e.target.closest?.('[data-service-contact]'))collapse();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&actions&&!actions.hidden){e.preventDefault();collapse(true);}});
- function contactClearance(){const v=visualViewport,w=v?.width||innerWidth,h=v?.height||innerHeight,wide=w>=1100,footer=document.querySelector('footer')?.getBoundingClientRect();const value=(footer&&footer.top<h&&footer.bottom>0?Math.max(12,h-footer.top+12):12)+'px';contact?.style.setProperty('--contact-footer-clearance',value);if(!contact)return;contact.style.setProperty('--contact-right','12px');contact.style.setProperty('--contact-top',wide?Math.round((v?.offsetTop||0)+h/2-(toggle?.offsetHeight||46)/2)+'px':'auto');contact.dataset.contactBelow=String(wide);}
+ function contactClearance(){const v=visualViewport,w=v?.width||innerWidth,h=v?.height||innerHeight,wide=w>=1000,footer=document.querySelector('footer')?.getBoundingClientRect();const value=(footer&&footer.top<h&&footer.bottom>0?Math.max(12,h-footer.top+12):12)+'px';contact?.style.setProperty('--contact-footer-clearance',value);if(!contact)return;contact.style.setProperty('--contact-right','12px');contact.style.setProperty('--contact-top',wide?Math.round((v?.offsetTop||0)+h/2-(toggle?.offsetHeight||46)/2)+'px':'auto');contact.dataset.contactBelow=String(wide);}
 
 
  contact?.addEventListener('focusout',e=>{if(e.relatedTarget&&!contact.contains(e.relatedTarget))collapse();});

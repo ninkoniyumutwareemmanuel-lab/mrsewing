@@ -99,4 +99,5 @@ def decorate(s,path,groups=None):
   if len(data)!=len(ids):raise ValueError('Unresolved Gallery IDs '+str(set(ids)-set(rows)))
   s=re.sub(r'<script id="showroom-data"[^>]*>.*?</script>','',s,flags=re.S)
   s=s.replace('</body>','<script id="showroom-data" type="application/json">'+json.dumps({'designs':data},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script></body>',1)
- return s
+ from v1042_corrections import decorate as final_controls
+ return final_controls(s,path)
