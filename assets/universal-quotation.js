@@ -917,7 +917,7 @@ function initialiseQuotation(scope, shell) {
       else showPopup('Terms Reader', box => { box.append(paragraph('The Terms reader is unavailable. Please retry after reloading this page. Your quotation items remain available.')); });
     }, true));
     const privacy = node('a', 'Read Privacy Policy'); privacy.href = '/privacy-policy/'; privacy.target = '_blank'; privacy.rel = 'noopener'; row.append(privacy);
-    const accepted = check(row, 'I have read and agree to the current Terms & Conditions and Privacy Policy.'); accepted.required = true;
+    const accepted = check(row, 'I have read and agree to the current Terms & Conditions and Privacy Policy.'); accepted.required = true; accepted.dataset.termsConsent=''; window.MrTermsConsent?.bind(accepted);
     parent.append(row); return accepted;
   }
   function showWhatsApp() {
@@ -929,6 +929,7 @@ function initialiseQuotation(scope, shell) {
     form.append(button('Open WhatsApp Draft', () => form.requestSubmit()), button('Review quotation', showBasket, true));
     form.addEventListener('submit', event => {
       event.preventDefault(); if (!form.reportValidity() || !agreement.checked) return;
+      try { window.MrTermsConsent.acceptance(agreement); } catch (failure) { showErrors(error,[failure.message]); return; }
       const text = message.value.trim();
       if (encodeURIComponent(text).length > 6000) { showErrors(error, ['This draft is too long for a reliable WhatsApp link. Copy the reviewed message manually into WhatsApp, or use Have a Quote Here.']); return; }
       const url = 'https://wa.me/' + catalogue.contacts.whatsappDigits + '?text=' + encodeURIComponent(text);
@@ -990,6 +991,7 @@ function initialiseQuotation(scope, shell) {
     form.addEventListener('submit', async event => {
       event.preventDefault(); if (busy || uncertainSubmission) return;
       remember(); if (!form.reportValidity() || !agreement.checked) return;
+      try { window.MrTermsConsent.acceptance(agreement); } catch (failure) { showErrors(error,[failure.message]); return; }
       const validations = items.map(item => engine.validateConfiguration(item, catalogue, { submission: true }));
       const errors = validations.flatMap((validation, i) => validation.valid ? [] : validation.errors.map(t => 'Item ' + (i + 1) + ': ' + t));
       const requestedDate = inputs['Requested Completion Date'].value, requestedTime = inputs['Requested Completion Time'].value;
@@ -998,7 +1000,7 @@ function initialiseQuotation(scope, shell) {
       const values = {};
       Object.entries(inputs).forEach(([name, input]) => { if (input.value.trim()) values[name] = input.value.trim(); });
       if (requestedDate) values['Requested Completion Time Zone'] = 'Africa/Kigali (UTC+02:00)';
-      const body = { universalQuotation: { version: 1, items: validations.map(v => v.value) }, fields: values, termsAccepted: true, botcheck: honeypot.value };
+      const body = { universalQuotation: { version: 1, items: validations.map(v => v.value) }, fields: values, termsAccepted: window.MrTermsConsent.acceptance(agreement), botcheck: honeypot.value };
       if (summary.journey === 'group') body.groupDetails = Object.fromEntries(Object.entries(groupDraft).filter(([, value]) => value.trim()).map(([key, value]) => [key, value.trim()]));
       const key = JSON.stringify(body);
       if (requestKey !== key) { requestKey = key; requestId = uid(); }
@@ -1020,6 +1022,7 @@ function initialiseQuotation(scope, shell) {
           const failure = Error(result.error || 'Provider acceptance could not be confirmed.');
           failure.retryAllowed = result.retryAllowed === true && ['SUBMISSION_REJECTED', 'SUBMISSION_NOT_SENT'].includes(result.code);
           failure.supportReference = result.reference;
+          if(result.termsReviewRequired)window.MrTermsConsent.reset(agreement);
           throw failure;
         }
         const service = quotationService();

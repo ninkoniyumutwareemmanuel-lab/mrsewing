@@ -34,7 +34,7 @@ def effective_consent_metadata(root=ROOT):
         data = json.loads(revision.read_text()); current = data['current']
         if data.get('authority', '').startswith('Owner explicit narrow Terms decision') is False or data.get('prospectiveOnly') is not True:
             raise ValueError('Terms revision lacks explicit prospective owner authority')
-        for route, expected in [(current['route']+'index.html', current['sha256']), (current['pdfRoute'], current['pdfSHA256'])]:
+        for route, expected in [(current['route']+'index.html', current['sha256']), (current['pdfRoute'], current['pdfSHA256']), (current['immutableRoute'],current['sha256'])]:
             if hashlib.sha256((root / route.lstrip('/')).read_bytes()).hexdigest() != expected:
                 raise ValueError('Approved Terms HTML/PDF fingerprint mismatch')
         for old in data['historical']:
@@ -79,8 +79,13 @@ def decorate_contextual_terms(source, path=None):
         return re.sub(r'(\bhref\s*=\s*["\'])([^"\']+)(["\'])', href, tag, flags=re.I)
 
     source = re.sub(r'<a\b[^>]*>', anchor, source, flags=re.I)
+    # Avoid cached controllers losing the agreement binding during mixed releases.
+    source=re.sub(r'(/assets/(?:contextual-terms|customer-site|homepage|forms|curtains|custom-tailoring|request-storage|request-uploads|quotation-bootstrap)\.js)(?:\?[^\"\'<> ]*)?',r'\1?v=terms-binding1',source)
+    metadata=json.dumps(effective_consent_metadata(),separators=(',',':')).replace('<','\\u003c')
+    source=re.sub(r'<script\b[^>]*id=[\"\']mrTermsAgreement[\"\'][^>]*>.*?</script>','',source,flags=re.I|re.S)
     if '/assets/contextual-terms.js' not in source:
-        source = re.sub(r'</body>', '<script src="/assets/contextual-terms.js?v=20261202" defer></script></body>', source, count=1, flags=re.I)
+        source = re.sub(r'</body>', '<script src="/assets/contextual-terms.js?v=terms-binding1" defer></script></body>', source, count=1, flags=re.I)
+    source=source.replace('</body>','<script id="mrTermsAgreement" type="application/json">'+metadata+'</script></body>',1)
     return source
 
 
@@ -276,4 +281,4 @@ def public_contract_assets(root=ROOT):
     if not (root/'_data/effective-terms.json').exists():return set()
     effective_consent_metadata(root)
     data=json.loads((root/'_data/effective-terms.json').read_text())
-    return {data['current']['pdfRoute'].lstrip('/'),*[x['archiveRoute'].lstrip('/') for x in data['historical']]}
+    return {data['current']['pdfRoute'].lstrip('/'),data['current']['immutableRoute'].lstrip('/'),*[x['archiveRoute'].lstrip('/') for x in data['historical']]}

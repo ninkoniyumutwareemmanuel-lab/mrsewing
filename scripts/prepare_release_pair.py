@@ -17,7 +17,7 @@ import subprocess
 from prepare_release_candidate import INTERNAL, ROOT, prepare
 
 CONTRACT = {
-    'id': 'mrsewing-public-enquiry-v3-universal1',
+    'id': 'mrsewing-public-enquiry-v4-terms1',
     'frontendOrigin': 'https://mrsewingfashion.com',
     'apiOrigin': 'https://main.mrsewing-staging.pages.dev',
     'endpoints': ['/api/selected-design-request', '/api/shop-request'],

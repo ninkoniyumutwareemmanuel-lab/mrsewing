@@ -1,3 +1,4 @@
+import {acceptedTerms} from './terms-fixture.mjs';
 /* R49: ordinary/Special tailoring use one secured provider pipeline. No live submissions. */
 import assert from 'node:assert/strict';
 import {handleSelected} from '../functions/_lib/selected-design-handler.js';
@@ -12,8 +13,8 @@ const rows=[men,women].map(([design,r],i)=>({design,photo:r.images[0].url,quanti
 const fields={Service:'Custom Tailoring & Suits','Design Order Type':'Standard Order','Design Reference':rows[0].design,'Selected Photograph URL':rows[0].photo,Quantity:'1','Fabric Choice':'Help Me Choose Fabric','Full Name':'Fictional R49 Backend QA','Phone Number':'+250780000000','Email Address':'',Country:'Rwanda','Requested Completion Date':deadline.date,'Requested Completion Time':deadline.time,'Requested Completion Time Zone':'Africa/Kigali (UTC+02:00)','Additional Information':'Fictional requirements, not a real order'};
 const details={version:2,mode:'suit',city:'Kigali',measurement:{method:'online'},delivery:{method:'delivery',address:''}};
 const pref={choice:'advice',fabricRef:'',colour:'',colourDescription:''};
-const base={fields,selections:rows,fabricPreference:pref,quotationDetails:details,termsAccepted:true,botcheck:''};
-const specialBase={fields:{...fields,'Design Order Type':'Special Order','Design Reference':'','Selected Photograph URL':'','Garment Type':'shirt',Quantity:'3','Design Description':'A plain long-sleeved shirt, subject to review'},fabricPreference:pref,quotationDetails:{...details,mode:'special'},termsAccepted:true,botcheck:''};
+const base={fields,selections:rows,fabricPreference:pref,quotationDetails:details,termsAccepted:acceptedTerms,botcheck:''};
+const specialBase={fields:{...fields,'Design Order Type':'Special Order','Design Reference':'','Selected Photograph URL':'','Garment Type':'shirt',Quantity:'3','Design Description':'A plain long-sleeved shirt, subject to review'},fabricPreference:pref,quotationDetails:{...details,mode:'special'},termsAccepted:acceptedTerms,botcheck:''};
 const request=(body=base,headers={})=>new Request(HOST+'/api/selected-design-request',{method:'POST',headers:{'Content-Type':'application/json',Origin:HOST,...headers},body:JSON.stringify(body)});
 let calls=0,sent;
 const provider=async(url,options)=>{assert.equal(url,'https://api.web3forms.com/submit');calls++;sent=JSON.parse(options.body);return new Response('{"success":true}');};

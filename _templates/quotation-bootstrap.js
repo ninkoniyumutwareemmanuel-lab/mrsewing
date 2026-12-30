@@ -45,7 +45,7 @@ function startQuotationShell(scope) {
   async function loadApplication() {
     if (application) return application;
     if (!loading) loading = Promise.all([
-      import('/assets/universal-quotation.js'), loadStyles()
+      import('/assets/universal-quotation.js?v=terms-binding1'), loadStyles()
     ]).then(([module]) => {
       application = module.startQuotation({ badge, announcement });
       if (!application) throw Error('Quotation options are unavailable on this page.');

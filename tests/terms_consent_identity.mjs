@@ -1,3 +1,4 @@
+import {acceptedTerms} from './terms-fixture.mjs';
 /* Isolated existing-handler checks: no real provider, records or ad events. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -23,12 +24,12 @@ const contact={'Full Name':'Synthetic Terms QA','Phone Number':'+250780000000',
 const garment={garment:'trousers',other:'',quantity:1,work:'Assess the hem',condition:'Existing garment',fitting:'assessment',care:[],repairs:''};
 const serviceDetails={version:1,service:'alterations',items:[garment],handover:{method:'discuss',address:''},priority:'standard',afterHours:false};
 const bodies={
- alterations:{fields:{...contact,Service:'Clothing Alterations & Repairs'},serviceDetails,termsAccepted:true,botcheck:''},
- 'garment-care':{fields:{...contact,Service:'Garment Care & Cleaning'},serviceDetails:{...serviceDetails,service:'garment-care',items:[{...garment,work:'',fitting:'none',care:['assessment']}]},termsAccepted:true,botcheck:''},
+ alterations:{fields:{...contact,Service:'Clothing Alterations & Repairs'},serviceDetails,termsAccepted:acceptedTerms,botcheck:''},
+ 'garment-care':{fields:{...contact,Service:'Garment Care & Cleaning'},serviceDetails:{...serviceDetails,service:'garment-care',items:[{...garment,work:'',fitting:'none',care:['assessment']}]},termsAccepted:acceptedTerms,botcheck:''},
  selected:{fields:{...contact,Service:'Custom Tailoring & Suits',Quantity:'1','Country':'Rwanda',
   'Delivery Location / Address':'Synthetic delivery assessment','Requested Completion Date':'2027-01-15',
   'Requested Completion Time':'12:00','Design Order Type':'Standard Order','Design Reference':'MS-149',
-  'Selected Photograph URL':references['MS-149'].images[0].url,'Fabric Choice':'Help Me Choose Fabric'},termsAccepted:true,botcheck:''},
+  'Selected Photograph URL':references['MS-149'].images[0].url,'Fabric Choice':'Help Me Choose Fabric'},termsAccepted:acceptedTerms,botcheck:''},
 };
 const clone=value=>JSON.parse(JSON.stringify(value));
 const results=[];
@@ -40,10 +41,11 @@ for(const[mode,base]of Object.entries(bodies)){
   const provider=async(url,options)=>{assert.equal(url,'https://api.web3forms.com/submit');calls++;payload=JSON.parse(options.body);return new Response('{"success":true}');};
   const request=new Request(host+'/api/selected-design-request',{method:'POST',headers:{Origin:host,'Content-Type':'application/json'},body:JSON.stringify(body)});
   const response=await handleSelected(request,'synthetic-only',provider);
+  if(spoofed){assert.equal(response.status,400);assert.equal(calls,0);results.push({mode,check:'Contradictory client identity rejected before transport',status:'PASS'});continue;}
   assert.equal(response.status,200,await response.clone().text());assert.equal(calls,1);
   assert.equal(payload['Terms Version'],effectiveTerms.id);
   assert.equal(payload['Terms Document Type'],effectiveTerms.kind);
-  assert.equal(payload['Terms Document Route'],effectiveTerms.route);
+  assert.equal(payload['Terms Document Route'],effectiveTerms.immutableRoute);
   assert.equal(payload['Terms Document SHA256'],hash);
   assert(!JSON.stringify(payload).includes('review-only.pdf'));
   results.push({mode,check:spoofed?'Client-supplied version discarded':'Server-owned current HTML identity',status:'PASS'});

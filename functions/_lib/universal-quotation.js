@@ -1,3 +1,4 @@
+import {resolveAcceptedTerms} from './terms-consent.js';
 /* Existing email intake extension. No orders, payment verification, files or reservations.
  * Retry protection is bounded to this isolate; it is not durable cross-isolate deduplication.
  */
@@ -116,7 +117,7 @@ function publicSummary(summary){
 }
 export function prepareUniversalQuotation(body,{host,developmentContext,now=Date.now()}={}){
  record(body,['universalQuotation','fields','groupDetails','termsAccepted','botcheck','requestId'],'My Quotation');
- if(body.termsAccepted!==true||body.botcheck!==''&&body.botcheck!==undefined)fail('Terms acceptance and a valid request are required.');
+ resolveAcceptedTerms(body.termsAccepted,body.fields);if(body.botcheck!==''&&body.botcheck!==undefined)fail('Terms acceptance and a valid request are required.');
  if(typeof body.requestId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.requestId))fail('Use a valid quotation request reference.');
  const raw=record(body.universalQuotation,['version','items'],'My Quotation');
  if(raw.version!==1||!Array.isArray(raw.items)||!raw.items.length||raw.items.length>50)fail('Add between one and fifty quotation entries.');

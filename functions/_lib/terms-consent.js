@@ -1,18 +1,18 @@
-/* Server-owned audit context for the preserved effective HTML agreement.
- * This is not authorization or activation of a review PDF. No customer data,
- * acceptance timestamps or new agreement conditions are invented here.
- */
+/* Exact registered document acceptance. Never infer consent from a boolean,
+ * current deployment, free text, or an unregistered URL. No customer storage. */
 import {effectiveTerms,historicalTerms} from './terms-consent-data.js';
-
-export function applyEffectiveTerms(fields) {
-  fields['Terms Version'] = effectiveTerms.id;
-  fields['Terms Document Type'] = effectiveTerms.kind;
-  fields['Terms Document Route'] = effectiveTerms.route;
-  fields['Terms Document SHA256'] = effectiveTerms.sha256;
-  return fields;
-}
-
-// Lookup only;never rewrites a stored acceptance or requires prior orders to re-consent.
+const review=()=>Object.assign(Error('Your agreement version could not be confirmed. Nothing was sent. Keep your entries, reload the current page, read its Terms and explicitly agree again.'),{status:400,code:'TERMS_REVIEW_REQUIRED'});
 export function agreementForAcceptedIdentity(id,sha256){
  return [effectiveTerms,...historicalTerms].find(x=>x.id===id&&x.sha256===sha256)||null;
+}
+export function resolveAcceptedTerms(value,rawFields){
+ if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).length!==3||Object.keys(value).some(k=>!['accepted','id','sha256'].includes(k))||value.accepted!==true||typeof value.id!=='string'||typeof value.sha256!=='string')throw review();
+ const doc=agreementForAcceptedIdentity(value.id,value.sha256);if(!doc)throw review();
+ const fields=termsFields(doc);
+ if(rawFields&&Object.entries(fields).some(([k,v])=>Object.hasOwn(rawFields,k)&&rawFields[k]!==v))throw review();
+ return doc;
+}
+export function termsFields(doc){return {'Terms Version':doc.id,'Terms Document Type':doc.kind,'Terms Document Route':doc.immutableRoute||doc.archiveRoute||doc.route,'Terms Document SHA256':doc.sha256};}
+export function applyEffectiveTerms(fields,acceptance){
+ const doc=resolveAcceptedTerms(acceptance,fields);Object.assign(fields,termsFields(doc));return fields;
 }

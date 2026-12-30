@@ -93,7 +93,12 @@ class TermsReaderTests(unittest.TestCase):
         current=(ROOT/'terms-and-conditions/current/index.html').read_text()
         self.assertEqual(decorate_contextual_terms(current),current)
         self.assertEqual(decorate_contextual_terms('<nav>fragment</nav>'),'<nav>fragment</nav>')
-        js=(ROOT/'_templates/contextual-terms.js').read_text()
+        combined=(ROOT/'_templates/contextual-terms.js').read_text()
+        # The reader remains side-effect-free;the newly approved memory-only
+        # binding helper shares its asset but does not read customer fields.
+        helper,js=combined.split('/* One on-demand Terms overlay.',1)
+        for forbidden in ['localStorage','sessionStorage','FormData','fetch(','checked=true']:
+            self.assertNotIn(forbidden,helper)
         for forbidden in ['localStorage','sessionStorage','FormData','termsAccepted','requestConsent','fetch(']:
             self.assertNotIn(forbidden,js)
         self.assertIn('window.top.MrTermsReader',js)
@@ -121,7 +126,7 @@ class TermsReaderTests(unittest.TestCase):
     def test_effective_identity_cannot_accept_tampered_html_or_pdf_activation(self):
         import shutil
         revision=json.loads((ROOT/'_data/effective-terms.json').read_text())
-        names=['_data/policy-documents.json','_data/effective-terms.json','terms-and-conditions/current/index.html',revision['current']['pdfRoute'].lstrip('/'),revision['historical'][0]['archiveRoute'].lstrip('/')]
+        names=['_data/policy-documents.json','_data/effective-terms.json','terms-and-conditions/current/index.html',revision['current']['pdfRoute'].lstrip('/'),revision['current']['immutableRoute'].lstrip('/'),revision['historical'][0]['archiveRoute'].lstrip('/')]
         with tempfile.TemporaryDirectory() as folder:
             fixture=Path(folder)
             for name in names:
@@ -133,6 +138,9 @@ class TermsReaderTests(unittest.TestCase):
             pdf=fixture/revision['current']['pdfRoute'].lstrip('/');v=pdf.read_bytes();pdf.write_bytes(v+b'forged')
             with self.assertRaisesRegex(ValueError,'fingerprint mismatch'):effective_consent_metadata(fixture)
             pdf.write_bytes(v)
+            immutable=fixture/revision['current']['immutableRoute'].lstrip('/');original=immutable.read_bytes();immutable.write_bytes(original+b'forged')
+            with self.assertRaisesRegex(ValueError,'fingerprint mismatch'):effective_consent_metadata(fixture)
+            immutable.write_bytes(original)
             registry=fixture/'_data/policy-documents.json';data=json.loads(registry.read_text());data['documents']['terms-and-conditions']['currentVersion']='1.2';registry.write_text(json.dumps(data))
             with self.assertRaisesRegex(ValueError,'review PDFs remain unactivated'):effective_consent_metadata(fixture)
         # Historical effective identity remains readable with its exact old bytes.

@@ -1,3 +1,4 @@
+import {acceptedTerms} from './terms-fixture.mjs';
 /* Isolated schema/provider-field checks. No external transport is permitted. */
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -79,7 +80,7 @@ assert.equal(summarizeQuotation([{...priced,customization:{fit:'slim'}}],fixture
 assert.deepEqual(catalogue.rules.prices,[]);
 
 const fields={'Full Name':'Synthetic Preferences QA','Phone Number':'+250780000000','Email Address':'synthetic@example.invalid',Country:'Rwanda',Location:'Synthetic Kigali'};
-const body=items=>({universalQuotation:{version:1,items},fields,termsAccepted:true,botcheck:'',requestId:crypto.randomUUID()});
+const body=items=>({universalQuotation:{version:1,items},fields,termsAccepted:acceptedTerms,botcheck:'',requestId:crypto.randomUUID()});
 const prepared=prepareUniversalQuotation(body([shirt,outfit]),{host:'127.0.0.1'});
 assert.equal(prepared.quotation.journey,'assessment');assert.equal(prepared.quotation.garmentQuantity,null);assert.equal(prepared.quotation.knownGarmentQuantity,1);
 assert.equal(prepared.fields['Newly Manufactured Garments'],'Manufactured count requires staff assessment');assert.match(prepared.fields['Total Garments'],/Staff assessment required/);assert.match(prepared.fields['Quotation Journey'],/individual outfit/);assert(!prepared.fields['Group Requirements']);

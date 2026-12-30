@@ -1,3 +1,4 @@
+import {acceptedTerms} from './terms-fixture.mjs';
 /* V1.03.1: strict catalogue-owned photo recovery; no persistence of free text. */
 import assert from 'node:assert/strict';
 import {validateConfiguration,recoverableQuotation} from '../scripts/edge/universal-quotation-engine.mjs';
@@ -20,7 +21,7 @@ const changed=structuredClone(catalogue);changed.designs.find(x=>x.id===d.id).im
 const legacy={...item};delete legacy.cataloguePhoto;assert(!('cataloguePhoto'in recoverableQuotation([legacy],catalogue)[0]));
 // Readback uses neutral categorical data only; user text remains transient.
 const url=new URL(d.route,'https://mrsewingfashion.com');url.searchParams.set('viewPhoto',d.images[1].src);
-const body={universalQuotation:{version:1,items:recovered},fields:{'Full Name':'Synthetic QA','Phone Number':'+250780000000',Country:'Rwanda',Location:'Synthetic Kigali'},termsAccepted:true,botcheck:'',requestId:crypto.randomUUID()};
+const body={universalQuotation:{version:1,items:recovered},fields:{'Full Name':'Synthetic QA','Phone Number':'+250780000000',Country:'Rwanda',Location:'Synthetic Kigali'},termsAccepted:acceptedTerms,botcheck:'',requestId:crypto.randomUUID()};
 const prepared=prepareUniversalQuotation(body,{host:'http://127.0.0.1:8010',now:Date.parse('2026-12-29T12:00:00Z')});assert(prepared.fields['Quotation Selection Matrix'].includes('Selected design photograph: '+url.href));
 for(const cataloguePhoto of [{designId:d.id,index:999},{designId:'MS-277',index:0},{designId:d.id,index:1,url:'https://example.invalid'}])assert.throws(()=>prepareUniversalQuotation({...body,universalQuotation:{version:1,items:[{...item,cataloguePhoto}]}},{host:'http://127.0.0.1:8010',now:Date.now()}));
 console.log('PASS per-item source-bound photo indices,full JSON recovery,old record compatibility,privacy,forged/foreign/held/obsolete/URL rejection,strict schema and mocked backend canonical link; no external sends');

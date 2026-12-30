@@ -315,7 +315,7 @@ def outputs():
  out[ROOT/'assets/terms-reader.js']=(ROOT/'_templates/terms-reader.js').read_text()
  out[ROOT/'assets/contextual-terms.css']=(ROOT/'_templates/contextual-terms.css').read_text()
  out[ROOT/'assets/contextual-terms.js']=(ROOT/'_templates/contextual-terms.js').read_text()
- out[ROOT/'functions/_lib/terms-consent-data.js']='// Existing effective HTML agreement; not a PDF activation.\nexport const effectiveTerms='+json.dumps(__import__('terms_reader').effective_consent_metadata(),separators=(',',':'))+';\n'
+ out[ROOT/'functions/_lib/terms-consent-data.js']='// Exact registered Terms;publication activation is not inferred from API deployment.\nexport const effectiveTerms='+json.dumps(__import__('terms_reader').effective_consent_metadata(),separators=(',',':'))+';\nexport const historicalTerms='+json.dumps(json.loads((ROOT/'_data/effective-terms.json').read_text())['historical'],separators=(',',':'))+';\n'
  import shared_components as shared
  from suit_references import categories,category_label
  out[ROOT/'assets/customer-site.js']=(ROOT/'_templates/enquiry-submission-guard.js').read_text()+'\n'+shared.menu_script()+'\n'+(ROOT/'_templates/customer-site.js').read_text().replace('/* enquiry-service-labels */{}',json.dumps(__import__('enquiry_options').labels(),ensure_ascii=False)).replace('/* suit-category-labels */{}',json.dumps({c['id']:category_label(c) for c in categories()}))

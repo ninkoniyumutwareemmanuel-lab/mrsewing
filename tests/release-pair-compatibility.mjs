@@ -1,3 +1,4 @@
+import {acceptedTerms} from './terms-fixture.mjs';
 /* Same existing API, staged frontend modes and recorded Main control. No network. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -22,13 +23,13 @@ assert.equal(reference?.audience,'men','Established common Main/staging referenc
 assert.equal(reference.images[0].url,'https://mrsewingfashion.com/r7.jpeg');
 const fields={Service:'Custom Tailoring & Suits','Design Order Type':'Standard Order','Design Reference':design,'Selected Photograph URL':reference.images[0].url,Quantity:'1','Fabric Choice':'Help Me Choose Fabric','Full Name':'Synthetic release compatibility','Phone Number':'+250780000000','Email Address':'qa@example.invalid',Country:'Rwanda','Requested Completion Date':'2027-01-15','Requested Completion Time':'14:00','Additional Information':'Synthetic fixture only'};
 const details={version:2,mode:'suit',city:'Kigali',measurement:{method:'online'},delivery:{method:'collection',location:'workshop'}};
-const selected={fields,selections:[{design,photo:reference.images[0].url,quantity:1}],fabricPreference:{choice:'advice'},quotationDetails:details,termsAccepted:true,botcheck:''};
+const selected={fields,selections:[{design,photo:reference.images[0].url,quantity:1}],fabricPreference:{choice:'advice'},quotationDetails:details,termsAccepted:acceptedTerms,botcheck:''};
 const bodies={
  'selected-suit':selected,
- special:{fields:{...fields,'Design Order Type':'Special Order','Design Reference':'','Selected Photograph URL':'','Garment Type':'shirt','Design Description':'A plain shirt for synthetic compatibility review'},fabricPreference:{choice:'advice'},quotationDetails:{...details,mode:'special'},termsAccepted:true,botcheck:''},
- 'direct-suit':{fields:{...fields,'Design Order Type':'Direct Suit Enquiry','Design Reference':'','Selected Photograph URL':'','Suit Audience':'men','Suit Type':'ordinary','Suit Style':'single-breasted','Design Assistance':'advice'},quotationDetails:{...details,mode:'direct-suit'},termsAccepted:true,botcheck:''},
+ special:{fields:{...fields,'Design Order Type':'Special Order','Design Reference':'','Selected Photograph URL':'','Garment Type':'shirt','Design Description':'A plain shirt for synthetic compatibility review'},fabricPreference:{choice:'advice'},quotationDetails:{...details,mode:'special'},termsAccepted:acceptedTerms,botcheck:''},
+ 'direct-suit':{fields:{...fields,'Design Order Type':'Direct Suit Enquiry','Design Reference':'','Selected Photograph URL':'','Suit Audience':'men','Suit Type':'ordinary','Suit Style':'single-breasted','Design Assistance':'advice'},quotationDetails:{...details,mode:'direct-suit'},termsAccepted:acceptedTerms,botcheck:''},
 };
-for(const service of ['alterations','garment-care'])bodies[service]={fields:{'Full Name':fields['Full Name'],'Phone Number':fields['Phone Number'],'Email Address':fields['Email Address'],Location:'Kigali, Rwanda',Service:service==='alterations'?'Clothing Alterations & Repairs':'Garment Care & Cleaning','Customer Message':''},serviceDetails:{version:1,service,priority:'standard',afterHours:false,handover:{method:'discuss',address:''},items:[{garment:'shirt',other:'',quantity:1,work:service==='alterations'?'Synthetic adjustment':'',condition:'Synthetic inspection',fitting:'none',care:service==='garment-care'?['pressing']:[],repairs:''}]},termsAccepted:true,botcheck:''};
+for(const service of ['alterations','garment-care'])bodies[service]={fields:{'Full Name':fields['Full Name'],'Phone Number':fields['Phone Number'],'Email Address':fields['Email Address'],Location:'Kigali, Rwanda',Service:service==='alterations'?'Clothing Alterations & Repairs':'Garment Care & Cleaning','Customer Message':''},serviceDetails:{version:1,service,priority:'standard',afterHours:false,handover:{method:'discuss',address:''},items:[{garment:'shirt',other:'',quantity:1,work:service==='alterations'?'Synthetic adjustment':'',condition:'Synthetic inspection',fitting:'none',care:service==='garment-care'?['pressing']:[],repairs:''}]},termsAccepted:acceptedTerms,botcheck:''};
 
 // Real universal schema, authoritative IDs and unknown commercial amounts.
 // These are text-only injected-provider fixtures, never customer submissions.
@@ -38,7 +39,7 @@ const garment={id:'universal-garment',kind:'garment',designSource:'catalogue',de
 const alteration={id:'universal-alteration',kind:'alterations',categoryId:'trousers',quantity:2,options:{priority:'express',workCodes:['shortening','seams'],careCodes:['pressing'],checkFix:true},requirements:'Synthetic hem and seam assessment.'};
 const care={id:'universal-care',kind:'garment-care',categoryId:'jacket',quantity:1,options:{priority:'express',careCodes:['assessment'],delivery:true},requirements:'Synthetic garment suitability assessment.'};
 const appointment={id:'universal-onsite',kind:'onsite',quantity:1,appointment:{purpose:'independent',region:'outside',duration:3,date:'2027-01-15',startTime:'13:00',address:'Synthetic appointment address',participants:4,workload:'Synthetic appointment workload',activities:['measurements','design-consultation']}};
-const universalBody=items=>({universalQuotation:{version:1,items:structuredClone(items)},fields:{'Full Name':fields['Full Name'],'Phone Number':fields['Phone Number'],'Email Address':fields['Email Address'],Country:'Rwanda',Location:'Synthetic Kigali','Requested Completion Date':'2027-01-15','Requested Completion Time':'14:00','Requested Completion Time Zone':'Africa/Kigali (UTC+02:00)','Customer Message':'Synthetic universal compatibility message; never send.'},termsAccepted:true,botcheck:'',requestId:crypto.randomUUID()});
+const universalBody=items=>({universalQuotation:{version:1,items:structuredClone(items)},fields:{'Full Name':fields['Full Name'],'Phone Number':fields['Phone Number'],'Email Address':fields['Email Address'],Country:'Rwanda',Location:'Synthetic Kigali','Requested Completion Date':'2027-01-15','Requested Completion Time':'14:00','Requested Completion Time Zone':'Africa/Kigali (UTC+02:00)','Customer Message':'Synthetic universal compatibility message; never send.'},termsAccepted:acceptedTerms,botcheck:'',requestId:crypto.randomUUID()});
 for(const[mode,items]of Object.entries({'universal-garment':[garment],'universal-alterations':[alteration],'universal-garment-care':[care],'universal-onsite':[appointment],'universal-mixed':[garment,alteration,care,appointment]}))bodies[mode]=universalBody(items);
 
 function checkUniversal(mode,result,body){
@@ -77,11 +78,13 @@ try{
  assert.equal(oldData.references[design]?.images[0].url,reference.images[0].url,'Main/staging control must use the same approved original');
  const results=[];
  for(const[mode,body]of Object.entries(bodies)){
-  const staging=await exercise(handleSelected,body),main=await exercise(old.handleSelected,body);
+  const staging=await exercise(handleSelected,body),main=await exercise(old.handleSelected,{...body,termsAccepted:true});
   assert.equal(staging.http,200,mode+': '+JSON.stringify(staging.body));assert.equal(staging.providerCalls,1);
   assert.equal(staging.payload.Consent.includes('Privacy Policy'),true);
   assert.equal(staging.payload['Email Address'],'qa@example.invalid');
   if(mode.startsWith('universal-'))checkUniversal(mode,staging,body);
+  const oldPayload=await exercise(handleSelected,{...body,termsAccepted:true});assert.equal(oldPayload.http,400);assert.equal(oldPayload.providerCalls,0);assert.equal(oldPayload.body.termsReviewRequired,true);
+  const newOnOld=await exercise(old.handleSelected,body);assert.equal(newOnOld.http,400);assert.equal(newOnOld.providerCalls,0);
   const supported=mode==='selected-suit'||mode==='special';assert.equal(main.http,supported?200:400,mode+' Main control');assert.equal(main.providerCalls,supported?1:0);
   results.push({mode,staging:{http:staging.http,providerCalls:staging.providerCalls},mainSnapshot:{http:main.http,providerCalls:main.providerCalls}});
  }
@@ -94,7 +97,7 @@ try{
   assert.equal(publicationReference.images[0].src,'/assets/images/legacy-graduation-03-full-suit.webp');
   for(const image of publicationReference.images){
    const body={...selected,fields:{...fields,'Design Reference':'MS-177','Selected Photograph URL':image.url},selections:[{design:'MS-177',photo:image.url,quantity:1}]};
-   const staging=await exercise(handleSelected,body),main=await exercise(old.handleSelected,body);
+   const staging=await exercise(handleSelected,body),main=await exercise(old.handleSelected,{...body,termsAccepted:true});
    assert.equal(staging.http,200,'New approved photograph must reach the updated runtime');assert.equal(staging.providerCalls,1);
    assert.equal(main.http,400,'Recorded Main does not contain the newly published reference');assert.equal(main.providerCalls,0);
    newPublicationReference.photos.push({src:image.src,stagingHTTP:staging.http,mainSnapshotHTTP:main.http});
@@ -125,7 +128,7 @@ try{
  const runtimeHashes={};
  function scan(dir){for(const item of fs.readdirSync(dir,{withFileTypes:true})){const full=path.join(dir,item.name);if(item.isDirectory())scan(full);else if(/\.(?:js|mjs|json)$/.test(item.name))runtimeHashes[path.relative(ROOT,full).split(path.sep).join('/')]=crypto.createHash('sha256').update(fs.readFileSync(full)).digest('hex');}}
  for(const dir of ['functions','scripts/edge'])scan(path.join(ROOT,dir));
- const report={status:'PASS',scope:'Injected existing handlers only; no HTTP/provider/inbox/deployment evidence',contract:'mrsewing-public-enquiry-v3-universal1',mainSourceCommit:MAIN,commonReference:design,results,newPublicationReference,legacySelected:'PASS',failureChecks:'PASS',runtimeHashes:Object.fromEntries(Object.entries(runtimeHashes).sort(([a],[b])=>a.localeCompare(b))),networkRequests:0,realSubmissions:false,realAdvertisingEvents:false};
+ const report={status:'PASS',scope:'Injected existing handlers only; no HTTP/provider/inbox/deployment evidence',contract:'mrsewing-public-enquiry-v4-terms1',mainSourceCommit:MAIN,commonReference:design,mixedVersionConsent:'PASS: old boolean on new API and versioned acceptance on old API rejected before provider',results,newPublicationReference,legacySelected:'PASS',failureChecks:'PASS',runtimeHashes:Object.fromEntries(Object.entries(runtimeHashes).sort(([a],[b])=>a.localeCompare(b))),networkRequests:0,realSubmissions:false,realAdvertisingEvents:false};
  if(process.env.PAIR_EVIDENCE_PATH){const target=path.resolve(process.env.PAIR_EVIDENCE_PATH);assert(!target.startsWith(ROOT+path.sep),'Evidence must remain outside deployed checkout');fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,JSON.stringify(report,null,2)+'\n');}
- console.log('PASS release pair v3-universal1: five existing and five universal modes; exact Main controls reject new universal payloads; canonical mixed selections, unknown amounts, disabled payment, legacy selection and failure gates; zero external requests.');
+ console.log('PASS release pair v4-terms1: five existing and five universal modes; exact Main controls reject new universal payloads; canonical mixed selections, unknown amounts, disabled payment, legacy selection and failure gates; zero external requests.');
 }finally{fs.rmSync(archive,{recursive:true,force:true});}

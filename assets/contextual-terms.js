@@ -1,14 +1,42 @@
+/* Agreement identity belongs to the displayed page, not a later API/catalogue.
+ * Acceptance snapshots are memory-only and require an explicit checkbox change. */
+(()=>{'use strict';
+ if(window.MrTermsConsent)return;
+ const snapshots=new WeakMap(),bound=new WeakSet();
+ const message='Your agreement version could not be confirmed. Your entries are preserved. Reload this page, read its Terms and explicitly agree again.';
+ function documentIdentity(){
+  let doc;try{if(document.querySelectorAll('#mrTermsAgreement').length!==1)throw Error(message);doc=JSON.parse(document.getElementById('mrTermsAgreement')?.textContent||'null');}catch{}
+  if(!doc||typeof doc.id!=='string'||!/^[a-z0-9-]{1,100}$/.test(doc.id)||!/^general-/.test(doc.id)||typeof doc.sha256!=='string'||!/[a-f0-9]{64}/.test(doc.sha256)||doc.sha256.length!==64||!['owner-approved-revised-html','preserved-effective-html'].includes(doc.kind)||typeof doc.immutableRoute!=='string'||!/^\/assets\/policy-documents\/terms-and-conditions\/[a-z0-9-]+\.html$/.test(doc.immutableRoute))throw Error(message);
+  return Object.freeze({id:doc.id,sha256:doc.sha256,route:doc.immutableRoute,kind:doc.kind});
+ }
+ function bind(input){if(!input||bound.has(input))return input;bound.add(input);input.addEventListener('change',()=>{snapshots.delete(input);input.setCustomValidity('');if(input.checked){try{snapshots.set(input,documentIdentity());}catch{input.checked=false;input.setCustomValidity(message);}}});return input;}
+ document.addEventListener('change',event=>{
+  const input=event.target;
+  if(!input.matches?.('input[type="checkbox"]')||!input.matches('[data-terms-consent],#requestConsent,#curtainConsent,#supportConsent,#agreeTerms,#formTermsAgree,#specialConsent,#termsAgree'))return;
+  if(!bound.has(input)){
+   bind(input);
+   if(input.checked){try{snapshots.set(input,documentIdentity());}catch{input.checked=false;input.setCustomValidity(message);}}
+  }
+ },true);
+
+ function acceptance(input){bind(input);const saved=snapshots.get(input),doc=documentIdentity();if(!input?.checked||!saved||saved.id!==doc.id||saved.sha256!==doc.sha256||saved.route!==doc.route||saved.kind!==doc.kind)throw Error(message);return {accepted:true,id:saved.id,sha256:saved.sha256};}
+ function checkbox(form){const choices=[...form.querySelectorAll('input[type="checkbox"]')].filter(input=>input.matches('[data-terms-consent],#requestConsent,#curtainConsent,#supportConsent,#agreeTerms,#formTermsAgree,#specialConsent,#termsAgree'));if(choices.length===1)return choices[0];const required=[...form.querySelectorAll('input[type="checkbox"][required]')];if(!choices.length&&required.length===1)return required[0];throw Error(message);}
+ function providerFields(form,fields){const accepted=acceptance(checkbox(form)),doc=documentIdentity();const out={...fields,'Terms Version':accepted.id,'Terms Document SHA256':accepted.sha256,'Terms Document Type':doc.kind,'Terms Document Route':doc.route};if('Agreement Snapshot'in out)out['Agreement Snapshot']=accepted.sha256;if('Agreement Document'in out)out['Agreement Document']='https://mrsewingfashion.com'+doc.route;return out;}
+ function reset(input){if(input){snapshots.delete(input);input.checked=false;input.setCustomValidity('');}}
+ window.MrTermsConsent=Object.freeze({bind,acceptance,forForm:form=>acceptance(checkbox(form)),providerFields,documentIdentity,reset});
+})();
 /* One on-demand Terms overlay. No form serialization, customer storage or
  * acceptance side effects. Review-only PDFs never replace effective consent. */
 (()=>{'use strict';
  if(window.MrTermsReader||!window.HTMLDialogElement)return;
- const current='/terms-and-conditions/current/',review='/terms-and-conditions/review/';
+ const current=(()=>{try{return window.MrTermsConsent.documentIdentity().route;}catch{return null;}})(),review='/terms-and-conditions/review/';
  const cssPath='/assets/contextual-terms.css',boundDocuments=new WeakSet();
  let dialog,frame,heading,loading,closeButton,opener,position,token=null;
  let pendingClose=false,documentKind=null;
  const embedded=()=>{try{return !!window.frameElement?.hasAttribute('data-mr-terms-frame');}catch{return false;}};
  function topReader(){try{return window.top!==window&&window.top.location.origin===location.origin?window.top.MrTermsReader:null;}catch{return null;}}
  function destination(path){
+  if(path===current)return current;
   if(/^\/terms-and-conditions(?:\/index\.html|\.html|\/)?$/.test(path)||/^\/terms-and-conditions\/current(?:\/index\.html|\/)?$/.test(path))return current;
   if(/^\/terms-and-conditions\/review(?:\/index\.html|\/)?$/.test(path))return review;
   return null;
@@ -72,6 +100,7 @@
  function open(options={}){
   const parent=topReader();if(parent)return parent.open(options);
   if(embedded())return false;
+  if(!current&&options.kind!=='review')return false;
   make();
   const kind=options.kind==='review'?'review':'current';
   const anchor=typeof options.anchor==='string'&&/^#[A-Za-z0-9_-]{1,100}$/.test(options.anchor)?options.anchor:'';
