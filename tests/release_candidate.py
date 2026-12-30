@@ -40,6 +40,19 @@ class ReleaseCandidateTests(unittest.TestCase):
         if (ROOT / 'CNAME').is_file():
             self.assertEqual(self.files['CNAME'], (ROOT / 'CNAME').read_bytes(), 'Preserve the existing static-host domain file')
 
+    def test_effective_terms_legacy_alias_survives_production_projection(self):
+        import re
+        from build_clean_urls import legacy_script
+        alias = self.files['terms-and-conditions.html'].decode()
+        canonical = self.files['terms-and-conditions/index.html'].decode()
+        tags = re.findall(r'<meta\s+data-legacy-canonical-redirect\b[^>]*>', alias, re.I)
+        self.assertEqual(tags, ['<meta data-legacy-canonical-redirect http-equiv="refresh" content="0;url=/terms-and-conditions/">'])
+        self.assertIn(legacy_script('terms-and-conditions.html'), alias)
+        self.assertNotIn('data-legacy-canonical-redirect', canonical)
+        self.assertNotIn('data-legacy-url', canonical)
+        self.assertIn('<link rel="canonical" href="https://mrsewingfashion.com/terms-and-conditions/"', alias)
+        self.assertIn('/terms-and-conditions.html /terms-and-conditions/ 301', self.files['_redirects'].decode())
+
     def test_staging_pdf_roots_keep_separate_unchanged_effective_consent(self):
         files, _ = projection(mode='staging')
         compatibility = 'terms-and-conditions/index.html'
