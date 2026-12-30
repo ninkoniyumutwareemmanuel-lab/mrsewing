@@ -4,12 +4,15 @@ import io
 import json
 import sys
 import unittest
+import tempfile
+import contextlib
+from unittest.mock import patch
 from email.message import Message
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from verify_release_api import API, ORIGIN, PATHS, NoRedirect, verify
+from verify_release_api import API, ORIGIN, PATHS, NoRedirect, verify, main
 
 SHA = 'a' * 40
 
@@ -154,6 +157,15 @@ class GateTests(unittest.TestCase):
         result=verify(SHA,timeout=2,opener=SlowOpener(),clock=clock,sleep=clock.sleep)
         self.assertEqual(result['status'],'FAIL')
         self.assertEqual(len(result['attempts']),1)
+
+    def test_cli_writes_evidence_and_failure_is_nonzero(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[1]) as folder:
+            for status,code in [('PASS',0),('FAIL',1)]:
+                target=Path(folder)/(status+'.json')
+                with patch.object(sys,'argv',['gate','--release-sha',SHA,'--evidence',str(target)]), patch('verify_release_api.verify',return_value={'status':status}), contextlib.redirect_stdout(io.StringIO()):
+                    with self.assertRaises(SystemExit) as exited:main()
+                self.assertEqual(exited.exception.code,code)
+                self.assertEqual(json.loads(target.read_text())['status'],status)
 
     def test_timeout_transport_and_invalid_sha_fail(self):
         for error in [TimeoutError(),URLError('timeout'),OSError('network denied')]:
