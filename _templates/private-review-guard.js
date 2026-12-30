@@ -1,7 +1,7 @@
 /* Isolated review only: no enquiry, advertising or external contact transport. */
 (()=>{'use strict';
  const notice='Preview only — no enquiry was sent and no contact application was opened. Use dummy details only.';
- const info={sourceCommit:'75852f97c20a3d46435a119d5253bd9524b6ee2f',submissionsEnabled:false,advertisingEnabled:false,realSends:0,mockSubmissions:0,mockContacts:0};
+ const info={sourceCommit:'__OWNER_REVIEW_SOURCE_COMMIT__',submissionsEnabled:false,advertisingEnabled:false,realSends:0,mockSubmissions:0,mockContacts:0};
  Object.defineProperty(window,'MrSanitizedPreview',{value:info,writable:false});
  function announce(message){let el=document.getElementById('msPreviewStatus');if(!el)return;const modal=[...document.querySelectorAll('dialog[open]')].at(-1);(modal||document.body).append(el);el.textContent=message;el.hidden=false;}
  let submissionIntentUntil=0;
