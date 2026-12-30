@@ -1,0 +1,65 @@
+{
+  "authority": "V1.04 owner approved broad enquiry/consultation topics;not new capability or price",
+  "services": [
+    {
+      "id": "custom-tailoring",
+      "title": "Custom Tailoring & Suits",
+      "route": "/services/custom-tailoring/"
+    },
+    {
+      "id": "alterations",
+      "title": "Clothing Alterations & Repairs",
+      "route": "/services/alterations/"
+    },
+    {
+      "id": "garment-care",
+      "title": "Garment Care & Cleaning",
+      "route": "/services/garment-care/"
+    },
+    {
+      "id": "mobile-fitting",
+      "title": "Mobile Tailoring, Styling & Event Assistance",
+      "route": "/services/mobile-fitting/"
+    },
+    {
+      "id": "vip",
+      "title": "VIP Services",
+      "route": "/services/vip/"
+    },
+    {
+      "id": "curtains",
+      "title": "Custom Curtains & Installation",
+      "route": "/services/curtains/"
+    },
+    {
+      "id": "uniforms",
+      "title": "Uniforms & Group Orders",
+      "route": "/uniforms-group-orders/"
+    },
+    {
+      "id": "event-textiles",
+      "title": "Event Textiles",
+      "route": "/services/event-textiles/"
+    },
+    {
+      "id": "wedding-tailoring",
+      "title": "Wedding & Ceremony Tailoring",
+      "route": "/services/wedding-tailoring/"
+    },
+    {
+      "id": "graduation-tailoring",
+      "title": "Graduation Tailoring",
+      "route": "/services/graduation-tailoring/"
+    },
+    {
+      "id": "express",
+      "title": "Express Service Assessment",
+      "route": "/services/express-tailoring/"
+    },
+    {
+      "id": "other",
+      "title": "Other — describe below",
+      "route": "/customer-support/"
+    }
+  ]
+}

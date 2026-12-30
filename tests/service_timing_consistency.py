@@ -6,7 +6,8 @@ R=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R/'scripts'))
 import commercial_policy as cp
 from customer_policies import facts
 from customer_information import information,expand
-B='90945056c8e5200a9c25713e2fb611f8b7afb14d'
+# V1.03 preserves the exact independently recovered V1.02 baseline; no claim that unavailable90945056 history was recovered.
+B='d2385f6c3e07b42db36b5ba436812262a0ba928a'
 def old(n):return subprocess.check_output(['git','show',B+':'+n],cwd=R)
 class Timing(unittest.TestCase):
  def test_exact_service_values_and_unchanged_commercial_terms(self):
@@ -38,11 +39,22 @@ class Timing(unittest.TestCase):
   from customer_guides import fabric_request_notes
   self.assertIn('2–5 days',fabric_request_notes());self.assertNotIn('2–3 days',fabric_request_notes())
   fragment=json.loads((R/'assets/service-information/orderingservicesexpresstailoring.json').read_text())['html']
-  answer=re.search(r'<summary>What is Express Tailoring\?</summary>(.*?)</details>',fragment,re.S)[1]
-  self.assertIn('2–5 days',answer);self.assertNotIn('24–48 hours',answer)
+  # V1.02 intentionally replaced full FAQ text with concise service-specific bullets.
+  rows=re.findall(r'<li>(.*?)</li>',fragment,re.S)
+  tailor=next(x for x in rows if 'Custom Tailoring &amp; Suits:'in x)
+  care=next(x for x in rows if 'Alterations and Garment Care:'in x)
+  self.assertIn('2–5 days',tailor);self.assertNotIn('24–48 hours',tailor)
+  self.assertIn('24–48 hours',care);self.assertNotIn('2–5 days',care)
+
  def test_effective_legal_assets_and_identity_remain_frozen(self):
-  for n in ['terms-and-conditions/current/index.html','terms-and-conditions/index.html','terms-and-conditions.html','assets/policy-documents/terms-and-conditions/1.0.pdf','assets/policy-documents/terms-and-conditions/1.2.pdf','_data/policy-documents.json','functions/_lib/terms-consent-data.js','_redirects','sitemap.xml','_headers']:
-   self.assertEqual((R/n).read_bytes(),old(n),n)
+  for n in ['terms-and-conditions/current/index.html','terms-and-conditions/index.html','terms-and-conditions.html','assets/policy-documents/terms-and-conditions/1.0.pdf','assets/policy-documents/terms-and-conditions/1.2.pdf','_data/policy-documents.json','functions/_lib/terms-consent-data.js','_redirects','_headers']:
+   current=(R/n).read_bytes();previous=old(n)
+   if n in ['terms-and-conditions/index.html','terms-and-conditions.html']:
+    # Shared navigation adds the two approved categories;the actual legal document and aliases' legal bodies stay exact.
+    self.assertEqual(re.search(rb'<main\b[^>]*>.*?</main>',current,re.S)[0],re.search(rb'<main\b[^>]*>.*?</main>',previous,re.S)[0],n)
+    for pattern in [rb'<link\b[^>]*rel="canonical"[^>]*>',rb'<meta\b[^>]*name="robots"[^>]*>']:
+     self.assertEqual(re.findall(pattern,current),re.findall(pattern,previous),n)
+   else:self.assertEqual(current,previous,n)
  def test_ordering_fragments_scoped_and_valid(self):
   for p in (R/'assets/service-information').glob('ordering*.json'):
    d=json.loads(p.read_text());self.assertIn('html',d);self.assertNotIn('Standard service estimate: one week. Eligible Express:',d['html'])

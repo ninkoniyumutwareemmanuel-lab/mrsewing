@@ -40,7 +40,7 @@ def main():
                 raise SystemExit('Stale garment category clean alias: ' + name)
         else:
             path.write_text(text)
-    print('PASS: nine garment categories and two compatibility roots synchronized; no other pages built.')
+    print('PASS:', len(catalogue()['categories']), 'source-driven garment categories and two compatibility roots synchronized.')
 
 
 if __name__ == '__main__':

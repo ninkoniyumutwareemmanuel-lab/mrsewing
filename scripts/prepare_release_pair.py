@@ -17,7 +17,7 @@ import subprocess
 from prepare_release_candidate import INTERNAL, ROOT, prepare
 
 CONTRACT = {
-    'id': 'mrsewing-public-enquiry-v3-universal1',
+    'id': 'mrsewing-public-enquiry-v4-terms1',
     'frontendOrigin': 'https://mrsewingfashion.com',
     'apiOrigin': 'https://main.mrsewing-staging.pages.dev',
     'endpoints': ['/api/selected-design-request', '/api/shop-request'],
@@ -71,6 +71,8 @@ def check_proof(proof, runtime):
         raise ValueError('Compatibility proof must use isolated injected providers')
     if proof.get('runtimeHashes') != runtime:
         raise ValueError('Compatibility proof does not match this backend runtime')
+    if proof.get('referralConsent') != {'status':'PASS','newHTTP':200,'newProviderCalls':1,'legacyHTTP':400,'legacyProviderCalls':0}:
+        raise ValueError('Exact referral agreement binding and legacy rejection proof required')
     outcomes = {row.get('mode'): row for row in proof.get('results', [])}
     if not REQUIRED_PROOFS <= outcomes.keys():
         raise ValueError('Missing required request compatibility cases')

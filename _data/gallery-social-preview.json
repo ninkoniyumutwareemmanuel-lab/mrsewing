@@ -1,0 +1,30 @@
+{
+  "kind": "derived-sharing-layout-only",
+  "dimensions": [
+    1200,
+    630
+  ],
+  "provenance": "Design Inspiration only; not verified completed work",
+  "sources": [
+    {
+      "designId": "MS-285",
+      "source": "assets/images/v1-navy-satin-peak-lapel-dinner-jacket-white-studio.webp",
+      "sha256": "2ec70c09ed9019bd42d2482d94ee99df0ee15c0099e6402f3c63d9ce4135b7c7",
+      "operation": "uncropped contain resize; no model/garment/colour change, no retouch"
+    },
+    {
+      "designId": "MS-145",
+      "source": "Burgundy Royale Women's Skirt Suit.webp",
+      "sha256": "87b25bf913d841bfedae578cc6f64425030f462c600da52a1f4525b9b20c5277",
+      "operation": "uncropped contain resize; no model/garment/colour change, no retouch"
+    },
+    {
+      "designId": "MS-225",
+      "source": "assets/images/blue-tonal-embroidered-wide-sleeve-tunic-model-white-studio.webp",
+      "sha256": "f582dadfa589d1033a1cfc226e9ec3e75c67eb8e649d1e585196ea28a21e8f31",
+      "operation": "uncropped contain resize; no model/garment/colour change, no retouch"
+    }
+  ],
+  "output": "assets/social/gallery-design-references-v1.jpg",
+  "sha256": "f9e9859239dd204065e180ffba0b7a233bfb3d4561e0513d01f2b11e38b7cd2e"
+}

@@ -10,7 +10,7 @@ import re
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = 'image-scheduling-20261212'
+VERSION = 'image-scheduling-20261228-gallery-owner'
 PLACEHOLDER = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='
 _SKIP = {'script', 'style', 'template', 'noscript'}
 _NATIVE_LAZY_ROUTES = {'/services/mobile-fitting/'}

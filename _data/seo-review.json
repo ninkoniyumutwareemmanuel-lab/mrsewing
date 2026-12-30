@@ -31,6 +31,30 @@
     "/payments/": {
       "title": "Payments & Advance Arrangements | Mr Sewing Fashion, Kigali",
       "description": "Review tailoring payment stages, approved advance arrangements and payment verification at Mr Sewing Fashion. For urgent work, see Express Tailoring availability."
+    },
+    "/clothing/womens-dresses/": {
+      "title": "Women’s Dresses in Kigali | Mr Sewing Fashion",
+      "description": "Made-to-measure dresses in Kigali, from an occasion reference or your own idea. Discuss the silhouette, fabric and fitting plan before agreeing the work."
+    },
+    "/clothing/childrens-occasionwear/": {
+      "title": "Children’s Occasionwear in Kigali | Mr Sewing Fashion",
+      "description": "Discuss made-to-measure children’s clothing for a family celebration or ceremony. Begin with the actual garment, measurements and fitting needs; pricing is assessed individually."
+    },
+    "/clothing/african-menswear/": {
+      "title": "African & Nigerian-Style Menswear in Kigali | Mr Sewing Fashion",
+      "description": "Explore approved tunic-and-trouser and agbada design references, or discuss your own African or Nigerian-style menswear requirements with our Kigali team."
+    },
+    "/clothing/ankara/": {
+      "title": "Ankara & African-Print Clothing in Kigali | Mr Sewing Fashion",
+      "description": "Discuss an Ankara or African-print garment around your chosen cloth and design. Confirm the actual material, pattern placement and garment requirements with the team."
+    },
+    "/clothing/clergy-wear/": {
+      "title": "Catholic Clergy Wear & Cassock Enquiries in Kigali | Mr Sewing Fashion",
+      "description": "Discuss a Catholic cassock or another supported clergy garment using an exact reference. The cut, religious details, material and feasibility are confirmed individually."
+    },
+    "/clothing/graduation-gowns-caps/": {
+      "title": "Graduation Gowns & Caps in Kigali | Mr Sewing Fashion",
+      "description": "Discuss academic gowns and caps separately from graduation suits. Begin with your institution’s approved specification, quantities, size range and event date for assessment."
     }
   },
   "photos": {
@@ -109,13 +133,57 @@
     "/guides/fabrics/": {
       "src": "/fabric-super.webp",
       "alt": "Illustrative Super / Super 100s fabric reference, not verified stock"
+    },
+    "/clothing/rwandan-traditional-wear/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion logo; a suitable cleared category photograph is pending"
+    },
+    "/clothing/womens-kimonos/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion logo; a suitable cleared category photograph is pending"
+    },
+    "/clothing/womens-jumpsuits/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion logo; a suitable cleared category photograph is pending"
+    },
+    "/clothing/bomber-jackets/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion logo; a suitable cleared category photograph is pending"
+    },
+    "/services/event-textiles/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion logo; exact event photographs awaiting clearance"
+    },
+    "/our-work/fifa-council-meeting-table-textiles/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion logo; exact event photographs awaiting clearance"
+    },
+    "/collections/": {
+      "src": "/assets/social/gallery-design-references-v1.jpg",
+      "alt": "Three cleared Design Inspiration references: a navy dinner jacket, burgundy women’s skirt suit and blue embroidered tunic; not completed Mr Sewing work"
+    },
+    "/clothing/childrens-occasionwear/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion — relevant cleared garment-only category share image pending"
+    },
+    "/clothing/womens-dresses/": {
+      "src": "/assets/images/mr-logo-480.webp",
+      "alt": "Mr Sewing Fashion — relevant cleared garment-only category share image pending"
     }
   },
   "additionalIndexableRoutes": [
     "/services/",
     "/services/express-tailoring/",
     "/services/wedding-tailoring/",
-    "/services/graduation-tailoring/"
+    "/services/graduation-tailoring/",
+    "/clothing/womens-dresses/",
+    "/clothing/childrens-occasionwear/",
+    "/clothing/african-menswear/",
+    "/clothing/ankara/",
+    "/clothing/clergy-wear/",
+    "/clothing/graduation-gowns-caps/",
+    "/services/event-textiles/",
+    "/our-work/fifa-council-meeting-table-textiles/"
   ],
   "headings": {
     "/services/express-tailoring/": "Express Tailoring",
@@ -132,6 +200,10 @@
     "/services/curtains/": "Three owner-cleared stock illustrations available; genuine completed curtain/installation photographs remain unavailable.",
     "/clothing/womens-shirts-blouses/": "One owner-cleared stock shirt illustration available; genuine completed women shirt/blouse photographs remain unavailable.",
     "dryCleaning": "Owner28December2026 includes dry cleaning in garment-care timing; actual treatment suitability, availability and scope still require assessment.",
-    "selectedAngleOG": "Static host metadata is per canonical design; query-selected photo preserves exact viewer link but cannot vary crawler OG by query without host work."
+    "selectedAngleOG": "Static host metadata is per canonical design; query-selected photo preserves exact viewer link but cannot vary crawler OG by query without host work.",
+    "/clothing/rwandan-traditional-wear/": "Candidate photographs are not publication clearance; only matching cleared originals may replace this honest image gap.",
+    "/clothing/womens-kimonos/": "Candidate photographs are not publication clearance; only matching cleared originals may replace this honest image gap.",
+    "/clothing/womens-jumpsuits/": "Candidate photographs are not publication clearance; only matching cleared originals may replace this honest image gap.",
+    "/clothing/bomber-jackets/": "Candidate photographs are not publication clearance; only matching cleared originals may replace this honest image gap."
   }
 }

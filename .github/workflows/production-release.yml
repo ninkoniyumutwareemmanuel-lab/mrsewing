@@ -63,6 +63,7 @@ jobs:
   api-ready:
     needs: build
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - name: Wait for this exact existing Cloudflare API deployment
         env:
@@ -76,7 +77,7 @@ jobs:
             checks=$(gh api "repos/$REPOSITORY/commits/$RELEASE_SHA/check-runs")
             state=$(jq -r --arg sha "$RELEASE_SHA" '[.check_runs[] | select(.name == "Cloudflare Pages" and .app.slug == "cloudflare-workers-and-pages" and .head_sha == $sha and ((.details_url // "") | contains("/pages/view/mrsewing-staging/")))] | sort_by(.started_at) | last | if . == null then "waiting" elif .status != "completed" then "waiting" else .conclusion end' <<< "$checks")
             if [ "$state" = "success" ]; then
-              echo "Provider reports compatible API deployment for $RELEASE_SHA; actual inbox and hosted checks remain separate."
+              echo "Provider reports deployment for $RELEASE_SHA; mandatory live HTTP checks follow."
               exit 0
             fi
             if [ "$state" != "waiting" ]; then
@@ -87,6 +88,24 @@ jobs:
           done
           echo "Timed out waiting for exact-commit API deployment; public frontend was not deployed."
           exit 1
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.build.outputs.source_sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Require actual same-source API marker and enquiry preflights
+        env:
+          RELEASE_SHA: ${{ needs.build.outputs.source_sha }}
+        run: |
+          python3 tests/release_api_health.py
+          timeout --signal=TERM --kill-after=5s 190s python3 scripts/verify_release_api.py --release-sha "$RELEASE_SHA" --evidence "$RUNNER_TEMP/api-http-health.json"
+      - name: Retain read-only API health evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-api-http-health
+          path: ${{ runner.temp }}/api-http-health.json
+          retention-days: 30
   deploy:
     needs: [build, api-ready]
     runs-on: ubuntu-24.04

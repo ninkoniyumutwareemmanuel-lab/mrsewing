@@ -1,0 +1,2 @@
+/* Generated from _data/enquiry-service-options.json;no new service guarantee. */
+export const enquiryServices=["Custom Tailoring & Suits", "Clothing Alterations & Repairs", "Garment Care & Cleaning", "Mobile Tailoring, Styling & Event Assistance", "VIP Services", "Custom Curtains & Installation", "Uniforms & Group Orders", "Event Textiles", "Wedding & Ceremony Tailoring", "Graduation Tailoring", "Express Service Assessment", "Other — describe below"];

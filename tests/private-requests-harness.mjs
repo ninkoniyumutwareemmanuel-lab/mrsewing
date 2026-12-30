@@ -1,3 +1,4 @@
+import {acceptedTerms} from './terms-fixture.mjs';
 /* Local emulation only: real SQLite and private temporary files; external services mocked. */
 import {DatabaseSync} from 'node:sqlite';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {handle} from '../scripts/edge/customer-requests.mjs';
 export async function harness(){
@@ -11,4 +12,4 @@ export async function harness(){
  return{dir,root,db,env,token,handle:req=>handle(req,env,fetcher),email(ok){emailOK=ok},captcha(ok){captchaOK=ok},close(){db.close();fs.rmSync(dir,{recursive:true,force:true})}};
 }
 export const fields={Service:'Custom Tailoring & Suits','Full Name':'Synthetic QA only','Phone Number':'+250780000000','Email Address':'qa@example.invalid',Location:'Kigali',Quantity:'1','Customer Message':'Synthetic private request. Never sent to a real provider.','Order Priority':'Standard Priority','Design Reference':'MS-139','Fabric Choice':'Help Me Choose Fabric'};
-export function submission(data=fields,{files=[],idempotency=crypto.randomUUID(),origin='http://127.0.0.1:8011',terms=true}={}){const form=new FormData();form.set('fields',JSON.stringify(data));form.set('termsAccepted',String(terms));form.set('captcha','local-test-only');for(const f of files)form.append('files',new Blob([f.bytes],{type:f.type}),f.name);return new Request(origin+'/api/customer-requests',{method:'POST',headers:{Origin:origin,'Idempotency-Key':idempotency},body:form});}
+export function submission(data=fields,{files=[],idempotency=crypto.randomUUID(),origin='http://127.0.0.1:8011',terms=acceptedTerms}={}){const form=new FormData();form.set('fields',JSON.stringify(data));form.set('termsAccepted',JSON.stringify(terms));form.set('captcha','local-test-only');for(const f of files)form.append('files',new Blob([f.bytes],{type:f.type}),f.name);return new Request(origin+'/api/customer-requests',{method:'POST',headers:{Origin:origin,'Idempotency-Key':idempotency},body:form});}
