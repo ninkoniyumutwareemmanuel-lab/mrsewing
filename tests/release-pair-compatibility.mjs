@@ -7,6 +7,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {handle as handleShop} from '../functions/_lib/shop-handler.js';
 import {handleSelected} from '../functions/_lib/selected-design-handler.js';
 import {publicIntake} from '../functions/_lib/public-api-cors.js';
 import {references} from '../scripts/edge/request-data.mjs';
@@ -61,10 +62,10 @@ function checkUniversal(mode,result,body){
  for(const value of [fields['Full Name'],fields['Phone Number'],fields['Email Address'],'Synthetic appointment address','Synthetic universal compatibility message'])assert(!JSON.stringify(result.body).includes(value),mode+' acknowledgement contains private data');
 }
 
-async function exercise(handler,body,providerResponse={success:true},origin='https://mrsewingfashion.com',key='synthetic-only'){
+async function exercise(handler,body,providerResponse={success:true},origin='https://mrsewingfashion.com',key='synthetic-only',endpoint='/api/selected-design-request'){
  let calls=0,payload;
  const provider=async(url,options)=>{assert.equal(url,'https://api.web3forms.com/submit');calls++;payload=JSON.parse(options.body);return new Response(JSON.stringify(providerResponse));};
- const request=new Request(HOST+'/api/selected-design-request',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const request=new Request(HOST+endpoint,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(body)});
  const response=await publicIntake({request},r=>handler(r,key,provider,NOW));
  return{http:response.status,body:await response.json(),providerCalls:calls,payload};
 }
@@ -125,10 +126,16 @@ try{
   assert.equal(rejected.body.code,'SUBMISSION_REJECTED');assert.equal(rejected.body.retryAllowed,true);assert.equal(rejected.body.operatorFollowUp,false);
   assert.match(rejected.body.reference,/^MSQ-20261203-[0-9A-F-]{36}$/);assert.equal(rejected.payload['Request Reference'],rejected.body.reference);assert.equal(rejected.body.quotation,undefined);
  }
+ const referral={kind:'referral',customer:{'Full Name':fields['Full Name'],'Phone / WhatsApp':fields['Phone Number'],'Email Address':fields['Email Address'],'Existing Customer':'No',Consent:acceptedTerms},items:[]};
+ const shopWrapper=(r,key,provider)=>handleShop(r,[],key,provider);
+ const shopCurrent=await exercise(shopWrapper,referral,{success:true},'https://mrsewingfashion.com','synthetic-only','/api/shop-request');
+ assert.equal(shopCurrent.http,200);assert.equal(shopCurrent.providerCalls,1);assert.equal(shopCurrent.payload['Terms Version'],acceptedTerms.id);assert.equal(shopCurrent.payload['Terms Document SHA256'],acceptedTerms.sha256);
+ const shopLegacy=await exercise(shopWrapper,{...referral,customer:{...referral.customer,Consent:'Accepted'}},{success:true},'https://mrsewingfashion.com','synthetic-only','/api/shop-request');assert.equal(shopLegacy.http,400);assert.equal(shopLegacy.providerCalls,0);assert.equal(shopLegacy.body.termsReviewRequired,true);
+ const referralConsent={status:'PASS',newHTTP:shopCurrent.http,newProviderCalls:shopCurrent.providerCalls,legacyHTTP:shopLegacy.http,legacyProviderCalls:shopLegacy.providerCalls};
  const runtimeHashes={};
  function scan(dir){for(const item of fs.readdirSync(dir,{withFileTypes:true})){const full=path.join(dir,item.name);if(item.isDirectory())scan(full);else if(/\.(?:js|mjs|json)$/.test(item.name))runtimeHashes[path.relative(ROOT,full).split(path.sep).join('/')]=crypto.createHash('sha256').update(fs.readFileSync(full)).digest('hex');}}
  for(const dir of ['functions','scripts/edge'])scan(path.join(ROOT,dir));
- const report={status:'PASS',scope:'Injected existing handlers only; no HTTP/provider/inbox/deployment evidence',contract:'mrsewing-public-enquiry-v4-terms1',mainSourceCommit:MAIN,commonReference:design,mixedVersionConsent:'PASS: old boolean on new API and versioned acceptance on old API rejected before provider',results,newPublicationReference,legacySelected:'PASS',failureChecks:'PASS',runtimeHashes:Object.fromEntries(Object.entries(runtimeHashes).sort(([a],[b])=>a.localeCompare(b))),networkRequests:0,realSubmissions:false,realAdvertisingEvents:false};
+ const report={status:'PASS',scope:'Injected existing handlers only; no HTTP/provider/inbox/deployment evidence',contract:'mrsewing-public-enquiry-v4-terms1',mainSourceCommit:MAIN,commonReference:design,mixedVersionConsent:'PASS: old boolean on new API and versioned acceptance on old API rejected before provider',results,newPublicationReference,legacySelected:'PASS',failureChecks:'PASS',referralConsent,runtimeHashes:Object.fromEntries(Object.entries(runtimeHashes).sort(([a],[b])=>a.localeCompare(b))),networkRequests:0,realSubmissions:false,realAdvertisingEvents:false};
  if(process.env.PAIR_EVIDENCE_PATH){const target=path.resolve(process.env.PAIR_EVIDENCE_PATH);assert(!target.startsWith(ROOT+path.sep),'Evidence must remain outside deployed checkout');fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,JSON.stringify(report,null,2)+'\n');}
  console.log('PASS release pair v4-terms1: five existing and five universal modes; exact Main controls reject new universal payloads; canonical mixed selections, unknown amounts, disabled payment, legacy selection and failure gates; zero external requests.');
 }finally{fs.rmSync(archive,{recursive:true,force:true});}

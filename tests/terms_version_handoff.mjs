@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
 import {execFileSync} from 'node:child_process';import {pathToFileURL} from 'node:url';
+import {handle as handleShop} from '../functions/_lib/shop-handler.js';
 import {handleSelected} from '../functions/_lib/selected-design-handler.js';
 import {effectiveTerms,historicalTerms} from '../functions/_lib/terms-consent-data.js';
 import {applyEffectiveTerms} from '../functions/_lib/terms-consent.js';
@@ -31,11 +32,16 @@ const uncertain={...clone(base),requestId:crypto.randomUUID()};const timeout=awa
 const prior={id:'SYNTHETIC-ACCEPTED-ORDER',terms:{id:old.id,sha256:old.sha256}},frozen=clone(prior);const fields={};applyEffectiveTerms(fields,identity(old));assert.deepEqual(prior,frozen);assert.equal(fields['Terms Version'],old.id);pass('Historic accepted order remains unchanged; no re-consent/reinterpretation');
 // Old frontend cannot identify its agreement; new frontend cannot trick an old API
 // into stamping the old identity after displaying new Terms (boolean was strict).
+const referralCustomer={'Full Name':'Synthetic Referral QA','Phone / WhatsApp':'+250780000000','Email Address':'qa@example.invalid','Existing Customer':'No'};
+async function shop(consent,handler=handleShop){let count=0,payload;const response=await handler(new Request(host+'/api/shop-request',{method:'POST',headers:{Origin:host,'Content-Type':'application/json'},body:JSON.stringify({kind:'referral',customer:{...referralCustomer,Consent:consent},items:[]})}),[],'synthetic-only',async(url,options)=>{count++;payload=JSON.parse(options.body);return new Response('{"success":true}');});return {status:response.status,body:await response.json(),calls:count,payload};}
+for(const doc of [effectiveTerms,old]){const result=await shop(identity(doc));assert.equal(result.status,200);assert.equal(result.calls,1);assert.equal(result.payload['Terms Version'],doc.id);assert.equal(result.payload['Terms Document SHA256'],doc.sha256);pass('Referral same exact '+doc.id+' identity;held Shop gates unchanged');}
+for(const value of ['Accepted',true,undefined,{...identity(effectiveTerms),sha256:'0'.repeat(64)}]){const result=await shop(value);assert.equal(result.status,400);assert.equal(result.calls,0);assert.equal(result.body.termsReviewRequired,true);pass('Referral legacy/missing/tampered acceptance rejected before transport');}
 const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'mrsewing-consent-rollback-'));
 try{
  for(const [label,sha]of [['live-V20','53a08136ea5a68cfc978bc864857521e5f80ff9c'],['EA62','ea62dddb099df8acbff9854f9ea3bf15f5d50bae']]){
   const dest=path.join(tmp,label);fs.mkdirSync(dest);const bytes=execFileSync('git',['archive',sha,'functions','scripts/edge','assets/universal-quotation.js'],{maxBuffer:50*1024*1024});execFileSync('tar',['-xf','-','-C',dest],{input:bytes});
   const oldAPI=(await import(pathToFileURL(path.join(dest,'functions/_lib/selected-design-handler.js')))).handleSelected;
+  const oldShop=(await import(pathToFileURL(path.join(dest,'functions/_lib/shop-handler.js')))).handle;const shopRollback=await shop(identity(effectiveTerms),oldShop);assert.equal(shopRollback.status,400);assert.equal(shopRollback.calls,0);pass(label+' referral API rejects new identity object on rollback');
   const newOnOld=await submit(clone(base),{handler:oldAPI});assert.equal(newOnOld.status,400);assert.equal(newOnOld.calls,0);pass(label+' API rejects versioned object before provider (rollback/mixed pair)');
   const script=fs.readFileSync(path.join(dest,'assets/universal-quotation.js'),'utf8');assert(script.includes('termsAccepted: true'));pass(label+' actual frontend boolean format identified, not invented');
  }

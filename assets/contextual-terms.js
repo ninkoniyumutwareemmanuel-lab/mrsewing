@@ -3,10 +3,14 @@
 (()=>{'use strict';
  if(window.MrTermsConsent)return;
  const snapshots=new WeakMap(),bound=new WeakSet();
+ const agreements=[{"id":"general-2026-12-30-timing-quantity-r1","route":"/terms-and-conditions/current/","kind":"owner-approved-revised-html","sha256":"08ddd04c5f80ff54972874db336e73e49f31b5766162b3f75706546bcaaed7d4","pdfRoute":"/assets/policy-documents/terms-and-conditions/general-2026-12-30-timing-quantity-r1.pdf","pdfSHA256":"90583ef22a71c853d6a312dc6c4436f78e1a95aff384490d12fad026b4b25fd7","immutableRoute":"/assets/policy-documents/terms-and-conditions/general-2026-12-30-timing-quantity-r1.html"},{"id":"general-2026-11-05-r6","route":"/terms-and-conditions/current/","kind":"preserved-effective-html","sha256":"fe399bcc00e0bbec9409bb0228a6f50cc4f9c873d13be4fbeb05ba903b00165e","archiveRoute":"/assets/policy-documents/terms-and-conditions/history/general-2026-11-05-r6.html"}];
+ const initialMetadata=document.getElementById('mrTermsAgreement')?.textContent;
  const message='Your agreement version could not be confirmed. Your entries are preserved. Reload this page, read its Terms and explicitly agree again.';
  function documentIdentity(){
-  let doc;try{if(document.querySelectorAll('#mrTermsAgreement').length!==1)throw Error(message);doc=JSON.parse(document.getElementById('mrTermsAgreement')?.textContent||'null');}catch{}
+  let doc;try{if(document.querySelectorAll('#mrTermsAgreement').length!==1||document.getElementById('mrTermsAgreement')?.textContent!==initialMetadata)throw Error(message);doc=JSON.parse(document.getElementById('mrTermsAgreement')?.textContent||'null');}catch{}
   if(!doc||typeof doc.id!=='string'||!/^[a-z0-9-]{1,100}$/.test(doc.id)||!/^general-/.test(doc.id)||typeof doc.sha256!=='string'||!/[a-f0-9]{64}/.test(doc.sha256)||doc.sha256.length!==64||!['owner-approved-revised-html','preserved-effective-html'].includes(doc.kind)||typeof doc.immutableRoute!=='string'||!/^\/assets\/policy-documents\/terms-and-conditions\/[a-z0-9-]+\.html$/.test(doc.immutableRoute))throw Error(message);
+  const registered=agreements.find(x=>x.id===doc.id&&x.sha256===doc.sha256);
+  if(!registered||doc.kind!==registered.kind||doc.immutableRoute!==(registered.immutableRoute||registered.archiveRoute))throw Error(message);
   return Object.freeze({id:doc.id,sha256:doc.sha256,route:doc.immutableRoute,kind:doc.kind});
  }
  function bind(input){if(!input||bound.has(input))return input;bound.add(input);input.addEventListener('change',()=>{snapshots.delete(input);input.setCustomValidity('');if(input.checked){try{snapshots.set(input,documentIdentity());}catch{input.checked=false;input.setCustomValidity(message);}}});return input;}

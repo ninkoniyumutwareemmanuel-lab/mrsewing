@@ -39,7 +39,7 @@ async function snapshot(frame){return frame.evaluate(()=>({values:[...document.q
     if(url.pathname==='/terms-and-conditions/review/')return route.fulfill({status:200,contentType:'text/html',body:'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Actual preserved review reader</title><link rel="stylesheet" href="/assets/terms-reader.css"></head><body>'+render+'</body></html>'});
     const key=decodeURIComponent(url.pathname).replace(/^\/+/,''),candidate=path.resolve(ROOT,key);
     if(!candidate.startsWith(ROOT+path.sep)||key.split('/').some(part=>['.git','_data','functions','scripts','tests'].includes(part)))return route.fulfill({status:404,body:'Excluded fixture asset'});
-    if(key==='assets/contextual-terms.js'||key==='assets/contextual-terms.css'||key==='assets/terms-reader.js'||key==='assets/terms-reader.css')return route.fulfill({status:200,contentType:type(key),body:bytes('_templates/'+path.basename(key))});
+    if(key==='assets/contextual-terms.js'||key==='assets/contextual-terms.css'||key==='assets/terms-reader.js'||key==='assets/terms-reader.css')return route.fulfill({status:200,contentType:type(key),body:bytes((key==='assets/contextual-terms.js'?'assets/':'_templates/')+path.basename(key))});
     if(fs.existsSync(candidate)&&fs.statSync(candidate).isFile())return route.fulfill({status:200,contentType:type(key),body:fs.readFileSync(candidate)});
     return route.fulfill({status:404,body:'Missing fixture asset'});
    });

@@ -314,7 +314,7 @@ def outputs():
  out[ROOT/'assets/terms-reader.css']=(ROOT/'_templates/terms-reader.css').read_text()
  out[ROOT/'assets/terms-reader.js']=(ROOT/'_templates/terms-reader.js').read_text()
  out[ROOT/'assets/contextual-terms.css']=(ROOT/'_templates/contextual-terms.css').read_text()
- out[ROOT/'assets/contextual-terms.js']=(ROOT/'_templates/contextual-terms.js').read_text()
+ out[ROOT/'assets/contextual-terms.js']=__import__('terms_reader').contextual_terms_script(ROOT)
  out[ROOT/'functions/_lib/terms-consent-data.js']='// Exact registered Terms;publication activation is not inferred from API deployment.\nexport const effectiveTerms='+json.dumps(__import__('terms_reader').effective_consent_metadata(),separators=(',',':'))+';\nexport const historicalTerms='+json.dumps(json.loads((ROOT/'_data/effective-terms.json').read_text())['historical'],separators=(',',':'))+';\n'
  import shared_components as shared
  from suit_references import categories,category_label

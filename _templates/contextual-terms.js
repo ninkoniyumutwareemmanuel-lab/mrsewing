@@ -3,10 +3,14 @@
 (()=>{'use strict';
  if(window.MrTermsConsent)return;
  const snapshots=new WeakMap(),bound=new WeakSet();
+ const agreements=__MR_REGISTERED_TERMS__;
+ const initialMetadata=document.getElementById('mrTermsAgreement')?.textContent;
  const message='Your agreement version could not be confirmed. Your entries are preserved. Reload this page, read its Terms and explicitly agree again.';
  function documentIdentity(){
-  let doc;try{if(document.querySelectorAll('#mrTermsAgreement').length!==1)throw Error(message);doc=JSON.parse(document.getElementById('mrTermsAgreement')?.textContent||'null');}catch{}
+  let doc;try{if(document.querySelectorAll('#mrTermsAgreement').length!==1||document.getElementById('mrTermsAgreement')?.textContent!==initialMetadata)throw Error(message);doc=JSON.parse(document.getElementById('mrTermsAgreement')?.textContent||'null');}catch{}
   if(!doc||typeof doc.id!=='string'||!/^[a-z0-9-]{1,100}$/.test(doc.id)||!/^general-/.test(doc.id)||typeof doc.sha256!=='string'||!/[a-f0-9]{64}/.test(doc.sha256)||doc.sha256.length!==64||!['owner-approved-revised-html','preserved-effective-html'].includes(doc.kind)||typeof doc.immutableRoute!=='string'||!/^\/assets\/policy-documents\/terms-and-conditions\/[a-z0-9-]+\.html$/.test(doc.immutableRoute))throw Error(message);
+  const registered=agreements.find(x=>x.id===doc.id&&x.sha256===doc.sha256);
+  if(!registered||doc.kind!==registered.kind||doc.immutableRoute!==(registered.immutableRoute||registered.archiveRoute))throw Error(message);
   return Object.freeze({id:doc.id,sha256:doc.sha256,route:doc.immutableRoute,kind:doc.kind});
  }
  function bind(input){if(!input||bound.has(input))return input;bound.add(input);input.addEventListener('change',()=>{snapshots.delete(input);input.setCustomValidity('');if(input.checked){try{snapshots.set(input,documentIdentity());}catch{input.checked=false;input.setCustomValidity(message);}}});return input;}

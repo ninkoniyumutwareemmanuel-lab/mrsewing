@@ -80,7 +80,7 @@ def decorate_contextual_terms(source, path=None):
 
     source = re.sub(r'<a\b[^>]*>', anchor, source, flags=re.I)
     # Avoid cached controllers losing the agreement binding during mixed releases.
-    source=re.sub(r'(/assets/(?:contextual-terms|customer-site|homepage|forms|curtains|custom-tailoring|request-storage|request-uploads|quotation-bootstrap)\.js)(?:\?[^\"\'<> ]*)?',r'\1?v=terms-binding1',source)
+    source=re.sub(r'(/assets/(?:contextual-terms|customer-site|homepage|forms|curtains|custom-tailoring|request-storage|request-uploads|quotation-bootstrap|commerce)\.js)(?:\?[^\"\'<> ]*)?',r'\1?v=terms-binding1',source)
     metadata=json.dumps(effective_consent_metadata(),separators=(',',':')).replace('<','\\u003c')
     source=re.sub(r'<script\b[^>]*id=[\"\']mrTermsAgreement[\"\'][^>]*>.*?</script>','',source,flags=re.I|re.S)
     if '/assets/contextual-terms.js' not in source:
@@ -282,3 +282,10 @@ def public_contract_assets(root=ROOT):
     effective_consent_metadata(root)
     data=json.loads((root/'_data/effective-terms.json').read_text())
     return {data['current']['pdfRoute'].lstrip('/'),data['current']['immutableRoute'].lstrip('/'),*[x['archiveRoute'].lstrip('/') for x in data['historical']]}
+
+
+def contextual_terms_script(root=ROOT):
+    root=Path(root);current=effective_consent_metadata(root)
+    revision=root/'_data/effective-terms.json'
+    historical=json.loads(revision.read_text())['historical'] if revision.exists() else []
+    return (root/'_templates/contextual-terms.js').read_text().replace('__MR_REGISTERED_TERMS__',json.dumps([current,*historical],separators=(',',':')).replace('<','\\u003c'))
