@@ -1,4 +1,3 @@
-import {acceptedTerms} from './terms-fixture.mjs';
 /* Isolated existing-endpoint verification; every provider call is injected. */
 import assert from 'node:assert/strict';
 import {handleSelected} from '../functions/_lib/selected-design-handler.js';
@@ -16,7 +15,7 @@ const alteration={id:'alteration-one',kind:'alterations',categoryId:'trousers',q
 const care={id:'care-one',kind:'garment-care',categoryId:'jacket',quantity:1,options:{careCodes:['assessment'],delivery:true},requirements:'Synthetic suitability assessment.'};
 const appointment={id:'appointment-one',kind:'onsite',quantity:1,appointment:{purpose:'independent',region:'kigali',duration:1,date:'2027-01-15',startTime:'10:00',address:'Synthetic appointment address',participants:4,workload:'Synthetic workload',activities:['measurements']}};
 const fields={'Full Name':'Synthetic Universal QA','Phone Number':'+250780000000','Email Address':'synthetic@example.invalid',Country:'Rwanda',Location:'Synthetic Kigali','Customer Message':'Synthetic private message; never send.'};
-const body=(items=[garment,alteration,care,appointment])=>({universalQuotation:{version:1,items:clone(items)},fields:clone(fields),termsAccepted:acceptedTerms,botcheck:'',requestId:crypto.randomUUID()});
+const body=(items=[garment,alteration,care,appointment])=>({universalQuotation:{version:1,items:clone(items)},fields:clone(fields),termsAccepted:true,botcheck:'',requestId:crypto.randomUUID()});
 const request=(value,host=HOST,headers={})=>new Request(host+'/api/selected-design-request',{method:'POST',headers:{'Content-Type':'application/json',Origin:host,...headers},body:JSON.stringify(value)});
 let calls=0,sent;
 const provider=async(url,options)=>{assert.equal(url,'https://api.web3forms.com/submit');assert.equal(options.method,'POST');calls++;sent=JSON.parse(options.body);return new Response('{"success":true}');};
@@ -104,7 +103,7 @@ try{
 
 // Reordered keys, trimming and defaults share a normalized request fingerprint.
 const retry=body([garment]),beforeRetry=calls,first=await pass(retry);
-const reordered={requestId:retry.requestId.toUpperCase(),botcheck:'',termsAccepted:acceptedTerms,fields:{...retry.fields,'Full Name':'  '+fields['Full Name']+'  '},universalQuotation:{items:retry.universalQuotation.items,version:1}};
+const reordered={requestId:retry.requestId.toUpperCase(),botcheck:'',termsAccepted:true,fields:{...retry.fields,'Full Name':'  '+fields['Full Name']+'  '},universalQuotation:{items:retry.universalQuotation.items,version:1}};
 assert.deepEqual(await pass(reordered),first);assert.equal(calls,beforeRetry+1);
 const changed=clone(retry);changed.universalQuotation.items[0].requirements='Changed private requirements';await reject(changed,409);
 
@@ -149,7 +148,7 @@ const main='https://main.mrsewing-staging.pages.dev',origin='https://mrsewingfas
 response=await publicIntake({request:request(body([appointment]),main,{Origin:origin})},req=>handleSelected(req,'synthetic',provider,NOW));assert.equal(response.status,200);assert.equal(response.headers.get('Access-Control-Allow-Origin'),origin);assert(sent['Quantity Estimate Context'].startsWith('Production'));
 
 // Legacy service submissions preserve their exact response and provider subject.
-const legacy={fields:{...fields,Service:'Clothing Alterations & Repairs'},serviceDetails:{version:1,service:'alterations',items:[{garment:'trousers',other:'',quantity:1,work:'Synthetic hem assessment',condition:'Synthetic condition',fitting:'assessment',care:[],repairs:''}],handover:{method:'discuss',address:''},priority:'standard',afterHours:false},termsAccepted:acceptedTerms,botcheck:''};
+const legacy={fields:{...fields,Service:'Clothing Alterations & Repairs'},serviceDetails:{version:1,service:'alterations',items:[{garment:'trousers',other:'',quantity:1,work:'Synthetic hem assessment',condition:'Synthetic condition',fitting:'assessment',care:[],repairs:''}],handover:{method:'discuss',address:''},priority:'standard',afterHours:false},termsAccepted:true,botcheck:''};
 response=await handleSelected(request(legacy),'synthetic',provider,NOW);assert.equal(response.status,200);assert.deepEqual(await response.json(),{success:true});assert.equal(sent.subject,'Alterations & Repairs Quotation Request - Mr Sewing');
 for(const service of['alterations','garment-care']){
  const legacyExpress=clone(legacy);legacyExpress.serviceDetails.priority='express';legacyExpress.serviceDetails.service=service;

@@ -1000,18 +1000,18 @@
       "source": "/terms-and-conditions/current/#3"
     },
     "locations": {
-      "question": "How can I arrange a visit or on-site consultation?",
-      "answer": "Main Workshop: KN 441 St, Norvège, Karama, Kigali. Confirm consultation or on-site arrangements with Mr Sewing before travelling. See the <a href=\"/contact/#locations-heading\">Contact page</a> for directions.",
+      "question": "Can I visit the main workshop or Downtown location?",
+      "answer": "{{policyMeasurementLocations}} See the <a href=\"/contact/#locations-heading\">Contact page</a> for directions and confirm visit arrangements with the team.",
       "keywords": [
         "location",
         "main workshop",
-        "on-site consultation",
-        "KN 441 St",
-        "Karama"
+        "Downtown",
+        "MIC",
+        "KN 441 St"
       ],
       "source": "/contact/#locations-heading",
-      "approvalSource": "Owner V1.04:remove unverified Downtown/MIC public offer;confirmed Main Workshop and existing On-site journey",
-      "approvalDate": "2026-12-29"
+      "approvalSource": "Owner Final Custom Tailoring Completion & Production Release,13November2026",
+      "approvalDate": "2026-11-13"
     },
     "appointment-needed": {
       "question": "Do I need an appointment?",

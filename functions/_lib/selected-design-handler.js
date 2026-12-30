@@ -1,6 +1,6 @@
 /* Email-only selected-design validation. No files, private records, payments or reservations. */
 import {validateFields} from '../../scripts/edge/customer-requests.mjs';
-import {applyEffectiveTerms,resolveAcceptedTerms} from './terms-consent.js';
+import {applyEffectiveTerms} from './terms-consent.js';
 import {fabrics} from '../../scripts/edge/request-data.mjs';
 import {colours,patterns} from './fabric-preferences.js';
 import {validateQuotationDetails,applyQuotationDetails,specialOrderFields,directSuitOrderFields} from './quotation-details.js';
@@ -66,7 +66,7 @@ export async function handleSelected(request,key,fetcher=fetch,now=Date.now(),de
  const url=new URL(request.url),host=url.hostname;if(!['mrsewingfashion.com','mrsewing-staging.pages.dev','localhost','127.0.0.1'].includes(host)&&!host.endsWith('.mrsewing-staging.pages.dev'))return notSent(403,'Unrecognised website.');
  if(request.method!=='POST')return notSent(405,'POST required.');if(request.headers.get('Origin')&&request.headers.get('Origin')!==url.origin)return notSent(403,'Submit from this website.');
  if(request.headers.get('Content-Type')?.split(';')[0]!=='application/json')return notSent(415,'Only a text-based JSON request is supported. No photograph files are accepted.');
- let fields,universal,legacyRequestId;try{const reader=request.body?.getReader();if(!reader)throw Error('Request required.');let total=0;const parts=[];while(true){const chunk=await reader.read();if(chunk.done)break;total+=chunk.value.length;if(total>30000){await reader.cancel();return notSent(413,'Request too large.');}parts.push(chunk.value);}const bytes=new Uint8Array(total);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length;}const body=JSON.parse(new TextDecoder().decode(bytes));if(!body||typeof body!=='object'||Array.isArray(body))throw Error('Invalid request.');resolveAcceptedTerms(body.termsAccepted,body.fields);if(body.botcheck)throw Error('Terms acceptance and valid request required.');
+ let fields,universal,legacyRequestId;try{const reader=request.body?.getReader();if(!reader)throw Error('Request required.');let total=0;const parts=[];while(true){const chunk=await reader.read();if(chunk.done)break;total+=chunk.value.length;if(total>30000){await reader.cancel();return notSent(413,'Request too large.');}parts.push(chunk.value);}const bytes=new Uint8Array(total);let offset=0;for(const part of parts){bytes.set(part,offset);offset+=part.length;}const body=JSON.parse(new TextDecoder().decode(bytes));if(!body||typeof body!=='object'||Array.isArray(body))throw Error('Invalid request.');if(body.termsAccepted!==true||body.botcheck)throw Error('Terms acceptance and valid request required.');
  if(body.universalQuotation===undefined&&body.requestId!==undefined){if(typeof body.requestId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.requestId))throw Error('Use a valid enquiry request reference.');legacyRequestId=body.requestId.toLowerCase();delete body.requestId;}
  if(body.universalQuotation!==undefined){
   universal=prepareUniversalQuotation(body,{host,developmentContext,now});fields=universal.fields;
@@ -129,8 +129,8 @@ export async function handleSelected(request,key,fetcher=fetch,now=Date.now(),de
  fields['Requested Completion Deadline']=fields['Requested Completion Date']+' '+fields['Requested Completion Time']+' '+TIME_ZONE;fields['Deadline Status']='Requested only; feasibility and completion date/time require business confirmation.';
  fields.Consent=v2?'Terms & Conditions and Privacy Policy accepted; request for human review only':'Terms accepted; request for human review only';
  }
- applyEffectiveTerms(fields,body.termsAccepted);
- }catch(error){if(error.code==='TERMS_REVIEW_REQUIRED')return reply(400,{success:false,code:'SUBMISSION_NOT_SENT',termsReviewRequired:true,retryAllowed:true,operatorFollowUp:false,error:error.message});return notSent(400,error instanceof SyntaxError?'Invalid request.':error.message);}
+ applyEffectiveTerms(fields);
+ }catch(error){return notSent(400,error instanceof SyntaxError?'Invalid request.':error.message);}
  if(!key)return notSent(503,'Submission is not configured. No request was confirmed.');
  const send=async(providerFields,acknowledgement)=>{
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);try{const r=await fetcher('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:key,subject:universal?'My Quotation Request - Mr Sewing':providerFields['Service Request Scope']?(providerFields.Service==='Clothing Alterations & Repairs'?'Alterations & Repairs':'Garment Care')+' Quotation Request - Mr Sewing':providerFields['Design Order Type']==='Direct Suit Enquiry'?'Direct Suit Quotation Request - Mr Sewing':providerFields['Design Order Type']==='Special Order'?'Special Tailoring Quotation Request - Mr Sewing':'Selected Design Quotation Request - Mr Sewing',from_name:'Mr Sewing Website',...providerFields,...(providerFields['Email Address']?{replyto:providerFields['Email Address']}:{}),botcheck:''}),signal:controller.signal});const result=await r.json();

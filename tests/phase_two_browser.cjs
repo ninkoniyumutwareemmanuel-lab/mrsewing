@@ -810,7 +810,7 @@ async function submissionChecks() {
     assert.equal(report.providerFixtureCalls,callsBefore+1);assert.equal(await page.evaluate(()=>window.__phaseTwoAccepted.length),0);
     assert.deepEqual(await formState(quotation()),retained,'Provider rejection preserves entered form progress and explicit agreement');
     assert.equal(await quotation().locator('.mr-q-success').count(),0);assert.equal(await quotation().getByRole('button',{name:'Pay Now',exact:true}).count(),0);
-    const firstPayload=report.submitted.at(-1);assert.equal(firstPayload.termsAccepted.accepted,true);assert.match(firstPayload.termsAccepted.sha256,/^[a-f0-9]{64}$/);assert.match(firstPayload.requestId,/^[\da-f-]{36}$/i);
+    const firstPayload=report.submitted.at(-1);assert.equal(firstPayload.termsAccepted,true);assert.match(firstPayload.requestId,/^[\da-f-]{36}$/i);
     assert.equal(firstPayload.universalQuotation.version,1);assert.equal(firstPayload.universalQuotation.items.length,1);
     const submissionURL=page.url();fixtureMode='accept';await quotation().getByRole('button',{name:'Submit Quotation Request for Review',exact:true}).dblclick({delay:15});
     await quotation().getByRole('heading',{name:'Quotation Request Accepted for Review',exact:true}).waitFor();

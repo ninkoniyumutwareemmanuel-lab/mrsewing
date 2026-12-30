@@ -112,22 +112,11 @@ def projection(root=ROOT, mode='production'):
         out[str(rel)]=p.read_bytes()
     if mode=='production':
         from shop_release_hold import public_page_navigation
-        approved_contract_assets=__import__('terms_reader').public_contract_assets(root)
         for name in out:
-            if name in approved_contract_assets:continue  # Exact historical accepted agreement bytes.
             out[name]=public_review_projection(name,public_page_navigation(out[name].decode(),root=root).encode())
         from terms_reader import production_terms_html
-        effective_terms=production_terms_html(root=root) if any(
-            name in out for name in ('terms-and-conditions/index.html','terms-and-conditions.html')) else None
-        if 'terms-and-conditions/index.html' in out:
-            out['terms-and-conditions/index.html']=effective_terms.encode()
-        if 'terms-and-conditions.html' in out:
-            # Preserve the existing legacy fallback on GitHub Pages as well as
-            # Cloudflare's _redirects rule; never redirect the canonical reader.
-            from build_clean_urls import legacy_script
-            redirect='<meta data-legacy-canonical-redirect http-equiv="refresh" content="0;url=/terms-and-conditions/">'
-            out['terms-and-conditions.html']=effective_terms.replace(
-                '</head>',redirect+legacy_script('terms-and-conditions.html')+'</head>',1).encode()
+        for name in ('terms-and-conditions/index.html','terms-and-conditions.html'):
+            if name in out:out[name]=production_terms_html(root=root).encode()
         from shop_release_hold import holding_page, settings as shop_release_settings
         if shop_release_settings(root)['productionAccess']=='temporary-holding':
             for name in list(out):
@@ -154,11 +143,6 @@ def projection(root=ROOT, mode='production'):
         # genuine page aliases, but let omitted media return404 rather than302to200.
         text=out['_redirects'].decode().split('# Staging-only R59 held')[0]
         out['_redirects']=text.encode()
-    # GitHub Pages ignores Cloudflare's HTTP redirect table. Include the two
-    # exact safe static fallback pages, including the legacy .htm spelling.
-    from legacy_gallery_redirects import ALIASES
-    for name in ALIASES:
-        if (root / name).is_file():out[name]=(root / name).read_bytes()
     out['.nojekyll']=b''
     queued=list(out);visited=set();missing=[]
     while queued:
@@ -196,7 +180,7 @@ def projection(root=ROOT, mode='production'):
                 if required:raise ValueError('Staging review illustration referenced by production candidate: '+key)
                 excluded.append(key);continue
             if target.suffix.lower()=='.html'and key not in FRAGMENTS:continue  # Public pages were seeded; fragments can be required runtime assets.
-            if mode=='production'and(key.startswith('assets/policy-documents/')or key.lower().endswith('.pdf'))and key not in approved_contract_assets:
+            if mode=='production'and(key.startswith('assets/policy-documents/')or key.lower().endswith('.pdf')):
                 if required:raise ValueError('Unactivated document referenced by production candidate: '+key)
                 excluded.append(key);continue
             if not target.is_file():

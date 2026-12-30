@@ -1,4 +1,3 @@
-import {acceptedTerms} from './terms-fixture.mjs';
 /* R48: a shared fabric/colour preference must survive complete, secure reconstruction.
    Provider requests are mocked. No actual messages, customer records or payments. */
 import assert from 'node:assert/strict';
@@ -15,7 +14,7 @@ const IDs=[...men.slice(0,5),...women.slice(0,5)].map(([id])=>id);
 const rows=IDs.map((design,i)=>({design,photo:references[design].images[0].url,project:null,quantity:i===4?3:1}));
 const base={Service:'Custom Tailoring & Suits','Design Order Type':'Standard Order','Design Reference':rows[0].design,'Selected Photograph URL':rows[0].photo,Quantity:'1','Fabric Choice':'Help Me Choose Fabric','Full Name':'Fictional Shared Fabric QA','Phone Number':'+250780000000','Email Address':'',Country:'Rwanda','Delivery Location / Address':'Fictional Kigali test address','Requested Completion Date':'2026-12-20','Requested Completion Time':'14:30','Requested Completion Time Zone':'Africa/Kigali (UTC+02:00)','Customer Message':'Fictional complete enquiry, mocked provider only'};
 const preference={choice:'now',fabricRef:'men-wool',colour:'navy-blue',colourDescription:''};
-const request=(options={})=>{const{fields=base,selections=rows,fabricPreference,...patch}=options;const shared=Object.hasOwn(options,'fabricPreference')?fabricPreference:preference;return new Request(host+'/api/selected-design-request',{method:'POST',headers:{'Content-Type':'application/json',Origin:host},body:JSON.stringify({fields,...(selections===null?{}:{selections}),fabricPreference:shared,termsAccepted:acceptedTerms,botcheck:'',...patch})});};
+const request=(options={})=>{const{fields=base,selections=rows,fabricPreference,...patch}=options;const shared=Object.hasOwn(options,'fabricPreference')?fabricPreference:preference;return new Request(host+'/api/selected-design-request',{method:'POST',headers:{'Content-Type':'application/json',Origin:host},body:JSON.stringify({fields,...(selections===null?{}:{selections}),fabricPreference:shared,termsAccepted:true,botcheck:'',...patch})});};
 let calls=0,sent;
 const provider=async(url,options)=>{calls++;assert.equal(url,'https://api.web3forms.com/submit');sent=JSON.parse(options.body);return new Response('{"success":true}');};
 const success=async(options)=>{const response=await handleSelected(request(options),'synthetic-key',provider);assert.equal(response.status,200,await response.clone().text());return sent;};

@@ -49,12 +49,10 @@ def decorate(source, category, designs):
         return source
     design = next(d for d in designs if d['id'] == record['designId'] and not d.get('reviewOnly'))
     image = design['images'][0]
-    for key in ['og:image', 'og:image:secure_url', 'twitter:image']:
+    for key in ['og:image', 'twitter:image']:
         source = _replace_meta(source, key, 'https://mrsewingfashion.com' + image['src'], property=key.startswith('og:'))
     for key in ['og:image:alt', 'twitter:image:alt']:
         source = _replace_meta(source, key, record.get('alt', image['alt']), property=key.startswith('og:'))
     for key, value in [('og:image:width', image['width']), ('og:image:height', image['height'])]:
         source = _replace_meta(source, key, str(value), property=True)
-    suffix=Path(image['src']).suffix.lower();mime={'.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.png':'image/png','.avif':'image/avif'}.get(suffix)
-    if mime:source=_replace_meta(source,'og:image:type',mime,property=True)
     return _replace_meta(source, 'twitter:card', 'summary_large_image')

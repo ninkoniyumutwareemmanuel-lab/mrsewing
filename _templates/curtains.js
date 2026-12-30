@@ -21,7 +21,7 @@
   const anchor=event.target.closest?.('a');if(!anchor)return;const target=new URL(anchor.href,location.href),page=p=>p.replace(/index\.html$/,'');if(target.origin!==location.origin||target.hash!=='#curtain-enquiry'||page(target.pathname)!==page(location.pathname))return;
   event.preventDefault();event.stopImmediatePropagation();
   if(window.MrServiceInformation?.isOpen())window.MrServiceInformation.close();
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(location.hash!==target.hash)history.pushState({...history.state},'',location.pathname+location.search+target.hash);document.getElementById('curtain-enquiry').scrollIntoView({block:'start'});(submitted?success:!review.hidden?review:get('Neighborhood')).focus({preventScroll:true});}));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{document.getElementById('curtain-enquiry').scrollIntoView({block:'start'});(submitted?success:!review.hidden?review:get('Neighborhood')).focus({preventScroll:true});}));
  },true);
  form.addEventListener('input',event=>{event.target.setCustomValidity?.('');chat();});form.addEventListener('change',chat);chat();
  const trigger=form.querySelector('button[type="submit"]');trigger.disabled=false;
@@ -31,8 +31,7 @@
  send.addEventListener('click',async()=>{
   if(pending||submitted||submission.locked)return;
   if(JSON.stringify(fields())!==reviewed||!document.getElementById('curtainConsent').checked){review.hidden=true;form.hidden=false;status.textContent='Review your current details and explicit agreement before submitting.';return;}
-  let payload={...fields(),access_key:get('access_key').value,subject:'Curtain Quotation Enquiry — Mr Sewing Fashion',from_name:'Mr Sewing Website',botcheck:value('botcheck'),Consent:'Current Terms and Privacy read; curtain enquiry submitted for human review','Agreement Snapshot':get('Agreement Snapshot').value,'Agreement Document':'https://mrsewingfashion.com/terms-and-conditions/current/','Entry Page':location.origin+location.pathname};if(value('Email Address'))payload.replyto=value('Email Address');
-  try{payload=window.MrTermsConsent.providerFields(form,payload);}catch(error){status.textContent=error.message;return;}
+  const payload={...fields(),access_key:get('access_key').value,subject:'Curtain Quotation Enquiry — Mr Sewing Fashion',from_name:'Mr Sewing Website',botcheck:value('botcheck'),Consent:'Current Terms and Privacy read; curtain enquiry submitted for human review','Agreement Snapshot':get('Agreement Snapshot').value,'Agreement Document':'https://mrsewingfashion.com/terms-and-conditions/current/','Entry Page':location.origin+location.pathname};if(value('Email Address'))payload.replyto=value('Email Address');
   pending=true;send.disabled=edit.disabled=true;status.textContent='Sending your curtain enquiry for review.';
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),20000);
   try{const body=submission.providerBody(payload);submission.mark();const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body),signal:controller.signal});const result=await response.json();const outcome=submission.providerOutcome(response,result);

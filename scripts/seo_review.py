@@ -99,19 +99,6 @@ def decorate(s,path):
   m=re.search(r'<script id="showroom-data" type="application/json">(.*?)</script>',s,re.S)
   if m:
    designs=json.loads(m[1])['designs'];items=[]
-   # Runtime grid payload is intentionally minimal;recover SEO names/URLs from
-   # the same authoritative catalogue/project records,not duplicated browser JSON.
-   if any(not d.get('url',d.get('route'))or not d.get('name')for d in designs):
-    from universal_quotation import catalogue
-    from project_catalog import projects
-    from build_collections import load,design_name,design_route
-    known={d['id']:{'name':design_name(d),'route':design_route(d)}for d in load()[0]}
-    known.update({d['id']:d for d in catalogue()['designs']})
-    for p in projects():
-     record={'name':p['title'],'route':'/our-work/'+p['slug']+'/'}
-     known[p['slug']]=record;known['project-'+p['slug']]=record
-    designs=[{**known[d['id']],**d}for d in designs]
-
    for i,d in enumerate(designs):
     dest=d.get('url',d.get('route'));assert dest and dest.startswith('/')
     items.append({'@type':'ListItem','position':i+1,'name':d['name'],'url':DOMAIN+dest,'item':{'@id':DOMAIN+dest}})

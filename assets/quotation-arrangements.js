@@ -1,7 +1,7 @@
 /* R49: one reusable Custom Tailoring form framework. No order, appointment or payment is confirmed here. */
 (()=>{'use strict';
  const get=id=>document.getElementById(id),value=id=>get(id)?.value?.trim()||'';
- const locations={workshop:'Main Workshop — KN 441 St, Norvège, Kigali'};
+ const locations={workshop:'Main Workshop — KN 441 St, Norvège, Kigali',downtown:'Downtown Consultation Location — MIC Building, by appointment'};
  const garmentLabels={shirt:'Shirt',trousers:'Trousers',dress:'Dress',skirt:'Skirt',jacket:'Jacket',coat:'Coat',other:'Other custom clothing'};
  const suitChoices={audience:{men:"Men's Suits",women:"Women's Suits",advice:'Help me choose'},type:{ordinary:'Ordinary custom suit',tuxedo:'Tuxedo / formalwear — individual assessment',other:'Other suit request — individual assessment',advice:'Help me choose a suit type'},style:{'single-breasted':'Single-breasted','double-breasted':'Double-breasted','three-piece':'Three-piece',other:'Other style — individual assessment',advice:'Help me choose a style'},reference:{reference:'I have my own reference picture',advice:'Help me choose a design'}};
  const policy=(()=>{try{const p=JSON.parse(get('quotationPolicyFacts')?.textContent||'null');return p?.version===1&&['mobile','delivery','deadline','quotationTargets'].every(k=>p[k]&&typeof p[k]==='object')?p:null;}catch{return null;}})();

@@ -68,9 +68,7 @@ def outputs():
     headers+=http_headers()
     # GitHub Pages does not execute Cloudflare's _redirects. Every legacy
     # portfolio alias also needs its static fallback to avoid a host-level404.
-    from legacy_gallery_redirects import outputs as gallery_aliases, http_rules
-    redirects = http_rules() + redirects
-    return {**gallery_aliases(), ROOT/'sitemap.xml':sitemap,ROOT/'_redirects':redirects,ROOT/'_headers':headers,ROOT/'views.html':alias,ROOT/'views/index.html':alias,ROOT/'our-work.html':alias,ROOT/'robots.txt':'User-agent: *\nAllow: /\n\nSitemap: '+DOMAIN+'/sitemap.xml\n'}
+    return {ROOT/'sitemap.xml':sitemap,ROOT/'_redirects':redirects,ROOT/'_headers':headers,ROOT/'views.html':alias,ROOT/'views/index.html':alias,ROOT/'our-work.html':alias,ROOT/'robots.txt':'User-agent: *\nAllow: /\n\nSitemap: '+DOMAIN+'/sitemap.xml\n'}
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');a=p.parse_args()

@@ -21,8 +21,8 @@ class ReleaseCandidateTests(unittest.TestCase):
         self.assertGreater(len(self.files), 400)
         for name in self.files:
             self.assertFalse(set(Path(name).parts) & INTERNAL, name)
-            self.assertTrue(not name.endswith('.pdf') or name in __import__('terms_reader').public_contract_assets(ROOT), name)
-            self.assertTrue('assets/policy-documents/' not in name or name in __import__('terms_reader').public_contract_assets(ROOT), name)
+            self.assertFalse(name.endswith('.pdf'), name)
+            self.assertNotIn('assets/policy-documents/', name)
             self.assertFalse(name.startswith(STAGING_ONLY_PREFIXES),name)
         for name in ('index.html', 'mensuits/index.html', 'womensuits/index.html',
                      'collections/index.html', 'guides/fabrics/index.html',
@@ -40,27 +40,15 @@ class ReleaseCandidateTests(unittest.TestCase):
         if (ROOT / 'CNAME').is_file():
             self.assertEqual(self.files['CNAME'], (ROOT / 'CNAME').read_bytes(), 'Preserve the existing static-host domain file')
 
-    def test_effective_terms_legacy_alias_survives_production_projection(self):
-        import re
-        from build_clean_urls import legacy_script
-        alias = self.files['terms-and-conditions.html'].decode()
-        canonical = self.files['terms-and-conditions/index.html'].decode()
-        tags = re.findall(r'<meta\s+data-legacy-canonical-redirect\b[^>]*>', alias, re.I)
-        self.assertEqual(tags, ['<meta data-legacy-canonical-redirect http-equiv="refresh" content="0;url=/terms-and-conditions/">'])
-        self.assertIn(legacy_script('terms-and-conditions.html'), alias)
-        self.assertNotIn('data-legacy-canonical-redirect', canonical)
-        self.assertNotIn('data-legacy-url', canonical)
-        self.assertIn('<link rel="canonical" href="https://mrsewingfashion.com/terms-and-conditions/"', alias)
-        self.assertIn('/terms-and-conditions.html /terms-and-conditions/ 301', self.files['_redirects'].decode())
-
     def test_staging_pdf_roots_keep_separate_unchanged_effective_consent(self):
         files, _ = projection(mode='staging')
         compatibility = 'terms-and-conditions/index.html'
         effective = 'terms-and-conditions/current/index.html'
         review = 'terms-and-conditions/review/index.html'
         self.assertEqual(files[compatibility], (ROOT / compatibility).read_bytes())
-        self.assertNotIn('termsPdfDialog', files[compatibility].decode())
-        self.assertIn('data-terms-prospective',files[compatibility].decode())
+        self.assertIn('termsPdfDialog', files[compatibility].decode())
+        self.assertIn('authorized for staging review, not the officially effective Terms',
+                      files[compatibility].decode())
         self.assertEqual(files[effective], (ROOT / effective).read_bytes())
         self.assertNotIn('termsPdfDialog', files[effective].decode())
         self.assertEqual(files[review], (ROOT / review).read_bytes())

@@ -1,4 +1,3 @@
-import {acceptedTerms} from './terms-fixture.mjs';
 /* Adaptive services share the existing provider. Every submission below uses a mock. */
 import assert from 'node:assert/strict';
 import {handleSelected} from '../functions/_lib/selected-design-handler.js';
@@ -9,7 +8,7 @@ const HOST='https://forms.mrsewing-staging.pages.dev';
 const item={garment:'trousers',other:'',quantity:2,work:'Assess the requested hem adjustment',condition:'Existing hem is loose',fitting:'assessment',care:[],repairs:''};
 const details={version:1,service:'alterations',items:[item],handover:{method:'discuss',address:''},priority:'standard',afterHours:false};
 const fields={'Full Name':'Fictional Service QA','Phone Number':'+250780000000','Email Address':'',Location:'Kigali, Rwanda','Customer Message':'Fictional review; never send to a real provider',Service:'Clothing Alterations & Repairs'};
-const base={fields,serviceDetails:details,termsAccepted:acceptedTerms,botcheck:''};
+const base={fields,serviceDetails:details,termsAccepted:true,botcheck:''};
 const clone=value=>JSON.parse(JSON.stringify(value));
 const changed=patch=>({...base,serviceDetails:{...details,...patch}});
 const changedItem=patch=>changed({items:[{...item,...patch}]});
