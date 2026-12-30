@@ -28,13 +28,10 @@
   let consentParent = null, consentNext = null, movedConsent = null;
   let scheduled = false;
   let afterHistoryClose = null;
-  let full = false, restoringSize = false, halfReading = 0;
+  let full = false, restoringSize = false;
   const sizeButton = dialog.querySelector('[data-service-info-size]');
   function size(expanded) {
-    // A desktop full sheet can fit the whole guide and clamp scrollTop to zero.
-    // Preserve the compact reading position when that full sheet cannot scroll.
-    const reading = !expanded && full && body.scrollHeight <= body.clientHeight + 1 ? halfReading : body.scrollTop, focused = document.activeElement;
-    if (expanded && !full) halfReading = body.scrollTop;
+    const reading = body.scrollTop, focused = document.activeElement;
     full = expanded;
     dialog.classList.toggle('mr-service-info-full', full);
     if (sizeButton) {
@@ -271,7 +268,6 @@
       if (target) {
         event.preventDefault();
         const navigate = () => requestAnimationFrame(() => requestAnimationFrame(() => {
-          if (location.hash !== url.hash) history.pushState({...history.state}, '', location.pathname + location.search + url.hash);
           target.style.scrollMarginTop = ((document.getElementById('site-header')?.getBoundingClientRect().height || 100) + 16) + 'px';
           target.scrollIntoView({block: 'start'});
           if (!target.hasAttribute('tabindex')) { target.tabIndex = -1; target.addEventListener('blur', () => target.removeAttribute('tabindex'), {once: true}); }

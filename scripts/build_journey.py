@@ -199,10 +199,6 @@ document.querySelectorAll('.journey-enquiry').forEach(a=>{const u=new URL(a.href
     care=next(s for s in data if s['id']=='garment-care')
     for category in care_catalog()[1]:out[ROOT/'services/garment-care'/category['slug']/'index.html']=care_page(care,category)
     for project in approved:out[ROOT/'our-work'/project['slug']/'index.html']=project_page(project)
-    # Explicit V1 service/story owner;do not blanket-allow unknown project files.
-    from v1_additional_services import ROUTES as v1_routes,render as v1_render
-    extra={ROOT/r.strip('/')/'index.html':v1_render(r)for r in v1_routes}
-    out.update(extra)
     aliases=json.loads((ROOT/'_data/route-aliases.json').read_text())
     for name,target in aliases.items():
         if ROOT/target.strip('/')/'index.html' not in out:continue
@@ -210,7 +206,6 @@ document.querySelectorAll('.journey-enquiry').forEach(a=>{const u=new URL(a.href
         out[ROOT/name]=value.replace('<head>','<head><script data-legacy-url>location.replace('+json.dumps(target)+'+location.search+location.hash)</script>',1)
     stale=set((ROOT/'our-work').glob('*/index.html'))-{ROOT/'our-work'/p['slug']/'index.html' for p in approved}
     stale |= set((ROOT/'services/garment-care').glob('*/index.html'))-{ROOT/'services/garment-care'/c['slug']/'index.html' for c in care_catalog()[1]}-{ROOT/'services/garment-care'/n/'index.html' for n in ['services','planning']}
-    stale-=set(extra)
     if stale:raise AssertionError('Unpublished project/care output requires review: '+str(stale))
     return out
 

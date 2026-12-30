@@ -34,9 +34,21 @@ def outputs():
  out[ROOT/'assets/service-experience.js']=(ROOT/'_templates/service-experience.js').read_text()
  from service_experience import outputs as service_outputs
  out.update({p:v for p,v in service_outputs().items()if p.parent==ROOT/'assets/service-information'and p.suffix=='.json'})
- # One concise ordering authority for main services,styles and categories.
- # Overview pages are choosers,not empty self-referential guide assets.
- out.update({p:v for p,v in shared_outputs().items() if p.parent==ROOT/'assets/service-information' and p.suffix=='.json'})
+ # Ordering fragments derive the page's current projected main, not stale disk.
+ from shared_review_ui import MAIN,topic,Sections
+ for route in MAIN:
+  if route=='/':continue
+  p=ROOT/route.strip('/')/'index.html';s=out.get(p,p.read_text());row=topic(route)
+  if route=='/collections/':s=out.get(ROOT/'clothing/complete-outfits/index.html',s)
+  fragment=''.join(Sections(s).out)
+  out[ROOT/row['asset'].lstrip('/')]=json.dumps({'schemaVersion':1,'id':row['id'],'route':route,'title':row['label'],'html':fragment},ensure_ascii=False)+'\n'
+ # Compatibility asset from the former Outfits hub: current Gallery has no
+ # ordering launcher. Keep the old asset ID, but derive it from its actual
+ # garment-category successor rather than leave obsolete timings on disk.
+ legacy=ROOT/'assets/service-information/orderingcollections.json'
+ if legacy.exists():
+  route='/clothing/complete-outfits/';path=ROOT/route.strip('/')/'index.html';source=out.get(path,path.read_text())
+  out[legacy]=json.dumps({'schemaVersion':1,'id':'orderingcollections','route':route,'title':'Before Ordering Complete Outfits','legacyRoute':'/collections/','html':''.join(Sections(source).out)},ensure_ascii=False)+'\n'
  out.pop(ROOT/'faq/index.html',None)
  return out
 

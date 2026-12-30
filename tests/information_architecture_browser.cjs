@@ -94,8 +94,8 @@ async function assets(request){assert(['GET','HEAD'].includes(request.method));l
   assert.equal(anonymousReview.status,401,'Review document must remain inaccessible without protected authentication');
   assert(!((await anonymousReview.text()).includes('termsPdfDialog')));
   await visit('/terms-and-conditions/');
-  assert.equal(await page.locator('#termsPdfDialog[open]').count(),0);
-  assert(await page.locator('[data-terms-prospective]').count());
+  assert.equal(await page.locator('#termsPdfDialog[open]').count(),1);
+  assert((await page.locator('body').innerText()).includes('authorized for staging review, not the officially effective Terms'));
   await visit('/terms-and-conditions/review/');
   assert.equal(await page.locator('#termsPdfDialog[open]').count(),1);
   const entry=JSON.parse(fs.readFileSync(path.join(ROOT,'_data/policy-documents.json'),'utf8')).documents['terms-and-conditions'].receivedVersions.at(-1);
@@ -107,9 +107,7 @@ async function assets(request){assert(['GET','HEAD'].includes(request.method));l
   assert.equal(createHash('sha256').update(Buffer.from(await doc.arrayBuffer())).digest('hex'),entry.sha256);
   for(const image of manifest.pages){const response=await runtime.dispatchFetch(ORIGIN+image.path,{headers:privateHeaders});assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/^image\/png/);assert.match(response.headers.get('content-security-policy'),/connect-src 'self'/);assert.equal(createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex'),image.sha256);}
   const effectiveFile=fs.readFileSync(path.join(ROOT,'terms-and-conditions/current/index.html'));
-  const approved=JSON.parse(fs.readFileSync(path.join(ROOT,'_data/effective-terms.json'),'utf8'));
-  assert.equal(createHash('sha256').update(effectiveFile).digest('hex'),approved.current.sha256);
-  assert.equal(createHash('sha256').update(fs.readFileSync(path.join(ROOT,approved.historical[0].archiveRoute.slice(1)))).digest('hex'),'fe399bcc00e0bbec9409bb0228a6f50cc4f9c873d13be4fbeb05ba903b00165e');
+  assert.equal(createHash('sha256').update(effectiveFile).digest('hex'),'fe399bcc00e0bbec9409bb0228a6f50cc4f9c873d13be4fbeb05ba903b00165e');
   const effective=await runtime.dispatchFetch(ORIGIN+'/terms-and-conditions/current/',{headers:privateHeaders});
   assert.equal(effective.status,200);const effectiveHTML=await effective.text();
   const mainOf=html=>html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0];

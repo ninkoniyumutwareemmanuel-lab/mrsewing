@@ -79,13 +79,6 @@ def decorate(source,route):
  if ident=='vip':source=re.sub(r'<div class="service-contact-actions">[\s\S]*?</div>','',source)
  if ident=='mobile-fitting':source=re.sub(r'<button\b[^>]*>Prepare My On-site Request</button>','',source)
  parts=[]
- if ident=='graduation-tailoring':
-  parts.append(_section('Academic attire is a separate request','<p>A graduation suit and academic gowns or caps are different garments. For an institution’s specification, quantities and sizes, <a href="/clothing/graduation-gowns-caps/">explore Graduation Gowns &amp; Caps enquiries</a>. A suit project does not establish who made a gown visible in its photograph.</p>'))
- if ident=='wedding-tailoring':
-  parts.append(_section('Coordinate each garment','<p>Specify the groom’s suit, party clothing and any dress separately. <a href="/clothing/womens-dresses/">Discuss women’s occasion or bridal-dress requirements</a>, or <a href="/uniforms-group-orders/">prepare a group enquiry</a>. Reference styling does not create an included package.</p>'))
- if ident in {'alterations','garment-care'}:
-  row=json.loads((ROOT/'_data/v1-service-improvements.json').read_text())[ident]
-  parts.append(_section(row['heading'],'<ul>'+''.join('<li>'+escape(t)+'</li>'for t in row['items'])+'</ul><details><summary>'+escape(row['question'])+'</summary><p>'+escape(row['answer'])+'</p></details>'))
  from service_homepages import faq_section
  if ident in {'express','wedding-tailoring','graduation-tailoring'}:
   from build_journey import services

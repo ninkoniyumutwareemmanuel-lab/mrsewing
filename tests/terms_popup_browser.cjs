@@ -26,9 +26,9 @@ const expected=entry.technicalInspection.pages;
    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://mrsewingfashion.com/terms-and-conditions/current/');
    await page.screenshot({path:path.join(out,'effective-terms-'+width+'.png'),fullPage:true});
    const rootReview=await page.goto(base+'/terms-and-conditions/',{waitUntil:'networkidle'});
-   assert.equal(rootReview.status(),200,'Approved Terms root HTTP 200');
-   assert.equal(await page.locator('#termsPdfDialog').count(),0,'approved current HTML is the normal root;received PDF stays on explicit review route');
-   assert(await page.locator('[data-terms-prospective]').count(),'approved prospective transition visible at normal root');
+   assert.equal(rootReview.status(),200,'Restored Main PDF reader root HTTP 200');
+   assert.equal(await page.locator('#termsPdfDialog').count(),1,'root restores the Main PDF interface for protected review, without activation');
+   assert((await page.locator('#termsPopupLegalStatus').textContent()).includes('not the officially effective Terms'));
    const response=await page.goto(base+'/terms-and-conditions/review/',{waitUntil:'networkidle'});
    assert.equal(response.status(),200,'Explicit protected review route HTTP 200');
    const modal=page.locator('#termsPdfDialog');
@@ -69,7 +69,7 @@ const expected=entry.technicalInspection.pages;
    assert.deepEqual(errors,[],'no page JS errors');
    await page.locator('[data-terms-close]').click();
    await page.waitForURL(base+'/',{timeout:15000});
-   console.log('PASS: effective consent Terms preserved; approved current root and separate unactivated PDF review at '+width+'px, '+expected+' pages, scroll/zoom/close, no plug-in');
+   console.log('PASS: effective consent Terms preserved; restored Main PDF root and explicit protected review at '+width+'px, '+expected+' pages, scroll/zoom/close, no plug-in');
    await context.close();
   }
  }finally{await browser.close();}

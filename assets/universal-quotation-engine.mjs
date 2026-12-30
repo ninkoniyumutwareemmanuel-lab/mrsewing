@@ -2,7 +2,7 @@
  * this engine never accepts prices, paid status or eligibility from a client.
  * Estimates and appointment preferences never confirm an order or payable sum.
  */
-const ITEM_KEYS = ['id', 'kind', 'designSource', 'designId', 'cataloguePhoto', 'styleContext', 'categoryId', 'quantity', 'fabric', 'customization', 'components', 'serviceFabric', 'options', 'requirements', 'appointment'];
+const ITEM_KEYS = ['id', 'kind', 'designSource', 'designId', 'categoryId', 'quantity', 'fabric', 'customization', 'components', 'serviceFabric', 'options', 'requirements', 'appointment'];
 const OPTION_KEYS = ['priority', 'workCodes', 'careCodes', 'checkFix', 'washing', 'delivery', 'groupOrder'];
 const APPOINTMENT_KEYS = ['purpose', 'region', 'duration', 'date', 'startTime', 'address', 'participants', 'workload', 'activities', 'orderReference'];
 const PURPOSES = ['independent', 'custom-tailoring', 'alterations', 'garment-care'];
@@ -30,7 +30,6 @@ const minutes = value => typeof value === 'string' && /^(?:[01]\d|2[0-3]):[0-5]\
 // come from the authoritative catalogue rather than submitted UI metadata.
 const preference = (id, name, choices) => ({ id, name, choices: choices.map(([id, name]) => ({ id, name })) });
 const PREFERENCES = {
-  suitPieces: preference('suitPieces','Suit pieces preference',[['two-piece','Two-piece'],['three-piece','Three-piece']]),
   fit: preference('fit', 'Fit preference', [['regular', 'Regular'], ['slim', 'Slim'], ['relaxed', 'Relaxed']]),
   collar: preference('collar', 'Collar preference', [['classic', 'Classic collar'], ['spread', 'Spread collar'], ['button-down', 'Button-down collar'], ['stand', 'Stand collar']]),
   cuff: preference('cuff', 'Cuff preference', [['button', 'Button cuff'], ['double', 'Double cuff'], ['no-cuff', 'No cuff']]),
@@ -50,7 +49,6 @@ export function customizationFields(categoryId, catalogue) {
     : category.garment === 'trousers' ? ['fit', 'waist', 'leg', 'pleats']
     : ['suit', 'jacket'].includes(category.garment) ? ['fit', 'lapel', 'fastening'] : [];
   if (category.gender === 'women' && ['shirt', 'suit', 'jacket'].includes(category.garment)) fields.push('neckline', 'silhouette');
-  if (category.garment === 'suit') fields.push('suitPieces');
   return fields.map(id => structuredClone(PREFERENCES[id]));
 }
 
@@ -161,21 +159,7 @@ export function validateConfiguration(item, catalogue, { submission = false } = 
       const design = record(catalogue.designs, canonicalId);
       if (!design || !category || !category.designIds?.includes(design.id) || !design.categoryIds?.includes(category.id)) errors.push('The selected design does not belong to this category.');
       else value.designId = design.id;
-      // Only a source-owned design and bounded image index can survive recovery.
-      // Never persist a URL, customer text or a reference belonging to another design.
-      if (own(item, 'cataloguePhoto') && keys(item.cataloguePhoto, ['designId', 'index'], 'Catalogue photograph', errors)) {
-        const photo = item.cataloguePhoto;
-        if (!design || design.reviewOnly === true || photo.designId !== design.id || !integer(photo.index, 0, (design.images?.length || 0) - 1) || typeof design.images[photo.index]?.src !== 'string' || !/^\/(?!\/)/.test(design.images[photo.index].src)) errors.push('Choose an approved photograph of the selected catalogue design.');
-        else value.cataloguePhoto = { designId: design.id, index: photo.index };
-      }
-    } else {
-      if (own(item, 'designId')) errors.push('A catalogue design requires the catalogue design preference.');
-      if (own(item, 'cataloguePhoto')) errors.push('A catalogue photograph requires the catalogue design preference.');
-    }
-    if (own(item, 'styleContext')) {
-      if (typeof item.styleContext !== 'string' || item.styleContext === 'all' || !category?.styles?.some(s=>s.id===item.styleContext)) errors.push('Choose an approved style context for this clothing category.');
-      else value.styleContext=item.styleContext;
-    }
+    } else if (own(item, 'designId')) errors.push('A catalogue design requires the catalogue design preference.');
     value.fabric = normalizeFabric(item.fabric, item.categoryId, catalogue, errors);
     if (own(item, 'customization')) value.customization = normalizeCustomization(item.customization, item.categoryId, catalogue, errors);
     if (own(item, 'components')) {
@@ -183,7 +167,7 @@ export function validateConfiguration(item, catalogue, { submission = false } = 
       else value.components = normalizeComponents(item.components, catalogue, errors);
     }
   } else {
-    if (own(item, 'designSource') || own(item, 'designId') || own(item, 'cataloguePhoto') || own(item, 'styleContext') || own(item, 'fabric')) errors.push('Design and fabric configuration applies only to manufactured garments.');
+    if (own(item, 'designSource') || own(item, 'designId') || own(item, 'fabric')) errors.push('Design and fabric configuration applies only to manufactured garments.');
     if (own(item, 'customization') || own(item, 'components')) errors.push('Customization and outfit components apply only to manufactured garments.');
     if (item.kind !== 'onsite') {
       if (!service?.garments?.some(g => g.id === item.categoryId)) errors.push('Choose an approved garment type.'); else value.categoryId = item.categoryId;
@@ -306,10 +290,7 @@ export function summarizeQuotation(items, catalogue, { staging = true } = {}) {
     if (!result.valid) errors.push(...result.errors); else normalized.push(result.value);
   }
   if (new Set(normalized.map(i => i.id)).size !== normalized.length) errors.push('Quotation item IDs must be distinct.');
-  const outfit = item => {
-    const category = record(catalogue.categories, item.categoryId);
-    return item.kind === 'garment' && (category?.garment === 'outfit' || category?.manufacturedCountRequiresAssessment === true);
-  };
+  const outfit = item => item.kind === 'garment' && record(catalogue.categories, item.categoryId)?.garment === 'outfit';
   const manufacturedCountRequiresAssessment = normalized.some(outfit);
   const knownGarmentQuantity = normalized.filter(i => i.kind === 'garment' && !outfit(i)).reduce((n, i) => n + i.quantity, 0);
   const garmentQuantity = manufacturedCountRequiresAssessment ? null : knownGarmentQuantity;
@@ -333,7 +314,7 @@ export function summarizeQuotation(items, catalogue, { staging = true } = {}) {
       if (staging === true && catalogue.rules?.stagingOnly === true && !manufacturedCountRequiresAssessment && journey === 'ordinary' && price.discountEligible && band) discount = Math.round(price.amount * band.percent / 100);
       if (item.fabric.choice !== 'select') unknowns.push('Fabric suitability, supply and pricing require confirmation.');
       if (Object.keys(item.customization || {}).length) unknowns.push('Customization preferences require staff assessment of design, suitability and pricing; no requested option is guaranteed.');
-      if (outfit(item)) unknowns.push(record(catalogue.categories, item.categoryId)?.garment === 'outfit' ? 'Complete Outfit components, manufactured garment count and component pricing require staff assessment. Component quantities and photographs do not establish billable garment pieces.' : 'The required pieces, manufactured garment count and component quotation require staff assessment. Photographs, styling and set quantities do not establish billable garment pieces.');
+      if (outfit(item)) unknowns.push('Complete Outfit components, manufactured garment count and component pricing require staff assessment. Component quantities and photographs do not establish billable garment pieces.');
       if (manufacturedCountRequiresAssessment) unknowns.push('Manufactured count requires staff assessment; automatic manufacturing quantity discounts are held pending outfit counting and pricing confirmation.');
     } else if (item.kind !== 'onsite') {
       const amount = servicePrice(item, catalogue);
@@ -366,8 +347,6 @@ export function recoverableQuotation(items, catalogue) {
   for (const input of items.slice(0, MAX_ITEMS)) {
     if (!plain(input)) continue;
     const candidate = { id: `i${recovered.length + 1}`, kind: input.kind, quantity: input.quantity };
-    if (own(input, 'cataloguePhoto')) candidate.cataloguePhoto = input.cataloguePhoto;
-    if (own(input, 'styleContext')) candidate.styleContext = input.styleContext;
     if (input.kind === 'garment') {
       candidate.categoryId = input.categoryId; candidate.designSource = input.designSource;
       if (input.designSource === 'catalogue') candidate.designId = input.designId;

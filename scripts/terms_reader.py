@@ -27,20 +27,6 @@ def effective_consent_metadata(root=ROOT):
     An official document replacement requires a separately reviewed migration.
     """
     root = Path(root)
-    revision = root / '_data/effective-terms.json'
-    if revision.exists():
-        legacy=json.loads((root/'_data/policy-documents.json').read_text())['documents']['terms-and-conditions']
-        if legacy.get('currentVersion') is not None:raise ValueError('Received review PDFs remain unactivated')
-        data = json.loads(revision.read_text()); current = data['current']
-        if data.get('authority', '').startswith('Owner explicit narrow Terms decision') is False or data.get('prospectiveOnly') is not True:
-            raise ValueError('Terms revision lacks explicit prospective owner authority')
-        for route, expected in [(current['route']+'index.html', current['sha256']), (current['pdfRoute'], current['pdfSHA256']), (current['immutableRoute'],current['sha256'])]:
-            if hashlib.sha256((root / route.lstrip('/')).read_bytes()).hexdigest() != expected:
-                raise ValueError('Approved Terms HTML/PDF fingerprint mismatch')
-        for old in data['historical']:
-            if hashlib.sha256((root / old['archiveRoute'].lstrip('/')).read_bytes()).hexdigest() != old['sha256']:
-                raise ValueError('Historic accepted agreement changed')
-        return current
     document = json.loads((root / '_data/policy-documents.json').read_text())['documents']['terms-and-conditions']
     source = (root / 'terms-and-conditions/current/index.html').read_bytes()
     fingerprint = hashlib.sha256(source).hexdigest()
@@ -79,13 +65,8 @@ def decorate_contextual_terms(source, path=None):
         return re.sub(r'(\bhref\s*=\s*["\'])([^"\']+)(["\'])', href, tag, flags=re.I)
 
     source = re.sub(r'<a\b[^>]*>', anchor, source, flags=re.I)
-    # Avoid cached controllers losing the agreement binding during mixed releases.
-    source=re.sub(r'(/assets/(?:contextual-terms|customer-site|homepage|forms|curtains|custom-tailoring|request-storage|request-uploads|quotation-bootstrap|commerce)\.js)(?:\?[^\"\'<> ]*)?',r'\1?v=terms-binding1',source)
-    metadata=json.dumps(effective_consent_metadata(),separators=(',',':')).replace('<','\\u003c')
-    source=re.sub(r'<script\b[^>]*id=[\"\']mrTermsAgreement[\"\'][^>]*>.*?</script>','',source,flags=re.I|re.S)
     if '/assets/contextual-terms.js' not in source:
-        source = re.sub(r'</body>', '<script src="/assets/contextual-terms.js?v=terms-binding1" defer></script></body>', source, count=1, flags=re.I)
-    source=source.replace('</body>','<script id="mrTermsAgreement" type="application/json">'+metadata+'</script></body>',1)
+        source = re.sub(r'</body>', '<script src="/assets/contextual-terms.js?v=20261202" defer></script></body>', source, count=1, flags=re.I)
     return source
 
 
@@ -274,18 +255,3 @@ def render():
         '</dialog></section>'
         '<script src="/assets/terms-reader.js?v=r55-20261121" defer></script>'
     )
-
-
-def public_contract_assets(root=ROOT):
-    root=Path(root)
-    if not (root/'_data/effective-terms.json').exists():return set()
-    effective_consent_metadata(root)
-    data=json.loads((root/'_data/effective-terms.json').read_text())
-    return {data['current']['pdfRoute'].lstrip('/'),data['current']['immutableRoute'].lstrip('/'),*[x['archiveRoute'].lstrip('/') for x in data['historical']]}
-
-
-def contextual_terms_script(root=ROOT):
-    root=Path(root);current=effective_consent_metadata(root)
-    revision=root/'_data/effective-terms.json'
-    historical=json.loads(revision.read_text())['historical'] if revision.exists() else []
-    return (root/'_templates/contextual-terms.js').read_text().replace('__MR_REGISTERED_TERMS__',json.dumps([current,*historical],separators=(',',':')).replace('<','\\u003c'))

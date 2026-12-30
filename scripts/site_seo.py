@@ -75,8 +75,6 @@ if _public_reference_routes:
 _phase_two = ROOT / '_data/universal-service-configuration.json'
 if _phase_two.is_file():
     INDEXABLE_ROUTES.update(c['route'] for c in json.loads(_phase_two.read_text())['categories'])
-from v1_additional_services import ROUTES as _v1_service_routes
-INDEXABLE_ROUTES.update(_v1_service_routes)
 from shop_release_hold import public_indexing, public_page_navigation
 if not public_indexing():
     INDEXABLE_ROUTES = {route for route in INDEXABLE_ROUTES if not route.startswith('/shop/')}
@@ -234,6 +232,4 @@ def finalize(source,path):
     source=__import__('image_scheduling').finalize(source,route)
     source=__import__('shared_review_ui').decorate(source,path)
     source=__import__('seo_review').decorate(source,path)
-    source=__import__('v101_customer_review').decorate(source,path)
-    source=__import__('v103_corrections').decorate(source,path)
     return '\n'.join(line.rstrip() for line in source.splitlines())+'\n'

@@ -33,9 +33,6 @@
  function reveal(root){images(root).forEach(activate);}
  function scan(root){
    images(root).forEach(img=>{
-     // The finite Gallery/Our Work grid has its own two-request queue. Never
-     // race it with the generic observer, including before its deferred script.
-     if(img.closest('#design-grid')&&document.querySelector('script[src^="/assets/gallery-photo-grid.js"]'))return;
      if(seen.has(img))return;seen.add(img);
      const gallery=img.closest(gallerySelector);
      if(!observer||readyGalleries.has(gallery))activate(img);
@@ -55,7 +52,6 @@
  }
  window.MrImageScheduling=Object.freeze({reveal});
  scan(document);
- window.addEventListener('load',()=>{if(!window.MrPhotoGalleryBrowser)document.querySelectorAll('#design-grid img[data-image-scheduled]').forEach(activate);},{once:true});
  // Existing galleries retain their image nodes, and angle viewers can clone a pending picture.
  if('MutationObserver'in window)new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(scan))).observe(document.documentElement,{childList:true,subtree:true});
  const intent=event=>{

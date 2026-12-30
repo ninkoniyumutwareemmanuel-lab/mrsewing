@@ -1,4 +1,3 @@
-import {acceptedTerms} from './terms-fixture.mjs';
 /* Existing intake guard extension: injected providers only; no real messages. */
 import assert from 'node:assert/strict';
 import {handleSelected} from '../functions/_lib/selected-design-handler.js';
@@ -9,13 +8,13 @@ const HOST='https://legacy-test.mrsewing-staging.pages.dev';
 const NOW=Date.parse('2026-12-12T12:00:00Z');
 const clone=value=>JSON.parse(JSON.stringify(value));
 const fields={'Full Name':'Synthetic Legacy Guard QA','Phone Number':'+250780000000','Email Address':'synthetic-guard@example.invalid',Location:'Synthetic Kigali','Customer Message':'Synthetic private requirements; do not send.'};
-const service=(kind='alterations')=>({fields:{...fields,Service:kind==='alterations'?'Clothing Alterations & Repairs':'Garment Care & Cleaning'},serviceDetails:{version:1,service:kind,priority:'standard',afterHours:false,handover:{method:'discuss',address:''},items:[{garment:'shirt',other:'',quantity:1,work:kind==='alterations'?'Synthetic seam assessment':'',condition:'Synthetic private garment condition',fitting:kind==='alterations'?'assessment':'none',care:kind==='alterations'?[]:['pressing'],repairs:''}]},termsAccepted:acceptedTerms,botcheck:''});
+const service=(kind='alterations')=>({fields:{...fields,Service:kind==='alterations'?'Clothing Alterations & Repairs':'Garment Care & Cleaning'},serviceDetails:{version:1,service:kind,priority:'standard',afterHours:false,handover:{method:'discuss',address:''},items:[{garment:'shirt',other:'',quantity:1,work:kind==='alterations'?'Synthetic seam assessment':'',condition:'Synthetic private garment condition',fitting:kind==='alterations'?'assessment':'none',care:kind==='alterations'?[]:['pressing'],repairs:''}]},termsAccepted:true,botcheck:''});
 const [design,reference]=Object.entries(references).find(([,row])=>row.audience==='men');
 const tailoringFields={...fields,Country:'Rwanda',Service:'Custom Tailoring & Suits',Quantity:'1','Fabric Choice':'Help Me Choose Fabric','Requested Completion Date':'2027-02-15','Requested Completion Time':'14:00','Requested Completion Time Zone':'Africa/Kigali (UTC+02:00)'};
-const selected=()=>({fields:{...tailoringFields,'Design Order Type':'Standard Order','Design Reference':design,'Selected Photograph URL':reference.images[0].url,'Delivery Location / Address':'Synthetic private delivery address'},termsAccepted:acceptedTerms,botcheck:''});
+const selected=()=>({fields:{...tailoringFields,'Design Order Type':'Standard Order','Design Reference':design,'Selected Photograph URL':reference.images[0].url,'Delivery Location / Address':'Synthetic private delivery address'},termsAccepted:true,botcheck:''});
 const arrangements={version:2,city:'Kigali',measurement:{method:'online'},delivery:{method:'collection',location:'workshop'}};
-const special=()=>({fields:{...tailoringFields,'Design Order Type':'Special Order','Garment Type':'shirt','Design Description':'Synthetic plain shirt requirements','Additional Information':'Synthetic private design note'},quotationDetails:{...clone(arrangements),mode:'special'},termsAccepted:acceptedTerms,botcheck:''});
-const direct=()=>({fields:{...tailoringFields,'Design Order Type':'Direct Suit Enquiry','Suit Audience':'men','Suit Type':'ordinary','Suit Style':'single-breasted','Design Assistance':'advice','Design Description':'','Additional Information':'Synthetic private suit note'},quotationDetails:{...clone(arrangements),mode:'direct-suit'},termsAccepted:acceptedTerms,botcheck:''});
+const special=()=>({fields:{...tailoringFields,'Design Order Type':'Special Order','Garment Type':'shirt','Design Description':'Synthetic plain shirt requirements','Additional Information':'Synthetic private design note'},quotationDetails:{...clone(arrangements),mode:'special'},termsAccepted:true,botcheck:''});
+const direct=()=>({fields:{...tailoringFields,'Design Order Type':'Direct Suit Enquiry','Suit Audience':'men','Suit Type':'ordinary','Suit Style':'single-breasted','Design Assistance':'advice','Design Description':'','Additional Information':'Synthetic private suit note'},quotationDetails:{...clone(arrangements),mode:'direct-suit'},termsAccepted:true,botcheck:''});
 const modes={alterations:()=>service(),care:()=>service('garment-care'),selected,special,direct};
 const request=value=>new Request(HOST+'/api/selected-design-request',{method:'POST',headers:{'Content-Type':'application/json',Origin:HOST},body:JSON.stringify(value)});
 const tokenized=make=>({...make(),requestId:crypto.randomUUID()});
@@ -31,7 +30,7 @@ const checks=[];
 for(const [mode,make]of Object.entries(modes)){
  const body=tokenized(make),before=calls,first=await submit(body);
  assert.equal(first.status,200,JSON.stringify(first.body));assert.equal(first.body.success,true);assert.match(first.body.reference,/^MSQ-20261212-[0-9A-F-]{36}$/);assert.equal(sent['Request Reference'],first.body.reference);assert.equal(sent['Request Token'],body.requestId);assert.equal(calls,before+1);privateSafe(first.body);
- const retry={botcheck:'',termsAccepted:acceptedTerms,requestId:body.requestId.toUpperCase(),...clone(body),fields:{...body.fields,'Full Name':'  '+body.fields['Full Name']+'  '}};retry.requestId=body.requestId.toUpperCase();
+ const retry={botcheck:'',termsAccepted:true,requestId:body.requestId.toUpperCase(),...clone(body),fields:{...body.fields,'Full Name':'  '+body.fields['Full Name']+'  '}};retry.requestId=body.requestId.toUpperCase();
  assert.deepEqual(await submit(retry),first);assert.equal(calls,before+1,'Equivalent retry must reuse its accepted acknowledgement.');
  const changed=clone(body);changed.fields['Full Name']='Synthetic changed private contact';const conflict=await submit(changed);assert.equal(conflict.status,409);assert.equal(conflict.body.code,'REQUEST_REFERENCE_CONFLICT');assert.equal(conflict.body.retryAllowed,false);assert.equal(conflict.body.operatorFollowUp,true);assert.equal(conflict.body.reference,first.body.reference);assert.equal(calls,before+1);privateSafe(conflict.body);
  checks.push(mode+': accepted/token normalization/private acknowledgement/body conflict');

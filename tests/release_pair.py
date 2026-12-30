@@ -41,7 +41,7 @@ class ReleasePairTests(unittest.TestCase):
         self.assertIn('functions/_lib/universal-quotation.js', result['payload']['runtimeHashes'])
         self.assertIn('functions/_lib/universal-quotation-data.js', result['payload']['runtimeHashes'])
         self.assertIn('scripts/edge/universal-quotation-engine.mjs', result['payload']['runtimeHashes'])
-        self.assertEqual(CONTRACT['id'], 'mrsewing-public-enquiry-v4-terms1')
+        self.assertEqual(CONTRACT['id'], 'mrsewing-public-enquiry-v3-universal1')
         self.assertEqual(set(CONTRACT['supportedRequestModes']), {
             'selected-suit', 'special', 'direct-suit', 'alterations', 'garment-care',
             'universal-garment', 'universal-alterations', 'universal-garment-care',

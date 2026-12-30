@@ -1,4 +1,3 @@
-import {acceptedTerms} from './terms-fixture.mjs';
 /* Isolated schema/provider-field checks. No external transport is permitted. */
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -11,14 +10,13 @@ const clone=value=>structuredClone(value);
 const garment=(categoryId='mens-shirts',patch={})=>({id:'g1',kind:'garment',categoryId,designSource:'advice',quantity:1,fabric:{choice:'advice'},...patch});
 const valid=item=>{const result=validateConfiguration(item,catalogue,{submission:true});assert.equal(result.valid,true,result.errors.join('; '));return result.value;};
 const invalid=item=>assert.equal(validateConfiguration(item,catalogue,{submission:true}).valid,false,JSON.stringify(item));
-// V1.04 owner explicitly requires fastening and piece-count as separate, bounded axes.
 const expected={
  'mens-shirts':['collar','cuff','sleeve','fit'],
  'womens-shirts-blouses':['collar','cuff','sleeve','fit','neckline','silhouette'],
  'mens-trousers':['fit','waist','leg','pleats'],
  'womens-trousers':['fit','waist','leg','pleats'],
- 'mens-suits':['fit','lapel','fastening','suitPieces'],
- 'womens-suits':['fit','lapel','fastening','neckline','silhouette','suitPieces'],
+ 'mens-suits':['fit','lapel','fastening'],
+ 'womens-suits':['fit','lapel','fastening','neckline','silhouette'],
  'jackets-separates':['fit','lapel','fastening'],
  'complete-outfits':[], 'uniforms-group-orders':[]
 };
@@ -67,20 +65,13 @@ const priced=garment('mens-suits',{designSource:'catalogue',designId:design.id,q
 const fixture=clone(catalogue);fixture.rules.taxTreatment='confirmed-included';fixture.designs.find(row=>row.id===design.id).quantityDiscountEligible=true;
 Object.assign(fixture.fabrics[0],{quantityDiscountEligible:true,verifiedCommercialMetadata:{approvalStatus:'approved',approvalReference:'isolated-private-test-only',regularPlain:true,appearance:'plain-solid'}});
 fixture.rules.prices=[{kind:'garment',designId:design.id,fabricId:fixture.fabrics[0].id,priority:'standard',patternId:'plain',unitPrice:100000,approvalStatus:'approved',approvalReference:'isolated-private-test-only',quantityDiscountEligible:true}];
-// The approved central policy holds automatic discounts. This old assertion
-// previously expected a removed staging experiment to be active by default.
-assert.equal(summarizeQuotation([priced],fixture).discount,0);
-const isolatedDiscountFixture=clone(fixture);
-isolatedDiscountFixture.rules.stagingOnly=true;
-isolatedDiscountFixture.rules.quantityDiscounts=[{minimum:2,maximum:3,percent:5}];
-assert.equal(summarizeQuotation([priced],isolatedDiscountFixture,{staging:true}).discount,10000);
-assert.equal(summarizeQuotation([priced,outfit],isolatedDiscountFixture,{staging:true}).discount,0);
+assert.equal(summarizeQuotation([priced],fixture).discount,10000);
 assert.equal(summarizeQuotation([priced,outfit],fixture).discount,0);
 assert.equal(summarizeQuotation([{...priced,customization:{fit:'slim'}}],fixture).knownSubtotal,0);
 assert.deepEqual(catalogue.rules.prices,[]);
 
 const fields={'Full Name':'Synthetic Preferences QA','Phone Number':'+250780000000','Email Address':'synthetic@example.invalid',Country:'Rwanda',Location:'Synthetic Kigali'};
-const body=items=>({universalQuotation:{version:1,items},fields,termsAccepted:acceptedTerms,botcheck:'',requestId:crypto.randomUUID()});
+const body=items=>({universalQuotation:{version:1,items},fields,termsAccepted:true,botcheck:'',requestId:crypto.randomUUID()});
 const prepared=prepareUniversalQuotation(body([shirt,outfit]),{host:'127.0.0.1'});
 assert.equal(prepared.quotation.journey,'assessment');assert.equal(prepared.quotation.garmentQuantity,null);assert.equal(prepared.quotation.knownGarmentQuantity,1);
 assert.equal(prepared.fields['Newly Manufactured Garments'],'Manufactured count requires staff assessment');assert.match(prepared.fields['Total Garments'],/Staff assessment required/);assert.match(prepared.fields['Quotation Journey'],/individual outfit/);assert(!prepared.fields['Group Requirements']);
@@ -93,7 +84,5 @@ const payment=ui.slice(ui.indexOf('function showSuccess(result)'));
 assert(payment.includes("['Bank Transfer', 'MobileMoney', 'MoMo Merchant Code']"));
 assert(payment.includes('method.disabled = true'));assert(payment.includes('proof.disabled = true'));assert(payment.includes('privateArea(box)'));
 assert(payment.includes("'For accepted enquiry reference ' + result.reference"));assert(payment.includes('after verified payment instructions and actual payment'));assert(payment.includes('Do not send PINs or passwords'));assert(payment.includes('staff must verify actual receipt'));
-// V20 owner wording removed repeated My Quotation controls. Explicit saving
-// still retains exactly the same validated selection/recovery behavior.
-assert(!ui.includes('Add to My Quotation — Add Only'));assert(ui.includes("'Save selection'"));
+assert(!ui.includes('Add to My Quotation — Add Only'));assert(ui.includes("'Add to My Quotation'"));
 console.log('PASS bounded category preferences, strict component schemas, manual outfit count/pricing gate, ordinary/group preservation, safe recovery and private provider-field handover; no real transports.');

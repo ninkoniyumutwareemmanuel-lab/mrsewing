@@ -150,7 +150,7 @@ def _text_link(route, label):
 
 
 def clothing_destinations():
-    """Extend the suit galleries with the complete authoritative category registry.
+    """Extend the suit galleries with the single nine-category registry.
 
     These are editorial destinations, not a second catalogue or guessed photo
     assignments. The original men's/women's moving galleries remain intact.

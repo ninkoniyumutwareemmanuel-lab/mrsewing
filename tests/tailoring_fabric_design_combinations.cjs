@@ -119,7 +119,7 @@ let browser,page,current,handleSelected;
    await frame.locator('#requestSuccess').waitFor({state:'visible'});
    assert.equal(current.providerPayloads.length,scenario.retry?2:1,'Double submit must not duplicate the provider call.');
    const payload=current.apiPayloads.at(-1),provider=current.providerPayloads.at(-1);
-   assert.equal(payload.termsAccepted.accepted,true);assert.match(payload.termsAccepted.sha256,/^[a-f0-9]{64}$/);
+   assert.equal(payload.termsAccepted,true);
    assert.equal(payload.quotationDetails.mode,scenario.design==='website'?'suit':'special');
    if(scenario.design==='website'){
     assert.equal(payload.selections.length,1);assert.equal(payload.selections[0].design,designId);

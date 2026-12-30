@@ -1,4 +1,3 @@
-import {resolveAcceptedTerms} from './terms-consent.js';
 /* Service-aware email quotation reconstruction. No uploads, records or automatic charges. */
 import {validateFields} from '../../scripts/edge/customer-requests.mjs';
 import {commercial} from './quotation-commercial-data.js';
@@ -26,7 +25,7 @@ function preferredDate(value){
 }
 export function serviceRequestFields(body){
  object(body,['fields','serviceDetails','termsAccepted','botcheck'],'the service request');
- resolveAcceptedTerms(body.termsAccepted,body.fields);if(body.botcheck)fail('Terms acceptance and valid request required.');
+ if(body.termsAccepted!==true||body.botcheck)fail('Terms acceptance and valid request required.');
  const raw=body.fields;if(!raw||typeof raw!=='object'||Array.isArray(raw))fail('Review your customer information.');
  // A service request must never inherit suit selections, a portfolio reference or files.
  for(const key of Object.keys(raw))if(/^(?:Design |Selected |Portfolio |Suit |Fabric |Shared Fabric|Preferred Colour|Colour Description|Pattern |Project Page|Picture Sharing)/.test(key)&&raw[key])fail('Remove tailoring selections from this service request.');
