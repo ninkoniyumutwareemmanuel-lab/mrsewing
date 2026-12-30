@@ -18,6 +18,8 @@ def decorate(s,path,groups=None):
    tag=re.sub(r'\sdata-quotation-(?:category|style)="[^"]*"','',m[0]);return tag[:-1]+' data-quotation-category="'+cat+'" data-quotation-style="'+style+'">'
   s=re.sub(r'<(?:body|main)\b[^>]*data-universal-quotation[^>]*>',scope,s)
  if canonical=='/':
+  from homepage_daily import decorate as decorate_home_daily
+  s=decorate_home_daily(s)
   motion=(ROOT/'_templates/homepage-galleries.js').read_text()
   s=re.sub(r'(<script\b[^>]*>)(.*?)(</script>)',lambda m:m[1]+motion+m[3]if'MrHomeRailPhotoIntent='in m[2]else m[0],s,flags=re.S)
  # Semantic navigation intent;true photo controls and project/design galleries stay viewer actions.

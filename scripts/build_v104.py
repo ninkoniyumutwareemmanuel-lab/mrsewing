@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 from v104_corrections import ROOT,decorate
-ASSETS=['photo-browser.js','gallery-photo-grid.js','gallery-photo-grid.css','shared-review-ui.js','shared-review-ui.css','universal-quotation.js','quotation-bootstrap.js','service-experience.js','event-textile-enquiry.js','quotation-arrangements.js','v101-customer-review.js']
+ASSETS=['homepage-daily-photos.js','photo-browser.js','gallery-photo-grid.js','gallery-photo-grid.css','shared-review-ui.js','shared-review-ui.css','universal-quotation.js','quotation-bootstrap.js','service-experience.js','event-textile-enquiry.js','quotation-arrangements.js','v101-customer-review.js']
 def outputs():
  out={ROOT/'assets'/n:(ROOT/'_templates'/n).read_text()for n in ASSETS}
  from universal_quotation import outputs as quotation_outputs
