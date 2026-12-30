@@ -117,8 +117,17 @@ def projection(root=ROOT, mode='production'):
             if name in approved_contract_assets:continue  # Exact historical accepted agreement bytes.
             out[name]=public_review_projection(name,public_page_navigation(out[name].decode(),root=root).encode())
         from terms_reader import production_terms_html
-        for name in ('terms-and-conditions/index.html','terms-and-conditions.html'):
-            if name in out:out[name]=production_terms_html(root=root).encode()
+        effective_terms=production_terms_html(root=root) if any(
+            name in out for name in ('terms-and-conditions/index.html','terms-and-conditions.html')) else None
+        if 'terms-and-conditions/index.html' in out:
+            out['terms-and-conditions/index.html']=effective_terms.encode()
+        if 'terms-and-conditions.html' in out:
+            # Preserve the existing legacy fallback on GitHub Pages as well as
+            # Cloudflare's _redirects rule; never redirect the canonical reader.
+            from build_clean_urls import legacy_script
+            redirect='<meta data-legacy-canonical-redirect http-equiv="refresh" content="0;url=/terms-and-conditions/">'
+            out['terms-and-conditions.html']=effective_terms.replace(
+                '</head>',redirect+legacy_script('terms-and-conditions.html')+'</head>',1).encode()
         from shop_release_hold import holding_page, settings as shop_release_settings
         if shop_release_settings(root)['productionAccess']=='temporary-holding':
             for name in list(out):
