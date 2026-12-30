@@ -101,7 +101,7 @@ def presentation(source):
    if p['groupId']!=latest:p['photos']=p['photos'][:1]
  keep={key for c in cards for p in c['pools']for key in p['photos']}
  slim={}
- for key in keep:
+ for key in sorted(keep):
   p=used_photos[key]
   slim[key]=dict(src=p['src'],index=p['index'],fromDOM=True)if path(p['src'])in inv.images else p
  return dict(schemaVersion=1,scope='homepage',groups=records,photos=slim,cards=cards),audit

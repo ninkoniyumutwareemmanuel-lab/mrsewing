@@ -15,7 +15,7 @@ if(node){
   if(card.matches('.home-work-card')){card.dataset.photoSource=p.src;card.dataset.publicPhotoIndex=String(p.index);}const badge=card.querySelector('.home-highlight-kind');if(badge)badge.textContent=choice.scope;
  }
  function apply(now=new Date()){
-  const next=kigaliDay(now);if(next===day)return true;if(day&&busy()){pending=true;return false;}
+  const next=kigaliDay(now);if(next===day)return true;if(busy()){pending=true;return false;}
   const y=scrollY,used=new Set();order(document.getElementById('home-work-photos'),'project',now);document.querySelectorAll('[data-moving-gallery] .moving-gallery-group').forEach(g=>order(g,'reference',now));
   for(const c of data.cards){const card=cards[c.slot];if(!card||new URL(card.href,location.href).pathname!==c.route)continue;const choice=homePhotoChoice(c.pools,data.groups,{now,context:c.route,used});if(choice&&data.photos[choice.key])image(card,data.photos[choice.key],choice);}
   day=next;pending=false;document.documentElement.dataset.homePhotoDay=day;if(Math.abs(scrollY-y)>1)scrollTo({top:y,behavior:'instant'});document.dispatchEvent(new CustomEvent('mrsewing:home-photos-refreshed',{detail:{day}}));return true;
