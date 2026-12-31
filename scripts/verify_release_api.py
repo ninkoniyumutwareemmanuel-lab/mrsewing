@@ -16,6 +16,9 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 API = 'https://main.mrsewing-staging.pages.dev'
 ORIGIN = 'https://mrsewingfashion.com'
+# Cloudflare Pages documents descriptive application identities for automated clients.
+# Identify this verifier truthfully; never impersonate a browser.
+USER_AGENT = 'MrSewingReleaseVerifier/1.0 (+https://mrsewingfashion.com/)'
 PATHS = ('/api/selected-design-request', '/api/shop-request')
 
 
@@ -29,7 +32,8 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 def probe(method, path, nonce, timeout, opener):
-    headers = {'Cache-Control': 'no-cache, no-store', 'Pragma': 'no-cache'}
+    headers = {'Cache-Control': 'no-cache, no-store', 'Pragma': 'no-cache',
+               'User-Agent': USER_AGENT}
     if method == 'OPTIONS':
         headers.update({'Origin': ORIGIN, 'Access-Control-Request-Method': 'POST',
                         'Access-Control-Request-Headers': 'content-type'})

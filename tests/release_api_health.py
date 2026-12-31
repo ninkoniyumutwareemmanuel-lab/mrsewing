@@ -12,7 +12,7 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from verify_release_api import API, ORIGIN, PATHS, NoRedirect, verify, main
+from verify_release_api import API, ORIGIN, PATHS, USER_AGENT, NoRedirect, verify, main
 
 SHA = 'a' * 40
 
@@ -55,6 +55,8 @@ class GateTests(unittest.TestCase):
                 test.assertGreater(timeout, 0);test.assertLessEqual(timeout, 10)
                 test.assertIsNone(request.get_header('Authorization'))
                 test.assertIsNone(request.get_header('Cookie'))
+                test.assertEqual(request.get_header('User-agent'), USER_AGENT)
+                test.assertEqual(USER_AGENT, 'MrSewingReleaseVerifier/1.0 (+https://mrsewingfashion.com/)')
                 calls.append(request)
                 return handler(request)
         serial=iter(range(1000))
@@ -89,7 +91,7 @@ class GateTests(unittest.TestCase):
                 self.assertEqual(self.run_gate(lambda r:Response(body,headers={'Content-Type':'application/json'}))[0]['status'],'FAIL')
 
     def test_http_errors_redirects_and_html_fail(self):
-        for status in [200,301,302,404,503]:
+        for status in [200,301,302,403,404,503]:
             with self.subTest(status=status):
                 handler=(lambda r:Response(b'<html>not a marker</html>',headers={'Content-Type':'text/html'})) if status==200 else (lambda r:Response(status=status))
                 self.assertEqual(self.run_gate(handler)[0]['status'],'FAIL')
