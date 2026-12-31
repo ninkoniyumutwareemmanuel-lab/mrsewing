@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "authority": "Owner explicit narrow Terms decision,30December2026 ~10:45Kigali;four exact replacements and prospective transition only",
+  "publicationStatus": "approved-pending-independent-verification-and-official-publication",
+  "effectiveDate": null,
+  "effectiveDateBasis": "approved-official-publication;not private preview or preparation date",
+  "prospectiveOnly": true,
+  "current": {
+    "id": "general-2026-12-30-timing-quantity-r1",
+    "route": "/terms-and-conditions/current/",
+    "kind": "owner-approved-revised-html",
+    "sha256": "08ddd04c5f80ff54972874db336e73e49f31b5766162b3f75706546bcaaed7d4",
+    "pdfRoute": "/assets/policy-documents/terms-and-conditions/general-2026-12-30-timing-quantity-r1.pdf",
+    "pdfSHA256": "90583ef22a71c853d6a312dc6c4436f78e1a95aff384490d12fad026b4b25fd7",
+    "immutableRoute": "/assets/policy-documents/terms-and-conditions/general-2026-12-30-timing-quantity-r1.html"
+  },
+  "historical": [
+    {
+      "id": "general-2026-11-05-r6",
+      "route": "/terms-and-conditions/current/",
+      "kind": "preserved-effective-html",
+      "sha256": "fe399bcc00e0bbec9409bb0228a6f50cc4f9c873d13be4fbeb05ba903b00165e",
+      "archiveRoute": "/assets/policy-documents/terms-and-conditions/history/general-2026-11-05-r6.html"
+    }
+  ],
+  "acceptedOrders": "Existing accepted orders,quotes,acceptance identity and statutory rights are unchanged;no re-consent or retroactive rewrite",
+  "receivedReviewPDFs": "1.0 and1.2 remain unactivated;their bytes and review routes unchanged"
+}

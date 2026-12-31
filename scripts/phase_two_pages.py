@@ -189,6 +189,9 @@ def render_category(category, model=None):
     model = model or catalogue()
     if isinstance(category, str):
         category = next(c for c in model['categories'] if c['id'] == category)
+    from v1_journeys import pages as v1_pages, render as render_v1
+    if category['id'] in v1_pages():
+        return render_v1(category, model)
     display=set(category.get('displayDesignIds',category['designIds']));category={**category,'styles':[{**s,'designIds':[i for i in s.get('designIds',[])if i in display]}for s in category['styles']if s['id']=='all'or any(i in display for i in s.get('designIds',[]))]}
     ident, route = category['id'], category['route']
     title, guidance = PREPARATION[ident]

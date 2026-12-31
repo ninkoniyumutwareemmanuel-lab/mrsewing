@@ -2,6 +2,7 @@
 """Temporary Shop navigation/indexing hold with intact development contracts."""
 from pathlib import Path
 import json
+import hashlib
 import re
 import subprocess
 import sys
@@ -110,17 +111,18 @@ class ShopReleasePreparationTests(unittest.TestCase):
         self.assertIn('data-shop-whatsapp-form', staged['shop/sky-blue-elegance-suit/index.html'].decode())
 
     def test_authorized_owned_email_fix_preserves_other_shop_receiving_rules(self):
-        # TECH-005 authorizes customer email parity, not publication/stock,
-        # prices, referral processing or provider changes. Protect those exact
-        # source regions alongside the behavioral invalid/valid email matrix.
-        current = (ROOT / 'functions/_lib/shop-handler.js').read_text()
-        previous = subprocess.check_output(['git', 'show', '7808a5a1:functions/_lib/shop-handler.js'], cwd=ROOT, text=True)
-        prefix = '  if (c.botcheck) throw Error("Request could not be confirmed.");'
-        self.assertEqual(current[:current.index(prefix)+len(prefix)], previous[:previous.index(prefix)+len(prefix)])
-        begin, end = '  const customer =', '  if (\n    customer["Email Address"]'
-        self.assertEqual(current[current.index(begin):current.index(end)], previous[previous.index(begin):previous.index(end)])
-        suffix = '  if (body.kind === "referral")'
-        self.assertEqual(current[current.index(suffix):], previous[previous.index(suffix):])
+        # TECH-005 authorized email parity. The later independently verified
+        # immutable-consent successor also authorizes the exact consent
+        # validation and terms-review response changes. Pin the ENTIRE handler
+        # to that explicitly approved immutable commit, not a moving branch.
+        # This protects email checks, referral/stock/price/provider rules and
+        # every non-consent byte more strictly than the old partial comparisons.
+        current = (ROOT / 'functions/_lib/shop-handler.js').read_bytes()
+        approved = subprocess.check_output([
+            'git', 'show',
+            '33225a657b8fda83badf284aea87f91240fe6458:functions/_lib/shop-handler.js'
+        ], cwd=ROOT)
+        self.assertEqual(current, approved)
 
     def test_existing_shop_data_and_receiving_functions_remain(self):
         for name in ['_data/shop-products.json', '_data/shop-public-enquiries.json', 'functions/api/shop-request.js',
@@ -128,7 +130,22 @@ class ShopReleasePreparationTests(unittest.TestCase):
             self.assertEqual((ROOT / name).read_bytes(), subprocess.check_output(['git', 'show', '7808a5a1:' + name], cwd=ROOT), name)
         terms = 'terms-and-conditions/current/index.html'
         legal_body = lambda source: re.search(r'<main\b[^>]*>(.*?)</main>', source, re.S)[1]
-        self.assertEqual(legal_body((ROOT / terms).read_text()), legal_body(subprocess.check_output(['git', 'show', '7808a5a1:' + terms], cwd=ROOT, text=True)))
+        # The owner subsequently approved four exact timing/quantity Terms
+        # changes, prospectively only. Verify the current legal body against
+        # that immutable approved revision, and KEEP the previous historical-
+        # body comparison against the immutable preserved agreement.
+        self.assertEqual(legal_body((ROOT / terms).read_text()), legal_body(subprocess.check_output([
+            'git', 'show', 'd08de60a23900dbb2b05b71d4f8755a62b0b146f:' + terms
+        ], cwd=ROOT, text=True)))
+        registry = json.loads((ROOT / '_data/effective-terms.json').read_text())
+        self.assertTrue(registry['prospectiveOnly'])
+        prior = next(doc for doc in registry['historical'] if doc['id'] == 'general-2026-11-05-r6')
+        archived = (ROOT / prior['archiveRoute'].lstrip('/')).read_bytes()
+        self.assertEqual(hashlib.sha256(archived).hexdigest(), 'fe399bcc00e0bbec9409bb0228a6f50cc4f9c873d13be4fbeb05ba903b00165e')
+        self.assertEqual(prior['sha256'], hashlib.sha256(archived).hexdigest())
+        self.assertEqual(legal_body(archived.decode()), legal_body(subprocess.check_output([
+            'git', 'show', '7808a5a1d96389a40b925b87f4172974ba41704f:' + terms
+        ], cwd=ROOT, text=True)))
         for route in ['https://example.invalid/shop/', '/shop/../contact/', '/shop/?a=b', '//shop/']:
             with self.assertRaises(ValueError):
                 holding_page(route)

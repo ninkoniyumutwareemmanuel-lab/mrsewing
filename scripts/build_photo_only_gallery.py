@@ -16,7 +16,7 @@ def decorate(s,path):
   cats=g.get('categoryIds',[])
   if g['kind']=='design' and 'uniforms-group-orders'not in raw[g['id']].get('catalogueMetadata',{}).get('categoryIds',[]):cats=[c for c in cats if c!='uniforms-group-orders']
   images=[{'position':'center','fit':'contain','avif':'',**i}for i in g['images']]
-  designs.append({'id':('project-'+g['id'])if g['kind']=='project'else g['id'],'name':g['name'],'description':g['description'],'categoryIds':cats,'images':images,'url':g['route'],'provenance':'made_by_mr_sewing'if g['kind']=='project'else'design_inspiration'})
+  designs.append({'id':('project-'+g['id'])if g['kind']=='project'else g['id'],'name':g['name'],'description':g['description'],'categoryIds':cats,'intakeAt':g.get('intakeAt'),'images':images,'url':g['route'],'provenance':'made_by_mr_sewing'if g['kind']=='project'else'design_inspiration'})
  data={'designs':designs}
  categories=json.loads((ROOT/'_data/universal-service-configuration.json').read_text())['categories'];tabs='<nav class="gallery-category-pills" aria-label="Gallery categories"><button type="button" data-gallery-category="" aria-pressed="true">All</button>'+''.join('<button type="button" data-gallery-category="'+c['id']+'" aria-pressed="false">'+escape(c['name'])+'</button>'for c in categories)+'</nav>'
  from build_collections import picture
@@ -27,9 +27,10 @@ def decorate(s,path):
   if t=='section'and'show-introduction'in a.get('class',''):return intro
   if t=='section'and'show-browser'in a.get('class',''):return browser
   if a.get('id')=='service-pricing'or'data-quotation-context'in a or'data-before-ordering-launch'in a:return''
- s=Edits(s,choose).result();s=re.sub(r'<script data-gallery-priority>.*?</script>','',s,flags=re.S);s=re.sub(r'\sdata-universal-quotation(?:="[^"]*")?','',s);s=s.replace('class="showroom-browse-page"','class="showroom-browse-page gallery-photo-only"')
+ s=Edits(s,choose).result();s=re.sub(r'<script data-gallery-priority>.*?</script>','',s,flags=re.S);s=re.sub(r'\sdata-universal-quotation(?:="[^"]*")?(?=[\s>])','',s);s=s.replace('class="showroom-browse-page"','class="showroom-browse-page gallery-photo-only"')
  s=re.sub(r'<script\b[^>]*src="/assets/(?:collections-v3|gallery-photo-grid)\.js[^\"]*"[^>]*>\s*</script>','',s);s=re.sub(r'<link\b[^>]*href="/assets/gallery-photo-grid.css[^\"]*"[^>]*>','',s)
  s=re.sub(r'(<script id="showroom-data" type="application/json">).*?(</script>)',lambda m:m[1]+json.dumps(data,ensure_ascii=False,separators=(',',':'))+m[2],s,flags=re.S)
+ if 'id="showroom-data"'not in s:s=s.replace('</body>','<script id="showroom-data" type="application/json">'+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script></body>',1)
  assets='<link rel="stylesheet" href="/assets/gallery-photo-grid.css"><script src="/assets/gallery-photo-grid.js" defer></script>'
  viewer='<script src="/assets/photo-browser.js" defer></script>'
  s=s.replace(viewer,assets+viewer,1)if viewer in s else s.replace('</head>',assets+'</head>',1)

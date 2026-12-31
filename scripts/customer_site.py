@@ -117,6 +117,12 @@ def fields(kind,service_id=None):
  def input_(id,label,name=None,type='text',required=False,extra=''):
   return '<div><label for="'+id+'">'+label+(' <small>(required)</small>' if required else ' <small>(optional)</small>')+'</label><input id="'+id+'" name="'+(name or label)+'" type="'+type+'"'+(' required' if required else '')+' '+extra+'></div>'
  body='<div class="request-fields">'+input_('requestName','Full name','Full Name',required=True,extra='autocomplete="name" maxlength="160"')+input_('requestPhone','Phone / WhatsApp','Phone Number','tel',True,'autocomplete="tel" inputmode="tel" maxlength="40"')+input_('requestEmail','Email address','Email Address','email',extra='autocomplete="email" maxlength="254"')
+ if kind=='quotation' and service_id in {'vip','mobile-fitting'}:
+  body+=input_('requestLocation','Country,neighbourhood or assistance address','Location',required=True,extra='maxlength="160"')+input_('requestDate','Preferred appointment date','Preferred Date','date',extra='aria-describedby="request-guidance"')
+  body+='<input type="hidden" id="requestQuantity" name="Quantity" value="1"><input type="hidden" id="requestGarment" name="Garment Type" value="Professional assistance enquiry">'
+  if service_id=='vip':body+=input_('requestVIPAssistance','Personal guidance or assistance needed','VIP Assistance',required=True,extra='maxlength="300"')+input_('requestOccasion','Occasion or purpose','Occasion or Purpose',extra='maxlength="300"')
+  else:body+=input_('requestAssistance','Assistance needed','Assistance Type',required=True,extra='maxlength="180"')+input_('requestTime','Preferred start time (Kigali)','Preferred Time','time')+input_('requestParticipants','Expected participants','Participants','number',extra='min="1" step="1"')
+  return body+'</div><div><label for="requestMessage">Describe the assistance and any relevant appointment requirements <small>(required)</small></label><textarea id="requestMessage" name="Customer Message" rows="4" maxlength="4000" required></textarea></div>'
  if kind=='quotation':body+=input_('requestLocation','Country or location','Location',required=True,extra='maxlength="160"')+input_('requestQuantity','Number of garments','Quantity','number',True,'min="1" step="1" value="1"')+input_('requestDate','Preferred date','Preferred Date','date',extra='aria-describedby="request-guidance"')+'<div data-custom-only><label for="requestFabric">Fabric preferences (optional)</label><input id="requestFabric" name="Fabric Preferences" maxlength="200"></div><div data-measurement><label for="requestMeasurements">Measurements</label><select id="requestMeasurements" name="Measurements"><option>Not sure yet</option><option>Have measurements</option><option>Need measurement guidance</option></select></div>'
  if kind=='consultation':body+=input_('requestDate','Preferred consultation date','Preferred Consultation Date','date')+input_('requestTime','Preferred consultation time (Kigali)','Preferred Consultation Time','time',extra='min="09:00" max="17:00"')+input_('requestAdditional','Additional information','Additional Information',extra='maxlength="1000"')
  if kind=='refund':body+=input_('requestReference','Order or quotation reference','Order Reference',extra='maxlength="160"')
@@ -134,11 +140,12 @@ def request_form(kind='quotation',special=False,service_id=None):
  if kind=='consultation':body+='<script src="/assets/consultation.js" defer></script>'
  if kind!='refund':
   body+='<fieldset><legend>'+('Service details' if kind=='quotation' else 'Consultation service' if kind=='consultation' else 'Support topic')+'</legend>'
-  if kind in ['support','consultation']:body+='<label for="requestService">Service'+(' (required)' if kind=='consultation' else '')+'</label><select id="requestService" name="Service"'+(' required' if kind=='consultation' else '')+'>'+('<option value="">Select a service</option>' if kind=='consultation' else '')+''.join('<option value="'+s['id']+'">'+escape(s['title'])+'</option>' for s in data()['services'] if kind!='consultation' or s['id'] in ['custom-tailoring','alterations','garment-care'])+'</select>'
+  if kind in ['support','consultation']:body+='<label for="requestService">Service'+(' (required)' if kind=='consultation' else '')+'</label><select id="requestService" name="Service"'+(' required' if kind=='consultation' else '')+'>'+('<option value="">Select a service</option>' if kind=='consultation' else '')+''.join('<option value="'+s['id']+'">'+escape(s['title'])+'</option>' for s in __import__('enquiry_options').options())+'</select>'
   else:
    body+='<input type="hidden" id="requestService" name="Service" value="'+(service_id or 'custom-tailoring')+'"><input type="hidden" id="requestExperience" name="Service Experience" value="'+('vip' if service_id=='vip' else 'standard')+'"><input type="hidden" id="requestOrder" name="Design Order Type" value="'+('special' if special else 'standard')+'"><p id="requestContextSummary"></p><p class="portfolio-context" id="portfolioRequestContext" hidden></p><input type="hidden" id="requestSuitCategory" name="Suit Category"><div data-standard-design><label for="requestDesign">Selected design record</label><input id="requestDesign" name="Design Reference" readonly><div id="selectedDesignPreview" hidden></div><a data-edit-designs href="/services/custom-tailoring/">Add or Change Designs</a></div><div data-custom-only><label for="requestFabricChoice">Fabric Selection or Assistance</label><select id="requestFabricChoice" name="Fabric Choice"><option value="advice">I would like help choosing my fabric.</option><option value="now">Choose Fabric</option><option value="own">I Have My Own Fabric</option></select><div id="requestFabricReferenceField"><label for="requestFabricSelection">Choose Fabric</label><select id="requestFabricSelection" name="Selected Fabric"><option value="">Select a fabric</option>'+guides.options()+'</select><p class="request-note">We will confirm the fabric, availability and final price with you.</p></div></div><p data-standard-design><a class="request-back" href="/services/custom-tailoring/fabric/">Edit Fabric Selection</a></p><label for="requestPriority">Production priority</label><select id="requestPriority" name="Order Priority"><option value="standard">Standard Priority</option><option value="express">Express Priority</option></select><label class="request-check"><input type="checkbox" id="requestAfterHours" name="After-hours Request" value="Requested">Request after-hours availability (17:00–22:00 Kigali time)</label><p id="priority-guidance" class="request-note"></p>'
    if special:body+='<div><label for="requestCategory">Garment category (optional)</label><select id="requestCategory" name="Originating Suit Category"><option value="">Not specified</option><option value="men">Men’s Suits</option><option value="women">Women’s Suits</option></select></div>'
   body+='</fieldset>'
+ if service_id in {'alterations','garment-care'}:body=body.replace('Send Your Design Pictures on WhatsApp','Share photos of your existing garment on WhatsApp')
  if special:body=body.replace('<p data-standard-design><a class="request-back" href="/services/custom-tailoring/fabric/">Edit Fabric Selection</a></p>','')
  if kind=='quotation' and special:body+='<p>After reviewing your request, our team may contact you on WhatsApp to discuss your design and request reference pictures if needed. No photograph upload is required to submit.</p>'
  if kind=='quotation' and not special:body+='<aside id="designPictureSharing" hidden><button type="button" id="shareDesignPictures" class="home-button home-button-gold">Send Your Design Pictures on WhatsApp</button><p>Attach your photographs in WhatsApp and press Send. Pictures are not sent automatically. You can submit the quotation details first.</p></aside>'
@@ -158,6 +165,11 @@ def request_form(kind='quotation',special=False,service_id=None):
  body+='<script id="requestSuitCategories" type="application/json">'+json.dumps({d['id']:{'id':assignment(d['id'])['id'],'gender':assignment(d['id'])['gender']} for d in designs if assignment(d['id'])}).replace('<','\\u003c')+'</script>'
  body+='<script id="requestBackendConfig" type="application/json">'+json.dumps(json.loads((ROOT/'_data/customer-request-backend.json').read_text())).replace('<','\\u003c')+'</script><script src="/assets/request-storage.js" defer></script><script src="/assets/customer-refinements.js" defer></script>'
  if kind=='quotation':body+=__import__('quotation_commercial').script()
+ if service_id in {'alterations','garment-care'}:body=body.replace('Send Your Design Pictures on WhatsApp','Share photos of your existing garment on WhatsApp')
+ if service_id in {'vip','mobile-fitting'}:
+  from commercial_policy import Edits
+  body=Edits(body,lambda t,a:'' if any(k in a for k in ['data-standard-design','data-custom-only','data-measurement'])or a.get('id')=='designPictureSharing'else None).result()
+  body=body.replace('<form id="customerRequestForm"','<form data-v101-assistance="true" id="customerRequestForm"')
  return body+'<script src="/assets/request-draft.js" defer></script><script id="requestDesigns" type="application/json">'+json.dumps({d['id']:suit_model()['references'].get(d['id'],{}).get('label') or design_name(d) for d in designs},ensure_ascii=False).replace('<','\\u003c')+'</script>'+guides.script()
 
 def request_page(special=False):
@@ -176,6 +188,7 @@ def information(route):
   info=configuration()
   return frame(route,info['title'],info['description'],render_hub())
  if route=='/terms-and-conditions/':
+  if (ROOT/'_data/effective-terms.json').exists():return __import__('terms_reader').production_terms_html(root=ROOT)
   from terms_reader import render
   return frame(route,'Terms PDF — Protected Staging Review','Review the unactivated Terms PDF; current effective customer Terms remain unchanged.',render())
  if route=='/terms-and-conditions/review/':
@@ -301,11 +314,11 @@ def outputs():
  out[ROOT/'assets/terms-reader.css']=(ROOT/'_templates/terms-reader.css').read_text()
  out[ROOT/'assets/terms-reader.js']=(ROOT/'_templates/terms-reader.js').read_text()
  out[ROOT/'assets/contextual-terms.css']=(ROOT/'_templates/contextual-terms.css').read_text()
- out[ROOT/'assets/contextual-terms.js']=(ROOT/'_templates/contextual-terms.js').read_text()
- out[ROOT/'functions/_lib/terms-consent-data.js']='// Existing effective HTML agreement; not a PDF activation.\nexport const effectiveTerms='+json.dumps(__import__('terms_reader').effective_consent_metadata(),separators=(',',':'))+';\n'
+ out[ROOT/'assets/contextual-terms.js']=__import__('terms_reader').contextual_terms_script(ROOT)
+ out[ROOT/'functions/_lib/terms-consent-data.js']='// Exact registered Terms;publication activation is not inferred from API deployment.\nexport const effectiveTerms='+json.dumps(__import__('terms_reader').effective_consent_metadata(),separators=(',',':'))+';\nexport const historicalTerms='+json.dumps(json.loads((ROOT/'_data/effective-terms.json').read_text())['historical'],separators=(',',':'))+';\n'
  import shared_components as shared
  from suit_references import categories,category_label
- out[ROOT/'assets/customer-site.js']=(ROOT/'_templates/enquiry-submission-guard.js').read_text()+'\n'+shared.menu_script()+'\n'+(ROOT/'_templates/customer-site.js').read_text().replace('/* suit-category-labels */{}',json.dumps({c['id']:category_label(c) for c in categories()}))
+ out[ROOT/'assets/customer-site.js']=(ROOT/'_templates/enquiry-submission-guard.js').read_text()+'\n'+shared.menu_script()+'\n'+(ROOT/'_templates/customer-site.js').read_text().replace('/* enquiry-service-labels */{}',json.dumps(__import__('enquiry_options').labels(),ensure_ascii=False)).replace('/* suit-category-labels */{}',json.dumps({c['id']:category_label(c) for c in categories()}))
  out[ROOT/'assets/forms.js']=__import__('enquiry_submission_assets').legacy_forms_script(ROOT)
  out.update(__import__('legacy_selection_loading').assets())
  out.update(__import__('image_scheduling').assets())
@@ -326,6 +339,7 @@ def outputs():
  out.update(__import__('universal_quotation').outputs())
  out.update(__import__('universal_experience').outputs())
  out.update(__import__('curtains').outputs())
+ out.update(__import__('v1_additional_services').outputs())
  # Existing legacy-root builders own the suit/Services canonical copies.
  # New category pages have one generator; the existing Mobile builder owns its
  # compatibility aliases and delegates to the same new On-site renderer.

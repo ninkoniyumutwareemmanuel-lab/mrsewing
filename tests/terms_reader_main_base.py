@@ -61,16 +61,17 @@ class TermsReaderTests(unittest.TestCase):
         from prelaunch_security_content import main_body
         current=(ROOT/'terms-and-conditions/current/index.html').read_text()
         effective=production_terms_html()
-        self.assertIn('termsPdfDialog',information('/terms-and-conditions/'))
-        self.assertIn('not the officially effective Terms',information('/terms-and-conditions/'))
+        self.assertNotIn('termsPdfDialog',information('/terms-and-conditions/'))
+        self.assertIn('data-terms-prospective',information('/terms-and-conditions/'))
         # This snapshot protects both legal clauses and their reviewed presentation.
-        legal=re.search(r'<main\b[^>]*>.*?</main>',current,re.S).group(0)
+        archive=json.loads((ROOT/'_data/effective-terms.json').read_text())['historical'][0]['archiveRoute']
+        legal=re.search(r'<main\b[^>]*>.*?</main>',(ROOT/archive.lstrip('/')).read_text(),re.S).group(0)
         self.assertEqual(hashlib.sha256(legal.encode()).hexdigest(),
                          '4917e7011e618233d9243d499d11e41e7ad879f7705b1a7212deaf32994ff3b2')
         for path in ('terms-and-conditions.html','terms-and-conditions/index.html'):
             document=(ROOT/path).read_text()
-            self.assertIn('termsPdfDialog',document)
-            self.assertIn('not the officially effective Terms',document)
+            self.assertNotIn('termsPdfDialog',document)
+            self.assertIn('data-terms-prospective',document)
             self.assertIn('href="https://mrsewingfashion.com/terms-and-conditions/"',document)
         self.assertEqual(main_body(effective),main_body(current))
         self.assertNotIn('termsPdfDialog',effective)
@@ -82,9 +83,7 @@ class TermsReaderTests(unittest.TestCase):
 
     def test_contextual_effective_reader_never_substitutes_review_pdf(self):
         metadata=effective_consent_metadata()
-        self.assertEqual(metadata,{'id':'general-2026-11-05-r6','route':CURRENT_PATH,
-                                  'kind':'preserved-effective-html',
-                                  'sha256':'fe399bcc00e0bbec9409bb0228a6f50cc4f9c873d13be4fbeb05ba903b00165e'})
+        self.assertEqual(metadata,json.loads((ROOT/'_data/effective-terms.json').read_text())['current'])
         source='<html><body><a href="/terms-and-conditions/#6">Read Terms</a><a href="/terms-and-conditions/review/">Review PDF</a></body></html>'
         updated=decorate_contextual_terms(source)
         self.assertIn('href="'+CURRENT_PATH+'#6"',updated)
@@ -94,7 +93,12 @@ class TermsReaderTests(unittest.TestCase):
         current=(ROOT/'terms-and-conditions/current/index.html').read_text()
         self.assertEqual(decorate_contextual_terms(current),current)
         self.assertEqual(decorate_contextual_terms('<nav>fragment</nav>'),'<nav>fragment</nav>')
-        js=(ROOT/'_templates/contextual-terms.js').read_text()
+        combined=(ROOT/'_templates/contextual-terms.js').read_text()
+        # The reader remains side-effect-free;the newly approved memory-only
+        # binding helper shares its asset but does not read customer fields.
+        helper,js=combined.split('/* One on-demand Terms overlay.',1)
+        for forbidden in ['localStorage','sessionStorage','FormData','fetch(','checked=true']:
+            self.assertNotIn(forbidden,helper)
         for forbidden in ['localStorage','sessionStorage','FormData','termsAccepted','requestConsent','fetch(']:
             self.assertNotIn(forbidden,js)
         self.assertIn('window.top.MrTermsReader',js)
@@ -120,23 +124,32 @@ class TermsReaderTests(unittest.TestCase):
         self.assertIn('href="https://unrelated.invalid/terms-and-conditions/"',decorate_contextual_terms(external))
 
     def test_effective_identity_cannot_accept_tampered_html_or_pdf_activation(self):
-        """A legal-source change requires an explicit migration, not a new hash."""
+        import shutil
+        revision=json.loads((ROOT/'_data/effective-terms.json').read_text())
+        names=['_data/policy-documents.json','_data/effective-terms.json','terms-and-conditions/current/index.html',revision['current']['pdfRoute'].lstrip('/'),revision['current']['immutableRoute'].lstrip('/'),revision['historical'][0]['archiveRoute'].lstrip('/')]
         with tempfile.TemporaryDirectory() as folder:
             fixture=Path(folder)
-            for name in ('_data/policy-documents.json','terms-and-conditions/current/index.html'):
-                target=fixture/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copyfile(ROOT/name,target)
+            for name in names:
+                target=fixture/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(ROOT/name,target)
             self.assertEqual(effective_consent_metadata(fixture),effective_consent_metadata())
-            current=fixture/'terms-and-conditions/current/index.html'
-            original=current.read_bytes();current.write_bytes(original+b'\n<!-- changed -->')
-            with self.assertRaisesRegex(ValueError,'explicitly reviewed acceptance migration'):
-                effective_consent_metadata(fixture)
+            current=fixture/'terms-and-conditions/current/index.html';original=current.read_bytes();current.write_bytes(original+b'<!-- unauthorized change -->')
+            with self.assertRaisesRegex(ValueError,'fingerprint mismatch'):effective_consent_metadata(fixture)
             current.write_bytes(original)
-            registry=fixture/'_data/policy-documents.json'
-            data=json.loads(registry.read_text());data['documents']['terms-and-conditions']['currentVersion']='1.2'
-            registry.write_text(json.dumps(data))
-            with self.assertRaisesRegex(ValueError,'explicitly reviewed acceptance migration'):
-                effective_consent_metadata(fixture)
+            pdf=fixture/revision['current']['pdfRoute'].lstrip('/');v=pdf.read_bytes();pdf.write_bytes(v+b'forged')
+            with self.assertRaisesRegex(ValueError,'fingerprint mismatch'):effective_consent_metadata(fixture)
+            pdf.write_bytes(v)
+            immutable=fixture/revision['current']['immutableRoute'].lstrip('/');original=immutable.read_bytes();immutable.write_bytes(original+b'forged')
+            with self.assertRaisesRegex(ValueError,'fingerprint mismatch'):effective_consent_metadata(fixture)
+            immutable.write_bytes(original)
+            registry=fixture/'_data/policy-documents.json';data=json.loads(registry.read_text());data['documents']['terms-and-conditions']['currentVersion']='1.2';registry.write_text(json.dumps(data))
+            with self.assertRaisesRegex(ValueError,'review PDFs remain unactivated'):effective_consent_metadata(fixture)
+        # Historical effective identity remains readable with its exact old bytes.
+        with tempfile.TemporaryDirectory() as folder:
+            fixture=Path(folder);(fixture/'_data').mkdir();(fixture/'terms-and-conditions/current').mkdir(parents=True)
+            shutil.copy2(ROOT/'_data/policy-documents.json',fixture/'_data/policy-documents.json')
+            shutil.copy2(ROOT/revision['historical'][0]['archiveRoute'].lstrip('/'),fixture/'terms-and-conditions/current/index.html')
+            self.assertEqual(effective_consent_metadata(fixture)['id'],'general-2026-11-05-r6')
+            self.assertEqual(effective_consent_metadata(fixture)['sha256'],'fe399bcc00e0bbec9409bb0228a6f50cc4f9c873d13be4fbeb05ba903b00165e')
 
     def test_review_reader_css_and_existing_behavior_match_recorded_main(self):
         """Only the embedded close handshake extends the reviewed controller."""

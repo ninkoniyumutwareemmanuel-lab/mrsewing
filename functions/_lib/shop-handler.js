@@ -1,3 +1,4 @@
+import {resolveAcceptedTerms,applyEffectiveTerms} from './terms-consent.js';
 /* Email-only shop/referral intake. No database, upload, payment or stock reservation. */
 const reply = (status, body) =>
   new Response(JSON.stringify(body), {
@@ -33,10 +34,9 @@ export function validate(body, products) {
     "Full Name": text(c, "Full Name", 160, true),
     "Phone / WhatsApp": text(c, "Phone / WhatsApp", 40, true),
     "Email Address": text(c, "Email Address", 254),
-    Consent: text(c, "Consent", 50, true),
+    Consent: "Accepted",
   };
-  if (customer.Consent !== "Accepted")
-    throw Error("Terms and privacy acceptance required.");
+  resolveAcceptedTerms(c.Consent,c);applyEffectiveTerms(customer,c.Consent);
   if (
     !/^[+\d\s().-]{7,40}$/.test(customer["Phone / WhatsApp"]) ||
     customer["Phone / WhatsApp"].replace(/\D/g, "").length < 7
@@ -194,6 +194,7 @@ export async function handle(request, products, providerKey, fetcher = fetch) {
   } catch (error) {
     return reply(400, {
       success: false,
+      ...(error.code==='TERMS_REVIEW_REQUIRED'?{code:'SUBMISSION_NOT_SENT',termsReviewRequired:true,retryAllowed:true}:{}),
       error: error instanceof SyntaxError ? "Invalid request." : error.message,
     });
   }

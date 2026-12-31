@@ -132,6 +132,184 @@
         "Churches",
         "Wedding groups"
       ]
+    },
+    {
+      "id": "womens-dresses",
+      "name": "Women’s Dresses",
+      "route": "/clothing/womens-dresses/",
+      "gender": "women",
+      "garment": "dress",
+      "description": "Made-to-measure dresses in Kigali, from an occasion reference or your own idea. Discuss the silhouette, fabric and fitting plan before agreeing the work.",
+      "styleExamples": [
+        "Occasion dresses",
+        "Bridal references",
+        "Day dresses"
+      ]
+    },
+    {
+      "id": "childrens-occasionwear",
+      "name": "Children’s Occasionwear",
+      "route": "/clothing/childrens-occasionwear/",
+      "gender": "all",
+      "garment": "childrens-occasionwear",
+      "description": "Discuss made-to-measure children’s clothing for a family celebration or ceremony. Begin with the actual garment, measurements and fitting needs; pricing is assessed individually.",
+      "styleExamples": [
+        "Family ceremony",
+        "Children’s tailoring"
+      ],
+      "manufacturedCountRequiresAssessment": true
+    },
+    {
+      "id": "african-menswear",
+      "name": "African & Nigerian-Style Menswear",
+      "route": "/clothing/african-menswear/",
+      "gender": "men",
+      "garment": "african-outfit",
+      "description": "Explore approved tunic-and-trouser and agbada design references, or discuss your own African or Nigerian-style menswear requirements with our Kigali team.",
+      "styleExamples": [
+        "Tunic & trouser references",
+        "Agbada references",
+        "Senator / tunic enquiries",
+        "Boubou enquiries"
+      ],
+      "manufacturedCountRequiresAssessment": true
+    },
+    {
+      "id": "mens-nigerian-bubu-kaftans",
+      "name": "Men’s Nigerian Bubu & Kaftans",
+      "route": "/clothing/mens-nigerian-bubu-kaftans/",
+      "gender": "men",
+      "garment": "african-outfit",
+      "metadataAssociation": "explicit-only",
+      "description": "Discuss loose, wide-sleeved Bubu and kaftan-style tunics with our tailor and garment maker in Kigali, Rwanda. Explore the blue tunic-and-trouser reference or start a remote enquiry.",
+      "styleExamples": [
+        "Loose wide-sleeve Bubu & kaftan references"
+      ],
+      "manufacturedCountRequiresAssessment": true
+    },
+    {
+      "id": "ankara",
+      "name": "Ankara & African-Print Clothing",
+      "route": "/clothing/ankara/",
+      "gender": "all",
+      "garment": "print-outfit",
+      "description": "Discuss an Ankara or African-print garment around your chosen cloth and design. Confirm the actual material, pattern placement and garment requirements with the team.",
+      "styleExamples": [
+        "Print placement",
+        "Own fabric"
+      ],
+      "manufacturedCountRequiresAssessment": true
+    },
+    {
+      "id": "clergy-wear",
+      "name": "Catholic Clergy Wear & Cassock Enquiries",
+      "route": "/clothing/clergy-wear/",
+      "gender": "all",
+      "garment": "clergy-garment",
+      "description": "Discuss a Catholic cassock or another supported clergy garment using an exact reference. The cut, religious details, material and feasibility are confirmed individually.",
+      "styleExamples": [
+        "Cassock references"
+      ]
+    },
+    {
+      "id": "graduation-gowns-caps",
+      "name": "Graduation Gowns & Caps",
+      "route": "/clothing/graduation-gowns-caps/",
+      "gender": "all",
+      "garment": "academic-gown",
+      "description": "Discuss academic gowns and caps separately from graduation suits. Begin with your institution’s approved specification, quantities, size range and event date for assessment.",
+      "styleExamples": [
+        "Academic gown references",
+        "Institutional enquiries"
+      ],
+      "manufacturedCountRequiresAssessment": true
+    },
+    {
+      "id": "rwandan-traditional-wear",
+      "name": "Rwandan Traditional Wear",
+      "route": "/clothing/rwandan-traditional-wear/",
+      "gender": "all",
+      "garment": "traditional-garment",
+      "description": "Discuss Rwandan traditional-wear requirements with our Kigali team. Identify the actual garment and occasion, then agree fabric, measurements and fitting arrangements.",
+      "styleExamples": [
+        "Imishanana enquiries"
+      ],
+      "manufacturedCountRequiresAssessment": true
+    },
+    {
+      "id": "womens-kimonos",
+      "name": "Women’s Kimonos & Kimono Sets",
+      "route": "/clothing/womens-kimonos/",
+      "gender": "women",
+      "garment": "kimono",
+      "description": "Discuss a kimono-style layer or coordinated set for made-to-measure assessment in Kigali. Confirm the length, sleeve shape, closure and each required piece rather than assuming a photograph includes a complete outfit.",
+      "styleExamples": [
+        "Kimono-style layers",
+        "Coordinated set enquiries"
+      ],
+      "manufacturedCountRequiresAssessment": true
+    },
+    {
+      "id": "womens-jumpsuits",
+      "name": "Women’s Jumpsuits",
+      "route": "/clothing/womens-jumpsuits/",
+      "gender": "women",
+      "garment": "jumpsuit",
+      "description": "Start a jumpsuit enquiry with your preferred silhouette, occasion and fitting requirements. Our Kigali team assesses the design and fabric before confirming made-to-measure work.",
+      "styleExamples": [
+        "Jumpsuit enquiries"
+      ]
+    },
+    {
+      "id": "womens-blazers",
+      "name": "Women’s Blazers & Blazer-Dress Enquiries",
+      "route": "/clothing/womens-blazers/",
+      "gender": "women",
+      "garment": "jacket",
+      "description": "Explore cleared blazer illustrations or discuss a separate jacket or blazer-dress reference. Confirm whether you need a jacket or a dress, then agree the length, closure, fit and fabric.",
+      "styleExamples": [
+        "Blazer references",
+        "Blazer-dress enquiries"
+      ],
+      "metadataAssociation": "explicit-only"
+    },
+    {
+      "id": "bomber-jackets",
+      "name": "Bomber Jacket Enquiries",
+      "route": "/clothing/bomber-jackets/",
+      "gender": "all",
+      "garment": "jacket",
+      "description": "Discuss a bomber-style jacket reference with our Kigali team. Confirm the garment shape, closure, cuffs, hem and fabric requirements before an individual quotation.",
+      "styleExamples": [
+        "Bomber-style enquiries"
+      ],
+      "metadataAssociation": "explicit-only"
+    },
+    {
+      "id": "made-in-rwanda-shirts",
+      "name": "Made in Rwanda Shirts",
+      "route": "/clothing/made-in-rwanda-shirts/",
+      "gender": "all",
+      "garment": "shirt",
+      "description": "Discuss a made-to-measure shirt with our tailor and shirt maker in Kigali, Rwanda. Share the cut, collar, sleeves and any print reference for a garment made to your agreed requirements.",
+      "styleExamples": [
+        "Shirt design references"
+      ],
+      "metadataAssociation": "explicit-only",
+      "projectAssociationFromDesign": true
+    },
+    {
+      "id": "womens-skirts",
+      "name": "Women’s Skirts",
+      "route": "/clothing/womens-skirts/",
+      "gender": "women",
+      "garment": "skirt",
+      "description": "Explore skirt references or describe your own skirt to our tailor and skirt maker in Kigali, Rwanda. Discuss silhouette, length, waistband, fabric and fitting needs for work or a celebration.",
+      "styleExamples": [
+        "Skirt design references"
+      ],
+      "metadataAssociation": "explicit-only",
+      "projectAssociationFromDesign": true
     }
   ],
   "services": [

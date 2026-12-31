@@ -1,12 +1,12 @@
 {
   "rule": "R41; V1 SEO Master; comprehensive staging completion",
-  "date": "2026-12-03",
-  "scope": "Production-eligible canonical pages only; entire protected staging remains noindex. Explicitly excludes transactional selections/forms, booking/private routes, held Shop, Terms/PDF transition, thin legacy pages and duplicate process helpers.",
+  "date": "2026-12-29",
+  "scope": "V1.03 private source candidate: preserve all108V1.02 routes,add2substantialcategories;semanticservice/category correction;privateexportnoindex;no indexing or ranking claim",
   "pages": [
     {
       "route": "/",
       "pageId": "H01",
-      "primaryTopic": "tailor in Kigali Rwanda",
+      "primaryTopic": "Your Tailor in Kigali, Rwanda",
       "secondaryTopics": [
         "made-to-measure clothing in Kigali",
         "suit and garment tailoring in Rwanda",
@@ -15,13 +15,13 @@
         "remote ordering and individually assessed international delivery"
       ],
       "keywordCandidates": {
-        "kigali": "tailor in Kigali",
-        "rwanda": "tailoring services in Rwanda",
-        "global": "professional tailoring"
+        "kigali": "Your Tailor in Kigali, Rwanda",
+        "rwanda": "Your Tailor in Rwanda",
+        "global": "service information and assessment enquiry"
       },
       "searchIntent": "service information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/",
-      "basis": "Owner-approved bounded SEO correction from verified v15; existing service content and conditional timing preserved. No ranking/volume claims."
+      "basis": "V1.03 service-specific owner correction; no new commercial or publication approval."
     },
     {
       "route": "/about/",
@@ -62,109 +62,115 @@
     {
       "route": "/clothing/complete-outfits/",
       "pageId": "C07",
-      "primaryTopic": "coordinated custom outfits in Kigali",
+      "primaryTopic": "Complete Outfit Tailor & Maker in Kigali Rwanda",
       "secondaryTopics": [
-        "matching custom clothing",
-        "coordinated garment quotation"
+        "Coordinate shirts, trousers and other agreed pieces for work or an occasion. Each component, fabric and quantity is confirmed in your quotation.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "coordinated custom outfits in Kigali",
-        "rwanda": "coordinated tailored outfits in Rwanda",
-        "global": "coordinated custom clothing"
+        "kigali": "Complete Outfit Tailor & Maker in Kigali",
+        "rwanda": "Complete Outfit Tailor & Maker in Rwanda",
+        "global": "Complete Outfit Tailor & Maker with assessed remote ordering"
       },
-      "searchIntent": "quotation for coordinated garment pieces",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/clothing/complete-outfits/",
-      "basis": "Owner consolidated Phase Two assignment, revised 2 December 2026; existing approved category and design records. Editorial keyword candidates only; no search volume, ranking or manufacturing-capability verification is claimed."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/clothing/jackets-separates/",
       "pageId": "C08",
-      "primaryTopic": "custom jackets and separates in Kigali",
+      "primaryTopic": "Jacket Tailor & Maker in Kigali Rwanda",
       "secondaryTopics": [
-        "tailored jacket enquiries",
-        "separate jacket fabric and fit"
+        "Explore jacket and blazer references or request a separate garment for business or an occasion. Confirm the cut, fabric and fit.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "custom jackets and separates in Kigali",
-        "rwanda": "tailored jackets and separates in Rwanda",
-        "global": "custom jacket and separates tailoring"
+        "kigali": "Jacket Tailor & Maker in Kigali",
+        "rwanda": "Jacket Tailor & Maker in Rwanda",
+        "global": "Jacket Tailor & Maker with assessed remote ordering"
       },
-      "searchIntent": "individual jacket or separate garment quotation",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/clothing/jackets-separates/",
-      "basis": "Owner consolidated Phase Two assignment, revised 2 December 2026; existing approved category and design records. Editorial keyword candidates only; no search volume, ranking or manufacturing-capability verification is claimed."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/clothing/mens-shirts/",
       "pageId": "C05",
-      "primaryTopic": "men's custom shirts in Kigali",
+      "primaryTopic": "Men’s Shirt Tailor & Maker in Kigali Rwanda",
       "secondaryTopics": [
-        "tailored shirts for men",
-        "shirt collar cuffs fabric and fit"
+        "Discuss business, formal or casual shirts, including the collar, sleeves, cuffs and fit. Choose a design reference or describe your own shirt.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "men's custom shirts in Kigali",
-        "rwanda": "men's tailored shirts in Rwanda",
-        "global": "men's custom shirt tailoring"
+        "kigali": "Men’s Shirt Tailor & Maker in Kigali",
+        "rwanda": "Men’s Shirt Tailor & Maker in Rwanda",
+        "global": "Men’s Shirt Tailor & Maker with assessed remote ordering"
       },
-      "searchIntent": "individual men’s shirt design and fabric quotation",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/clothing/mens-shirts/",
-      "basis": "Owner consolidated Phase Two assignment, revised 2 December 2026; existing approved category and design records. Editorial keyword candidates only; no search volume, ranking or manufacturing-capability verification is claimed."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/clothing/mens-trousers/",
       "pageId": "C03",
-      "primaryTopic": "men's custom trousers in Kigali",
+      "primaryTopic": "Men’s Trouser Tailor & Maker in Kigali Rwanda",
       "secondaryTopics": [
-        "tailored trousers for men",
-        "trouser fit and fabric choices"
+        "Discuss classic, pleated or other trouser references for work or formal wear. Confirm rise, leg shape, length, fabric and measurements.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "men's custom trousers in Kigali",
-        "rwanda": "men's tailored trousers in Rwanda",
-        "global": "men's custom trouser tailoring"
+        "kigali": "Men’s Trouser Tailor & Maker in Kigali",
+        "rwanda": "Men’s Trouser Tailor & Maker in Rwanda",
+        "global": "Men’s Trouser Tailor & Maker with assessed remote ordering"
       },
-      "searchIntent": "individual men’s trouser design and fit quotation",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/clothing/mens-trousers/",
-      "basis": "Owner consolidated Phase Two assignment, revised 2 December 2026; existing approved category and design records. Editorial keyword candidates only; no search volume, ranking or manufacturing-capability verification is claimed."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/clothing/womens-shirts-blouses/",
       "pageId": "C06",
-      "primaryTopic": "women's custom shirts and blouses in Kigali",
+      "primaryTopic": "Women’s Shirt & Blouse Tailor in Kigali Rwanda",
       "secondaryTopics": [
-        "tailored blouses for women",
-        "shirt and blouse design assessment"
+        "Discuss a shirt or blouse with a garment maker for work or an occasion. Confirm the neckline, sleeves, silhouette, fabric and fitting needs.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "women's custom shirts and blouses in Kigali",
-        "rwanda": "women's tailored shirts and blouses in Rwanda",
-        "global": "women's custom shirts and blouses"
+        "kigali": "Women’s Shirt & Blouse Tailor in Kigali",
+        "rwanda": "Women’s Shirt & Blouse Tailor in Rwanda",
+        "global": "Women’s Shirt & Blouse Tailor with assessed remote ordering"
       },
-      "searchIntent": "individual women’s shirt or blouse quotation",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/clothing/womens-shirts-blouses/",
-      "basis": "Owner consolidated Phase Two assignment, revised 2 December 2026; existing approved category and design records. Editorial keyword candidates only; no search volume, ranking or manufacturing-capability verification is claimed."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/clothing/womens-trousers/",
       "pageId": "C04",
-      "primaryTopic": "women's custom trousers in Kigali",
+      "primaryTopic": "Women’s Trouser Tailor & Maker in Kigali Rwanda",
       "secondaryTopics": [
-        "tailored trousers for women",
-        "trouser silhouettes and fittings"
+        "Discuss women’s trousers for work or an occasion, with your preferred silhouette, waist, length and fabric. A full outfit photograph is not a separate trouser reference.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "women's custom trousers in Kigali",
-        "rwanda": "women's tailored trousers in Rwanda",
-        "global": "women's custom trouser tailoring"
+        "kigali": "Women’s Trouser Tailor & Maker in Kigali",
+        "rwanda": "Women’s Trouser Tailor & Maker in Rwanda",
+        "global": "Women’s Trouser Tailor & Maker with assessed remote ordering"
       },
-      "searchIntent": "individual women’s trouser design and fit quotation",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/clothing/womens-trousers/",
-      "basis": "Owner consolidated Phase Two assignment, revised 2 December 2026; existing approved category and design records. Editorial keyword candidates only; no search volume, ranking or manufacturing-capability verification is claimed."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/collections/",
       "pageId": "I02",
-      "primaryTopic": "suit design references in Kigali",
+      "primaryTopic": "Gallery — Clothing Designs in Kigali, Rwanda",
       "secondaryTopics": [
         "Gallery",
         "tailoring design gallery",
@@ -174,13 +180,13 @@
         "custom garment reference photographs"
       ],
       "keywordCandidates": {
-        "kigali": "suit design references in Kigali",
-        "rwanda": "clothing design references in Rwanda",
-        "global": "suit and clothing design inspiration"
+        "kigali": "Gallery — Clothing Designs in Kigali, Rwanda",
+        "rwanda": "Gallery — Clothing Designs in Rwanda",
+        "global": "reference design discovery and quotation context"
       },
       "searchIntent": "reference design discovery and quotation context",
       "canonical": "https://mrsewingfashion.com/collections/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 service-specific owner correction; no new commercial or publication approval."
     },
     {
       "route": "/collections/designs/classic-brown-executive-suit/",
@@ -1013,118 +1019,110 @@
     {
       "route": "/mensuits/",
       "pageId": "C01",
-      "primaryTopic": "men's suits in Kigali",
+      "primaryTopic": "Men’s Suit Tailor & Maker in Kigali Rwanda",
       "secondaryTopics": [
-        "men's suit designs",
-        "men's bespoke tailoring",
-        "single-breasted and double-breasted suits",
-        "three-piece suit styles",
-        "tuxedos and formalwear",
-        "Kaunda suit references"
+        "Browse men’s suit references, including single-breasted, double-breasted and three-piece styles, then discuss fabric, fit and your date.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "men's suits in Kigali",
-        "rwanda": "men's custom suits in Rwanda",
-        "global": "men's tailored suit styles"
+        "kigali": "Men’s Suit Tailor & Maker in Kigali",
+        "rwanda": "Men’s Suit Tailor & Maker in Rwanda",
+        "global": "Men’s Suit Tailor & Maker with assessed remote ordering"
       },
-      "searchIntent": "men’s suit category and design selection",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/mensuits/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/mensuits/double-breasted/",
       "pageId": "C01-double-breasted",
-      "primaryTopic": "men's double-breasted suits in Kigali",
+      "primaryTopic": "Men’s Double-Breasted Suit Tailor in Kigali Rwanda",
       "secondaryTopics": [
-        "men's double-breasted suits design references",
-        "custom men's double-breasted suits",
-        "made-to-measure men's double-breasted suits",
-        "style reference selection before a quotation"
+        "Discuss double-breasted suit references with a suit maker for structured business or ceremony clothing. Confirm the actual pieces, fabric, fit and date.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "men's double-breasted suits in Kigali",
-        "rwanda": "men's double-breasted suits in Rwanda",
-        "global": "men's double-breasted suits design references"
+        "kigali": "Men’s Double-Breasted Suit Tailor in Kigali",
+        "rwanda": "Men’s Double-Breasted Suit Tailor in Rwanda",
+        "global": "Men’s Double-Breasted Suit Tailor with assessed remote ordering"
       },
-      "searchIntent": "specific suit construction and style selection",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/mensuits/double-breasted/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/mensuits/kaunda/",
       "pageId": "C01-kaunda",
-      "primaryTopic": "men's kaunda suits in Kigali",
+      "primaryTopic": "Kaunda Suit Tailor & Maker in Kigali Rwanda",
       "secondaryTopics": [
-        "men's kaunda suits design references",
-        "custom men's kaunda suits",
-        "made-to-measure men's kaunda suits",
-        "style reference selection before a quotation"
+        "Share the exact Kaunda-style jacket and trouser reference, collar, pockets and fit. Names vary; confirm the actual specification with the team.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "men's kaunda suits in Kigali",
-        "rwanda": "men's kaunda suits in Rwanda",
-        "global": "men's kaunda suits design references"
+        "kigali": "Kaunda Suit Tailor & Maker in Kigali",
+        "rwanda": "Kaunda Suit Tailor & Maker in Rwanda",
+        "global": "Kaunda Suit Tailor & Maker with assessed remote ordering"
       },
-      "searchIntent": "specific suit construction and style selection",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/mensuits/kaunda/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/mensuits/single-breasted/",
       "pageId": "C01-single-breasted",
-      "primaryTopic": "men's single-breasted suits in Kigali",
+      "primaryTopic": "Men’s Single-Breasted Suit Tailor in Kigali Rwanda",
       "secondaryTopics": [
-        "men's single-breasted suits design references",
-        "custom men's single-breasted suits",
-        "made-to-measure men's single-breasted suits",
-        "style reference selection before a quotation"
+        "Discuss single-breasted suit references with a suit maker for business or formal wear. Confirm the actual pieces, fabric, fit and date.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "men's single-breasted suits in Kigali",
-        "rwanda": "men's single-breasted suits in Rwanda",
-        "global": "men's single-breasted suits design references"
+        "kigali": "Men’s Single-Breasted Suit Tailor in Kigali",
+        "rwanda": "Men’s Single-Breasted Suit Tailor in Rwanda",
+        "global": "Men’s Single-Breasted Suit Tailor with assessed remote ordering"
       },
-      "searchIntent": "specific suit construction and style selection",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/mensuits/single-breasted/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/mensuits/three-piece/",
       "pageId": "C01-three-piece",
-      "primaryTopic": "men's three-piece suits in Kigali",
+      "primaryTopic": "Men’s Three-Piece Suit Tailor in Kigali Rwanda",
       "secondaryTopics": [
-        "men's three-piece suits design references",
-        "custom men's three-piece suits",
-        "made-to-measure men's three-piece suits",
-        "style reference selection before a quotation"
+        "Discuss three-piece suit references with a suit maker for a coordinated jacket, waistcoat and trousers or agreed skirt combination. Confirm the actual pieces, fabric, fit and date.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "men's three-piece suits in Kigali",
-        "rwanda": "men's three-piece suits in Rwanda",
-        "global": "men's three-piece suits design references"
+        "kigali": "Men’s Three-Piece Suit Tailor in Kigali",
+        "rwanda": "Men’s Three-Piece Suit Tailor in Rwanda",
+        "global": "Men’s Three-Piece Suit Tailor with assessed remote enquiry"
       },
-      "searchIntent": "specific suit construction and style selection",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/mensuits/three-piece/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/mensuits/tuxedos-formalwear/",
       "pageId": "C01-tuxedos-formalwear",
-      "primaryTopic": "men's tuxedos & formalwear in Kigali",
+      "primaryTopic": "Men’s Tuxedo Tailor & Maker in Kigali Rwanda",
       "secondaryTopics": [
-        "men's tuxedos & formalwear design references",
-        "custom men's tuxedos & formalwear",
-        "made-to-measure men's tuxedos & formalwear",
-        "style reference selection before a quotation"
+        "Discuss tuxedo and formalwear references for weddings or black-tie occasions. Confirm the lapels, pieces, fabric and fittings; accessories require agreement.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "men's tuxedos & formalwear in Kigali",
-        "rwanda": "men's tuxedos & formalwear in Rwanda",
-        "global": "men's tuxedos & formalwear design references"
+        "kigali": "Men’s Tuxedo Tailor & Maker in Kigali",
+        "rwanda": "Men’s Tuxedo Tailor & Maker in Rwanda",
+        "global": "Men’s Tuxedo Tailor & Maker with assessed remote ordering"
       },
-      "searchIntent": "specific suit construction and style selection",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/mensuits/tuxedos-formalwear/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/our-work/",
@@ -1315,7 +1313,7 @@
     {
       "route": "/services/alterations/",
       "pageId": "S02",
-      "primaryTopic": "clothing alterations in Kigali",
+      "primaryTopic": "Clothing Alterations & Repairs in Kigali, Rwanda",
       "secondaryTopics": [
         "suit alterations",
         "shirt and sleeve adjustments",
@@ -1328,18 +1326,18 @@
         "combined repair and care"
       ],
       "keywordCandidates": {
-        "kigali": "clothing alterations in Kigali",
-        "rwanda": "clothing repairs in Rwanda",
-        "global": "clothing alterations and repairs"
+        "kigali": "Clothing Alterations & Repairs in Kigali, Rwanda",
+        "rwanda": "Clothing Alterations & Repairs in Rwanda",
+        "global": "garment adjustment and repair assessment"
       },
       "searchIntent": "garment adjustment and repair assessment",
       "canonical": "https://mrsewingfashion.com/services/alterations/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 service-specific owner correction; no new commercial or publication approval."
     },
     {
       "route": "/services/custom-tailoring/",
       "pageId": "S01",
-      "primaryTopic": "custom tailoring in Kigali",
+      "primaryTopic": "Custom Tailor & Garment Maker in Kigali, Rwanda",
       "secondaryTopics": [
         "custom-made shirts",
         "tailored trousers and pants",
@@ -1350,18 +1348,18 @@
         "cut, make and trim requirements"
       ],
       "keywordCandidates": {
-        "kigali": "custom tailoring in Kigali",
-        "rwanda": "custom clothing in Rwanda",
-        "global": "made-to-measure clothing"
+        "kigali": "Custom Tailor & Garment Maker in Kigali, Rwanda",
+        "rwanda": "Custom Tailor & Garment Maker in Rwanda",
+        "global": "custom garment quotation"
       },
       "searchIntent": "custom garment quotation",
       "canonical": "https://mrsewingfashion.com/services/custom-tailoring/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 service-specific owner correction; no new commercial or publication approval."
     },
     {
       "route": "/services/garment-care/",
       "pageId": "S03",
-      "primaryTopic": "garment cleaning pressing and finishing in Kigali",
+      "primaryTopic": "Garment Care & Cleaning in Kigali, Rwanda",
       "secondaryTopics": [
         "garment cleaning, pressing and finishing assessment",
         "fabric and garment condition checks",
@@ -1370,18 +1368,18 @@
         "care handover and delivery arrangements"
       ],
       "keywordCandidates": {
-        "kigali": "garment care in Kigali",
-        "rwanda": "clothing cleaning in Rwanda",
-        "global": "garment care and cleaning"
+        "kigali": "Garment Care & Cleaning in Kigali, Rwanda",
+        "rwanda": "Garment Care & Cleaning in Rwanda",
+        "global": "service information and assessment enquiry"
       },
       "searchIntent": "service information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/services/garment-care/",
-      "basis": "Owner-approved bounded SEO correction from verified v15; existing service content and conditional timing preserved. No ranking/volume claims."
+      "basis": "V1.03 service-specific owner correction; no new commercial or publication approval."
     },
     {
       "route": "/services/mobile-fitting/",
       "pageId": "S05",
-      "primaryTopic": "mobile tailoring and fitting in Kigali",
+      "primaryTopic": "On-site Tailoring Appointments in Kigali, Rwanda",
       "secondaryTopics": [
         "professional measurements and fittings",
         "customer-location consultation",
@@ -1390,18 +1388,18 @@
         "visit eligibility and quotation"
       ],
       "keywordCandidates": {
-        "kigali": "mobile tailoring and fitting in Kigali",
-        "rwanda": "on-site tailoring assistance in Rwanda",
-        "global": "mobile fitting and styling assistance"
+        "kigali": "On-site Tailoring Appointments in Kigali, Rwanda",
+        "rwanda": "On-site Tailoring Appointments in Rwanda",
+        "global": "individually assessed location visit"
       },
       "searchIntent": "individually assessed location visit",
       "canonical": "https://mrsewingfashion.com/services/mobile-fitting/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 service-specific owner correction; no new commercial or publication approval."
     },
     {
       "route": "/services/vip/",
       "pageId": "S06",
-      "primaryTopic": "VIP tailoring assistance in Kigali",
+      "primaryTopic": "VIP Personal Garment Guidance in Kigali, Rwanda",
       "secondaryTopics": [
         "family and group garment assistance",
         "event styling support",
@@ -1410,124 +1408,108 @@
         "individual service arrangements"
       ],
       "keywordCandidates": {
-        "kigali": "VIP tailoring assistance in Kigali",
-        "rwanda": "VIP garment assistance in Rwanda",
-        "global": "personal tailoring and styling assistance"
+        "kigali": "VIP Personal Garment Guidance in Kigali, Rwanda",
+        "rwanda": "VIP Personal Garment Guidance in Rwanda",
+        "global": "individually quoted VIP enquiry"
       },
       "searchIntent": "individually quoted VIP enquiry",
       "canonical": "https://mrsewingfashion.com/services/vip/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 service-specific owner correction; no new commercial or publication approval."
     },
     {
       "route": "/suits/",
       "pageId": "I01",
-      "primaryTopic": "suits in Kigali",
+      "primaryTopic": "Suit Tailor & Maker in Kigali Rwanda",
       "secondaryTopics": [
-        "suit",
-        "suits",
-        "suit in Kigali",
-        "suits in Kigali",
-        "suit in Rwanda",
-        "suits in Rwanda",
-        "bespoke suits",
-        "made-to-measure suits",
-        "wedding and groom suits",
-        "business and formal suits",
-        "two-piece and three-piece suits",
-        "suit fabrics and fittings",
-        "suit quotation",
-        "custom suit for a visit to Kigali"
+        "Discuss two-piece or three-piece suits for business, weddings or formal occasions.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "suits in Kigali",
-        "rwanda": "suits in Rwanda",
-        "global": "custom-made suits"
+        "kigali": "Suit Tailor & Maker in Kigali",
+        "rwanda": "Suit Tailor & Maker in Rwanda",
+        "global": "Suit Tailor & Maker with assessed remote ordering"
       },
-      "searchIntent": "independent suit tailoring information and quotation",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/suits/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/uniforms-group-orders/",
       "pageId": "C09",
-      "primaryTopic": "uniforms and group tailoring enquiries in Kigali Rwanda",
+      "primaryTopic": "Uniform Tailor & Maker in Kigali Rwanda",
       "secondaryTopics": [
-        "company and organization garment enquiries",
-        "choir, church and wedding group clothing",
-        "shared designs and individual garment variations",
-        "participant measurements and fitting plans",
-        "fabric selection and quantities for group assessment"
+        "Discuss corporate, school, choir or other group clothing. Provide quantities, individual sizes, specifications, logos, fabric, sample needs and the required date.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "uniform and group tailoring enquiries in Kigali",
-        "rwanda": "uniform and group clothing enquiries in Rwanda",
-        "global": "group tailoring quotation"
+        "kigali": "Uniform Tailor & Maker in Kigali",
+        "rwanda": "Uniform Tailor & Maker in Rwanda",
+        "global": "Uniform Tailor & Maker with assessed remote ordering"
       },
-      "searchIntent": "service information and assessment enquiry",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/uniforms-group-orders/",
-      "basis": "Owner-approved bounded SEO correction from verified v15; existing service content and conditional timing preserved. No ranking/volume claims."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/womensuits/",
       "pageId": "C02",
-      "primaryTopic": "women's suits in Kigali",
+      "primaryTopic": "Women’s Suit Tailor & Maker in Kigali Rwanda",
       "secondaryTopics": [
-        "women's business suits",
-        "pantsuit and skirt-suit designs",
-        "women's single-breasted and double-breasted styles",
-        "women's three-piece suit references"
+        "Explore women’s trouser and skirt suits for work or a celebration. Confirm the pieces, fabric, measurements and fitting requirements.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "women's suits in Kigali",
-        "rwanda": "women's custom suits in Rwanda",
-        "global": "women's tailored suit styles"
+        "kigali": "Women’s Suit Tailor & Maker in Kigali",
+        "rwanda": "Women’s Suit Tailor & Maker in Rwanda",
+        "global": "Women’s Suit Tailor & Maker with assessed remote ordering"
       },
-      "searchIntent": "women’s suit category and design selection",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/womensuits/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/womensuits/double-breasted/",
       "pageId": "C02-double-breasted",
-      "primaryTopic": "women's double-breasted suits in Kigali",
+      "primaryTopic": "Women’s Double-Breasted Suit Tailor in Kigali Rwanda",
       "secondaryTopics": [
-        "women's double-breasted suits design references",
-        "custom women's double-breasted suits",
-        "made-to-measure women's double-breasted suits",
-        "style reference selection before a quotation"
+        "Discuss double-breasted suit references with a suit maker for structured business or ceremony clothing. Confirm the actual pieces, fabric, fit and date.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "women's double-breasted suits in Kigali",
-        "rwanda": "women's double-breasted suits in Rwanda",
-        "global": "women's double-breasted suits design references"
+        "kigali": "Women’s Double-Breasted Suit Tailor in Kigali",
+        "rwanda": "Women’s Double-Breasted Suit Tailor in Rwanda",
+        "global": "Women’s Double-Breasted Suit Tailor with assessed remote ordering"
       },
-      "searchIntent": "specific suit construction and style selection",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/womensuits/double-breasted/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/womensuits/single-breasted/",
       "pageId": "C02-single-breasted",
-      "primaryTopic": "women's single-breasted suits in Kigali",
+      "primaryTopic": "Women’s Single-Breasted Suit Tailor in Kigali Rwanda",
       "secondaryTopics": [
-        "women's single-breasted suits design references",
-        "custom women's single-breasted suits",
-        "made-to-measure women's single-breasted suits",
-        "style reference selection before a quotation"
+        "Discuss single-breasted suit references with a suit maker for business or formal wear. Confirm the actual pieces, fabric, fit and date.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "women's single-breasted suits in Kigali",
-        "rwanda": "women's single-breasted suits in Rwanda",
-        "global": "women's single-breasted suits design references"
+        "kigali": "Women’s Single-Breasted Suit Tailor in Kigali",
+        "rwanda": "Women’s Single-Breasted Suit Tailor in Rwanda",
+        "global": "Women’s Single-Breasted Suit Tailor with assessed remote ordering"
       },
-      "searchIntent": "specific suit construction and style selection",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/womensuits/single-breasted/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/womensuits/skirt-suits/",
       "pageId": "C02-skirt-suits",
-      "primaryTopic": "women's skirt suits in Kigali",
+      "primaryTopic": "Women’s Skirt Suit Tailor & Maker in Kigali Rwanda",
       "secondaryTopics": [
         "women's skirt suits design references",
         "custom women's skirt suits",
@@ -1535,9 +1517,9 @@
         "style reference selection before a quotation"
       ],
       "keywordCandidates": {
-        "kigali": "women's skirt suits in Kigali",
-        "rwanda": "women's skirt suits in Rwanda",
-        "global": "women's skirt suits design references"
+        "kigali": "Women’s Skirt Suit Tailor & Maker in Kigali",
+        "rwanda": "Women’s Skirt Suit Tailor & Maker in Rwanda",
+        "global": "Women’s Skirt Suit Tailor & Maker with assessed remote enquiry"
       },
       "searchIntent": "specific suit construction and style selection",
       "canonical": "https://mrsewingfashion.com/womensuits/skirt-suits/",
@@ -1546,21 +1528,20 @@
     {
       "route": "/womensuits/three-piece/",
       "pageId": "C02-three-piece",
-      "primaryTopic": "women's three-piece suits in Kigali",
+      "primaryTopic": "Women’s Three-Piece Suit Tailor in Kigali Rwanda",
       "secondaryTopics": [
-        "women's three-piece suits design references",
-        "custom women's three-piece suits",
-        "made-to-measure women's three-piece suits",
-        "style reference selection before a quotation"
+        "Discuss three-piece suit references with a suit maker for a coordinated jacket, waistcoat and trousers or agreed skirt combination. Confirm the actual pieces, fabric, fit and date.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
       ],
       "keywordCandidates": {
-        "kigali": "women's three-piece suits in Kigali",
-        "rwanda": "women's three-piece suits in Rwanda",
-        "global": "women's three-piece suits design references"
+        "kigali": "Women’s Three-Piece Suit Tailor in Kigali",
+        "rwanda": "Women’s Three-Piece Suit Tailor in Rwanda",
+        "global": "Women’s Three-Piece Suit Tailor with assessed remote enquiry"
       },
-      "searchIntent": "specific suit construction and style selection",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
       "canonical": "https://mrsewingfashion.com/womensuits/three-piece/",
-      "basis": "V1 SEO Master Keyword Register,27November2026; Service Page Architecture Directive,28November2026; latest owner comprehensive protected-staging authorization,29November2026. Existing approved page/collection/project data determine facts; phrases are unmeasured candidates, not ranking or demand claims."
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     },
     {
       "route": "/collections/designs/legacy-navy-graduation-suit/",
@@ -1611,7 +1592,7 @@
     {
       "route": "/services/curtains/",
       "pageId": "S-CURTAINS",
-      "primaryTopic": "custom curtains and installation in Kigali",
+      "primaryTopic": "Custom Curtain Maker in Kigali, Rwanda",
       "secondaryTopics": [
         "Amarido custom curtains",
         "replacement curtains for homes and apartments",
@@ -1621,11 +1602,11 @@
       ],
       "searchIntent": "request a curtain consultation and quotation for measured windows and agreed installation",
       "canonical": "https://mrsewingfashion.com/services/curtains/",
-      "basis": "Current explicit owner-authorized Curtains batch from207ea93e; no fixed prices, deadlines, hardware, blinds or unapproved photos.",
+      "basis": "V1.03 service-specific owner correction; no new commercial or publication approval.",
       "keywordCandidates": {
-        "kigali": "custom curtains and installation in Kigali",
-        "rwanda": "made-to-measure curtains in Rwanda",
-        "global": "curtain measurement, sewing and installation enquiry"
+        "kigali": "Custom Curtain Maker in Kigali, Rwanda",
+        "rwanda": "Custom Curtain Maker in Rwanda",
+        "global": "request a curtain consultation and quotation for measured windows and agreed installation"
       }
     },
     {
@@ -1717,7 +1698,7 @@
       "route": "/services/",
       "pageId": "services",
       "canonical": "https://mrsewingfashion.com/services/",
-      "primaryTopic": "tailoring services in Kigali Rwanda",
+      "primaryTopic": "Tailoring & Clothing Services in Kigali, Rwanda",
       "searchIntent": "compare approved tailoring and garment services and request the relevant assessment",
       "secondaryTopics": [
         "custom clothing and suit tailoring",
@@ -1727,18 +1708,18 @@
         "curtains and installation by agreement",
         "remote tailoring enquiries and assessed international shipping"
       ],
-      "basis": "Owner-approved bounded SEO correction from verified v15; existing service content and conditional timing preserved. No ranking/volume claims.",
+      "basis": "V1.03 service-specific owner correction; no new commercial or publication approval.",
       "keywordCandidates": {
-        "kigali": "tailoring services in Kigali",
-        "rwanda": "tailoring and garment services in Rwanda",
-        "global": "tailoring service assessment and quotation"
+        "kigali": "Tailoring & Clothing Services in Kigali, Rwanda",
+        "rwanda": "Tailoring & Clothing Services in Rwanda",
+        "global": "compare approved tailoring and garment services and request the relevant assessment"
       }
     },
     {
       "route": "/services/express-tailoring/",
       "pageId": "services-express-tailoring",
       "canonical": "https://mrsewingfashion.com/services/express-tailoring/",
-      "primaryTopic": "Express tailoring in Kigali",
+      "primaryTopic": "Express Tailoring in Kigali, Rwanda",
       "searchIntent": "request feasibility assessment for urgent garment work before accepting scope, price and deadline",
       "secondaryTopics": [
         "custom tailoring Express 2–5 days subject to feasibility",
@@ -1746,18 +1727,18 @@
         "scope, price and mutually agreed completion",
         "quotation response targets distinct from completion estimates"
       ],
-      "basis": "Owner-approved bounded SEO correction from verified v15; existing service content and conditional timing preserved. No ranking/volume claims.",
+      "basis": "V1.03 service-specific owner correction; no new commercial or publication approval.",
       "keywordCandidates": {
-        "kigali": "Express tailoring in Kigali",
-        "rwanda": "urgent tailoring assessment in Rwanda",
-        "global": "Express tailoring feasibility and confirmed completion date"
+        "kigali": "Express Tailoring in Kigali, Rwanda",
+        "rwanda": "Express Tailoring in Rwanda",
+        "global": "request feasibility assessment for urgent garment work before accepting scope, price and deadline"
       }
     },
     {
       "route": "/services/wedding-tailoring/",
       "pageId": "services-wedding-tailoring",
       "canonical": "https://mrsewingfashion.com/services/wedding-tailoring/",
-      "primaryTopic": "wedding groom and groomsmen suits in Kigali",
+      "primaryTopic": "Wedding & Groom Suit Tailor in Kigali, Rwanda",
       "searchIntent": "plan assessed wedding or ceremony garments, fittings and a tailored quotation",
       "secondaryTopics": [
         "groom and groomsmen suits",
@@ -1766,18 +1747,18 @@
         "measurements and fitting arrangements",
         "overseas wedding tailoring enquiries assessed individually"
       ],
-      "basis": "Owner-approved bounded SEO correction from verified v15; existing service content and conditional timing preserved. No ranking/volume claims.",
+      "basis": "V1.03 service-specific owner correction; no new commercial or publication approval.",
       "keywordCandidates": {
-        "kigali": "wedding and ceremony tailoring in Kigali",
-        "rwanda": "groom and groomsmen tailoring in Rwanda",
-        "global": "custom wedding and ceremony clothing enquiries from abroad"
+        "kigali": "Wedding & Groom Suit Tailor in Kigali, Rwanda",
+        "rwanda": "Wedding & Groom Suit Tailor in Rwanda",
+        "global": "plan assessed wedding or ceremony garments, fittings and a tailored quotation"
       }
     },
     {
       "route": "/services/graduation-tailoring/",
       "pageId": "services-graduation-tailoring",
       "canonical": "https://mrsewingfashion.com/services/graduation-tailoring/",
-      "primaryTopic": "graduation suits and tailoring in Kigali",
+      "primaryTopic": "Graduation Suit Tailor in Kigali, Rwanda",
       "searchIntent": "browse genuine graduation projects and request an individually assessed garment quotation",
       "secondaryTopics": [
         "genuine completed graduation tailoring projects",
@@ -1787,12 +1768,300 @@
         "coordinated graduation ceremony clothing",
         "graduation fabric, measurements and fitting enquiry"
       ],
-      "basis": "Owner-approved bounded SEO correction from verified v15; existing service content and conditional timing preserved. No ranking/volume claims.",
+      "basis": "V1.03 service-specific owner correction; no new commercial or publication approval.",
       "keywordCandidates": {
-        "kigali": "graduation suits and tailoring in Kigali",
-        "rwanda": "graduation outfit tailoring in Rwanda",
-        "global": "custom graduation suits and coordinated ceremony clothing"
+        "kigali": "Graduation Suit Tailor in Kigali, Rwanda",
+        "rwanda": "Graduation Suit Tailor in Rwanda",
+        "global": "browse genuine graduation projects and request an individually assessed garment quotation"
       }
+    },
+    {
+      "route": "/clothing/womens-dresses/",
+      "pageId": "V1-womens-dresses",
+      "primaryTopic": "Dressmaker & Women’s Tailor in Kigali Rwanda",
+      "secondaryTopics": [
+        "Discuss a dress for a birthday, bridal shower, civil wedding, bridesmaid or family celebration. Share the exact style, fabric and fitting requirements for assessment.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
+      ],
+      "keywordCandidates": {
+        "kigali": "Dressmaker & Women’s Tailor in Kigali",
+        "rwanda": "Dressmaker & Women’s Tailor in Rwanda",
+        "global": "Dressmaker & Women’s Tailor with assessed remote ordering"
+      },
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/womens-dresses/",
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
+    },
+    {
+      "route": "/clothing/childrens-occasionwear/",
+      "pageId": "V1-childrens-occasionwear",
+      "primaryTopic": "Children’s Occasionwear Tailor & Maker in Kigali Rwanda",
+      "secondaryTopics": [
+        "Discuss children’s clothing for family ceremonies, birthdays or weddings, with the required size, comfort, fit and date. Guardian and publication permissions are separate.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
+      ],
+      "keywordCandidates": {
+        "kigali": "Children’s Occasionwear Tailor & Maker in Kigali",
+        "rwanda": "Children’s Occasionwear Tailor & Maker in Rwanda",
+        "global": "Children’s Occasionwear Tailor & Maker with assessed remote ordering"
+      },
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/childrens-occasionwear/",
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
+    },
+    {
+      "route": "/clothing/african-menswear/",
+      "pageId": "V1-african-menswear",
+      "primaryTopic": "African Menswear Tailor & Maker in Kigali Rwanda",
+      "secondaryTopics": [
+        "Discuss an Agbada, fitted senator or loose Bubu reference. Specify each garment and its construction rather than relying on a style name alone.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
+      ],
+      "keywordCandidates": {
+        "kigali": "African Menswear Tailor & Maker in Kigali",
+        "rwanda": "African Menswear Tailor & Maker in Rwanda",
+        "global": "African Menswear Tailor & Maker with assessed remote ordering"
+      },
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/african-menswear/",
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
+    },
+    {
+      "route": "/clothing/ankara/",
+      "pageId": "V1-ankara",
+      "primaryTopic": "Ankara Clothing Tailor & Maker in Kigali Rwanda",
+      "secondaryTopics": [
+        "Share the Ankara or African-print garment you want for everyday wear or a celebration. Fabric availability and pattern placement require confirmation.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
+      ],
+      "keywordCandidates": {
+        "kigali": "Ankara Clothing Tailor & Maker in Kigali",
+        "rwanda": "Ankara Clothing Tailor & Maker in Rwanda",
+        "global": "Ankara Clothing Tailor & Maker with assessed remote ordering"
+      },
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/ankara/",
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
+    },
+    {
+      "route": "/clothing/clergy-wear/",
+      "pageId": "V1-clergy-wear",
+      "primaryTopic": "Clergy Wear & Cassock Tailor in Kigali Rwanda",
+      "secondaryTopics": [
+        "Discuss a Catholic cassock or other clergy garment with a garment maker. Confirm the exact religious specification, construction, fabric and measurements.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
+      ],
+      "keywordCandidates": {
+        "kigali": "Clergy Wear & Cassock Tailor in Kigali",
+        "rwanda": "Clergy Wear & Cassock Tailor in Rwanda",
+        "global": "Clergy Wear & Cassock Tailor with assessed remote ordering"
+      },
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/clergy-wear/",
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
+    },
+    {
+      "route": "/clothing/graduation-gowns-caps/",
+      "pageId": "V1-graduation-gowns-caps",
+      "primaryTopic": "Graduation Gown Maker & Tailor in Kigali Rwanda",
+      "secondaryTopics": [
+        "Discuss academic gowns and caps with the exact institution requirements, quantities and date. These are separate from graduation suits; no rental or stock promise is implied.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
+      ],
+      "keywordCandidates": {
+        "kigali": "Graduation Gown Maker & Tailor in Kigali",
+        "rwanda": "Graduation Gown Maker & Tailor in Rwanda",
+        "global": "Graduation Gown Maker & Tailor with assessed remote ordering"
+      },
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/graduation-gowns-caps/",
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
+    },
+    {
+      "route": "/clothing/rwandan-traditional-wear/",
+      "pageId": "V1-rwandan-traditional-wear",
+      "primaryTopic": "Rwandan Traditional Wear Tailor in Kigali Rwanda",
+      "secondaryTopics": [
+        "Discuss imishanana or another exact traditional-wear reference with a garment maker. Confirm the wearer, pieces, fabric and ceremony requirements.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
+      ],
+      "keywordCandidates": {
+        "kigali": "Rwandan Traditional Wear Tailor in Kigali",
+        "rwanda": "Rwandan Traditional Wear Tailor in Rwanda",
+        "global": "Rwandan Traditional Wear Tailor with assessed remote ordering"
+      },
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/rwandan-traditional-wear/",
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
+    },
+    {
+      "route": "/clothing/womens-kimonos/",
+      "pageId": "V1-womens-kimonos",
+      "primaryTopic": "Women’s Kimono Tailor & Maker in Kigali Rwanda",
+      "secondaryTopics": [
+        "Discuss a kimono-style garment or coordinated set. Share the exact length, sleeves, layering and fabric reference for assessment.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
+      ],
+      "keywordCandidates": {
+        "kigali": "Women’s Kimono Tailor & Maker in Kigali",
+        "rwanda": "Women’s Kimono Tailor & Maker in Rwanda",
+        "global": "Women’s Kimono Tailor & Maker with assessed remote ordering"
+      },
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/womens-kimonos/",
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
+    },
+    {
+      "route": "/clothing/womens-jumpsuits/",
+      "pageId": "V1-womens-jumpsuits",
+      "primaryTopic": "Women’s Jumpsuit Tailor & Maker in Kigali Rwanda",
+      "secondaryTopics": [
+        "Discuss a one-piece jumpsuit reference, silhouette, neckline and trouser shape for work or an occasion. Measurements and fittings are individually arranged.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
+      ],
+      "keywordCandidates": {
+        "kigali": "Women’s Jumpsuit Tailor & Maker in Kigali",
+        "rwanda": "Women’s Jumpsuit Tailor & Maker in Rwanda",
+        "global": "Women’s Jumpsuit Tailor & Maker with assessed remote ordering"
+      },
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/womens-jumpsuits/",
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
+    },
+    {
+      "route": "/clothing/womens-blazers/",
+      "pageId": "V1-womens-blazers",
+      "primaryTopic": "Women’s Blazer Tailor & Maker in Kigali Rwanda",
+      "secondaryTopics": [
+        "Discuss a separate blazer or a blazer-dress reference. Confirm which garment you need, its length, closure, fit and fabric.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
+      ],
+      "keywordCandidates": {
+        "kigali": "Women’s Blazer Tailor & Maker in Kigali",
+        "rwanda": "Women’s Blazer Tailor & Maker in Rwanda",
+        "global": "Women’s Blazer Tailor & Maker with assessed remote ordering"
+      },
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/womens-blazers/",
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
+    },
+    {
+      "route": "/clothing/bomber-jackets/",
+      "pageId": "V1-bomber-jackets",
+      "primaryTopic": "Bomber Jacket Tailor & Maker in Kigali Rwanda",
+      "secondaryTopics": [
+        "Discuss the bomber silhouette, closure, cuffs and hem from an exact reference. Fabric and feasibility are assessed before a quotation.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
+      ],
+      "keywordCandidates": {
+        "kigali": "Bomber Jacket Tailor & Maker in Kigali",
+        "rwanda": "Bomber Jacket Tailor & Maker in Rwanda",
+        "global": "Bomber Jacket Tailor & Maker with assessed remote ordering"
+      },
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/bomber-jackets/",
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
+    },
+    {
+      "route": "/services/event-textiles/",
+      "pageId": "V1-event-service",
+      "primaryTopic": "Event Textile & Table Cover Maker in Kigali, Rwanda",
+      "secondaryTopics": [
+        "fitted table covers and pleated skirting",
+        "event textile specification and quotation in Rwanda",
+        "remote event enquiry and individually agreed arrangements"
+      ],
+      "keywordCandidates": {
+        "kigali": "Event Textile & Table Cover Maker in Kigali, Rwanda",
+        "rwanda": "Event Textile & Table Cover Maker in Rwanda",
+        "global": "event textile service enquiry"
+      },
+      "searchIntent": "event textile service enquiry",
+      "canonical": "https://mrsewingfashion.com/services/event-textiles/",
+      "basis": "V1.03 service-specific owner correction; no new commercial or publication approval."
+    },
+    {
+      "route": "/our-work/fifa-council-meeting-table-textiles/",
+      "pageId": "V1-event-case",
+      "primaryTopic": "Mr Sewing meeting table covers Kigali",
+      "secondaryTopics": [
+        "fitted table covers and pleated skirting",
+        "event textile specification and quotation in Rwanda",
+        "remote event enquiry and individually agreed arrangements"
+      ],
+      "keywordCandidates": {
+        "kigali": "Mr Sewing table textiles Kigali",
+        "rwanda": "custom event textiles Rwanda",
+        "global": "meeting table cover and skirting enquiry"
+      },
+      "searchIntent": "owner-confirmed textile work and event context",
+      "canonical": "https://mrsewingfashion.com/our-work/fifa-council-meeting-table-textiles/",
+      "basis": "Owner-confirmed event and textile scope; supplied official references; no endorsement or direct-contract claim"
+    },
+    {
+      "route": "/clothing/mens-nigerian-bubu-kaftans/",
+      "pageId": "V102-BUBU",
+      "primaryTopic": "Men’s Nigerian Bubu & Kaftan Tailor in Kigali Rwanda",
+      "secondaryTopics": [
+        "Discuss a loose, wide-sleeved Bubu or kaftan with a garment maker. Choose the precise cut, motif and pieces; Agbada and fitted senator designs are different specifications.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
+      ],
+      "keywordCandidates": {
+        "kigali": "Men’s Nigerian Bubu & Kaftan Tailor in Kigali",
+        "rwanda": "Men’s Nigerian Bubu & Kaftan Tailor in Rwanda",
+        "global": "Men’s Nigerian Bubu & Kaftan Tailor with assessed remote ordering"
+      },
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
+      "canonical": "https://mrsewingfashion.com/clothing/mens-nigerian-bubu-kaftans/",
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
+    },
+    {
+      "route": "/clothing/womens-skirts/",
+      "pageId": "V103-clothing-womens-skirts",
+      "primaryTopic": "Women’s Skirt Tailor & Maker in Kigali Rwanda",
+      "secondaryTopics": [
+        "Discuss skirt silhouettes, lengths, waistbands and fabric for work or a celebration. Select a reference or describe your requirements.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
+      ],
+      "keywordCandidates": {
+        "kigali": "Women’s Skirt Tailor & Maker in Kigali",
+        "rwanda": "Women’s Skirt Tailor & Maker in Rwanda",
+        "global": "Women’s Skirt Tailor & Maker with assessed remote ordering"
+      },
+      "canonical": "https://mrsewingfashion.com/clothing/womens-skirts/",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
+    },
+    {
+      "route": "/clothing/made-in-rwanda-shirts/",
+      "pageId": "V103-clothing-made-in-rwanda-shirts",
+      "primaryTopic": "Made in Rwanda Shirt Tailor & Maker in Kigali Rwanda",
+      "secondaryTopics": [
+        "Discuss a made-to-measure shirt, from collar and sleeves to fit and print preferences. Confirm the actual fabric and construction with the Kigali team.",
+        "local and remote garment enquiries",
+        "fabric, measurement and fitting assessment"
+      ],
+      "keywordCandidates": {
+        "kigali": "Made in Rwanda Shirt Tailor & Maker in Kigali",
+        "rwanda": "Made in Rwanda Shirt Tailor & Maker in Rwanda",
+        "global": "Made in Rwanda Shirt Tailor & Maker with assessed remote ordering"
+      },
+      "canonical": "https://mrsewingfashion.com/clothing/made-in-rwanda-shirts/",
+      "searchIntent": "garment-specific tailoring information and assessment enquiry",
+      "basis": "V1.03 owner correction; approved category facts, no ranking/volume or publication-rights claim."
     }
   ],
   "temporarilyExcludedPages": {
